@@ -5,6 +5,13 @@ process editing a file). Not a Bukkit event — like `~onTimer`, it's driven by 
 scheduler, and the actual detection work (querying the database, watching the filesystem) runs
 off the main thread to minimize server impact.
 
+Also fires a real MythicMobs `MythicTriggerEvent` (server-scoped) alongside running any bound
+StarScript scripts, so other plugins/addons with their own `@EventHandler` on that event can
+observe a detected change too — not just StarScript's own scripts. This does **not** make a
+MythicMobs mob's own `Skills:` list react (a mob only casts its own skills when the trigger's
+caster is that exact mob, which doesn't apply here — there's no mob involved in a database/file
+change in the first place).
+
 Two independent modes, chosen by which config field is set:
 
 - **Database mode** (`table=`) — periodically polls a table (async, on `interval=`), diffing

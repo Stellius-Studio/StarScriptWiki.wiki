@@ -37,11 +37,13 @@ MyScript:
   Commands:
   - name: vip
     permission: starscript.vip
-    usage: "/vip <player>"
+    cooldown: 10
   Skills:
   - message{m="<gold>VIP command used by <trigger.name>!"} @trigger
 ```
-Registers a real Bukkit command that executes this script's `Skills:` list when run.
+Registers a real Bukkit command that executes this script's `Skills:` list when run — see
+[Custom Commands](Skills-CustomCommands) for every field (aliases, cooldown, console access,
+tab completion) and the skill variables exposed to the script.
 
 
 ## `Placeholders:` — script-defined placeholders

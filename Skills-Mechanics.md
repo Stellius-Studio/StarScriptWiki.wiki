@@ -100,6 +100,25 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 - [worldborder](Skills-Mechanics-worldborder) — resizes/repositions a world border.
 - [worldload](Skills-Mechanics-worldload) — loads/generates a world.
 - [worldsave](Skills-Mechanics-worldsave) — saves/unloads a world.
+- [reloadchunks](Skills-Mechanics-reloadchunks) — forces chunks around a player to unload/reload server-side.
+
+
+## Packet-level (PacketEvents)
+Requires the [PacketEvents](https://github.com/retrooper/packetevents) plugin installed alongside StarScript — see [Requirements](Skills-Triggers-resourcePackResponse#requirements).
+
+- [sendresourcepack](Skills-Mechanics-sendresourcepack) — sends a resource pack by URL/hash, with an id for later independent removal.
+- [removeresourcepack](Skills-Mechanics-removeresourcepack) — removes a resource pack by id (or all).
+- [setserverlinks](Skills-Mechanics-setserverlinks) — sends a player a custom server-links list (pause menu / server info screen, 1.21+).
+- [setviewdistance](Skills-Mechanics-setviewdistance) — overrides the view-distance value shown to a player's client.
+- [setsimulationdistance](Skills-Mechanics-setsimulationdistance) — overrides the simulation-distance value shown to a player's client.
+- [setplayerbiome](Skills-Mechanics-setplayerbiome) — repaints chunks with a different biome, visible to one player only (client-side illusion).
+- [setfakeblock](Skills-Mechanics-setfakeblock) — shows a player a different block than what's really there (client-side illusion).
+- [setserverbrand](Skills-Mechanics-setserverbrand) — overrides the server software name shown on a player's F3 screen.
+- [setplayerdifficulty](Skills-Mechanics-setplayerdifficulty) — overrides the world difficulty shown on a player's F3 screen/menus.
+
+
+## Biome (real, server-truth)
+- [changebiome](Skills-Mechanics-changebiome) — actually changes the real biome across a chunk radius, permanent or temporary with auto-rollback. See also [~onBiomeSwapped](Skills-Triggers-biomeSwapped).
 
 
 ## Persistent storage

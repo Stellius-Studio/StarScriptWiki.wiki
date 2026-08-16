@@ -4,6 +4,7 @@
 - [Quickstart](Quickstart)
 - [Scripts](Skills-Scripts)
 - [Pack Scripts](Skills-PackScripts)
+- [Commands](Skills-Commands)
 
 **Triggers**
 - [Triggers](Skills-Triggers)
@@ -13,6 +14,7 @@
 - [Mechanics](Skills-Mechanics)
 - [Conditions](Skills-Conditions)
 - [Targeters](Skills-Targeters)
+- [Custom Commands](Skills-CustomCommands)
 
 **Values**
 - [Placeholders](Skills-Placeholders)

@@ -21,6 +21,16 @@ no trigger token runs on every event this script is bound to.
 [resourcePack](Skills-Triggers-resourcePack), [foodChange](Skills-Triggers-foodChange), [move](Skills-Triggers-move)
 
 
+## Packet-level (PacketEvents)
+Requires the [PacketEvents](https://github.com/retrooper/packetevents) plugin installed alongside StarScript — see [Requirements](Skills-Triggers-resourcePackResponse#requirements).
+
+[resourcePackResponse](Skills-Triggers-resourcePackResponse) — per-pack accept/decline/download status, unlike [resourcePack](Skills-Triggers-resourcePack) which predates multi-pack stacking and can't tell packs apart.
+
+
+## Biome (real, server-truth)
+[biomeSwapped](Skills-Triggers-biomeSwapped) — fires when [changebiome](Skills-Mechanics-changebiome) applies or rolls back a real biome change. No PacketEvents dependency.
+
+
 ## Chat & commands
 [chat](Skills-Triggers-chat), [command](Skills-Triggers-command)
 
@@ -41,7 +51,7 @@ no trigger token runs on every event this script is bound to.
 
 ## Inventory / crafting / enchanting
 [inventoryOpen](Skills-Triggers-inventoryOpen), [inventoryClose](Skills-Triggers-inventoryClose), [inventoryClick](Skills-Triggers-inventoryClick), [craft](Skills-Triggers-craft), [enchantItem](Skills-Triggers-enchantItem), [smelt](Skills-Triggers-smelt),
-[furnaceExtract](Skills-Triggers-furnaceExtract), [anvilPrepare](Skills-Triggers-anvilPrepare)
+[furnaceExtract](Skills-Triggers-furnaceExtract), [anvilPrepare](Skills-Triggers-anvilPrepare), [menuIconClick](Skills-Triggers-menuIconClick) — fires for a click on any `Icons:`-defined button in a `Menu:` GUI, including clicks its own `Conditions:` denied.
 
 
 ## Blocks
@@ -63,7 +73,7 @@ no trigger token runs on every event this script is bound to.
 ## Scheduled
 These aren't Bukkit events — they're driven by StarScript's own scheduler.
 
-[serverStart](Skills-Triggers-serverStart), [timer](Skills-Triggers-timer), [serverStorageUpdate](Skills-Triggers-serverStorageUpdate) — reacts to a changed database row or file, including changes made outside StarScript.
+[serverStart](Skills-Triggers-serverStart), [timer](Skills-Triggers-timer), [cron](Skills-Triggers-cron) — wall-clock cron-expression scheduling, [serverStorageUpdate](Skills-Triggers-serverStorageUpdate) — reacts to a changed database row or file, including changes made outside StarScript.
 
 
 ## Persisted regions

@@ -63,7 +63,7 @@ no trigger token runs on every event this script is bound to.
 ## Scheduled
 These aren't Bukkit events — they're driven by StarScript's own scheduler.
 
-[serverStart](Skills-Triggers-serverStart), [timer](Skills-Triggers-timer)
+[serverStart](Skills-Triggers-serverStart), [timer](Skills-Triggers-timer), [serverStorageUpdate](Skills-Triggers-serverStorageUpdate) — reacts to a changed database row or file, including changes made outside StarScript.
 
 
 ## Persisted regions

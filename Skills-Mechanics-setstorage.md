@@ -2,6 +2,9 @@
 Writes a string value to persistent key-value storage, scoped to the casting player, the
 casting entity, the whole server, or an arbitrary shared group.
 
+`value` supports MythicMobs placeholders (e.g. `<caster.name>`, `<skill.var.x>`), resolved
+against the caster at cast time.
+
 Writes are cached in memory immediately and persisted to disk asynchronously, so this never blocks
 the calling skill.
 
@@ -10,7 +13,7 @@ the calling skill.
 | Attribute | Aliases | Description                                      | Default |
 |-----------|---------|-----------------------------------------------------|---------|
 | key       |         | The storage key                                     | none (required) |
-| value     |         | The value to store                                   | (empty) |
+| value     |         | The value to store — placeholders resolved           | (empty) |
 | scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group — see `group=` below) | player  |
 | group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
 

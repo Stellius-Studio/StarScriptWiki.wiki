@@ -5,6 +5,9 @@ the default), per-player, or per-skill-caster (any entity, not just players).
 Requires `Storage.Mongo.Enabled: true` in config.yml (disabled by default — needs a running
 `mongod`). If Mongo isn't enabled or failed to connect, this returns `INVALID_CONFIG`.
 
+`val`/`value` supports MythicMobs placeholders (e.g. `<caster.name>`, `<skill.var.x>`), resolved
+against the caster at cast time.
+
 Writes are cached in memory immediately and persisted asynchronously, so this never blocks the
 calling skill.
 
@@ -13,7 +16,7 @@ calling skill.
 | Attribute | Aliases | Description                                                       | Default |
 |-----------|---------|-------------------------------------------------------------------------|---------|
 | var       |         | The variable name                                                        | none (required) |
-| val       | value   | The value to store                                                       | (empty) |
+| val       | value   | The value to store — placeholders resolved                              | (empty) |
 | type      |         | `STRING`, `INT`, `FLOAT`, or `BOOL` — governs how `addmongo` parses it later | STRING  |
 | scope     |         | `global` (shared server-wide), `player` (per-caster, players only), `skill` (per-caster, any entity), or `custom` (an arbitrary shared group — see `group=` below) | global  |
 | group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |

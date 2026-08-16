@@ -6,11 +6,12 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 ## Admin / Moderation
 - [ban](Skills-Mechanics-ban) — bans a player.
 - [pardon](Skills-Mechanics-pardon) — unbans a player.
-- [kick](Skills-Triggers-kick) — kicks a player.
+- [kick](Skills-Mechanics-kick) — kicks a player.
 - [op](Skills-Mechanics-op) — sets/clears operator status.
 - [pvp](Skills-Mechanics-pvp) — toggles PvP for a world.
 - [whitelist](Skills-Mechanics-whitelist) — toggles the server whitelist.
-- [connect](Skills-Triggers-connect) — sends a player to another backend server (BungeeCord/Velocity).
+- [connect](Skills-Mechanics-connect) — sends a player to another backend server (BungeeCord/Velocity).
+- [sendpluginmessage](Skills-Mechanics-sendpluginmessage) — sends a custom cross-server plugin-messaging payload (BungeeCord/Velocity).
 - [stopserver](Skills-Mechanics-stopserver) — shuts down the server.
 
 

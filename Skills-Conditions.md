@@ -8,6 +8,10 @@ MythicMobs didn't cover.
 Used exactly like a built-in MythicMobs condition, via the inline `?condition{...}` syntax on a
 skill line, or a `Conditions:`/`TargetConditions:`/`TriggerConditions:` block.
 
+See also [Compound Conditions](Skills-CompoundConditions) — boolean-expression conditions
+(`&&`/`||`/`!`) with `caster()`/`target()`/`trigger()` scope-switching, both inline
+(`?compound{...}`) and named (`scripts/conditions/*.yml`). Requires MythicMobs Premium.
+
 
 ## Text & list
 - [stringcontains](Skills-Conditions-stringcontains) — substring match.

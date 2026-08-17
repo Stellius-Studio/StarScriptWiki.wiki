@@ -121,6 +121,17 @@ Requires the [PacketEvents](https://github.com/retrooper/packetevents) plugin in
 - [changebiome](Skills-Mechanics-changebiome) — actually changes the real biome across a chunk radius, permanent or temporary with auto-rollback. See also [~onBiomeSwapped](Skills-Triggers-biomeSwapped).
 
 
+## Villagers
+- [setvillagerprofession](Skills-Mechanics-setvillagerprofession) — sets a villager's profession.
+- [setvillagertype](Skills-Mechanics-setvillagertype) — sets a villager's biome type (robe color).
+- [setvillagerlevel](Skills-Mechanics-setvillagerlevel) — sets a villager's trade level (1-5) directly.
+- [setvillagerexperience](Skills-Mechanics-setvillagerexperience) — sets/adds a villager's trading experience.
+- [addvillagertrade](Skills-Mechanics-addvillagertrade) — adds a trade (vanilla/custom/enchanted items, optional permanent per-player/total usage limits).
+- [removevillagertrade](Skills-Mechanics-removevillagertrade) — removes/locks a trade by slot.
+- [getvillagertrades](Skills-Mechanics-getvillagertrades) — inspects current trades and their slots.
+- [clearvillagertrades](Skills-Mechanics-clearvillagertrades) — removes every trade.
+
+
 ## Persistent storage
 - [setstorage](Skills-Mechanics-setstorage) — writes a key-value storage entry.
 - [getstorage](Skills-Mechanics-getstorage) — reads a key-value storage entry into a skill variable.

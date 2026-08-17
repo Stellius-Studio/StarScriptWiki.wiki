@@ -13,6 +13,7 @@
 **Additions**
 - [Mechanics](Skills-Mechanics)
 - [Conditions](Skills-Conditions)
+- [Compound Conditions](Skills-CompoundConditions)
 - [Targeters](Skills-Targeters)
 - [Custom Commands](Skills-CustomCommands)
 

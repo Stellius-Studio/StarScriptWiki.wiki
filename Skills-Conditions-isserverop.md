@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is op"} ?isserverop @trigger
+- message{m="is op"} @trigger ?isserverop
 ```
 
 

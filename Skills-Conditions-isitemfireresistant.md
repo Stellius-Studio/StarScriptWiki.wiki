@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is fire resistant"} ?isitemfireresistant @trigger
+- message{m="is fire resistant"} @trigger ?isitemfireresistant
 ```
 
 

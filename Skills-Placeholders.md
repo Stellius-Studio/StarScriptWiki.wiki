@@ -28,6 +28,35 @@ The number of currently-loaded StarScript scripts.
 ```
 
 
+## `script.unixtime` / `script.time`
+Current server-clock time, resolved fresh on every call.
+
+```
+<script.unixtime>   → 1786982400              (epoch seconds)
+<script.time>        → 2026-08-17 09:00:00     (yyyy-MM-dd HH:mm:ss, fixed format)
+```
+
+Pairs with [timecompare](Skills-Conditions-timecompare) for expiry/cooldown checks against a
+stored timestamp.
+
+
+## `script.ping` / `script.viewdistance` / `script.clienttype` / `script.clientversion`
+Live per-viewer client info, resolved fresh on every call — empty string if the viewer isn't a
+real connected player. `script.clientversion` additionally requires
+[PacketEvents](https://www.spigotmc.org/resources/packetevents.80279/) installed (empty
+otherwise).
+
+```
+<script.ping>            → 42                (round-trip ms)
+<script.viewdistance>    → 12                (client-configured view distance, in chunks)
+<script.clienttype>      → FABRIC             (VANILLA/FORGE/FABRIC/NEOFORGE/OTHER)
+<script.clientversion>   → 1.21.11            (requires PacketEvents)
+```
+
+See [ping](Skills-Conditions-ping) / [viewdistance](Skills-Conditions-viewdistance) / [clienttype](Skills-Conditions-clienttype) / [clientversion](Skills-Conditions-clientversion)
+for the condition equivalents.
+
+
 ## `script.storage.KEY`
 Reads a live value from persistent key-value storage (see [setstorage](Skills-Mechanics-setstorage)/[getstorage](Skills-Mechanics-getstorage)) —
 resolved fresh every time the placeholder is read, unlike `script.<key>` which is a fixed
@@ -89,6 +118,12 @@ convention):
 | `<script.count>`                | `%starscript_count%`                  |
 | `<script.storage.KEY>`          | `%starscript_storage_KEY%`            |
 | `<script.ext.NAME>`             | `%starscript_ext_NAME%`               |
+| `<script.unixtime>`             | `%starscript_unixtime%`               |
+| `<script.time>`                 | `%starscript_time%`                   |
+| `<script.ping>`                 | `%starscript_ping%`                   |
+| `<script.viewdistance>`         | `%starscript_viewdistance%`           |
+| `<script.clienttype>`           | `%starscript_clienttype%`             |
+| `<script.clientversion>`        | `%starscript_clientversion%` (requires PacketEvents) |
 
 ```
 /papi parse <player> %starscript_storage_coins%

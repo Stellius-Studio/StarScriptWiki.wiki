@@ -13,7 +13,7 @@ any restriction/tag checks.
 ## Examples
 ```yaml
 Skills:
-- applymenchenchant{enchant=mythicenchants:reinforced;level=1} ?ismenchenchantvalidfor{enchant=mythicenchants:reinforced} @trigger
+- applymenchenchant{enchant=mythicenchants:reinforced;level=1} @trigger ?ismenchenchantvalidfor{enchant=mythicenchants:reinforced}
 ```
 
 

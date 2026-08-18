@@ -12,12 +12,12 @@ persisted region.
 ## Examples
 ```yaml
 Skills:
-- message{m="You're in the spawn area!"} ?inregion{id=spawn_area} @trigger
+- message{m="You're in the spawn area!"} @trigger ?inregion{id=spawn_area}
 ```
 
 ```yaml
 Skills:
-- message{m="You're inside a claimed region."} ?inregion @trigger
+- message{m="You're inside a claimed region."} @trigger ?inregion
 ```
 
 

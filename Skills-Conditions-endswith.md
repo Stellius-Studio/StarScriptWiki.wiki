@@ -15,7 +15,7 @@ Both `value=` and `text=` support placeholders, resolved fresh on every check.
 ## Examples
 ```yaml
 Skills:
-- message{m="matches"} ?endswith{value=<skill.var.filename>;text=.json} @trigger
+- message{m="matches"} @trigger ?endswith{value=<skill.var.filename>;text=.json}
 ```
 
 

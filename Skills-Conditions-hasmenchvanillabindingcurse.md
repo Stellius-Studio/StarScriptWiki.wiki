@@ -12,7 +12,7 @@ tracking (see [setmenchvanillabindingcurse](Skills-Mechanics-setmenchvanillabind
 ## Examples
 ```yaml
 Skills:
-- message{m="This item is bound to you!"} ?hasmenchvanillabindingcurse{slot=head} @trigger
+- message{m="This item is bound to you!"} @trigger ?hasmenchvanillabindingcurse{slot=head}
 ```
 
 

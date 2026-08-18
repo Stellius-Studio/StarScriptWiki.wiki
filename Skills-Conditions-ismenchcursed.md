@@ -13,12 +13,12 @@ true if the caster's item carries ANY cursed MythicEnchants enchantment.
 ## Examples
 ```yaml
 Skills:
-- message{m="mythicenchants:doom is a curse!"} ?ismenchcursed{enchant=mythicenchants:doom} @trigger
+- message{m="mythicenchants:doom is a curse!"} @trigger ?ismenchcursed{enchant=mythicenchants:doom}
 ```
 
 ```yaml
 Skills:
-- message{m="This item carries a curse!"} ?ismenchcursed{} @trigger
+- message{m="This item carries a curse!"} @trigger ?ismenchcursed{}
 ```
 
 

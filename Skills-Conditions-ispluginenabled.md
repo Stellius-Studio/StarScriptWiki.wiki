@@ -11,7 +11,7 @@ True if the given plugin is currently enabled.
 ## Examples
 ```yaml
 Skills:
-- message{m="worldguard is enabled"} ?ispluginenabled{plugin=WorldGuard} @trigger
+- message{m="worldguard is enabled"} @trigger ?ispluginenabled{plugin=WorldGuard}
 ```
 
 

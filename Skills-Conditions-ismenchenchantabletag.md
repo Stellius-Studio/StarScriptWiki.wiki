@@ -12,7 +12,7 @@ running Minecraft version.
 ## Examples
 ```yaml
 Skills:
-- message{m="Unknown enchantable tag."} ?ismenchenchantabletag{ref=#minecraft:enchantable/sword;NOT} @trigger
+- message{m="Unknown enchantable tag."} @trigger ?ismenchenchantabletag{ref=#minecraft:enchantable/sword;NOT}
 ```
 
 

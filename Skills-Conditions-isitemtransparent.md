@@ -12,7 +12,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is transparent"} ?isitemtransparent @trigger
+- message{m="is transparent"} @trigger ?isitemtransparent
 ```
 
 

@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="item is unbreakable"} ?isitemunbreakable @trigger
+- message{m="item is unbreakable"} @trigger ?isitemunbreakable
 ```
 
 

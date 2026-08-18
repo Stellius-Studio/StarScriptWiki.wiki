@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="this animal can breed"} ?canbreed @target
+- message{m="this animal can breed"} @target ?canbreed
 ```
 
 

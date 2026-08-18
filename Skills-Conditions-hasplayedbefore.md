@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="has played before"} ?hasplayedbefore @trigger
+- message{m="has played before"} @trigger ?hasplayedbefore
 ```
 
 

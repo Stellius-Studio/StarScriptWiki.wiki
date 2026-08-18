@@ -14,7 +14,7 @@ Matches by the un-namespaced part of the key, so this works against tags written
 ## Examples
 ```yaml
 Skills:
-- message{m="has tag"} ?haspersistentdatatag{key=quest_complete} @trigger
+- message{m="has tag"} @trigger ?haspersistentdatatag{key=quest_complete}
 ```
 
 

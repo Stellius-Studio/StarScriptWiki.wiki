@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="interaction is responsive"} ?isresponsive @target
+- message{m="interaction is responsive"} @target ?isresponsive
 ```
 
 

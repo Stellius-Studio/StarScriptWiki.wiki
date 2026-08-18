@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="The server is frozen."} ?isserverfrozen @trigger
+- message{m="The server is frozen."} @trigger ?isserverfrozen
 ```
 
 

@@ -11,7 +11,7 @@ True if the caster's active potion effect of the given type has an icon shown in
 ## Examples
 ```yaml
 Skills:
-- message{m="has icon"} ?ispotioneffecthasicon{type=SPEED} @trigger
+- message{m="has icon"} @trigger ?ispotioneffecthasicon{type=SPEED}
 ```
 
 

@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="block is passable"} ?ispassable @trigger
+- message{m="block is passable"} @trigger ?ispassable
 ```
 
 

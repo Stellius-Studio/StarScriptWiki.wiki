@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is interactable"} ?isiteminteractable @trigger
+- message{m="is interactable"} @trigger ?isiteminteractable
 ```
 
 

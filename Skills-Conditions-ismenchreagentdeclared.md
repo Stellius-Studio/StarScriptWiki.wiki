@@ -12,7 +12,7 @@ pack overlay).
 ## Examples
 ```yaml
 Skills:
-- message{m="Unknown reagent key!"} ?ismenchreagentdeclared{key=lapis_dust;NOT} @trigger
+- message{m="Unknown reagent key!"} @trigger ?ismenchreagentdeclared{key=lapis_dust;NOT}
 ```
 
 

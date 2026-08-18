@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is solid"} ?isitemsolid @trigger
+- message{m="is solid"} @trigger ?isitemsolid
 ```
 
 

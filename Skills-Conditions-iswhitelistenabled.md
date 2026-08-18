@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="whitelist enabled"} ?iswhitelistenabled @trigger
+- message{m="whitelist enabled"} @trigger ?iswhitelistenabled
 ```
 
 

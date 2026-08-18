@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="creeper is ignited"} ?isignited @target
+- message{m="creeper is ignited"} @target ?isignited
 ```
 
 

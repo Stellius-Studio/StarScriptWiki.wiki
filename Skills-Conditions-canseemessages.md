@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="can see messages"} ?canseemessages @trigger
+- message{m="can see messages"} @trigger ?canseemessages
 ```
 
 

@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="equips on interact"} ?isequiponinteract @trigger
+- message{m="equips on interact"} @trigger ?isequiponinteract
 ```
 
 

@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="tooltip is hidden"} ?hasitemtooltip @trigger
+- message{m="tooltip is hidden"} @trigger ?hasitemtooltip
 ```
 
 

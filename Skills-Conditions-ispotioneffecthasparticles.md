@@ -11,7 +11,7 @@ True if the caster's active potion effect of the given type has particles.
 ## Examples
 ```yaml
 Skills:
-- message{m="has particles"} ?ispotioneffecthasparticles{type=SPEED} @trigger
+- message{m="has particles"} @trigger ?ispotioneffecthasparticles{type=SPEED}
 ```
 
 

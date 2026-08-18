@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is pathfinding"} ?ispathfinding @target
+- message{m="is pathfinding"} @target ?ispathfinding
 ```
 
 

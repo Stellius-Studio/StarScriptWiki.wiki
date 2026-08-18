@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="panda is on its back"} ?ispandaonback @target
+- message{m="panda is on its back"} @target ?ispandaonback
 ```
 
 

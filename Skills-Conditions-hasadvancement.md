@@ -11,7 +11,7 @@ True if the caster (a player) has completed the given advancement.
 ## Examples
 ```yaml
 Skills:
-- message{m="You've mined stone before!"} ?hasadvancement{advancement=minecraft:story/mine_stone} @trigger
+- message{m="You've mined stone before!"} @trigger ?hasadvancement{advancement=minecraft:story/mine_stone}
 ```
 
 

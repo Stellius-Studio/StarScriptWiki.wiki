@@ -11,7 +11,7 @@ True if a scoreboard team with the given id exists on the main scoreboard.
 ## Examples
 ```yaml
 Skills:
-- message{m="Red Team exists"} ?isteamregistered{team=red_team} @trigger
+- message{m="Red Team exists"} @trigger ?isteamregistered{team=red_team}
 ```
 
 

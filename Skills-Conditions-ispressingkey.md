@@ -11,7 +11,7 @@ True if the caster is currently pressing the given movement input key.
 ## Examples
 ```yaml
 Skills:
-- message{m="sneaking"} ?ispressingkey{key=sneak} @trigger
+- message{m="sneaking"} @trigger ?ispressingkey{key=sneak}
 ```
 
 

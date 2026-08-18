@@ -16,7 +16,7 @@ is always a literal Java regex string.
 ## Examples
 ```yaml
 Skills:
-- message{m="matches item id pattern"} ?stringmatches{value=<skill.var.itemid>;pattern=item-\d+} @trigger
+- message{m="matches item id pattern"} @trigger ?stringmatches{value=<skill.var.itemid>;pattern=item-\d+}
 ```
 
 

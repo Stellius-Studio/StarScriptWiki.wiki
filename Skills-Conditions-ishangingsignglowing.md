@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="sign is glowing"} ?ishangingsignglowing @trigger
+- message{m="sign is glowing"} @trigger ?ishangingsignglowing
 ```
 
 

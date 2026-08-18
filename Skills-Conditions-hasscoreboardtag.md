@@ -12,7 +12,7 @@ True if the caster has the given vanilla scoreboard tag (as set via the `/tag` c
 ## Examples
 ```yaml
 Skills:
-- message{m="has tag"} ?hasscoreboardtag{tag=KilledBoss1} @trigger
+- message{m="has tag"} @trigger ?hasscoreboardtag{tag=KilledBoss1}
 ```
 
 

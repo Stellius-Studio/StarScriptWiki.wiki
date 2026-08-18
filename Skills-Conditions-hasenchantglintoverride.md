@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="has glint override"} ?hasenchantglintoverride @trigger
+- message{m="has glint override"} @trigger ?hasenchantglintoverride
 ```
 
 

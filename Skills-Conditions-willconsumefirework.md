@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="firework will be consumed"} ?willconsumefirework @trigger ~onElytraBoost
+- message{m="firework will be consumed"} @trigger ~onElytraBoost ?willconsumefirework
 ```
 
 

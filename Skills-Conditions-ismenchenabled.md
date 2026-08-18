@@ -12,7 +12,7 @@ in its definition). False if the enchantment is unregistered.
 ## Examples
 ```yaml
 Skills:
-- message{m="This enchant is currently disabled."} ?ismenchenabled{enchant=mythicenchants:reinforced;NOT} @trigger
+- message{m="This enchant is currently disabled."} @trigger ?ismenchenabled{enchant=mythicenchants:reinforced;NOT}
 ```
 
 

@@ -12,7 +12,7 @@ True if the caster's item's real enchantment tooltip is currently hidden (see
 ## Examples
 ```yaml
 Skills:
-- setmenchenchanttooltiphidden{hidden=false} ?ismenchenchanttooltiphidden{} @trigger
+- setmenchenchanttooltiphidden{hidden=false} @trigger ?ismenchenchanttooltiphidden{}
 ```
 
 

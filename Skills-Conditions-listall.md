@@ -19,7 +19,7 @@ True if ALL elements of `list=` (a CSV-style string split by `separator=`) match
 ## Examples
 ```yaml
 Skills:
-- message{m="all scores passed"} ?listall{list=<skill.var.scores>;operator=>;value=50} @trigger
+- message{m="all scores passed"} @trigger ?listall{list=<skill.var.scores>;operator=>;value=50}
 ```
 
 

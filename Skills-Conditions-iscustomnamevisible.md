@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="name is visible"} ?iscustomnamevisible @target
+- message{m="name is visible"} @target ?iscustomnamevisible
 ```
 
 

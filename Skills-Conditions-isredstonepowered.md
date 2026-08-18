@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="block is powered"} ?isredstonepowered @trigger
+- message{m="block is powered"} @trigger ?isredstonepowered
 ```
 
 

@@ -12,7 +12,7 @@ pass.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Warning: <skill.var.enchantId> is orphaned."} ?ismenchorphaned{enchant=mythicenchants:removed_enchant} @trigger
+- message{m="<red>Warning: <skill.var.enchantId> is orphaned."} @trigger ?ismenchorphaned{enchant=mythicenchants:removed_enchant}
 ```
 
 

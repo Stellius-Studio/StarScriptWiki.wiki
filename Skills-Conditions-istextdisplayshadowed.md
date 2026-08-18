@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is shadowed"} ?istextdisplayshadowed @target
+- message{m="is shadowed"} @target ?istextdisplayshadowed
 ```
 
 

@@ -11,7 +11,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="This entity isn't ticking."} ?isentitytickfrozen @trigger
+- message{m="This entity isn't ticking."} @trigger ?isentitytickfrozen
 ```
 
 

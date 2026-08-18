@@ -13,7 +13,7 @@ True if the caster's item matches a single prefixed custom-item ref, e.g. `nexo:
 ## Examples
 ```yaml
 Skills:
-- message{m="You're holding the Cursebreaker Blade!"} ?matchesmenchitemref{ref=mythic:cursebreaker_blade} @trigger
+- message{m="You're holding the Cursebreaker Blade!"} @trigger ?matchesmenchitemref{ref=mythic:cursebreaker_blade}
 ```
 
 

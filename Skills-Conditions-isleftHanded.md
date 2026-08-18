@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is left handed"} ?isleftHanded @target
+- message{m="is left handed"} @target ?isleftHanded
 ```
 
 

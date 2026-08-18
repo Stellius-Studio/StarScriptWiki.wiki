@@ -12,7 +12,7 @@ True if the caster's main-hand item is tagged with the given vanilla item tag (e
 ## Examples
 ```yaml
 Skills:
-- message{m="is a log"} ?isitemtagged{tag=logs} @trigger
+- message{m="is a log"} @trigger ?isitemtagged{tag=logs}
 ```
 
 

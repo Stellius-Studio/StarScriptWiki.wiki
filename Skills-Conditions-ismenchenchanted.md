@@ -11,7 +11,7 @@ True if the caster's item carries at least one MythicEnchants-registered enchant
 ## Examples
 ```yaml
 Skills:
-- message{m="That item has no MythicEnchants enchantments."} ?ismenchenchanted{NOT} @trigger
+- message{m="That item has no MythicEnchants enchantments."} @trigger ?ismenchenchanted{NOT}
 ```
 
 

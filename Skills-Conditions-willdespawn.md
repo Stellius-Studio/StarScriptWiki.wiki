@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="will despawn"} ?willdespawn @trigger
+- message{m="will despawn"} @trigger ?willdespawn
 ```
 
 

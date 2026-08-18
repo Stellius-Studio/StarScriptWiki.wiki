@@ -12,7 +12,7 @@ for any data component not covered by a dedicated condition.
 ## Examples
 ```yaml
 Skills:
-- message{m="that item is edible"} ?hascomponent{component="minecraft:food"} @trigger
+- message{m="that item is edible"} @trigger ?hascomponent{component="minecraft:food"}
 ```
 
 

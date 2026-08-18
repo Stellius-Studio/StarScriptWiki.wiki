@@ -15,12 +15,12 @@ override/vanilla behaviour), and `state=` selects which of those to require.
 ## Examples
 ```yaml
 Skills:
-- message{m="This mob force-blocks Reinforced."} ?menchmobenchantoverride{mob=SKELETON_KING;enchant=mythicenchants:reinforced;state=false} @trigger
+- message{m="This mob force-blocks Reinforced."} @trigger ?menchmobenchantoverride{mob=SKELETON_KING;enchant=mythicenchants:reinforced;state=false}
 ```
 
 ```yaml
 Skills:
-- message{m="This mob has an override for Reinforced."} ?menchmobenchantoverride{mob=SKELETON_KING;enchant=mythicenchants:reinforced} @trigger
+- message{m="This mob has an override for Reinforced."} @trigger ?menchmobenchantoverride{mob=SKELETON_KING;enchant=mythicenchants:reinforced}
 ```
 
 

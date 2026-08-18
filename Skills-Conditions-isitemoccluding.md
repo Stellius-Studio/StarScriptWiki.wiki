@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is occluding"} ?isitemoccluding @trigger
+- message{m="is occluding"} @trigger ?isitemoccluding
 ```
 
 

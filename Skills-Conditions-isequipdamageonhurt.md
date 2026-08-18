@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="damages on hurt"} ?isequipdamageonhurt @trigger
+- message{m="damages on hurt"} @trigger ?isequipdamageonhurt
 ```
 
 

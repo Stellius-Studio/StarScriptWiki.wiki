@@ -14,7 +14,7 @@ caster.
 ## Examples
 ```yaml
 Skills:
-- message{m="is instant"} ?ispotiontypeinstant{type=INSTANT_HEALTH} @trigger
+- message{m="is instant"} @trigger ?ispotiontypeinstant{type=INSTANT_HEALTH}
 ```
 
 

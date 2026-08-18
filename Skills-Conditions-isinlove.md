@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="in love mode"} ?isinlove @target
+- message{m="in love mode"} @target ?isinlove
 ```
 
 

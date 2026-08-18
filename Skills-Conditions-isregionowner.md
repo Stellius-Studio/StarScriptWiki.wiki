@@ -11,7 +11,7 @@ True if the caster's/target's player is an owner of the given region.
 ## Examples
 ```yaml
 Skills:
-- deleteregion{id=my_house} ?isregionowner{id=my_house} @trigger
+- deleteregion{id=my_house} @trigger ?isregionowner{id=my_house}
 ```
 
 

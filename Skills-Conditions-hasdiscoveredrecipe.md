@@ -11,7 +11,7 @@ True if the caster (a player) has discovered/unlocked the given recipe.
 ## Examples
 ```yaml
 Skills:
-- message{m="You already know this recipe!"} ?hasdiscoveredrecipe{id=myplugin:fancy_recipe} @trigger
+- message{m="You already know this recipe!"} @trigger ?hasdiscoveredrecipe{id=myplugin:fancy_recipe}
 ```
 
 

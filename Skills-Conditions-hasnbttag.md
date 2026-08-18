@@ -12,7 +12,7 @@ True if the caster's main-hand item has the given NBT tag set.
 ## Examples
 ```yaml
 Skills:
-- message{m="This item has an owner tag."} ?hasnbttag{key=owner} @trigger
+- message{m="This item has an owner tag."} @trigger ?hasnbttag{key=owner}
 ```
 
 

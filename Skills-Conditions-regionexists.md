@@ -11,7 +11,7 @@ True if a persisted region with the given id is registered.
 ## Examples
 ```yaml
 Skills:
-- message{m="Region exists."} ?regionexists{id=spawn_area} @trigger
+- message{m="Region exists."} @trigger ?regionexists{id=spawn_area}
 ```
 
 

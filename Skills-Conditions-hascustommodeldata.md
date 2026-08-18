@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="has custom model data"} ?hascustommodeldata @trigger
+- message{m="has custom model data"} @trigger ?hascustommodeldata
 ```
 
 

@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="chat colors enabled"} ?canseechatcolors @trigger
+- message{m="chat colors enabled"} @trigger ?canseechatcolors
 ```
 
 

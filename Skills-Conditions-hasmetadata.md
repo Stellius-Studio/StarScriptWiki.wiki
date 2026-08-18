@@ -12,7 +12,7 @@ set by other plugins).
 ## Examples
 ```yaml
 Skills:
-- message{m="has metadata"} ?hasmetadata{key=vanished} @trigger
+- message{m="has metadata"} @trigger ?hasmetadata{key=vanished}
 ```
 
 

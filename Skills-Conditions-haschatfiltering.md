@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="text filtering enabled"} ?haschatfiltering @trigger
+- message{m="text filtering enabled"} @trigger ?haschatfiltering
 ```
 
 

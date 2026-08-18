@@ -13,7 +13,7 @@ True if the caster's item has a plugin-namespaced PDC value stored under the giv
 ## Examples
 ```yaml
 Skills:
-- message{m="This item has an owner tag."} ?hasmenchpdc{key=owner} @trigger
+- message{m="This item has an owner tag."} @trigger ?hasmenchpdc{key=owner}
 ```
 
 

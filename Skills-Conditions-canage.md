@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="this mob can still age"} ?canage @target
+- message{m="this mob can still age"} @target ?canage
 ```
 
 

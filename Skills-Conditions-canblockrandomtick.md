@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- randomtickblock ?canblockrandomtick @Ring{radius=3}
+- randomtickblock @Ring{radius=3} ?canblockrandomtick
 ```
 
 

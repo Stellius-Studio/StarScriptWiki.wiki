@@ -13,12 +13,12 @@ True if the caster's item carries the given enchantment at or above the given le
 ## Examples
 ```yaml
 Skills:
-- message{m="Your weapon is Reinforced!"} ?hasmenchenchant{enchant=mythicenchants:reinforced} @trigger
+- message{m="Your weapon is Reinforced!"} @trigger ?hasmenchenchant{enchant=mythicenchants:reinforced}
 ```
 
 ```yaml
 Skills:
-- message{m="Reinforced III or higher!"} ?hasmenchenchant{enchant=mythicenchants:reinforced;level=3} @trigger
+- message{m="Reinforced III or higher!"} @trigger ?hasmenchenchant{enchant=mythicenchants:reinforced;level=3}
 ```
 
 

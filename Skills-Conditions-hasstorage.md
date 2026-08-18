@@ -23,15 +23,15 @@ With `value=`: true only if the stored value equals it (case-insensitive by defa
 ```yaml
 # Presence check - has the player started this quest at all?
 Skills:
-- message{m="<green>Quest in progress!"} ?hasstorage{key=quest_started} @trigger
+- message{m="<green>Quest in progress!"} @trigger ?hasstorage{key=quest_started}
 
 # Value check - is the quest specifically done?
 Skills:
-- message{m="<gold>Quest already complete!"} ?hasstorage{key=quest_state;value=done} @trigger
+- message{m="<gold>Quest already complete!"} @trigger ?hasstorage{key=quest_state;value=done}
 
 # Custom-scoped check - is this player's quest party's shared quest done?
 Skills:
-- message{m="<gold>Your party finished it!"} ?hasstorage{key=quest_state;value=done;scope=custom;group=<skill.var.party_id>} @trigger
+- message{m="<gold>Your party finished it!"} @trigger ?hasstorage{key=quest_state;value=done;scope=custom;group=<skill.var.party_id>}
 ```
 
 

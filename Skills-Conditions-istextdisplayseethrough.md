@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is see-through"} ?istextdisplayseethrough @target
+- message{m="is see-through"} @target ?istextdisplayseethrough
 ```
 
 

@@ -19,7 +19,7 @@ True if ANY element of `list=` (a CSV-style string split by `separator=`) matche
 ## Examples
 ```yaml
 Skills:
-- message{m="found a match"} ?listany{list=apple,banana,cherry;operator=equals;value=banana} @trigger
+- message{m="found a match"} @trigger ?listany{list=apple,banana,cherry;operator=equals;value=banana}
 ```
 
 

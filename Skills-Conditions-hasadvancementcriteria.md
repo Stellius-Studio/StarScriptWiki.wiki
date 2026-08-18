@@ -13,7 +13,7 @@ without necessarily having completed the whole advancement.
 ## Examples
 ```yaml
 Skills:
-- message{m="You've got stone!"} ?hasadvancementcriteria{advancement=minecraft:story/mine_stone;criteria=get_stone} @trigger
+- message{m="You've got stone!"} @trigger ?hasadvancementcriteria{advancement=minecraft:story/mine_stone;criteria=get_stone}
 ```
 
 

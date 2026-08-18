@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="charged skull"} ?iswitherskullcharged @target
+- message{m="charged skull"} @target ?iswitherskullcharged
 ```
 
 

@@ -12,7 +12,7 @@ tracking (see [setmenchvanillavanishingcurse](Skills-Mechanics-setmenchvanillava
 ## Examples
 ```yaml
 Skills:
-- message{m="This item will vanish on death!"} ?hasmenchvanillavanishingcurse{} @trigger
+- message{m="This item will vanish on death!"} @trigger ?hasmenchvanillavanishingcurse{}
 ```
 
 

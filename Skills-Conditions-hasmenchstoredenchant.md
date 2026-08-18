@@ -14,7 +14,7 @@ at or above the given level.
 ## Examples
 ```yaml
 Skills:
-- message{m="This book stores Reinforced!"} ?hasmenchstoredenchant{enchant=mythicenchants:reinforced} @trigger
+- message{m="This book stores Reinforced!"} @trigger ?hasmenchstoredenchant{enchant=mythicenchants:reinforced}
 ```
 
 

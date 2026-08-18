@@ -14,12 +14,12 @@ True if a MythicEnchants counter's current value matches a range expression.
 ## Examples
 ```yaml
 Skills:
-- message{m="You've reached 10+ kills!"} ?menchcounterrange{key=kills;range=>=10} @trigger
+- message{m="You've reached 10+ kills!"} @trigger ?menchcounterrange{key=kills;range=>=10}
 ```
 
 ```yaml
 Skills:
-- message{m="This item still has charges."} ?menchcounterrange{key=charges;range=1-99;scope=item;slot=hand} @trigger
+- message{m="This item still has charges."} @trigger ?menchcounterrange{key=charges;range=1-99;scope=item;slot=hand}
 ```
 
 

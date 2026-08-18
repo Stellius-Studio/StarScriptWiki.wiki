@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="chunk is loaded"} ?ischunkloaded @trigger
+- message{m="chunk is loaded"} @trigger ?ischunkloaded
 ```
 
 

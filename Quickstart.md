@@ -58,9 +58,9 @@ OreAlert:
 To gate a line on something else, use a condition:
 ```yaml
 Skills:
-- message{m="<gold>Nice diamond, VIP!"} ?hasscoreboardtag{tag=vip} @trigger ~onBlockBreak{block=DIAMOND_ORE}
+- message{m="<gold>Nice diamond, VIP!"} @trigger ~onBlockBreak{block=DIAMOND_ORE} ?hasscoreboardtag{tag=vip}
 ```
-`?condition{config}` goes between the mechanic and the targeter — see [Conditions](Skills-Conditions) for
+`?condition{config}` goes after the targeter/trigger, at the end of the line — see [Conditions](Skills-Conditions) for
 StarScript's own additions on top of every built-in MythicMobs condition.
 
 

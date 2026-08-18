@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="The server is sprinting ticks."} ?isserversprinting @trigger
+- message{m="The server is sprinting ticks."} @trigger ?isserversprinting
 ```
 
 

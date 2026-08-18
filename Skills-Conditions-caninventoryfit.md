@@ -17,7 +17,7 @@ stack has room for however many more fit before the stack caps out.
 ## Examples
 ```yaml
 Skills:
-- message{m="you have room for 7 diamonds"} ?caninventoryfit{item=DIAMOND;amount=7} @trigger
+- message{m="you have room for 7 diamonds"} @trigger ?caninventoryfit{item=DIAMOND;amount=7}
 - message{m="no room for another totem"} ?!caninventoryfit{i=TOTEM_OF_UNDYING} @trigger
 ```
 

@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="pvp enabled here"} ?ispvpenabled @trigger
+- message{m="pvp enabled here"} @trigger ?ispvpenabled
 ```
 
 

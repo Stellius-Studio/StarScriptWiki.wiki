@@ -60,7 +60,14 @@ entity-state checks:
 [hasclientweather](Skills-Conditions-hasclientweather), [hasmetadata](Skills-Conditions-hasmetadata), [haspersistentdatatag](Skills-Conditions-haspersistentdatatag), [hasplayedbefore](Skills-Conditions-hasplayedbefore),
 [hasresourcepack](Skills-Conditions-hasresourcepack), [hasscoreboardtag](Skills-Conditions-hasscoreboardtag), [isbanned](Skills-Conditions-isbanned), [isserverop](Skills-Conditions-isserverop), [ispluginenabled](Skills-Conditions-ispluginenabled),
 [ispressingkey](Skills-Conditions-ispressingkey), [iswhitelistenabled](Skills-Conditions-iswhitelistenabled), [istextdisplayshadowed](Skills-Conditions-istextdisplayshadowed),
-[istextdisplayseethrough](Skills-Conditions-istextdisplayseethrough)
+[istextdisplayseethrough](Skills-Conditions-istextdisplayseethrough), [timecompare](Skills-Conditions-timecompare)
+
+
+## Client-facing (real client state)
+- [clientversion](Skills-Conditions-clientversion) — compares the caster's real client protocol version (requires PacketEvents).
+- [viewdistance](Skills-Conditions-viewdistance) — compares the caster's client-configured view distance.
+- [ping](Skills-Conditions-ping) — compares the caster's round-trip ping.
+- [clienttype](Skills-Conditions-clienttype) — vanilla vs modded client, via the `minecraft:brand` handshake.
 
 
 ## Event-scoped

@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is persistent"} ?ispersistent @target
+- message{m="is persistent"} @target ?ispersistent
 ```
 
 

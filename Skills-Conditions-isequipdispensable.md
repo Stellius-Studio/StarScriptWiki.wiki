@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="dispensable"} ?isequipdispensable @trigger
+- message{m="dispensable"} @trigger ?isequipdispensable
 ```
 
 

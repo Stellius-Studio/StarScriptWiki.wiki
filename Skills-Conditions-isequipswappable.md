@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="swappable"} ?isequipswappable @trigger
+- message{m="swappable"} @trigger ?isequipswappable
 ```
 
 

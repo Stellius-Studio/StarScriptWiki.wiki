@@ -16,7 +16,7 @@ fresh on every check.
 ## Examples
 ```yaml
 Skills:
-- message{m="admin detected"} ?stringcontains{value=<skill.var.username>;text=admin} @trigger
+- message{m="admin detected"} @trigger ?stringcontains{value=<skill.var.username>;text=admin}
 ```
 
 

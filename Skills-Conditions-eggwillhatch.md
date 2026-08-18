@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="egg will hatch"} ?eggwillhatch @trigger ~onEggThrow
+- message{m="egg will hatch"} @trigger ~onEggThrow ?eggwillhatch
 ```
 
 

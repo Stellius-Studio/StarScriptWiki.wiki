@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="has loot table"} ?haslootable @trigger
+- message{m="has loot table"} @trigger ?haslootable
 ```
 
 

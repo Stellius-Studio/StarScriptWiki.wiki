@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="can fly"} ?canfly @trigger
+- message{m="can fly"} @trigger ?canfly
 ```
 
 

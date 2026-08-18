@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="has client weather override"} ?hasclientweather @trigger
+- message{m="has client weather override"} @trigger ?hasclientweather
 ```
 
 

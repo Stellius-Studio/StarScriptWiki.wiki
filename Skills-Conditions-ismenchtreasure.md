@@ -11,7 +11,7 @@ True if the given enchantment id is treasure-only.
 ## Examples
 ```yaml
 Skills:
-- message{m="That's a treasure enchant!"} ?ismenchtreasure{enchant=mythicenchants:soulbound} @trigger
+- message{m="That's a treasure enchant!"} @trigger ?ismenchtreasure{enchant=mythicenchants:soulbound}
 ```
 
 

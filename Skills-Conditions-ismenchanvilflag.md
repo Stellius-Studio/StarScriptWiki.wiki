@@ -21,12 +21,12 @@ Valid `key=` values:
 ## Examples
 ```yaml
 Skills:
-- message{m="Anvil combining is disabled here."} ?ismenchanvilflag{key=anvilcombining;NOT} @trigger
+- message{m="Anvil combining is disabled here."} @trigger ?ismenchanvilflag{key=anvilcombining;NOT}
 ```
 
 ```yaml
 Skills:
-- message{m="The grindstone keeps curses on this server."} ?ismenchanvilflag{key=grindstonekeepcurses} @trigger
+- message{m="The grindstone keeps curses on this server."} @trigger ?ismenchanvilflag{key=grindstonekeepcurses}
 ```
 
 

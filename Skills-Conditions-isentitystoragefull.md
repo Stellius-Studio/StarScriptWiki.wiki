@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="beehive is full"} ?isentitystoragefull @trigger
+- message{m="beehive is full"} @trigger ?isentitystoragefull
 ```
 
 

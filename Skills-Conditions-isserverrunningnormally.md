@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="The server is running normally."} ?isserverrunningnormally @trigger
+- message{m="The server is running normally."} @trigger ?isserverrunningnormally
 ```
 
 

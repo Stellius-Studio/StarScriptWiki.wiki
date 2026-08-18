@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="this allay can duplicate"} ?candupe @target
+- message{m="this allay can duplicate"} @target ?candupe
 ```
 
 

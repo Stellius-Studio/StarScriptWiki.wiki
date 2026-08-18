@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is stackable"} ?isitemstackable @trigger
+- message{m="is stackable"} @trigger ?isitemstackable
 ```
 
 

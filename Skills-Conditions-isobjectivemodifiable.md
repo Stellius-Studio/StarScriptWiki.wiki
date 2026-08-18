@@ -12,7 +12,7 @@ vanilla stat-tracking ones) are read-only.
 ## Examples
 ```yaml
 Skills:
-- setscore{objective=kills;value=1} ?isobjectivemodifiable{objective=kills} @trigger
+- setscore{objective=kills;value=1} @trigger ?isobjectivemodifiable{objective=kills}
 ```
 
 

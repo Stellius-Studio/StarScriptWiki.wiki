@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="is banned"} ?isbanned @trigger
+- message{m="is banned"} @trigger ?isbanned
 ```
 
 

@@ -11,7 +11,7 @@ True if the given enchant id has a configured migration target (`migrations.yml`
 ## Examples
 ```yaml
 Skills:
-- getmenchmigrationtarget{enchant=mythicenchants:old_fire_slash;var=newId} ?ismenchmigrated{enchant=mythicenchants:old_fire_slash} @trigger
+- getmenchmigrationtarget{enchant=mythicenchants:old_fire_slash;var=newId} @trigger ?ismenchmigrated{enchant=mythicenchants:old_fire_slash}
 ```
 
 

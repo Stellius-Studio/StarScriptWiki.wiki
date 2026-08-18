@@ -11,7 +11,7 @@ True if the given id is a registered MythicEnchants enchantment.
 ## Examples
 ```yaml
 Skills:
-- message{m="Unknown enchant!"} ?ismenchregistered{enchant=mythicenchants:reinforced;NOT} @trigger
+- message{m="Unknown enchant!"} @trigger ?ismenchregistered{enchant=mythicenchants:reinforced;NOT}
 ```
 
 

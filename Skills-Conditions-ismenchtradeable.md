@@ -11,7 +11,7 @@ True if the given enchantment id may be traded by villagers.
 ## Examples
 ```yaml
 Skills:
-- message{m="Villagers can trade this enchant."} ?ismenchtradeable{enchant=mythicenchants:reinforced} @trigger
+- message{m="Villagers can trade this enchant."} @trigger ?ismenchtradeable{enchant=mythicenchants:reinforced}
 ```
 
 

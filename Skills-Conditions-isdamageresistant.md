@@ -10,7 +10,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="that item is damage resistant"} ?isdamageresistant @trigger
+- message{m="that item is damage resistant"} @trigger ?isdamageresistant
 ```
 
 

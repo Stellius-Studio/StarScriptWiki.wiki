@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="will despawn"} ?candespawn @target
+- message{m="will despawn"} @target ?candespawn
 ```
 
 

@@ -203,7 +203,8 @@ NBT, not fake chunk-PDC storage. Block-NBT mechanics require the block to have a
 entity (chest, sign, spawner, etc.) — plain blocks like stone have no NBT to read/write.
 
 - [getblockstate](Skills-Mechanics-getblockstate) / [setblockstate](Skills-Mechanics-setblockstate) — read/write one BlockData state (e.g. `facing`, `waterlogged`).
-- [mergeblockdata](Skills-Mechanics-mergeblockdata) — merges a full blockdata string onto a block.
+- [mergeblockdata](Skills-Mechanics-mergeblockdata) — merges a full blockdata string onto a block (same type only).
+- [swapblock](Skills-Mechanics-swapblock) — changes a block's material, translating states (and tile-entity NBT) across the type change.
 - [getblocknbt](Skills-Mechanics-getblocknbt) / [setblocknbt](Skills-Mechanics-setblocknbt) / [removeblocknbt](Skills-Mechanics-removeblocknbt) — read/write/remove one NBT tag on a tile entity.
 - [mergeblocknbt](Skills-Mechanics-mergeblocknbt) — merges a full raw NBT compound string into a tile entity.
 

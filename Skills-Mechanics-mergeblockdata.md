@@ -20,3 +20,7 @@ Skills:
 
 ## Aliases
 None.
+
+
+## See Also
+- [swapblock](Skills-Mechanics-swapblock) — changes the block's material too, translating states across the type change instead of requiring a match.

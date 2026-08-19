@@ -16,5 +16,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Item mended!"} @trigger ~onItemMend
+- message{m="<green>Item mended!"} @self ~onItemMend
 ```

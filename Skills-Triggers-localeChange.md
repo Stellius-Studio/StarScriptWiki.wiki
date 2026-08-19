@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Locale changed to <skill.var.event-locale>"} @trigger ~onLocaleChange
+- message{m="<aqua>Locale changed to <skill.var.event-locale>"} @self ~onLocaleChange
 ```

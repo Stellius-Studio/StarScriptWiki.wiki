@@ -20,6 +20,9 @@ EntityPushedByEntityAttackEvent`), the trigger entity is set to the attacker and
 
 ## Examples
 ```yaml
+# @self reaches the knocked-back entity (the caster). @trigger is only set for attack-caused
+# knockback and is the ATTACKER, not the knocked-back player - use event-attacker instead if
+# you need to identify who did the knocking back.
 Skills:
-- message{m="<red>Knocked back!"} @trigger ~onEntityKnockback{entity=PLAYER}
+- message{m="<red>Knocked back!"} @self ~onEntityKnockback{entity=PLAYER}
 ```

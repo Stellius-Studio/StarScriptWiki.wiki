@@ -14,12 +14,12 @@ an unrelated skill) this mechanic no-ops and fails.
 ## Examples
 ```yaml
 Skills:
-- setanvilresult{item=NETHERITE_SWORD} @trigger ~onAnvilPrepareMench{left=NETHERITE_SWORD}
+- setanvilresult{item=NETHERITE_SWORD} @self ~onAnvilPrepareMench{left=NETHERITE_SWORD}
 ```
 
 ```yaml
 Skills:
-- setanvilresult{item=mythic:cursebreaker_blade} @trigger ~onAnvilPrepareMench
+- setanvilresult{item=mythic:cursebreaker_blade} @self ~onAnvilPrepareMench
 ```
 
 

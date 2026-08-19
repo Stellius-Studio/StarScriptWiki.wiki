@@ -24,3 +24,6 @@
 **Extending StarScript**
 - [Extension Scripting](Skills-extensions)
 - [Addon API](AddonAPI)
+
+**Official Addons**
+- [GeoRouter](Addons-GeoRouter)

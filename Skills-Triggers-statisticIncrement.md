@@ -21,5 +21,5 @@ Fires whenever a player's vanilla statistic increases (`PlayerStatisticIncrement
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>New personal best: <skill.var.event-new> kills!"} @trigger ~onStatisticIncrement{stat=PLAYER_KILLS}
+- message{m="<green>New personal best: <skill.var.event-new> kills!"} @self ~onStatisticIncrement{stat=PLAYER_KILLS}
 ```

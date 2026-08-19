@@ -12,12 +12,12 @@ Sets the caster's/target's tablist header, leaving the footer unchanged.
 ## Examples
 ```yaml
 Skills:
-- settablistheader{text="<gold>My Server"} @trigger ~onJoin
+- settablistheader{text="<gold>My Server"} @self ~onJoin
 ```
 
 ```yaml
 Skills:
-- settablistheader{text="<gold>My Server";persist=true} @trigger ~onJoin
+- settablistheader{text="<gold>My Server";persist=true} @self ~onJoin
 ```
 
 

@@ -17,5 +17,5 @@ Fires when a player edits a book (`PlayerEditBookEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Book signed!"} @trigger ~onBookEdit{signing=true}
+- message{m="<aqua>Book signed!"} @self ~onBookEdit{signing=true}
 ```

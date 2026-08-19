@@ -18,5 +18,5 @@ entity.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>New cow born!"} @trigger ~onBreed{entity=COW}
+- message{m="<green>New cow born!"} @self ~onBreed{entity=COW}
 ```

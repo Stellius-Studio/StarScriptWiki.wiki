@@ -17,7 +17,7 @@ Fires when a player shoots a bow or crossbow (`EntityShootBowEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Full draw!"} @trigger ~onShootBow
+- message{m="<aqua>Full draw!"} @self ~onShootBow
 ```
 
 

@@ -18,5 +18,5 @@ right-clicked entity.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>You petted the wolf!"} @trigger ~onInteractEntity{entity=WOLF}
+- message{m="<aqua>You petted the wolf!"} @self ~onInteractEntity{entity=WOLF}
 ```

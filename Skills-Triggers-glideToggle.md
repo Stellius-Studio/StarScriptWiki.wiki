@@ -17,5 +17,5 @@ Fires when a player toggles gliding with an elytra (`EntityToggleGlideEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Started gliding!"} @trigger ~onGlideToggle{state=true}
+- message{m="<aqua>Started gliding!"} @self ~onGlideToggle{state=true}
 ```

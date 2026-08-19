@@ -17,7 +17,7 @@ Fires when a player toggles sneaking (`PlayerToggleSneakEvent`).
 ## Examples
 ```yaml
 Skills:
-- particle{p=smoke} @trigger ~onSneak{state=true}
+- particle{p=smoke} @self ~onSneak{state=true}
 ```
 
 

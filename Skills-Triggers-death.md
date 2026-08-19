@@ -22,7 +22,7 @@ exception: it always runs its skills even though the caster died in the same eve
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>You died! Respawning..."} @trigger ~onDeath{cancelmessage=true}
+- message{m="<red>You died! Respawning..."} @self ~onDeath{cancelmessage=true}
 ```
 
 Target is the killer entity, if any — it is not set when there was no killer (e.g. death by fall

@@ -17,5 +17,5 @@ Fires when a player's game mode changes (`PlayerGameModeChangeEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<yellow>Creative mode enabled."} @trigger ~onGamemodeChange{mode=CREATIVE}
+- message{m="<yellow>Creative mode enabled."} @self ~onGamemodeChange{mode=CREATIVE}
 ```

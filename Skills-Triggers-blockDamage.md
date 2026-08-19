@@ -18,5 +18,5 @@ damaged block.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Digging..."} @trigger ~onBlockDamage
+- message{m="<red>Digging..."} @self ~onBlockDamage
 ```

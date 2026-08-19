@@ -17,5 +17,5 @@ Fires on fishing rod events (`PlayerFishEvent`) — casting, catching, or failin
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>You caught a fish!"} @trigger ~onFish{state=CAUGHT_FISH}
+- message{m="<aqua>You caught a fish!"} @self ~onFish{state=CAUGHT_FISH}
 ```

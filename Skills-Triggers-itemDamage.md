@@ -18,5 +18,5 @@ Fires when a player's item takes durability damage (`PlayerItemDamageEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Item took damage!"} @trigger ~onItemDamage
+- message{m="<red>Item took damage!"} @self ~onItemDamage
 ```

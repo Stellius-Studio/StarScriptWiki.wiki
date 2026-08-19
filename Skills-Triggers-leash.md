@@ -18,7 +18,7 @@ entity.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Leashed!"} @trigger ~onLeash
+- message{m="<aqua>Leashed!"} @self ~onLeash
 ```
 
 

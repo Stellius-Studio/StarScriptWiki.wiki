@@ -19,5 +19,5 @@ single Bukkit event.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Welcome to <skill.var.event-region>!"} @trigger ~onRegionEnter{id=spawn_area}
+- message{m="<green>Welcome to <skill.var.event-region>!"} @self ~onRegionEnter{id=spawn_area}
 ```

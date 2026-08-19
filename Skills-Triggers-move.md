@@ -17,5 +17,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>You moved!"} @trigger ~onMove
+- message{m="<aqua>You moved!"} @self ~onMove
 ```

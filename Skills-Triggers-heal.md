@@ -18,5 +18,5 @@ Fires when a player regains health (`EntityRegainHealthEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Healed <skill.var.event-amount>"} @trigger ~onHeal
+- message{m="<green>Healed <skill.var.event-amount>"} @self ~onHeal
 ```

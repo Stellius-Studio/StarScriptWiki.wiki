@@ -17,7 +17,7 @@ Fires when a player mounts an entity (`EntityMountEvent`). The target is the mou
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Mounted!"} @trigger ~onMount{entity=HORSE}
+- message{m="<aqua>Mounted!"} @self ~onMount{entity=HORSE}
 ```
 
 

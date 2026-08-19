@@ -17,5 +17,5 @@ Fires when a mob targets a player (`EntityTargetEvent`). The target is the targe
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>A zombie noticed you!"} @trigger ~onTargeted{entity=ZOMBIE}
+- message{m="<red>A zombie noticed you!"} @self ~onTargeted{entity=ZOMBIE}
 ```

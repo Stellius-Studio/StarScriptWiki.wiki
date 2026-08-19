@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Welcome!"} @trigger ~onConnect
+- message{m="<aqua>Welcome!"} @self ~onConnect
 ```

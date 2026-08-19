@@ -26,5 +26,5 @@ or regardless of what else is listening.
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>You right-clicked <skill.var.event-block>."} @trigger ~onInteract{action=RIGHT_CLICK_BLOCK}
+- message{m="<gray>You right-clicked <skill.var.event-block>."} @self ~onInteract{action=RIGHT_CLICK_BLOCK}
 ```

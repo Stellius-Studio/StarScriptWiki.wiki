@@ -12,7 +12,7 @@ Sets the caster's/target's own displayed name in the tablist (not the global hea
 ## Examples
 ```yaml
 Skills:
-- settablistname{text="<red>[Admin] <white><trigger.name>"} @trigger ~onJoin
+- settablistname{text="<red>[Admin] <white><trigger.name>"} @self ~onJoin
 ```
 
 

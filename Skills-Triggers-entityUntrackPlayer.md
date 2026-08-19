@@ -18,5 +18,5 @@ Fires when a player stops tracking (no longer renders/receives packets for) an e
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>A nearby <skill.var.event-entity> left your view."} @trigger ~onEntityUntrackPlayer
+- message{m="<gray>A nearby <skill.var.event-entity> left your view."} @self ~onEntityUntrackPlayer
 ```

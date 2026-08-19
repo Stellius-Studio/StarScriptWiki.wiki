@@ -23,7 +23,7 @@ directly in this trigger's extractor before skill lines fire.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Force-hatch a chicken!"} @trigger ~onEggThrow{hatching=true;hatchtype=CHICKEN}
+- message{m="<aqua>Force-hatch a chicken!"} @self ~onEggThrow{hatching=true;hatchtype=CHICKEN}
 ```
 
 

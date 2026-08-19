@@ -17,7 +17,7 @@ Fires when a player closes an inventory (`InventoryCloseEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Closed a chest!"} @trigger ~onInventoryClose{type=CHEST}
+- message{m="<aqua>Closed a chest!"} @self ~onInventoryClose{type=CHEST}
 ```
 
 

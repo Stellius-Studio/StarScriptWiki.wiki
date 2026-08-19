@@ -18,5 +18,5 @@ Fires when a player starts tracking (rendering/receiving packets for) an entity
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>You can now see a nearby <skill.var.event-entity>."} @trigger ~onEntityTrackPlayer
+- message{m="<gray>You can now see a nearby <skill.var.event-entity>."} @self ~onEntityTrackPlayer
 ```

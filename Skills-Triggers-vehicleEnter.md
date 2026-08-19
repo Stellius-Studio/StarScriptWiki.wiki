@@ -17,7 +17,7 @@ Fires when a player enters a vehicle (`VehicleEnterEvent`). The target is the ve
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Entered a boat!"} @trigger ~onVehicleEnter{vehicle=BOAT}
+- message{m="<aqua>Entered a boat!"} @self ~onVehicleEnter{vehicle=BOAT}
 ```
 
 

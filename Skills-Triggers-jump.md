@@ -13,5 +13,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- particle{p=cloud} @trigger ~onJump
+- particle{p=cloud} @self ~onJump
 ```

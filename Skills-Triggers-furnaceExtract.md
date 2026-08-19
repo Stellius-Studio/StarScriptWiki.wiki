@@ -19,7 +19,7 @@ Fires when a player takes smelted items out of a furnace (`FurnaceExtractEvent`)
 ## Examples
 ```yaml
 Skills:
-- message{m="<gold>Collected smelted goods!"} @trigger ~onFurnaceExtract
+- message{m="<gold>Collected smelted goods!"} @self ~onFurnaceExtract
 ```
 
 

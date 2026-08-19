@@ -17,5 +17,5 @@ Fires when a player toggles the swimming animation state (`EntityToggleSwimEvent
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Started swimming!"} @trigger ~onSwimToggle{state=true}
+- message{m="<aqua>Started swimming!"} @self ~onSwimToggle{state=true}
 ```

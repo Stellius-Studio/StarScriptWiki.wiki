@@ -21,5 +21,5 @@ location.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Shop sign created!"} @trigger ~onSignChange{contains=[shop]}
+- message{m="<green>Shop sign created!"} @self ~onSignChange{contains=[shop]}
 ```

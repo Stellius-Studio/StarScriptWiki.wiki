@@ -17,5 +17,5 @@ Fires when a player toggles flight (`PlayerToggleFlightEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>You started flying!"} @trigger ~onFlightToggle{state=true}
+- message{m="<aqua>You started flying!"} @self ~onFlightToggle{state=true}
 ```

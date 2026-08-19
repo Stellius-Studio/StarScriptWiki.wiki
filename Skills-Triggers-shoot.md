@@ -18,7 +18,7 @@ entity.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Arrow launched!"} @trigger ~onShoot{projectile=ARROW}
+- message{m="<aqua>Arrow launched!"} @self ~onShoot{projectile=ARROW}
 ```
 
 

@@ -22,7 +22,7 @@ extractor before skill lines fire.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Boosted, firework NOT consumed!"} @trigger ~onElytraBoost{consume=false}
+- message{m="<aqua>Boosted, firework NOT consumed!"} @self ~onElytraBoost{consume=false}
 ```
 
 

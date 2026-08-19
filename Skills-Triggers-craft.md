@@ -17,5 +17,5 @@ Fires when a player crafts an item (`CraftItemEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Crafted!"} @trigger ~onCraft{item=DIAMOND_SWORD}
+- message{m="<green>Crafted!"} @self ~onCraft{item=DIAMOND_SWORD}
 ```

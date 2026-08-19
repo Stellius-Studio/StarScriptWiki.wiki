@@ -12,7 +12,7 @@ Sets the caster's/target's tablist footer, leaving the header unchanged.
 ## Examples
 ```yaml
 Skills:
-- settablistfooter{text="<gray>play.example.com"} @trigger ~onJoin
+- settablistfooter{text="<gray>play.example.com"} @self ~onJoin
 ```
 
 

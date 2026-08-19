@@ -17,5 +17,5 @@ Fires when a player unlocks a recipe (`PlayerRecipeDiscoverEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>New recipe unlocked: <skill.var.event-recipe>"} @trigger ~onRecipeDiscover
+- message{m="<green>New recipe unlocked: <skill.var.event-recipe>"} @self ~onRecipeDiscover
 ```

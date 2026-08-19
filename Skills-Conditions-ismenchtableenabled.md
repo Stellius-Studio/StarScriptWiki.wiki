@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- getmenchtablepower{var=power} @trigger ~onInteract @location ?ismenchtableenabled{}
+- getmenchtablepower{var=power} @self ~onInteract @location ?ismenchtableenabled{}
 ```
 
 

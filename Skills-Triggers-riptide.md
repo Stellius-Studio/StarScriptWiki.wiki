@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Riptide!"} @trigger ~onRiptide
+- message{m="<aqua>Riptide!"} @self ~onRiptide
 ```

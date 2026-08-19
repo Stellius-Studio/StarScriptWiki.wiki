@@ -13,5 +13,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>You are now deeply asleep."} @trigger ~onDeepSleep
+- message{m="<aqua>You are now deeply asleep."} @self ~onDeepSleep
 ```

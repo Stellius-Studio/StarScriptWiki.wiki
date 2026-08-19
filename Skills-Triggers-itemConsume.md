@@ -17,5 +17,5 @@ Fires when a player finishes eating or drinking an item (`PlayerItemConsumeEvent
 ## Examples
 ```yaml
 Skills:
-- heal{amount=20} @trigger ~onItemConsume{item=GOLDEN_APPLE}
+- heal{amount=20} @self ~onItemConsume{item=GOLDEN_APPLE}
 ```

@@ -17,7 +17,7 @@ Fires when a player empties a bucket into the world (`PlayerBucketEmptyEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>You placed a fluid on <skill.var.event-block>."} @trigger ~onBucketEmpty
+- message{m="<aqua>You placed a fluid on <skill.var.event-block>."} @self ~onBucketEmpty
 ```
 
 

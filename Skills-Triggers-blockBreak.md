@@ -20,7 +20,7 @@ location.
 OreAlert:
   Cooldown: 5
   Skills:
-  - message{m="<aqua>You mined <skill.var.event-block>!"} @trigger ~onBlockBreak{block=DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE}
+  - message{m="<aqua>You mined <skill.var.event-block>!"} @self ~onBlockBreak{block=DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE}
   - sound{s=entity.player.levelup;volume=1;pitch=1.5} @trigger
 ```
 

@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Food level: <skill.var.event-level>"} @trigger ~onFoodChange
+- message{m="<aqua>Food level: <skill.var.event-level>"} @self ~onFoodChange
 ```

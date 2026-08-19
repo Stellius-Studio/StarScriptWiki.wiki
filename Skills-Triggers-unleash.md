@@ -18,7 +18,7 @@ unleashed entity.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Unleashed!"} @trigger ~onUnleash
+- message{m="<aqua>Unleashed!"} @self ~onUnleash
 ```
 
 

@@ -13,7 +13,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Goodnight!"} @trigger ~onBedEnter
+- message{m="<aqua>Goodnight!"} @self ~onBedEnter
 ```
 
 

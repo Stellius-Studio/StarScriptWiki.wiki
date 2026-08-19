@@ -15,7 +15,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>+<skill.var.event-amount> XP"} @trigger ~onExpChange
+- message{m="<green>+<skill.var.event-amount> XP"} @self ~onExpChange
 ```
 
 

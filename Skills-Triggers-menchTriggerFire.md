@@ -27,7 +27,7 @@ will simply never fire** — always set `trigger=` to the specific name you want
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Your weapon's ON_HIT trigger fired!"} @trigger ~onMenchTriggerFire{trigger=ON_HIT}
+- message{m="<red>Your weapon's ON_HIT trigger fired!"} @self ~onMenchTriggerFire{trigger=ON_HIT}
 ```
 
 ```yaml

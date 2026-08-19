@@ -17,7 +17,7 @@ Fires when a player opens an inventory (`InventoryOpenEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Opened a chest!"} @trigger ~onInventoryOpen{type=CHEST}
+- message{m="<aqua>Opened a chest!"} @self ~onInventoryOpen{type=CHEST}
 ```
 
 

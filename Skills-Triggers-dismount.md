@@ -18,7 +18,7 @@ entity.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Dismounted!"} @trigger ~onDismount
+- message{m="<aqua>Dismounted!"} @self ~onDismount
 ```
 
 

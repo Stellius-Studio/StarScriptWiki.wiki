@@ -18,5 +18,5 @@ block.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Block drop!"} @trigger ~onBlockDropItem{block=STONE}
+- message{m="<green>Block drop!"} @self ~onBlockDropItem{block=STONE}
 ```

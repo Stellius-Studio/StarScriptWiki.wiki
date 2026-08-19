@@ -16,8 +16,8 @@ own data folder.
 ```yaml
 MyScript:
   Skills:
-  - message{m="<aqua>Hello, <trigger.name>!"} @trigger ~onJoin
-  - heal{amount=5} @trigger ~onRespawn
+  - message{m="<aqua>Hello, <trigger.name>!"} @self ~onJoin
+  - heal{amount=5} @self ~onRespawn
 ```
 
 - **`Skills:`** — a list of skill lines, exactly like a MythicMobs mob's `Skills:` section.
@@ -26,9 +26,39 @@ MyScript:
   Lines sharing the same trigger token fire together on that event. A line with NO trigger token
   runs on every script event this script is bound to.
 - **Targeters** (`@target`, `@trigger`, `@self`, etc.) determine WHO/WHAT the line acts on — the
-  full set of MythicMobs targeters is available, unchanged.
+  full set of MythicMobs targeters is available, unchanged. See **`@self` vs `@trigger`** below —
+  the two aren't interchangeable, and picking the wrong one is a common silent-no-op trap.
 - **Conditions** (`?condition{config}`) gate whether a line fires — see [Conditions](Skills-Conditions) for
   StarScript's own additions on top of MythicMobs' built-in condition set.
+
+
+## `@self` vs `@trigger`
+MythicMobs' entity targeters silently drop the caster from their resolved target set by
+default — if a targeter resolves to an entity whose UUID equals the caster's, that entity is
+removed with no error at any log level, and the mechanic then reports "no applicable targets"
+and no-ops completely silently. **Only `@self` is exempt** from this filter; `@trigger` is not.
+
+Most of StarScript's own built-in triggers (`~onJoin`, `~onBlockBreak`, `~onDamage`, and nearly
+every other player-driven trigger) and every `Commands:`-bound script set the **caster and the
+trigger to the same player** — so `@trigger` on any of these resolves to the same entity as the
+caster, and gets silently self-filtered to zero targets.
+
+**Rule of thumb: default to `@self`**, not `@trigger`, whenever you mean "the player/entity that
+caused this event." Reserve `@trigger` for cases where it's genuinely a DIFFERENT entity from the
+caster — mainly MythicMobs-bridge trigger tokens (any `~onX` that isn't one of StarScript's own,
+e.g. `~onDamaged{mob=X}`), where caster is the MythicMobs mob and trigger is the attacking player.
+
+```yaml
+# WRONG - @trigger self-filters to zero targets here, message never sends.
+BrokenWelcome:
+  Skills:
+  - message{m="Welcome!"} @trigger ~onJoin
+
+# RIGHT - @self reaches the joining player directly, no filter to fight.
+WorkingWelcome:
+  Skills:
+  - message{m="Welcome!"} @self ~onJoin
+```
 
 
 ## `Commands:` — script-defined commands
@@ -39,11 +69,15 @@ MyScript:
     permission: starscript.vip
     cooldown: 10
   Skills:
-  - message{m="<gold>VIP command used by <trigger.name>!"} @trigger
+  - message{m="<gold>VIP command used by <skill.var.sender-name>!"} @self
 ```
 Registers a real Bukkit command that executes this script's `Skills:` list when run — see
 [Custom Commands](Skills-CustomCommands) for every field (aliases, cooldown, console access,
 tab completion) and the skill variables exposed to the script.
+
+**Use `@self`, not `@trigger`, in a `Commands:`-bound script** — see `@self` vs `@trigger` above.
+A command's caster and trigger are the same player object, so `@trigger` silently self-filters
+to zero targets and the command runs with no visible effect at all, no error anywhere.
 
 
 ## `Placeholders:` — script-defined placeholders
@@ -76,7 +110,7 @@ StarScript's event dispatch itself rather than the trigger:
 
 ```yaml
 Skills:
-- damage{amount=0} @trigger ~onDamage{cause=FALL;cancel=true}
+- damage{amount=0} @self ~onDamage{cause=FALL;cancel=true}
 ```
 
 **Why this matters for events other plugins also listen to.** For a Bukkit event several plugins
@@ -95,7 +129,7 @@ silently go nowhere even though the trigger dispatched correctly. Give it a tick
 
 ```yaml
 Skills:
-- message{m="<green>Welcome to the server, <trigger.name>!"} @trigger ~onJoin{delay=20}
+- message{m="<green>Welcome to the server, <trigger.name>!"} @self ~onJoin{delay=20}
 ```
 
 The delay only defers running the skill — it doesn't affect `cancel=`, which (correctly) always

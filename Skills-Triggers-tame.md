@@ -17,5 +17,5 @@ Fires when a player tames an animal (`EntityTameEvent`). The target is the tamed
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Tamed a wolf!"} @trigger ~onTame{entity=WOLF}
+- message{m="<green>Tamed a wolf!"} @self ~onTame{entity=WOLF}
 ```

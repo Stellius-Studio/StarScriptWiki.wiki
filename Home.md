@@ -51,3 +51,4 @@ Getting Started
 -   [Placeholders](Skills-Placeholders) — StarScript's placeholders.
 -   [MetaKeywords](Skills-MetaKeywords) — chain `.uppercase`/`.sort`/`.add{amount=}`-style transforms onto any placeholder.
 -   [Addon API](AddonAPI) — for plugin developers: register your own mechanics/conditions/targeters/triggers/placeholders into StarScript from another plugin.
+-   [GeoRouter](Addons-GeoRouter) — official addon: GeoIP-based player routing at the proxy, exposed to scripts as placeholders/conditions/mechanics.

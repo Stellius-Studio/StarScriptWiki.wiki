@@ -18,5 +18,5 @@ Fires when a player buckets an entity (e.g. scooping up a fish or axolotl)
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Bucketed a fish!"} @trigger ~onBucketEntity{entity=COD}
+- message{m="<aqua>Bucketed a fish!"} @self ~onBucketEntity{entity=COD}
 ```

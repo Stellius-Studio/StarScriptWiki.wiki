@@ -20,5 +20,5 @@ falling anvils, or lava.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Ouch, that cactus hurt!"} @trigger ~onDamageByBlock{block=CACTUS}
+- message{m="<red>Ouch, that cactus hurt!"} @self ~onDamageByBlock{block=CACTUS}
 ```

@@ -18,5 +18,5 @@ Fires when a player's XP level changes (`PlayerLevelChangeEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<gold>You reached level <skill.var.event-new-level>!"} @trigger ~onLevelChange{min=5}
+- message{m="<gold>You reached level <skill.var.event-new-level>!"} @self ~onLevelChange{min=5}
 ```

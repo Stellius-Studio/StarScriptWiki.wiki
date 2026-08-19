@@ -17,7 +17,7 @@ Fires when a player exits a vehicle (`VehicleExitEvent`). The target is the vehi
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Exited the boat!"} @trigger ~onVehicleExit
+- message{m="<aqua>Exited the boat!"} @self ~onVehicleExit
 ```
 
 

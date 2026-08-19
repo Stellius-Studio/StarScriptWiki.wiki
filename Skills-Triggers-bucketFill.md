@@ -17,7 +17,7 @@ Fires when a player fills a bucket from the world (`PlayerBucketFillEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Bucket filled from <skill.var.event-block>."} @trigger ~onBucketFill{block=WATER}
+- message{m="<aqua>Bucket filled from <skill.var.event-block>."} @self ~onBucketFill{block=WATER}
 ```
 
 

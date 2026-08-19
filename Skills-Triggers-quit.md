@@ -15,7 +15,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- broadcast{m="<gray><trigger.name> left the server."} @trigger ~onQuit
+- broadcast{m="<gray><trigger.name> left the server."} @self ~onQuit
 ```
 
 

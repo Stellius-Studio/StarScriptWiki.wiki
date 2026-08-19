@@ -17,5 +17,5 @@ Fires when a player's equipped armor changes (`PlayerArmorChangeEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Helmet changed!"} @trigger ~onArmorChange{slot=HEAD}
+- message{m="<aqua>Helmet changed!"} @self ~onArmorChange{slot=HEAD}
 ```

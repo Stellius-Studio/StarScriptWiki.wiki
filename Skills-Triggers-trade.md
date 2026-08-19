@@ -16,5 +16,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Traded for <skill.var.event-result>"} @trigger ~onTrade
+- message{m="<aqua>Traded for <skill.var.event-result>"} @self ~onTrade
 ```

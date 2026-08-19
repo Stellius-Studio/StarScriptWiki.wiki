@@ -20,12 +20,12 @@ see [Universal trigger token options](Skills-Scripts#universal-trigger-token-opt
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Welcome back, <trigger.name>!"} @trigger ~onJoin{delay=20}
+- message{m="<green>Welcome back, <trigger.name>!"} @self ~onJoin{delay=20}
 ```
 
 ```yaml
 Skills:
-- message{m="<gold>Welcome to the server, <trigger.name>! Type /help to get started."} @trigger ~onJoin{firstjoin=true;delay=20}
+- message{m="<gold>Welcome to the server, <trigger.name>! Type /help to get started."} @self ~onJoin{firstjoin=true;delay=20}
 ```
 
 

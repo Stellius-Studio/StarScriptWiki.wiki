@@ -20,10 +20,10 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>Anvil result: <skill.var.event-result>"} @trigger ~onAnvilPrepareMench
+- message{m="<gray>Anvil result: <skill.var.event-result>"} @self ~onAnvilPrepareMench
 ```
 
 ```yaml
 Skills:
-- setanvilresult{item=NETHERITE_SWORD} @trigger ~onAnvilPrepareMench{left=NETHERITE_SWORD}
+- setanvilresult{item=NETHERITE_SWORD} @self ~onAnvilPrepareMench{left=NETHERITE_SWORD}
 ```

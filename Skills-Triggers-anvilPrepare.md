@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Anvil result ready"} @trigger ~onAnvilPrepare
+- message{m="<aqua>Anvil result ready"} @self ~onAnvilPrepare
 ```

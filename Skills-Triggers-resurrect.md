@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<gold>Resurrected!"} @trigger ~onResurrect
+- message{m="<gold>Resurrected!"} @self ~onResurrect
 ```

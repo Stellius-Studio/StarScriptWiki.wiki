@@ -16,11 +16,11 @@ None.
 ## Examples
 ```yaml
 Skills:
-- heal{amount=100} @trigger ~onRespawn
+- heal{amount=100} @self ~onRespawn
 ```
 
 ```yaml
 # Only heals on a bed respawn, not an anchor or default world-spawn respawn.
 Skills:
-- message{m="<green>You feel well-rested."} @trigger ~onRespawn{bed=true}
+- message{m="<green>You feel well-rested."} @self ~onRespawn{bed=true}
 ```

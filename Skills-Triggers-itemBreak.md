@@ -17,5 +17,5 @@ Fires when a player's item breaks from use (`PlayerItemBreakEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Your item broke!"} @trigger ~onItemBreak{item=WOODEN_PICKAXE}
+- message{m="<red>Your item broke!"} @self ~onItemBreak{item=WOODEN_PICKAXE}
 ```

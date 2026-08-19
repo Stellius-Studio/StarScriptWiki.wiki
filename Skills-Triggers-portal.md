@@ -17,7 +17,7 @@ Fires when a player enters a portal (`PlayerPortalEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>The Nether awaits..."} @trigger ~onPortal{cause=NETHER_PORTAL}
+- message{m="<red>The Nether awaits..."} @self ~onPortal{cause=NETHER_PORTAL}
 ```
 
 

@@ -96,6 +96,10 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 - [openenderchest](Skills-Mechanics-openenderchest) — opens another player's real enderchest (view or edit).
 
 
+## GUI menus
+- [openstarmenu](Skills-Mechanics-openstarmenu) — opens a script's `Menu:` definition to a player, by script name. `openfurnace`/`openanvil`/`openworkbench`/`openstorage`/`openstonecutter`/`opengrindstone`/`openbrewing` are archetype-specific aliases of the same underlying opener, kept for script-author readability.
+
+
 ## World generation
 - [worldborder](Skills-Mechanics-worldborder) — resizes/repositions a world border.
 - [worldload](Skills-Mechanics-worldload) — loads/generates a world.
@@ -118,7 +122,7 @@ Requires the [PacketEvents](https://github.com/retrooper/packetevents) plugin in
 
 
 ## Biome (real, server-truth)
-- [changebiome](Skills-Mechanics-changebiome) — actually changes the real biome across a chunk radius, permanent or temporary with auto-rollback. See also [~onBiomeSwapped](Skills-Triggers-biomeSwapped).
+- [changebiome](Skills-Mechanics-changebiome) — actually changes the real biome across a block radius, permanent or temporary with auto-rollback. See also [~onBiomeSwapped](Skills-Triggers-biomeSwapped).
 
 
 ## Villagers
@@ -191,6 +195,26 @@ players).
 ## NBT
 - [getnbt](Skills-Mechanics-getnbt) / [setnbt](Skills-Mechanics-setnbt) / [removenbt](Skills-Mechanics-removenbt) — read/write/remove one NBT tag on an item.
 - [mergenbt](Skills-Mechanics-mergenbt) — merges a full raw NBT compound string into an item.
+
+
+## Block state / block NBT
+Location-targeted (`@targetlocation`/similar) — real vanilla `BlockData` states and tile-entity
+NBT, not fake chunk-PDC storage. Block-NBT mechanics require the block to have a real tile
+entity (chest, sign, spawner, etc.) — plain blocks like stone have no NBT to read/write.
+
+- [getblockstate](Skills-Mechanics-getblockstate) / [setblockstate](Skills-Mechanics-setblockstate) — read/write one BlockData state (e.g. `facing`, `waterlogged`).
+- [mergeblockdata](Skills-Mechanics-mergeblockdata) — merges a full blockdata string onto a block.
+- [getblocknbt](Skills-Mechanics-getblocknbt) / [setblocknbt](Skills-Mechanics-setblocknbt) / [removeblocknbt](Skills-Mechanics-removeblocknbt) — read/write/remove one NBT tag on a tile entity.
+- [mergeblocknbt](Skills-Mechanics-mergeblocknbt) — merges a full raw NBT compound string into a tile entity.
+
+
+## Player data migration
+Captures a player's inventory/ender chest/stats/effects/PDC/advancements into a single portable
+string, meant to be chained into the storage mechanics below so the data survives a player
+switching servers.
+
+- [serializeplayerdata](Skills-Mechanics-serializeplayerdata) — captures selected player data sections into a skill variable.
+- [deserializeplayerdata](Skills-Mechanics-deserializeplayerdata) — applies a serialized string back onto a player.
 
 
 ## Per-player sidebar (FastBoard)

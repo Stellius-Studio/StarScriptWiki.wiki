@@ -19,5 +19,5 @@ single Bukkit event.
 ## Examples
 ```yaml
 Skills:
-- message{m="<yellow>You left <skill.var.event-region>."} @trigger ~onRegionExit{id=spawn_area}
+- message{m="<yellow>You left <skill.var.event-region>."} @self ~onRegionExit{id=spawn_area}
 ```

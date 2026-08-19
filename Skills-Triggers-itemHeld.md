@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>Now holding slot <skill.var.event-slot>."} @trigger ~onItemHeld
+- message{m="<gray>Now holding slot <skill.var.event-slot>."} @self ~onItemHeld
 ```

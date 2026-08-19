@@ -21,7 +21,7 @@ scripts — each top-level YAML key is one script name. Create
 ```yaml
 WelcomeScript:
   Skills:
-  - message{m="<green>Welcome to the server, <trigger.name>!"} @trigger ~onJoin
+  - message{m="<green>Welcome to the server, <trigger.name>!"} @self ~onJoin
 ```
 
 Reload with `/ss reload` (or restart). Join the server — you'll see the message.
@@ -45,7 +45,7 @@ Reload with `/ss reload` (or restart). Join the server — you'll see the messag
 OreAlert:
   Cooldown: 5
   Skills:
-  - message{m="<aqua>You mined <skill.var.event-block>!"} @trigger ~onBlockBreak{block=DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE}
+  - message{m="<aqua>You mined <skill.var.event-block>!"} @self ~onBlockBreak{block=DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE}
 ```
 - `Cooldown: 5` — a per-player cooldown in seconds (parsed by MythicMobs, same as a mob's own
   `Cooldown:`).
@@ -58,7 +58,7 @@ OreAlert:
 To gate a line on something else, use a condition:
 ```yaml
 Skills:
-- message{m="<gold>Nice diamond, VIP!"} @trigger ~onBlockBreak{block=DIAMOND_ORE} ?hasscoreboardtag{tag=vip}
+- message{m="<gold>Nice diamond, VIP!"} @self ~onBlockBreak{block=DIAMOND_ORE} ?hasscoreboardtag{tag=vip}
 ```
 `?condition{config}` goes after the targeter/trigger, at the end of the line — see [Conditions](Skills-Conditions) for
 StarScript's own additions on top of every built-in MythicMobs condition.
@@ -68,8 +68,8 @@ StarScript's own additions on top of every built-in MythicMobs condition.
 ```yaml
 GiveCoinsOnKill:
   Skills:
-  - incrementstorage{key=coins;amount=10;var=coins} @trigger ~onKill
-  - message{m="<gold>+10 coins! You now have <skill.var.coins>."} @trigger ~onKill
+  - incrementstorage{key=coins;amount=10;var=coins} @self ~onKill
+  - message{m="<gold>+10 coins! You now have <skill.var.coins>."} @self ~onKill
 ```
 [setstorage](Skills-Mechanics-setstorage)/[getstorage](Skills-Mechanics-getstorage)/[incrementstorage](Skills-Mechanics-incrementstorage) persist per-player (or global) key-value data
 across restarts. Read it back anywhere as a placeholder too: `<script.storage.coins>` (see

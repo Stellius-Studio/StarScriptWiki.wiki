@@ -18,7 +18,7 @@ entity (if any) or the hit block's location (if any).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Hit!"} @trigger ~onProjectileHit
+- message{m="<aqua>Hit!"} @self ~onProjectileHit
 ```
 
 

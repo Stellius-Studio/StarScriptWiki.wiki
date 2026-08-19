@@ -13,5 +13,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Swapped hands!"} @trigger ~onSwapHands
+- message{m="<aqua>Swapped hands!"} @self ~onSwapHands
 ```

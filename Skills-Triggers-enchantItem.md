@@ -18,5 +18,5 @@ Fires when a player enchants an item at an enchanting table (`EnchantItemEvent`)
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Enchanted for <skill.var.event-cost> levels"} @trigger ~onEnchantItem
+- message{m="<aqua>Enchanted for <skill.var.event-cost> levels"} @self ~onEnchantItem
 ```

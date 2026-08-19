@@ -25,7 +25,7 @@ regardless of what else is listening.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Hit by a <skill.var.event-entity> for <skill.var.event-damage>!"} @trigger ~onDamageByEntity{entity=ZOMBIE}
+- message{m="<red>Hit by a <skill.var.event-entity> for <skill.var.event-damage>!"} @self ~onDamageByEntity{entity=ZOMBIE}
 ```
 
 

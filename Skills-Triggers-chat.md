@@ -21,5 +21,5 @@ All filters that are set must pass for the trigger to fire.
 ## Examples
 ```yaml
 Skills:
-- message{m="<light_purple>Hi there, <trigger.name>!"} @trigger ~onChat{startsWith=!hello}
+- message{m="<light_purple>Hi there, <trigger.name>!"} @self ~onChat{startsWith=!hello}
 ```

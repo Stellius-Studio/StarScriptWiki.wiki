@@ -17,7 +17,7 @@ Fires when a player toggles sprinting (`PlayerToggleSprintEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>You feel winded."} @trigger ~onSprint{state=false}
+- message{m="<gray>You feel winded."} @self ~onSprint{state=false}
 ```
 
 

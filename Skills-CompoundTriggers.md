@@ -37,7 +37,7 @@ onPlayerHurt:
 ```yaml
 NotifyVipHurt:
   Skills:
-  - message{m="<red>Ouch!"} @trigger ~onPlayerHurt
+  - message{m="<red>Ouch!"} @self ~onPlayerHurt
 ```
 
 `onPlayerHurt` fires whenever a VIP player takes damage from either cause — `damage` OR
@@ -60,7 +60,7 @@ veteranReady:
 ```yaml
 WelcomeVeteran:
   Skills:
-  - message{m="<gold>Welcome, veteran!"} @trigger ~onVeteranReady
+  - message{m="<gold>Welcome, veteran!"} @self ~onVeteranReady
 ```
 
 `veteranReady` fires once a player has, at some point, joined the server, reached level 10, and
@@ -91,7 +91,7 @@ tutorialComplete:
 ```yaml
 FinishTutorial:
   Skills:
-  - message{m="<gold>Tutorial complete!"} @trigger ~onTutorialComplete
+  - message{m="<gold>Tutorial complete!"} @self ~onTutorialComplete
 ```
 
 `tutorialComplete` fires once a player has joined, THEN interacted with a crafting table, THEN
@@ -127,7 +127,7 @@ sneakClick:
 ```yaml
 DoSneakClick:
   Skills:
-  - message{m="<aqua>Sneak-click combo!"} @trigger ~onSneakClick
+  - message{m="<aqua>Sneak-click combo!"} @self ~onSneakClick
 ```
 
 `sneakClick` fires when a player starts sneaking and right-clicks a block within 150ms of each

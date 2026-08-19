@@ -1,18 +1,25 @@
 ## Description
-Actually changes the REAL biome data across a chunk radius — unlike
+Actually changes the REAL biome data across a radius — unlike
 [setplayerbiome](Skills-Mechanics-setplayerbiome)'s client-only illusion, this is visible to
 every player, persisted to disk, and survives a normal server restart. Pure Bukkit under the
 hood — no PacketEvents dependency.
 
-Targets a location — use `@self`/`@trigger` in the skill line's targeter to center it on a
-player, or any other location targeter for anywhere else. The radius is in chunks, centered on
-that location's chunk.
+Targets a **location**, not an entity — use `@selfLocation` (alias `@casterLocation`) to center
+it on the caster, or `@location{...}`/`@origin`/`@target` for anywhere else. **Don't use `@self`
+or `@trigger`** — those are entity targeters, and MythicMobs' entity-to-location fallback for a
+location-only mechanic like this one doesn't reliably reach it for a real player caster; the
+skill line dispatches without error but nothing happens. Always target a real location targeter
+directly.
+
+The radius is in **blocks**, measured from the target location's exact position (not rounded to
+a chunk boundary) — `radius=20` covers a real 20-block square around that point, internally
+painted in whichever chunks it touches.
 
 Fires [~onBiomeSwapped](Skills-Triggers-biomeSwapped) once applied.
 
-Nearby online players get their affected chunks force-refreshed immediately (same unload/reload
-trick as [reloadchunks](Skills-Mechanics-reloadchunks)) so the change is visible right away
-instead of only after they leave and re-enter render distance.
+Nearby online players get their affected chunks force-refreshed immediately (via Paper's
+`World.refreshChunk`) so the change is visible right away instead of only after they leave and
+re-enter render distance.
 
 ### Permanent vs. temporary
 Omit `duration=` (or `0`/negative) for a **permanent** change — it's applied once and never
@@ -36,7 +43,7 @@ deleted once nothing's left.
 | Attribute | Aliases | Description                                    | Default |
 |-----------|---------|---------------------------------------------------|---------|
 | biome     |         | Vanilla biome name (e.g. `plains`, `desert`, `the_end`). Required. | none (required) |
-| radius    | r       | Chunk radius around the target location's chunk, in a square. `0` = just that one chunk. | `0` |
+| radius    | r       | Block radius around the target location, in a square. `0` = just that column. | `0` |
 | duration  | expiry  | Ticks until auto-rollback. `0`/negative = permanent (never auto-rolled-back). | `0` (permanent) |
 
 
@@ -45,14 +52,15 @@ deleted once nothing's left.
 # Permanent - no duration=, never auto-reverts.
 CorruptTheForest:
   Skills:
-  - changebiome{biome=warped_forest;radius=4} @location{...}
+  - changebiome{biome=warped_forest;radius=64} @location{...}
 ```
 
 ```yaml
 # Temporary - reverts after 5 minutes (6000 ticks), or on next boot if the server crashes first.
+# @selfLocation centers it on whichever player/entity triggered the script.
 TemporaryHeatwave:
   Skills:
-  - changebiome{biome=desert;radius=2;duration=6000} @trigger
+  - changebiome{biome=desert;radius=32;duration=6000} @selfLocation
 ```
 
 

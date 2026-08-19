@@ -18,5 +18,5 @@ Fires when a player runs a command (`PlayerCommandPreprocessEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>Running /home with args: <skill.var.args>"} @trigger ~onCommand{command=home,sethome}
+- message{m="<gray>Running /home with args: <skill.var.args>"} @self ~onCommand{command=home,sethome}
 ```

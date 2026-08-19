@@ -13,7 +13,7 @@ or the custom table feature is disabled.
 ## Examples
 ```yaml
 Skills:
-- getmenchtablepower{var=power} @trigger ~onInteract @location
+- getmenchtablepower{var=power} @self ~onInteract @location
 - message{m="Table power: <skill.var.power>"} @trigger
 ```
 

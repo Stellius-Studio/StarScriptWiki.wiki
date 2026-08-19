@@ -19,5 +19,5 @@ Fires when a player stops using an item (e.g. releasing a bow or finishing eatin
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Stopped using item after <skill.var.event-ticks> ticks"} @trigger ~onStopUsingItem
+- message{m="<aqua>Stopped using item after <skill.var.event-ticks> ticks"} @self ~onStopUsingItem
 ```

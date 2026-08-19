@@ -18,5 +18,5 @@ Fires when a player harvests a block (e.g. a fully-grown crop) with the harvest 
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Harvested!"} @trigger ~onHarvestBlock{block=WHEAT}
+- message{m="<green>Harvested!"} @self ~onHarvestBlock{block=WHEAT}
 ```

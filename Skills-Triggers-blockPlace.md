@@ -18,7 +18,7 @@ location.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Placing TNT is not allowed here!"} @trigger ~onBlockPlace{block=TNT}
+- message{m="<red>Placing TNT is not allowed here!"} @self ~onBlockPlace{block=TNT}
 ```
 
 

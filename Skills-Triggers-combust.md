@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>You're on fire!"} @trigger ~onCombust
+- message{m="<red>You're on fire!"} @self ~onCombust
 ```

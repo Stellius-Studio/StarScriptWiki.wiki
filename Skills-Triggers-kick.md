@@ -15,5 +15,5 @@ None.
 ## Examples
 ```yaml
 Skills:
-- log{m="<skill.caster.name> was kicked: <skill.var.event-reason>"} @trigger ~onKick
+- log{m="<skill.caster.name> was kicked: <skill.var.event-reason>"} @self ~onKick
 ```

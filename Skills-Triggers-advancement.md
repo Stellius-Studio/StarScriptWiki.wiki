@@ -17,5 +17,5 @@ Fires when a player completes an advancement (`PlayerAdvancementDoneEvent`).
 ## Examples
 ```yaml
 Skills:
-- broadcast{m="<gold><trigger.name> struck gold — literally!"} @trigger ~onAdvancement{key=story/mine_diamond}
+- broadcast{m="<gold><trigger.name> struck gold — literally!"} @self ~onAdvancement{key=story/mine_diamond}
 ```

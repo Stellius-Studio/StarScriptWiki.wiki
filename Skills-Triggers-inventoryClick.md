@@ -22,5 +22,5 @@ Fires when a player clicks a slot in an open inventory (`InventoryClickEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Clicked slot <skill.var.event-slot>"} @trigger ~onInventoryClick
+- message{m="<aqua>Clicked slot <skill.var.event-slot>"} @self ~onInventoryClick
 ```

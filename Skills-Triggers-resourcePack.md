@@ -20,7 +20,7 @@ use [resourcePackResponse](Skills-Triggers-resourcePackResponse) instead, which 
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>You declined the resource pack."} @trigger ~onResourcePack{status=DECLINED}
+- message{m="<red>You declined the resource pack."} @self ~onResourcePack{status=DECLINED}
 ```
 
 

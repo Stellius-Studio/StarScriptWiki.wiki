@@ -18,7 +18,7 @@ only).
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Lucky find!"} @trigger ~onItemPickup{item=CAKE}
+- message{m="<green>Lucky find!"} @self ~onItemPickup{item=CAKE}
 ```
 
 

@@ -20,13 +20,13 @@ a player killing another player, see [kill](Skills-Triggers-kill) instead.
 ## Examples
 ```yaml
 Skills:
-- message{m="<green>Zombie down!"} @trigger ~onEntityKill{entity=ZOMBIE}
+- message{m="<green>Zombie down!"} @self ~onEntityKill{entity=ZOMBIE}
 ```
 
 ```yaml
 # Only fires for a specific MythicMobs mob type, regardless of its underlying vanilla entity type.
 Skills:
-- message{m="<gold>You slew the Zombie Boss!"} @trigger ~onEntityKill{mythicmob=ZombieBoss}
+- message{m="<gold>You slew the Zombie Boss!"} @self ~onEntityKill{mythicmob=ZombieBoss}
 ```
 
 `entity=` and `mythicmob=` can be combined — both must match if both are set.

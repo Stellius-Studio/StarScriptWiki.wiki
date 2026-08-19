@@ -17,7 +17,7 @@ Fires when a player drops an item (`PlayerDropItemEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<gray>Don't drop your diamonds!"} @trigger ~onItemDrop{item=DIAMOND}
+- message{m="<gray>Don't drop your diamonds!"} @self ~onItemDrop{item=DIAMOND}
 ```
 
 

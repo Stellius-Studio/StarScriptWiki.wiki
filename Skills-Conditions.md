@@ -99,6 +99,10 @@ trigger:
 [hasnbttag](Skills-Conditions-hasnbttag)
 
 
+## Block state / block NBT
+[hasblocknbt](Skills-Conditions-hasblocknbt), [hasblockstate](Skills-Conditions-hasblockstate), [blockstatevaluematches](Skills-Conditions-blockstatevaluematches), [chunkcontainsblockdata](Skills-Conditions-chunkcontainsblockdata)
+
+
 ## Per-player sidebar (FastBoard)
 [isboardon](Skills-Conditions-isboardon)
 

@@ -23,7 +23,7 @@ regardless of what else is listening.
 ## Examples
 ```yaml
 Skills:
-- message{m="<red>Ouch, watch your fall damage!"} @trigger ~onDamage{cause=FALL}
+- message{m="<red>Ouch, watch your fall damage!"} @self ~onDamage{cause=FALL}
 ```
 
 

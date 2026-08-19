@@ -25,7 +25,7 @@ Skills:
 ```yaml
 # perplayer=true gives this a real player caster, firing once per online player every 5 seconds.
 Skills:
-- actionbar{m="<aqua><trigger.health>/<trigger.maxhealth> HP"} @trigger ~onTimer{interval=100;perplayer=true}
+- actionbar{m="<aqua><trigger.health>/<trigger.maxhealth> HP"} @self ~onTimer{interval=100;perplayer=true}
 ```
 
 

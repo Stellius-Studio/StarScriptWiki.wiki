@@ -18,7 +18,7 @@ Fires when a player changes worlds (`PlayerChangedWorldEvent`).
 ## Examples
 ```yaml
 Skills:
-- message{m="<aqua>Welcome to the Nether!"} @trigger ~onWorldChange{to=world_nether}
+- message{m="<aqua>Welcome to the Nether!"} @self ~onWorldChange{to=world_nether}
 ```
 
 

@@ -3,20 +3,8 @@ StarScript scripts get every MythicMobs targeter for free. On top of that, StarS
 you define your **own** named targeters in YAML — each one wraps one or more base targeters and
 unions their entities together.
 
-
-## Built-in: `@onlineplayers`
-Targets every online player, caster included. Functionally identical to MythicMobs' own
-`@playersOnServer` (aliases `@server`/`@everyone`) — added under a clearer name, since `@server`
-reads as "the server itself" rather than "everyone connected to it".
-
-```yaml
-AnnounceAll:
-  Skills:
-  - message{m="<gold>A wild event has started!"} @onlineplayers
-```
-
-
-## Defining a targeter
+## Defining Your Own Targeter
+Files in the `plugins/StarScript/scripts/targeters/`
 Drop one or more `.yml` files in `plugins/StarScript/scripts/targeters/`. Each top-level key
 in the file becomes a targeter name, usable as `@name` on any skill line, anywhere in any
 script — exactly like a built-in MythicMobs targeter.
@@ -86,6 +74,18 @@ WakeEveryone:
 - A targeter name only becomes available once MythicMobs actually needs to resolve it — so load
   order between `targeters/` files and the scripts that reference them doesn't matter.
 
+## Aliases
+StarScript adds some ease-of-use aliases to MythicMob's existing targeters:
+| Alias | Base Targeter | Description |
+|-------|----------------|-------------|
+| `@onlinePlayers` | `@playersOnServer`/`@server` | Targets every online player including the caster. |
+
+### Examples
+```yaml
+AnnounceAll:
+  Skills:
+  - message{m="<gold>A wild event has started!"} @onlineplayers
+```
 
 ## See Also
 - [Scripts](Skills-Scripts) — how targeters fit into a script's `Skills:` list.

@@ -10,94 +10,204 @@ skill line, or a `Conditions:`/`TargetConditions:`/`TriggerConditions:` block.
 
 
 ## Text & list
-- [stringcontains](Skills-Conditions-stringcontains) — substring match.
-- [stringmatches](Skills-Conditions-stringmatches) — regex match.
-- [startswith](Skills-Conditions-startswith) / [endswith](Skills-Conditions-endswith) — prefix/suffix match.
-- [listany](Skills-Conditions-listany) / [listall](Skills-Conditions-listall) — CSV-list boolean logic.
-- [hasstorage](Skills-Conditions-hasstorage) — check persistent storage (presence or exact value) inline, without a separate getstorage step.
+| Condition | Description |
+|-----------|-------------|
+| [`stringContains`](Skills-Conditions-stringcontains) | true if a string contains a substring. |
+| [`stringMatches`](Skills-Conditions-stringmatches) | true if a string matches a regex. |
+| [`stringcontains`](Skills-Conditions-stringcontains) | substring match. |
+| [`stringmatches`](Skills-Conditions-stringmatches) | regex match. |
+| [`startswith`](Skills-Conditions-startswith) | prefix match. |
+| [`endswith`](Skills-Conditions-endswith) | suffix match. |
+| [`listany`](Skills-Conditions-listany) | CSV-list any-true logic. |
+| [`listall`](Skills-Conditions-listall) | CSV-list all-true logic. |
+| [`hasstorage`](Skills-Conditions-hasstorage) | checks storage key presence or exact value inline. |
 
 
 ## Entity state
 Allay/Camel/Ghast/Enderman/Wither/Panda/Goat/Horse/Axolotl/Strider-specific checks, plus generic
 entity-state checks:
 
-[candupe](Skills-Conditions-candupe), [iscameldashing](Skills-Conditions-iscameldashing), [canage](Skills-Conditions-canage), [canbreed](Skills-Conditions-canbreed), [candespawn](Skills-Conditions-candespawn),
-[canpickupitems](Skills-Conditions-canpickupitems), [isenderstared](Skills-Conditions-isenderstared), [isentitywet](Skills-Conditions-isentitywet), [iswithercharged](Skills-Conditions-iswithercharged),
-[iswitherskullcharged](Skills-Conditions-iswitherskullcharged), [isghastcharging](Skills-Conditions-isghastcharging), [iscustomnamevisible](Skills-Conditions-iscustomnamevisible), [isdancing](Skills-Conditions-isdancing),
-[ishorseeating](Skills-Conditions-ishorseeating), [ishandraised](Skills-Conditions-ishandraised), [isinlove](Skills-Conditions-isinlove), [isjumping](Skills-Conditions-isjumping), [isleftHanded](Skills-Conditions-isleftHanded),
-[ispathfinding](Skills-Conditions-ispathfinding), [ispersistent](Skills-Conditions-ispersistent), [isplayingdead](Skills-Conditions-isplayingdead), [isresponsive](Skills-Conditions-isresponsive), [isriptiding](Skills-Conditions-isriptiding),
-[isscreaming](Skills-Conditions-isscreaming), [isshivering](Skills-Conditions-isshivering), [issilent](Skills-Conditions-issilent), [issleeping](Skills-Conditions-issleeping), [isswimming](Skills-Conditions-isswimming), [isticking](Skills-Conditions-isticking),
-[isvalid](Skills-Conditions-isvalid), [isignited](Skills-Conditions-isignited), [ispandaeating](Skills-Conditions-ispandaeating), [ispandaonback](Skills-Conditions-ispandaonback), [ispandarolling](Skills-Conditions-ispandarolling),
-[ispandascared](Skills-Conditions-ispandascared), [ispandasneezing](Skills-Conditions-ispandasneezing)
+| Condition | Description |
+|-----------|-------------|
+| [`candupe`](Skills-Conditions-candupe) | true if an Allay can duplicate. |
+| [`iscameldashing`](Skills-Conditions-iscameldashing) | true if a Camel is dashing. |
+| [`canage`](Skills-Conditions-canage) | true if the target's age is not locked and it can still mature. |
+| [`canbreed`](Skills-Conditions-canbreed) | true if the target can breed. |
+| [`candespawn`](Skills-Conditions-candespawn) | true if the entity can despawn naturally. |
+| [`canpickupitems`](Skills-Conditions-canpickupitems) | true if the entity can pick up items. |
+| [`isenderstared`](Skills-Conditions-isenderstared) | true if an Enderman is in its stared aggressive state. |
+| [`isentitywet`](Skills-Conditions-isentitywet) | true if the entity is wet. |
+| [`iswithercharged`](Skills-Conditions-iswithercharged) | true if a Wither is charged. |
+| [`iswitherskullcharged`](Skills-Conditions-iswitherskullcharged) | true if a Wither skull is charged. |
+| [`isghastcharging`](Skills-Conditions-isghastcharging) | true if a Ghast is charging its attack. |
+| [`iscustomnamevisible`](Skills-Conditions-iscustomnamevisible) | true if the custom name is visible. |
+| [`isdancing`](Skills-Conditions-isdancing) | true if the entity is dancing. |
+| [`ishorseeating`](Skills-Conditions-ishorseeating) | true if a Horse is eating. |
+| [`ishandraised`](Skills-Conditions-ishandraised) | true if the entity has its hand raised or is using an item. |
+| [`isinlove`](Skills-Conditions-isinlove) | true if a breedable entity is in love mode. |
+| [`isjumping`](Skills-Conditions-isjumping) | true if the entity is jumping. |
+| [`isleftHanded`](Skills-Conditions-isleftHanded) | true if the mob is left-handed. |
+| [`ispathfinding`](Skills-Conditions-ispathfinding) | true if the entity is currently pathfinding. |
+| [`ispersistent`](Skills-Conditions-ispersistent) | true if the entity is marked persistent. |
+| [`isplayingdead`](Skills-Conditions-isplayingdead) | true if the entity is playing dead. |
+| [`isresponsive`](Skills-Conditions-isresponsive) | true if the entity AI is responsive. |
+| [`isriptiding`](Skills-Conditions-isriptiding) | true if the entity is riptiding. |
+| [`isscreaming`](Skills-Conditions-isscreaming) | true if the entity is in a screaming variant or state. |
+| [`isshivering`](Skills-Conditions-isshivering) | true if the entity is shivering. |
+| [`issilent`](Skills-Conditions-issilent) | true if the entity is silent. |
+| [`issleeping`](Skills-Conditions-issleeping) | true if the entity is sleeping. |
+| [`isswimming`](Skills-Conditions-isswimming) | true if the entity is swimming. |
+| [`isticking`](Skills-Conditions-isticking) | true if the entity is actively ticking. |
+| [`isvalid`](Skills-Conditions-isvalid) | true if the entity reference is valid. |
+| [`isignited`](Skills-Conditions-isignited) | true if the entity is ignited. |
+| [`ispandaeating`](Skills-Conditions-ispandaeating) | true if a Panda is eating. |
+| [`ispandaonback`](Skills-Conditions-ispandaonback) | true if a Panda is on its back. |
+| [`ispandarolling`](Skills-Conditions-ispandarolling) | true if a Panda is rolling. |
+| [`ispandascared`](Skills-Conditions-ispandascared) | true if a Panda is scared. |
+| [`ispandasneezing`](Skills-Conditions-ispandasneezing) | true if a Panda is sneezing. |
 
 
 ## Block / world / chunk state
-[isbeehivesedated](Skills-Conditions-isbeehivesedated), [isbellresonating](Skills-Conditions-isbellresonating), [isbellringing](Skills-Conditions-isbellringing), [isentitystoragefull](Skills-Conditions-isentitystoragefull),
-[ishangingsignglowing](Skills-Conditions-ishangingsignglowing), [ischunkloaded](Skills-Conditions-ischunkloaded), [ispassable](Skills-Conditions-ispassable), [islidopen](Skills-Conditions-islidopen), [ispvpenabled](Skills-Conditions-ispvpenabled),
-[isredstonepowered](Skills-Conditions-isredstonepowered), [isslimechunk](Skills-Conditions-isslimechunk)
+| Condition | Description |
+|-----------|-------------|
+| [`isbeehivesedated`](Skills-Conditions-isbeehivesedated) | true if the beehive is sedated or smoked. |
+| [`isbellresonating`](Skills-Conditions-isbellresonating) | true if the bell is resonating. |
+| [`isbellringing`](Skills-Conditions-isbellringing) | true if the bell is ringing. |
+| [`isentitystoragefull`](Skills-Conditions-isentitystoragefull) | true if the storage is full. |
+| [`ishangingsignglowing`](Skills-Conditions-ishangingsignglowing) | true if a hanging sign's text is glowing. |
+| [`ischunkloaded`](Skills-Conditions-ischunkloaded) | true if the chunk is loaded. |
+| [`ispassable`](Skills-Conditions-ispassable) | true if the block is passable. |
+| [`islidopen`](Skills-Conditions-islidopen) | true if the container lid is open. |
+| [`ispvpenabled`](Skills-Conditions-ispvpenabled) | true if world PvP is enabled. |
+| [`isredstonepowered`](Skills-Conditions-isredstonepowered) | true if the block is redstone powered. |
+| [`isslimechunk`](Skills-Conditions-isslimechunk) | true if the chunk is a slime chunk. |
 
 
 ## Item / equippable-component state
-[isitemunbreakable](Skills-Conditions-isitemunbreakable), [isequipdispensable](Skills-Conditions-isequipdispensable), [isequipswappable](Skills-Conditions-isequipswappable), [isequipdamageonhurt](Skills-Conditions-isequipdamageonhurt),
-[isequiponinteract](Skills-Conditions-isequiponinteract), [hascustommodeldata](Skills-Conditions-hascustommodeldata), [hasenchantglintoverride](Skills-Conditions-hasenchantglintoverride),
-[hasitemtooltip](Skills-Conditions-hasitemtooltip), [isitemfireresistant](Skills-Conditions-isitemfireresistant), [ispotioneffecthasicon](Skills-Conditions-ispotioneffecthasicon),
-[ispotioneffecthasparticles](Skills-Conditions-ispotioneffecthasparticles), [ispotiontypeinstant](Skills-Conditions-ispotiontypeinstant), [haslootable](Skills-Conditions-haslootable), [willdespawn](Skills-Conditions-willdespawn),
-[hascomponent](Skills-Conditions-hascomponent), [isdamageresistant](Skills-Conditions-isdamageresistant)
+| Condition | Description |
+|-----------|-------------|
+| [`isitemunbreakable`](Skills-Conditions-isitemunbreakable) | true if the item is unbreakable. |
+| [`isequipdispensable`](Skills-Conditions-isequipdispensable) | true if the equippable item is dispensable. |
+| [`isequipswappable`](Skills-Conditions-isequipswappable) | true if the equippable item is swappable. |
+| [`isequipdamageonhurt`](Skills-Conditions-isequipdamageonhurt) | true if the equippable item takes damage on hurt. |
+| [`isequiponinteract`](Skills-Conditions-isequiponinteract) | true if the equippable item equips on interact. |
+| [`hascustommodeldata`](Skills-Conditions-hascustommodeldata) | true if the item has custom model data. |
+| [`hasenchantglintoverride`](Skills-Conditions-hasenchantglintoverride) | true if the item has an enchant glint override. |
+| [`hasitemtooltip`](Skills-Conditions-hasitemtooltip) | true if the item tooltip is enabled. |
+| [`isitemfireresistant`](Skills-Conditions-isitemfireresistant) | true if the item is fire resistant. |
+| [`ispotioneffecthasicon`](Skills-Conditions-ispotioneffecthasicon) | true if the potion effect has its icon flag. |
+| [`ispotioneffecthasparticles`](Skills-Conditions-ispotioneffecthasparticles) | true if the potion effect has its particles flag. |
+| [`ispotiontypeinstant`](Skills-Conditions-ispotiontypeinstant) | true if the potion type is instant. |
+| [`haslootable`](Skills-Conditions-haslootable) | true if the target has a lootable state or seed. |
+| [`willdespawn`](Skills-Conditions-willdespawn) | true if the item or entity will despawn. |
+| [`hascomponent`](Skills-Conditions-hascomponent) | true if the item has the specified data component. |
+| [`isdamageresistant`](Skills-Conditions-isdamageresistant) | true if the item has damage resistance. |
 
 
 ## Material one-liners
-[isitemblock](Skills-Conditions-isitemblock), [isitemedible](Skills-Conditions-isitemedible), [isitemflammable](Skills-Conditions-isitemflammable), [isitemfuel](Skills-Conditions-isitemfuel), [isiteminteractable](Skills-Conditions-isiteminteractable),
-[isitemoccluding](Skills-Conditions-isitemoccluding), [isitemsolid](Skills-Conditions-isitemsolid), [isitemstackable](Skills-Conditions-isitemstackable), [isitemtransparent](Skills-Conditions-isitemtransparent),
-[isitemtagged](Skills-Conditions-isitemtagged)
+| Condition | Description |
+|-----------|-------------|
+| [`isitemblock`](Skills-Conditions-isitemblock) | true if the material is a placeable block. |
+| [`isitemedible`](Skills-Conditions-isitemedible) | true if the material is edible. |
+| [`isitemflammable`](Skills-Conditions-isitemflammable) | true if the material is flammable. |
+| [`isitemfuel`](Skills-Conditions-isitemfuel) | true if the material can be used as fuel. |
+| [`isiteminteractable`](Skills-Conditions-isiteminteractable) | true if the material is interactable. |
+| [`isitemoccluding`](Skills-Conditions-isitemoccluding) | true if the material is occluding. |
+| [`isitemsolid`](Skills-Conditions-isitemsolid) | true if the material is solid. |
+| [`isitemstackable`](Skills-Conditions-isitemstackable) | true if the item can stack. |
+| [`isitemtransparent`](Skills-Conditions-isitemtransparent) | true if the material is transparent. |
+| [`isitemtagged`](Skills-Conditions-isitemtagged) | true if the material matches a tag. |
 
 
 ## Player / server / misc
-[caninventoryfit](Skills-Conditions-caninventoryfit), [canfly](Skills-Conditions-canfly), [canseechatcolors](Skills-Conditions-canseechatcolors), [canseemessages](Skills-Conditions-canseemessages), [haschatfiltering](Skills-Conditions-haschatfiltering),
-[hasclientweather](Skills-Conditions-hasclientweather), [hasmetadata](Skills-Conditions-hasmetadata), [haspersistentdatatag](Skills-Conditions-haspersistentdatatag), [hasplayedbefore](Skills-Conditions-hasplayedbefore),
-[hasresourcepack](Skills-Conditions-hasresourcepack), [hasscoreboardtag](Skills-Conditions-hasscoreboardtag), [isbanned](Skills-Conditions-isbanned), [isserverop](Skills-Conditions-isserverop), [ispluginenabled](Skills-Conditions-ispluginenabled),
-[ispressingkey](Skills-Conditions-ispressingkey), [iswhitelistenabled](Skills-Conditions-iswhitelistenabled), [istextdisplayshadowed](Skills-Conditions-istextdisplayshadowed),
-[istextdisplayseethrough](Skills-Conditions-istextdisplayseethrough)
+| Condition | Description |
+|-----------|-------------|
+| [`caninventoryfit`](Skills-Conditions-caninventoryfit) | true if an inventory can fit the given item set. |
+| [`canfly`](Skills-Conditions-canfly) | true if the player can fly. |
+| [`canseechatcolors`](Skills-Conditions-canseechatcolors) | true if the player can see chat colors. |
+| [`canseemessages`](Skills-Conditions-canseemessages) | true if the player can receive messages. |
+| [`haschatfiltering`](Skills-Conditions-haschatfiltering) | true if the player has chat filtering enabled. |
+| [`hasclientweather`](Skills-Conditions-hasclientweather) | true if the player has a client weather override. |
+| [`hasmetadata`](Skills-Conditions-hasmetadata) | true if the object has a metadata key. |
+| [`haspersistentdatatag`](Skills-Conditions-haspersistentdatatag) | true if the object has a persistent data tag. |
+| [`hasplayedbefore`](Skills-Conditions-hasplayedbefore) | true if the player has joined before. |
+| [`hasresourcepack`](Skills-Conditions-hasresourcepack) | true if the player has accepted or has the resource pack. |
+| [`hasscoreboardtag`](Skills-Conditions-hasscoreboardtag) | true if the entity has the scoreboard tag. |
+| [`isbanned`](Skills-Conditions-isbanned) | true if the player, profile, or IP is banned. |
+| [`isserverop`](Skills-Conditions-isserverop) | true if the player is an operator. |
+| [`ispluginenabled`](Skills-Conditions-ispluginenabled) | true if the plugin is enabled. |
+| [`ispressingkey`](Skills-Conditions-ispressingkey) | true if the tracked client key is currently pressed. |
+| [`iswhitelistenabled`](Skills-Conditions-iswhitelistenabled) | true if the server whitelist is enabled. |
+| [`istextdisplayshadowed`](Skills-Conditions-istextdisplayshadowed) | true if the text display has shadow enabled. |
+| [`istextdisplayseethrough`](Skills-Conditions-istextdisplayseethrough) | true if the text display is see-through. |
 
 
 ## Event-scoped
 Read a skill variable a specific trigger exposes — only meaningful on a skill bound to that
 trigger:
 
-- [eggwillhatch](Skills-Conditions-eggwillhatch) — for the [eggThrow](Skills-Triggers-eggThrow) trigger.
-- [willconsumefirework](Skills-Conditions-willconsumefirework) — for the [elytraBoost](Skills-Triggers-elytraBoost) trigger.
+| Condition | Description |
+|-----------|-------------|
+| [`eggwillhatch`](Skills-Conditions-eggwillhatch) | reads whether an [`eggThrow`](Skills-Triggers-eggThrow) event will hatch. |
+| [`willconsumefirework`](Skills-Conditions-willconsumefirework) | reads whether an [`elytraBoost`](Skills-Triggers-elytraBoost) event will consume the firework. |
 
 
 ## Advancements
-[hasadvancement](Skills-Conditions-hasadvancement), [hasadvancementcriteria](Skills-Conditions-hasadvancementcriteria)
+| Condition | Description |
+|-----------|-------------|
+| [`hasadvancement`](Skills-Conditions-hasadvancement) | true if the caster, as a player, has completed the given advancement. |
+| [`hasadvancementcriteria`](Skills-Conditions-hasadvancementcriteria) | true if the player has the specified advancement criteria. |
 
 
 ## Server tick manager
-[isserverfrozen](Skills-Conditions-isserverfrozen), [isserverrunningnormally](Skills-Conditions-isserverrunningnormally), [isserversprinting](Skills-Conditions-isserversprinting),
-[isserverstepping](Skills-Conditions-isserverstepping), [isentitytickfrozen](Skills-Conditions-isentitytickfrozen), [canblockrandomtick](Skills-Conditions-canblockrandomtick)
+| Condition | Description |
+|-----------|-------------|
+| [`isserverfrozen`](Skills-Conditions-isserverfrozen) | true if the server tick loop is frozen. |
+| [`isserverrunningnormally`](Skills-Conditions-isserverrunningnormally) | true if the server is running in normal tick mode. |
+| [`isserversprinting`](Skills-Conditions-isserversprinting) | true if the server is currently sprinting ticks. |
+| [`isserverstepping`](Skills-Conditions-isserverstepping) | true if the server is in step-tick mode. |
+| [`isentitytickfrozen`](Skills-Conditions-isentitytickfrozen) | true if entity ticking is frozen. |
+| [`canblockrandomtick`](Skills-Conditions-canblockrandomtick) | true if the block can receive a random tick. |
 
 
 ## Team / scoreboard
-[isteamregistered](Skills-Conditions-isteamregistered), [isobjectivemodifiable](Skills-Conditions-isobjectivemodifiable)
+| Condition | Description |
+|-----------|-------------|
+| [`isteamregistered`](Skills-Conditions-isteamregistered) | true if the scoreboard team exists. |
+| [`isobjectivemodifiable`](Skills-Conditions-isobjectivemodifiable) | true if the scoreboard objective is modifiable. |
 
 
 ## Structure blocks
-[structureexists](Skills-Conditions-structureexists)
+| Condition | Description |
+|-----------|-------------|
+| [`structureexists`](Skills-Conditions-structureexists) | true if the named structure template exists. |
 
 
 ## NBT
-[hasnbttag](Skills-Conditions-hasnbttag)
+| Condition | Description |
+|-----------|-------------|
+| [`hasnbttag`](Skills-Conditions-hasnbttag) | true if the item has the specified NBT tag or path. |
 
 
 ## Per-player sidebar (FastBoard)
-[isboardon](Skills-Conditions-isboardon)
+| Condition | Description |
+|-----------|-------------|
+| [`isboardon`](Skills-Conditions-isboardon) | true if the player's sidebar is enabled or visible. |
 
 
 ## Persisted regions
-[regionexists](Skills-Conditions-regionexists), [inregion](Skills-Conditions-inregion), [isregionowner](Skills-Conditions-isregionowner), [isregionmember](Skills-Conditions-isregionmember)
+| Condition | Description |
+|-----------|-------------|
+| [`regionexists`](Skills-Conditions-regionexists) | true if the named persisted region exists. |
+| [`inregion`](Skills-Conditions-inregion) | true if the location or entity is inside the region. |
+| [`isregionowner`](Skills-Conditions-isregionowner) | true if the player is an owner of the region. |
+| [`isregionmember`](Skills-Conditions-isregionmember) | true if the player is a member of the region. |
 
 
 ## Recipes
-[hasdiscoveredrecipe](Skills-Conditions-hasdiscoveredrecipe)
+| Condition | Description |
+|-----------|-------------|
+| [`hasdiscoveredrecipe`](Skills-Conditions-hasdiscoveredrecipe) | true if the player has discovered the recipe key. |
 
 
 ## MythicEnchants
@@ -105,36 +215,43 @@ Full condition surface for MythicEnchants integration. Most item-checking condit
 a `slot=` config field (`hand` (default), `offhand`, `head`, `chest`, `legs`, `feet`) selecting
 which equipment slot's item to check.
 
-- [ismenchregistered](Skills-Conditions-ismenchregistered) — true if an id is a registered MythicEnchants enchantment.
-- [hasmenchenchant](Skills-Conditions-hasmenchenchant) — true if an item carries a given enchantment at or above a level.
-- [ismenchenchanted](Skills-Conditions-ismenchenchanted) — true if an item carries any MythicEnchants enchantment.
-- [hasmenchstoredenchant](Skills-Conditions-hasmenchstoredenchant) — true if an item (e.g. a book) carries a given stored enchantment.
-- [ismenchenchanttooltiphidden](Skills-Conditions-ismenchenchanttooltiphidden) — true if an item's real enchantment tooltip is hidden.
-- [ismenchenchantvalidfor](Skills-Conditions-ismenchenchantvalidfor) — true if a given enchantment is valid for an item.
-- [ismenchcursed](Skills-Conditions-ismenchcursed) — true if an enchantment id (or an item's enchants) are cursed.
-- [ismenchtreasure](Skills-Conditions-ismenchtreasure) — true if an id is a treasure-only enchantment.
-- [ismenchtradeable](Skills-Conditions-ismenchtradeable) — true if an id is a villager-tradeable enchantment.
-- [menchcounterrange](Skills-Conditions-menchcounterrange) — true if a MythicEnchants counter's value matches a range expression.
-- [hasmenchpdc](Skills-Conditions-hasmenchpdc) — true if an item has a MythicEnchants-namespaced PDC value under a key.
-- [matchesmenchitemref](Skills-Conditions-matchesmenchitemref) — true if an item matches a single prefixed custom-item ref.
-- [ismenchenabled](Skills-Conditions-ismenchenabled) — true if an enchantment's effects are enabled.
-- [ismenchreagentdeclared](Skills-Conditions-ismenchreagentdeclared) — true if a key has a declared reagent definition.
-- [menchmobenchantoverride](Skills-Conditions-menchmobenchantoverride) — checks a mob's per-mob applicability override for an enchantment.
-- [menchhasmoboverrides](Skills-Conditions-menchhasmoboverrides) — true if a mob has any ApplicableEnchants overrides defined.
-- [hasmenchvanillabindingcurse](Skills-Conditions-hasmenchvanillabindingcurse) / [hasmenchvanillavanishingcurse](Skills-Conditions-hasmenchvanillavanishingcurse) — true if an item is marked with a vanilla curse by MythicEnchants' tracking.
-- [ismenchanvilflag](Skills-Conditions-ismenchanvilflag) — checks an anvil/grindstone boolean config flag.
-- [ismenchmigrated](Skills-Conditions-ismenchmigrated) — true if an enchant has a configured migration target.
-- [ismenchorphaned](Skills-Conditions-ismenchorphaned) — true if an enchant is orphaned/stale.
-- [ismenchenchantabletag](Skills-Conditions-ismenchenchantabletag) — true if a ref is a recognized enchantable tag.
-- [ismenchtableenabled](Skills-Conditions-ismenchtableenabled) — true if the custom enchanting table feature is enabled.
+| Condition | Description |
+|-----------|-------------|
+| [`ismenchregistered`](Skills-Conditions-ismenchregistered) | true if an id is a registered MythicEnchants enchantment. |
+| [`hasmenchenchant`](Skills-Conditions-hasmenchenchant) | true if an item carries a given enchantment at or above a level. |
+| [`ismenchenchanted`](Skills-Conditions-ismenchenchanted) | true if an item carries any MythicEnchants enchantment. |
+| [`hasmenchstoredenchant`](Skills-Conditions-hasmenchstoredenchant) | true if an item, such as a book, carries a given stored enchantment. |
+| [`ismenchenchanttooltiphidden`](Skills-Conditions-ismenchenchanttooltiphidden) | true if an item's real enchantment tooltip is hidden. |
+| [`ismenchenchantvalidfor`](Skills-Conditions-ismenchenchantvalidfor) | true if a given enchantment is valid for an item. |
+| [`ismenchcursed`](Skills-Conditions-ismenchcursed) | true if an enchantment id, or an item's enchants, are cursed. |
+| [`ismenchtreasure`](Skills-Conditions-ismenchtreasure) | true if an id is a treasure-only enchantment. |
+| [`ismenchtradeable`](Skills-Conditions-ismenchtradeable) | true if an id is a villager-tradeable enchantment. |
+| [`menchcounterrange`](Skills-Conditions-menchcounterrange) | true if a MythicEnchants counter's value matches a range expression. |
+| [`hasmenchpdc`](Skills-Conditions-hasmenchpdc) | true if an item has a MythicEnchants-namespaced PDC value under a key. |
+| [`matchesmenchitemref`](Skills-Conditions-matchesmenchitemref) | true if an item matches a single prefixed custom-item ref. |
+| [`ismenchenabled`](Skills-Conditions-ismenchenabled) | true if an enchantment's effects are enabled. |
+| [`ismenchreagentdeclared`](Skills-Conditions-ismenchreagentdeclared) | true if a key has a declared reagent definition. |
+| [`menchmobenchantoverride`](Skills-Conditions-menchmobenchantoverride) | checks a mob's per-mob applicability override for an enchantment. |
+| [`menchhasmoboverrides`](Skills-Conditions-menchhasmoboverrides) | true if a mob has any ApplicableEnchants overrides defined. |
+| [`hasmenchvanillabindingcurse`](Skills-Conditions-hasmenchvanillabindingcurse) | true if an item is marked with a vanilla binding curse by MythicEnchants tracking. |
+| [`hasmenchvanillavanishingcurse`](Skills-Conditions-hasmenchvanillavanishingcurse) | true if an item is marked with a vanilla vanishing curse by MythicEnchants tracking. |
+| [`ismenchanvilflag`](Skills-Conditions-ismenchanvilflag) | checks an anvil or grindstone boolean config flag. |
+| [`ismenchmigrated`](Skills-Conditions-ismenchmigrated) | true if an enchant has a configured migration target. |
+| [`ismenchorphaned`](Skills-Conditions-ismenchorphaned) | true if an enchant is orphaned or stale. |
+| [`ismenchenchantabletag`](Skills-Conditions-ismenchenchantabletag) | true if a ref is a recognized enchantable tag. |
+| [`ismenchtableenabled`](Skills-Conditions-ismenchtableenabled) | true if the custom enchanting table feature is enabled. |
 
 
 ## Java reflection (Premium)
-- [javacheck](Skills-Conditions-javacheck) — evaluates a static Java method or field via reflection and compares it against an expected value. See [Extension Scripting](Skills-extensions) for the full reflection/extension guide.
+| Condition | Description |
+|-----------|-------------|
+| [`javacheck`](Skills-Conditions-javacheck) | evaluates a static Java method or field via reflection and compares it against an expected value. |
 
 
 ## See Also
-- [Scripts](Skills-Scripts) — how conditions fit into a script's `Skills:` list.
-- [Mechanics](Skills-Mechanics) — StarScript's custom mechanics.
-- [Targeters](Skills-Targeters) — StarScript's custom targeters, including one that filters targets by a condition list.
-- [Extension Scripting](Skills-extensions) — write your own conditions in Java/JS (Premium).
+| Page | Description |
+|------|-------------|
+| [`Scripts`](Skills-Scripts) | how conditions fit into a script's `Skills:` list. |
+| [`Mechanics`](Skills-Mechanics) | StarScript's custom mechanics. |
+| [`Targeters`](Skills-Targeters) | StarScript's custom targeters, including one that filters targets by a condition list. |
+| [`Extension Scripting`](Skills-extensions) | write your own conditions in Java or JS. |

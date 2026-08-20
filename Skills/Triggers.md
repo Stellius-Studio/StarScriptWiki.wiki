@@ -10,78 +10,197 @@ no trigger token runs on every event this script is bound to.
 
 
 ## Session
-[join](Skills-Triggers-join), [quit](Skills-Triggers-quit), [respawn](Skills-Triggers-respawn), [worldChange](Skills-Triggers-worldChange), [gamemodeChange](Skills-Triggers-gamemodeChange)
+| Trigger | Description |
+|---------|-------------|
+| [`join`](Skills-Triggers-join) | fires when a player joins the server. |
+| [`quit`](Skills-Triggers-quit) | fires when a player leaves the server. |
+| [`respawn`](Skills-Triggers-respawn) | fires when a player respawns. |
+| [`worldChange`](Skills-Triggers-worldChange) | fires when a player changes worlds. |
+| [`gamemodeChange`](Skills-Triggers-gamemodeChange) | fires when a player's game mode changes. |
 
 
 ## Player
-[connect](Skills-Triggers-connect), [kick](Skills-Triggers-kick), [localeChange](Skills-Triggers-localeChange), [bedEnter](Skills-Triggers-bedEnter), [bedLeave](Skills-Triggers-bedLeave), [deepSleep](Skills-Triggers-deepSleep),
-[flightToggle](Skills-Triggers-flightToggle), [jump](Skills-Triggers-jump), [armSwing](Skills-Triggers-armSwing), [riptide](Skills-Triggers-riptide), [elytraBoost](Skills-Triggers-elytraBoost), [swapHands](Skills-Triggers-swapHands),
-[itemBreak](Skills-Triggers-itemBreak), [itemDamage](Skills-Triggers-itemDamage), [itemMend](Skills-Triggers-itemMend), [eggThrow](Skills-Triggers-eggThrow), [bookEdit](Skills-Triggers-bookEdit), [harvestBlock](Skills-Triggers-harvestBlock),
-[armorChange](Skills-Triggers-armorChange), [stopUsingItem](Skills-Triggers-stopUsingItem), [readyArrow](Skills-Triggers-readyArrow), [pickupArrow](Skills-Triggers-pickupArrow), [trade](Skills-Triggers-trade),
-[resourcePack](Skills-Triggers-resourcePack), [foodChange](Skills-Triggers-foodChange), [move](Skills-Triggers-move)
+| Trigger | Description |
+|---------|-------------|
+| [`connect`](Skills-Triggers-connect) | fires when a player logs in before they spawn into the world. |
+| [`kick`](Skills-Triggers-kick) | fires when a player is kicked. |
+| [`localeChange`](Skills-Triggers-localeChange) | fires when a player's locale or language changes. |
+| [`bedEnter`](Skills-Triggers-bedEnter) | fires when a player enters a bed. |
+| [`bedLeave`](Skills-Triggers-bedLeave) | fires when a player leaves a bed. |
+| [`deepSleep`](Skills-Triggers-deepSleep) | fires when a player reaches deep sleep state. |
+| [`flightToggle`](Skills-Triggers-flightToggle) | fires when a player toggles flight state. |
+| [`jump`](Skills-Triggers-jump) | fires when a player jumps. |
+| [`armSwing`](Skills-Triggers-armSwing) | fires when a player swings their arm. |
+| [`riptide`](Skills-Triggers-riptide) | fires when a player uses riptide. |
+| [`elytraBoost`](Skills-Triggers-elytraBoost) | fires when a player boosts with a firework while gliding. |
+| [`swapHands`](Skills-Triggers-swapHands) | fires when a player swaps main-hand and off-hand items. |
+| [`itemBreak`](Skills-Triggers-itemBreak) | fires when a held or worn item breaks. |
+| [`itemDamage`](Skills-Triggers-itemDamage) | fires when item durability changes from damage. |
+| [`itemMend`](Skills-Triggers-itemMend) | fires when an item is mended. |
+| [`eggThrow`](Skills-Triggers-eggThrow) | fires when a player throws an egg. |
+| [`bookEdit`](Skills-Triggers-bookEdit) | fires when a player edits or signs a writable book. |
+| [`harvestBlock`](Skills-Triggers-harvestBlock) | fires when a player harvests a crop-like block. |
+| [`armorChange`](Skills-Triggers-armorChange) | fires when a player's armor slot changes. |
+| [`stopUsingItem`](Skills-Triggers-stopUsingItem) | fires when a player stops using a charged or consumable item. |
+| [`readyArrow`](Skills-Triggers-readyArrow) | fires when an arrow is readied for a bow or crossbow. |
+| [`pickupArrow`](Skills-Triggers-pickupArrow) | fires when a player picks up an arrow projectile. |
+| [`trade`](Skills-Triggers-trade) | fires when a player completes a villager trade. |
+| [`resourcePack`](Skills-Triggers-resourcePack) | fires on the resource-pack status event. |
+| [`foodChange`](Skills-Triggers-foodChange) | fires when a player's food level changes. |
+| [`move`](Skills-Triggers-move) | fires when a player moves position. |
 
 
 ## Chat & commands
-[chat](Skills-Triggers-chat), [command](Skills-Triggers-command)
+| Trigger | Description |
+|---------|-------------|
+| [`chat`](Skills-Triggers-chat) | fires when a player sends a chat message. |
+| [`command`](Skills-Triggers-command) | fires when a player runs a command. |
 
 
 ## Movement & interaction
-[interact](Skills-Triggers-interact), [interactEntity](Skills-Triggers-interactEntity), [sneak](Skills-Triggers-sneak), [sprint](Skills-Triggers-sprint), [itemDrop](Skills-Triggers-itemDrop),
-[itemPickup](Skills-Triggers-itemPickup), [itemConsume](Skills-Triggers-itemConsume), [itemHeld](Skills-Triggers-itemHeld), [fish](Skills-Triggers-fish), [bucketFill](Skills-Triggers-bucketFill),
-[bucketEmpty](Skills-Triggers-bucketEmpty)
+| Trigger | Description |
+|---------|-------------|
+| [`interact`](Skills-Triggers-interact) | fires when a player interacts with air or a block. |
+| [`interactEntity`](Skills-Triggers-interactEntity) | fires when a player interacts with an entity. |
+| [`sneak`](Skills-Triggers-sneak) | fires when a player toggles sneak. |
+| [`sprint`](Skills-Triggers-sprint) | fires when a player toggles sprint. |
+| [`itemDrop`](Skills-Triggers-itemDrop) | fires when a player drops an item. |
+| [`itemPickup`](Skills-Triggers-itemPickup) | fires when a player picks up an item. |
+| [`itemConsume`](Skills-Triggers-itemConsume) | fires when a player consumes an item. |
+| [`itemHeld`](Skills-Triggers-itemHeld) | fires when the selected hotbar slot changes. |
+| [`fish`](Skills-Triggers-fish) | fires on fishing state changes and catches. |
+| [`bucketFill`](Skills-Triggers-bucketFill) | fires when a bucket is filled. |
+| [`bucketEmpty`](Skills-Triggers-bucketEmpty) | fires when a bucket is emptied. |
 
 
 ## Entity & combat
-[kill](Skills-Triggers-kill), [entityKill](Skills-Triggers-entityKill), [death](Skills-Triggers-death), [damage](Skills-Triggers-damage), [damageByEntity](Skills-Triggers-damageByEntity), [attack](Skills-Triggers-attack),
-[shoot](Skills-Triggers-shoot), [shootBow](Skills-Triggers-shootBow), [projectileHit](Skills-Triggers-projectileHit), [heal](Skills-Triggers-heal), [combust](Skills-Triggers-combust), [resurrect](Skills-Triggers-resurrect), [targeted](Skills-Triggers-targeted),
-[tame](Skills-Triggers-tame), [breed](Skills-Triggers-breed), [glideToggle](Skills-Triggers-glideToggle), [swimToggle](Skills-Triggers-swimToggle), [leash](Skills-Triggers-leash), [unleash](Skills-Triggers-unleash), [mount](Skills-Triggers-mount),
-[dismount](Skills-Triggers-dismount), [entitySpawn](Skills-Triggers-entitySpawn), [explode](Skills-Triggers-explode), [lightning](Skills-Triggers-lightning), [entityKnockback](Skills-Triggers-entityKnockback),
-[preSpawn](Skills-Triggers-preSpawn), [spawnerSpawn](Skills-Triggers-spawnerSpawn), [damageByBlock](Skills-Triggers-damageByBlock), [entityTrackPlayer](Skills-Triggers-entityTrackPlayer), [entityUntrackPlayer](Skills-Triggers-entityUntrackPlayer)
+| Trigger | Description |
+|---------|-------------|
+| [`kill`](Skills-Triggers-kill) | fires when the caster kills an entity. |
+| [`entityKill`](Skills-Triggers-entityKill) | fires when any tracked entity kills another. |
+| [`death`](Skills-Triggers-death) | fires when an entity or player dies. |
+| [`damage`](Skills-Triggers-damage) | fires when an entity takes damage. |
+| [`damageByEntity`](Skills-Triggers-damageByEntity) | fires when the damage source is an entity. |
+| [`attack`](Skills-Triggers-attack) | fires when an entity attacks another. |
+| [`shoot`](Skills-Triggers-shoot) | fires when a projectile is launched. |
+| [`shootBow`](Skills-Triggers-shootBow) | fires when a bow or crossbow shot occurs. |
+| [`projectileHit`](Skills-Triggers-projectileHit) | fires when a projectile hits a block or entity. |
+| [`heal`](Skills-Triggers-heal) | fires when an entity regains health. |
+| [`combust`](Skills-Triggers-combust) | fires when an entity starts burning. |
+| [`resurrect`](Skills-Triggers-resurrect) | fires when an entity is resurrected, totem-style. |
+| [`targeted`](Skills-Triggers-targeted) | fires when an entity becomes a target. |
+| [`tame`](Skills-Triggers-tame) | fires when a tameable entity is tamed. |
+| [`breed`](Skills-Triggers-breed) | fires when entities breed. |
+| [`glideToggle`](Skills-Triggers-glideToggle) | fires when an entity toggles gliding. |
+| [`swimToggle`](Skills-Triggers-swimToggle) | fires when an entity toggles swimming. |
+| [`leash`](Skills-Triggers-leash) | fires when an entity is leashed. |
+| [`unleash`](Skills-Triggers-unleash) | fires when an entity is unleashed. |
+| [`mount`](Skills-Triggers-mount) | fires when a mount relationship starts. |
+| [`dismount`](Skills-Triggers-dismount) | fires when a rider dismounts. |
+| [`entitySpawn`](Skills-Triggers-entitySpawn) | fires when an entity spawns. |
+| [`explode`](Skills-Triggers-explode) | fires on an entity or block explosion event. |
+| [`lightning`](Skills-Triggers-lightning) | fires on a lightning strike event. |
+| [`entityKnockback`](Skills-Triggers-entityKnockback) | fires when an entity receives knockback. |
+| [`preSpawn`](Skills-Triggers-preSpawn) | fires before spawn finalization at the cancellation point. |
+| [`spawnerSpawn`](Skills-Triggers-spawnerSpawn) | fires when a mob spawner spawns an entity. |
+| [`damageByBlock`](Skills-Triggers-damageByBlock) | fires when the damage source is a block or environmental block cause. |
+| [`entityTrackPlayer`](Skills-Triggers-entityTrackPlayer) | fires when the server starts tracking an entity for a player. |
+| [`entityUntrackPlayer`](Skills-Triggers-entityUntrackPlayer) | fires when the server stops tracking an entity for a player. |
 
 
 ## Inventory / crafting / enchanting
-[inventoryOpen](Skills-Triggers-inventoryOpen), [inventoryClose](Skills-Triggers-inventoryClose), [inventoryClick](Skills-Triggers-inventoryClick), [craft](Skills-Triggers-craft), [enchantItem](Skills-Triggers-enchantItem), [smelt](Skills-Triggers-smelt),
-[furnaceExtract](Skills-Triggers-furnaceExtract), [anvilPrepare](Skills-Triggers-anvilPrepare)
+| Trigger | Description |
+|---------|-------------|
+| [`inventoryOpen`](Skills-Triggers-inventoryOpen) | fires when an inventory GUI is opened. |
+| [`inventoryClose`](Skills-Triggers-inventoryClose) | fires when an inventory GUI is closed. |
+| [`inventoryClick`](Skills-Triggers-inventoryClick) | fires on inventory click actions. |
+| [`craft`](Skills-Triggers-craft) | fires when a crafting result is crafted. |
+| [`enchantItem`](Skills-Triggers-enchantItem) | fires when an item is enchanted at a table. |
+| [`smelt`](Skills-Triggers-smelt) | fires when furnace-like smelting completes. |
+| [`furnaceExtract`](Skills-Triggers-furnaceExtract) | fires when a player takes output from a furnace. |
+| [`anvilPrepare`](Skills-Triggers-anvilPrepare) | fires when an anvil recomputes its result item. |
 
 
 ## Blocks
-[blockBreak](Skills-Triggers-blockBreak), [blockPlace](Skills-Triggers-blockPlace), [signChange](Skills-Triggers-signChange)
+| Trigger | Description |
+|---------|-------------|
+| [`blockBreak`](Skills-Triggers-blockBreak) | fires when a block is broken. |
+| [`blockPlace`](Skills-Triggers-blockPlace) | fires when a block is placed. |
+| [`signChange`](Skills-Triggers-signChange) | fires when sign text is changed. |
 
 
 ## Progression
-[levelChange](Skills-Triggers-levelChange), [expChange](Skills-Triggers-expChange), [advancement](Skills-Triggers-advancement), [portal](Skills-Triggers-portal), [teleport](Skills-Triggers-teleport),
-[statisticIncrement](Skills-Triggers-statisticIncrement)
+| Trigger | Description |
+|---------|-------------|
+| [`levelChange`](Skills-Triggers-levelChange) | fires when a player's level changes. |
+| [`expChange`](Skills-Triggers-expChange) | fires when a player's experience changes. |
+| [`advancement`](Skills-Triggers-advancement) | fires when an advancement is granted or progressed. |
+| [`portal`](Skills-Triggers-portal) | fires when an entity uses a portal. |
+| [`teleport`](Skills-Triggers-teleport) | fires when an entity teleports. |
+| [`statisticIncrement`](Skills-Triggers-statisticIncrement) | fires when a vanilla statistic increments. |
 
 
 ## World / blocks / server
-[blockDamage](Skills-Triggers-blockDamage), [blockDropItem](Skills-Triggers-blockDropItem), [blockFertilize](Skills-Triggers-blockFertilize), [blockIgnite](Skills-Triggers-blockIgnite), [bucketEntity](Skills-Triggers-bucketEntity),
-[bellRing](Skills-Triggers-bellRing), [dispense](Skills-Triggers-dispense), [portalCreate](Skills-Triggers-portalCreate), [worldSave](Skills-Triggers-worldSave), [worldUnload](Skills-Triggers-worldUnload), [chunkLoad](Skills-Triggers-chunkLoad),
-[chunkUnload](Skills-Triggers-chunkUnload), [leavesDecay](Skills-Triggers-leavesDecay), [structureGrow](Skills-Triggers-structureGrow), [vehicleEnter](Skills-Triggers-vehicleEnter), [vehicleExit](Skills-Triggers-vehicleExit),
-[vehicleDestroy](Skills-Triggers-vehicleDestroy), [consoleCommand](Skills-Triggers-consoleCommand), [broadcast](Skills-Triggers-broadcast), [weatherChange](Skills-Triggers-weatherChange), [worldLoad](Skills-Triggers-worldLoad)
+| Trigger | Description |
+|---------|-------------|
+| [`blockDamage`](Skills-Triggers-blockDamage) | fires when a player starts or continues damaging a block. |
+| [`blockDropItem`](Skills-Triggers-blockDropItem) | fires when a block drops item entities. |
+| [`blockFertilize`](Skills-Triggers-blockFertilize) | fires when bonemeal or other fertilization grows blocks. |
+| [`blockIgnite`](Skills-Triggers-blockIgnite) | fires when a block is ignited. |
+| [`bucketEntity`](Skills-Triggers-bucketEntity) | fires when fish, axolotls, and similar entities are bucketed or unbucketed. |
+| [`bellRing`](Skills-Triggers-bellRing) | fires when a bell rings. |
+| [`dispense`](Skills-Triggers-dispense) | fires when a dispenser or dropper dispenses an item. |
+| [`portalCreate`](Skills-Triggers-portalCreate) | fires when a portal structure is created. |
+| [`worldSave`](Skills-Triggers-worldSave) | fires when a world save occurs. |
+| [`worldUnload`](Skills-Triggers-worldUnload) | fires when a world unloads. |
+| [`chunkLoad`](Skills-Triggers-chunkLoad) | fires when a chunk loads. |
+| [`chunkUnload`](Skills-Triggers-chunkUnload) | fires when a chunk unloads. |
+| [`leavesDecay`](Skills-Triggers-leavesDecay) | fires when leaves decay. |
+| [`structureGrow`](Skills-Triggers-structureGrow) | fires when a sapling, mushroom, or similar structure grows. |
+| [`vehicleEnter`](Skills-Triggers-vehicleEnter) | fires when an entity enters a vehicle. |
+| [`vehicleExit`](Skills-Triggers-vehicleExit) | fires when an entity exits a vehicle. |
+| [`vehicleDestroy`](Skills-Triggers-vehicleDestroy) | fires when a vehicle is destroyed. |
+| [`consoleCommand`](Skills-Triggers-consoleCommand) | fires when the console executes a command. |
+| [`broadcast`](Skills-Triggers-broadcast) | fires when a broadcast message event occurs. |
+| [`weatherChange`](Skills-Triggers-weatherChange) | fires when weather changes. |
+| [`worldLoad`](Skills-Triggers-worldLoad) | fires when a world loads. |
 
 
 ## Scheduled
 These aren't Bukkit events — they're driven by StarScript's own scheduler.
 
-[serverStart](Skills-Triggers-serverStart), [timer](Skills-Triggers-timer)
+| Trigger | Description |
+|---------|-------------|
+| [`serverStart`](Skills-Triggers-serverStart) | scheduler trigger at server startup lifecycle. |
+| [`timer`](Skills-Triggers-timer) | scheduler interval or cron-like trigger. |
 
 
 ## Persisted regions
-[regionEnter](Skills-Triggers-regionEnter), [regionExit](Skills-Triggers-regionExit)
+| Trigger | Description |
+|---------|-------------|
+| [`regionEnter`](Skills-Triggers-regionEnter) | fires when an entity or player enters a persisted region. |
+| [`regionExit`](Skills-Triggers-regionExit) | fires when an entity or player exits a persisted region. |
 
 
 ## Recipes
-[recipeDiscover](Skills-Triggers-recipeDiscover), [crafterCraft](Skills-Triggers-crafterCraft)
+| Trigger | Description |
+|---------|-------------|
+| [`recipeDiscover`](Skills-Triggers-recipeDiscover) | fires when a player discovers a recipe. |
+| [`crafterCraft`](Skills-Triggers-crafterCraft) | fires when a crafter block crafts a recipe output. |
 
 
 ## MythicEnchants
-[anvilPrepareMench](Skills-Triggers-anvilPrepareMench) — the vanilla anvil recomputes its result item for a MythicEnchants-tracked combine (supports [setanvilresult](Skills-Mechanics-setanvilresult) to override the result).
-[menchReload](Skills-Triggers-menchReload) — MythicEnchants reloads its datapack/skills/config.
-[menchTriggerFire](Skills-Triggers-menchTriggerFire) — a MythicEnchants enchantment's internal named trigger fires (requires a `trigger=` filter — see its doc page for why).
+| Trigger | Description |
+|---------|-------------|
+| [`anvilPrepareMench`](Skills-Triggers-anvilPrepareMench) | the vanilla anvil recomputes its result item for a MythicEnchants-tracked combine, and supports [`setanvilresult`](Skills-Mechanics-setanvilresult) to override the result. |
+| [`menchReload`](Skills-Triggers-menchReload) | MythicEnchants reloads its datapack, skills, and config. |
+| [`menchTriggerFire`](Skills-Triggers-menchTriggerFire) | a MythicEnchants enchantment's internal named trigger fires, and requires a `trigger=` filter. |
 
 
 ## See Also
-- [Scripts](Skills-Scripts) — how triggers fit into a script's `Skills:` list.
-- [Compound Triggers](Skills-CompoundTriggers) — combine several of these into one named
-  `~onName` token, with OR/AND-any-order modes and shared conditions.
-- [Mechanics](Skills-Mechanics) / [Conditions](Skills-Conditions) — StarScript's other additions.
+| Page | Description |
+|------|-------------|
+| [`Scripts`](Skills-Scripts) | how triggers fit into a script's `Skills:` list. |
+| [`Compound Triggers`](Skills-CompoundTriggers) | combines several triggers into one named `~onName` token, with OR and AND-any-order modes plus shared conditions. |
+| [`Mechanics`](Skills-Mechanics) | StarScript's other custom mechanics. |
+| [`Conditions`](Skills-Conditions) | StarScript's other custom conditions. |

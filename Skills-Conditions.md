@@ -12,8 +12,6 @@ skill line, or a `Conditions:`/`TargetConditions:`/`TriggerConditions:` block.
 ## Text & list
 | Condition | Description |
 |-----------|-------------|
-| [`stringContains`](Skills-Conditions-stringcontains) | true if a string contains a substring. |
-| [`stringMatches`](Skills-Conditions-stringmatches) | true if a string matches a regex. |
 | [`stringcontains`](Skills-Conditions-stringcontains) | substring match. |
 | [`stringmatches`](Skills-Conditions-stringmatches) | regex match. |
 | [`startswith`](Skills-Conditions-startswith) | prefix match. |

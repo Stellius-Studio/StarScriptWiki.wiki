@@ -98,6 +98,8 @@ no trigger token runs on every event this script is bound to.
 | [`mount`](Skills-Triggers-mount) | fires when a mount relationship starts. |
 | [`dismount`](Skills-Triggers-dismount) | fires when a rider dismounts. |
 | [`entitySpawn`](Skills-Triggers-entitySpawn) | fires when an entity spawns. |
+| [`totemSpawn`](Skills-Triggers-totemSpawn) | fires when a mob spawns via its Totem spawner option specifically. |
+| [`breedSpawn`](Skills-Triggers-breedSpawn) | fires for the offspring when an entity spawns from breeding. |
 | [`explode`](Skills-Triggers-explode) | fires on an entity or block explosion event. |
 | [`lightning`](Skills-Triggers-lightning) | fires on a lightning strike event. |
 | [`entityKnockback`](Skills-Triggers-entityKnockback) | fires when an entity receives knockback. |

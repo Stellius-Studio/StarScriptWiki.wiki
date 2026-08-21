@@ -19,3 +19,7 @@ MakeResourcePackSword:
 
 ## Aliases
 None.
+
+
+## See Also
+- [itemfakemodel](Skills-Mechanics-itemfakemodel) — the client-side-only illusion counterpart (fakes the model to a chosen audience without changing the real item).

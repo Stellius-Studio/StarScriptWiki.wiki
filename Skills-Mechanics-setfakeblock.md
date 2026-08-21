@@ -39,3 +39,4 @@ RevealTreasure:
 ## See Also
 - [reloadchunks](Skills-Mechanics-reloadchunks) — force-refresh a player's chunks (reverts a fake block early).
 - [setplayerbiome](Skills-Mechanics-setplayerbiome) — the biome equivalent of a client-only illusion.
+- [itemfakemodel](Skills-Mechanics-itemfakemodel) / [itemfakematerial](Skills-Mechanics-itemfakematerial) — the item equivalent of a client-only illusion, with a persistent tracked audience instead of a one-shot packet.

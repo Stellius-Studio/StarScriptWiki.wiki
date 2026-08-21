@@ -107,6 +107,56 @@ This makes MythicMobs' List [MetaKeywords](Skills-MetaKeywords) (`.sort`, `.get{
 ```
 
 
+## `server.<key>` — server-wide info
+Player-independent server info, resolved fresh on every call — the same regardless of who's
+viewing.
+
+```
+<server.banlist>       → Steve,Alex             (comma-joined banned player names)
+<server.ops>           → Steve                  (comma-joined op'd player names)
+<server.whitelist>     → Steve,Alex,Notch       (comma-joined whitelisted player names)
+<server.slots>         → 20                     (configured max player count)
+<server.playercount>   → 7                      (current online player count)
+<server.motd>          → A Minecraft Server      (the current MOTD, dynamic if set via setmotd, else server.properties)
+<server.simdist>       → 10                     (simulation distance, from the viewer's world if any, else the main world)
+```
+
+
+## `offlineplayer.UUID_OR_NAME.name` / `.uuid` / `.var.KEY`
+Looks up a player by UUID or name whether or not they're currently online. Read-only — see
+[offlineplayer](Skills-Placeholders-offlineplayer) for full details, syntax, and why this isn't a
+targeter.
+
+```
+<offlineplayer.<trigger.uuid>.name>
+<offlineplayer.Notch.var.balance>
+```
+
+For actually affecting an offline player, see [queueskill](Skills-Mechanics-queueskill).
+
+
+## `papi.PLACEHOLDER` / `papi.PLACEHOLDER.player=UUID_OR_NAME`
+Resolves one [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
+placeholder mid-expression — either playerless (server-scoped, e.g. `server_tps`) or scoped to a
+specific player. Written **without** the surrounding `%` signs (StarScript adds them
+internally, to avoid collision between PAPI's `%` delimiting and MythicMobs' own `<>`
+tokenizer). Requires PlaceholderAPI installed — resolves to an empty/unchanged value otherwise
+(same soft-dependency behavior as everywhere else StarScript touches PAPI).
+
+```
+<papi.server_tps>
+<papi.vault_balance>
+<papi.vault_balance.player=Notch>
+```
+
+Without `player=`, resolution uses whatever player the placeholder is being evaluated in context
+of — which is exactly the caster/target inside a `forEach`, so a bare `<papi.vault_balance>`
+already yields a different value per loop iteration without needing `player=` at all.
+
+`player=` only accepts a **literal** UUID or name in this version — nested placeholders as the
+player value (e.g. `player=<target.uuid>`) aren't supported yet.
+
+
 ## PlaceholderAPI equivalents
 Requires PlaceholderAPI to be installed. All `script.` placeholders above are mirrored under the
 `starscript` PAPI identifier, with dots replaced by underscores (PAPI's own separator
@@ -133,6 +183,8 @@ convention):
 
 ## See Also
 - [setstorage](Skills-Mechanics-setstorage) / [getstorage](Skills-Mechanics-getstorage) — write/read the values `script.storage.*`/`script.storagelist.*` expose.
+- [offlineplayer](Skills-Placeholders-offlineplayer) — `offlineplayer.*`'s full syntax and behavior.
+- [queueskill](Skills-Mechanics-queueskill) — the way to actually affect an offline player (offlineplayer.* is read-only).
 - [MetaKeywords](Skills-MetaKeywords) — the chained value-transform system (`.uppercase`, `.sort`, `.add{amount=}`, etc.) usable on these placeholders.
 - [Scripts](Skills-Scripts) — the `Placeholders:` YAML section that backs `script.<key>`.
 - [Extension Scripting](Skills-extensions) — write your own placeholder in Java/JS, backing `script.ext.NAME` (Premium).

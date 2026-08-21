@@ -79,8 +79,9 @@ entity-state checks:
 | [`ispassable`](Skills-Conditions-ispassable) | true if the block is passable. |
 | [`islidopen`](Skills-Conditions-islidopen) | true if the container lid is open. |
 | [`ispvpenabled`](Skills-Conditions-ispvpenabled) | true if world PvP is enabled. |
-| [`isredstonepowered`](Skills-Conditions-isredstonepowered) | true if the block is redstone powered. |
+| [`isredstonepowered`](Skills-Conditions-isredstonepowered) | true if the block's redstone power level matches a range. |
 | [`isslimechunk`](Skills-Conditions-isslimechunk) | true if the chunk is a slime chunk. |
+| [`precipitation`](Skills-Conditions-precipitation) | true if the location's possible precipitation type matches. |
 
 
 ## Item / equippable-component state
@@ -114,7 +115,7 @@ entity-state checks:
 | [`isiteminteractable`](Skills-Conditions-isiteminteractable) | true if the material is interactable. |
 | [`isitemoccluding`](Skills-Conditions-isitemoccluding) | true if the material is occluding. |
 | [`isitemsolid`](Skills-Conditions-isitemsolid) | true if the material is solid. |
-| [`isitemstackable`](Skills-Conditions-isitemstackable) | true if the item can stack. |
+| [`isitemstackable`](Skills-Conditions-isitemstackable) | true if the item's max stack size matches a range. |
 | [`isitemtransparent`](Skills-Conditions-isitemtransparent) | true if the material is transparent. |
 | [`isitemtagged`](Skills-Conditions-isitemtagged) | true if the material matches a tag. |
 

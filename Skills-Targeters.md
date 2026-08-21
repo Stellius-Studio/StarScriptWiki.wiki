@@ -87,6 +87,23 @@ AnnounceAll:
   - message{m="<gold>A wild event has started!"} @onlineplayers
 ```
 
+
+## Built-in Targeters
+Real implemented targeters (not YAML compositions of existing ones) StarScript adds:
+
+| Targeter | Description |
+|----------|-------------|
+| [`displaysInRadius`](Skills-Targeters-displaysinradius) (`@DIR`) | text/item/block displays and interaction entities in radius. |
+| [`projectiles`](Skills-Targeters-projectiles) | in-flight projectile entities in radius. |
+| [`fluidSurface`](Skills-Targeters-fluidsurface) | topmost fluid surface below each inherited location. |
+| [`nearestBlock`](Skills-Targeters-nearestblock) | the single nearest matching block. |
+| [`lineOfSight`](Skills-Targeters-lineofsight) | mobs in unobstructed sight within a FOV cone. |
+| [`gamemode`](Skills-Targeters-gamemode) | online players in a specific game mode. |
+| [`arc`](Skills-Targeters-arc) | a parabolic arc of block locations between two points. |
+| [`lightLevel`](Skills-Targeters-lightlevel) | open-air locations matching a light-level range. |
+| [`raider`](Skills-Targeters-raider) | mobs currently part of (or eligible for) a raid. |
+| [`jobsite`](Skills-Targeters-jobsite) | a villager's real claimed (or pending) workstation location. |
+
 ## See Also
 - [Scripts](Skills-Scripts) — how targeters fit into a script's `Skills:` list.
 - [Conditions](Skills-Conditions) — StarScript's custom conditions.

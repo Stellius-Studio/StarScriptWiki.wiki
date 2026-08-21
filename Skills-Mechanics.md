@@ -26,6 +26,14 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`goathorns`](Skills-Mechanics-goathorns) | controls a Goat's horns, screaming state, and ram behavior. |
 | [`pandastate`](Skills-Mechanics-pandastate) | controls a Panda's animation state and genes. |
 | [`wardendisturbance`](Skills-Mechanics-wardendisturbance) | controls a Warden's anger and disturbance sensing. |
+| [`ageentity`](Skills-Mechanics-ageentity) | ages a baby animal to adult (or sets a specific age), or sets a dropped item's despawn timer. |
+| [`setdespawn`](Skills-Mechanics-setdespawn) | overrides an entity's natural despawn behaviour (TRUE/FALSE/PERSISTENT). |
+
+
+## Player data
+| Mechanic | Description |
+|----------|-------------|
+| [`queueskill`](Skills-Mechanics-queueskill) | persists a skill to auto-cast the next time a (possibly offline) player joins. |
 
 
 ## Item cosmetics
@@ -34,6 +42,18 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`itemcolor`](Skills-Mechanics-itemcolor) | recolors leather armor, potions, or maps. |
 | [`itemglint`](Skills-Mechanics-itemglint) | forces or clears an item's enchant glint. |
 | [`itemtooltip`](Skills-Mechanics-itemtooltip) | hides or shows an item's tooltip. |
+
+
+## Item illusions (PacketEvents, client-side only)
+Requires the PacketEvents plugin. The real item on the server is never changed — only the chosen
+`audience=` sees the fake.
+
+| Mechanic | Description |
+|----------|-------------|
+| [`itemfakemodel`](Skills-Mechanics-itemfakemodel) | makes an item look like a different model to a chosen audience. |
+| [`itemfakematerial`](Skills-Mechanics-itemfakematerial) | makes an item appear as a different material to a chosen audience. |
+| [`itemrestoremodel`](Skills-Mechanics-itemrestoremodel) | ends a fake item model/material illusion. |
+| [`itemrestorematerial`](Skills-Mechanics-itemrestorematerial) | ends a fake item material/model illusion (symmetric alias of `itemrestoremodel`). |
 
 
 ## Item components

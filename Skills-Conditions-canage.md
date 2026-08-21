@@ -15,3 +15,7 @@ Skills:
 
 ## Aliases
 None.
+
+
+## See Also
+- [ageentity](Skills-Mechanics-ageentity) — sets a `Breedable` target's age directly (or locks it).

@@ -6,7 +6,7 @@ sound, particles, and any consume effects applied on finish.
 ## Attributes
 | Attribute | Aliases | Description                                                                      | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
-| slot      |         | Which equipment slot to affect: `hand` (default), `offhand`, `head`, `chest`, `legs`, `feet` | hand    |
+| slot      |         | Which item to affect — see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
 | seconds   |         | Time in seconds to fully consume the item                                          | 1.6     |
 | animation |         | Use animation: `none`, `eat`, `drink`, `block`, `bow`, `spear`, `crossbow`, `spyglass`, `toothorn`, `brush` | eat |
 | sound     |         | Namespaced sound key played while consuming                                        | minecraft:entity.generic.eat |
@@ -37,3 +37,7 @@ MakeCleansingBerry:
 
 ## Aliases
 None.
+
+
+## See Also
+- [`@triggereditem`](Skills-Targeters-triggereditem) — the full `slot=` reference, and how to target the item that triggered a script.

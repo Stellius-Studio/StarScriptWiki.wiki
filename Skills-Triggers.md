@@ -71,6 +71,7 @@ no trigger token runs on every event this script is bound to.
 | [`fish`](Skills-Triggers-fish) | fires on fishing state changes and catches. |
 | [`bucketFill`](Skills-Triggers-bucketFill) | fires when a bucket is filled. |
 | [`bucketEmpty`](Skills-Triggers-bucketEmpty) | fires when a bucket is emptied. |
+| [`acquisition`](Skills-Triggers-acquisition) | fires on every way a player can get a new item — pickup, craft, trade, fish, and more, all in one token. |
 
 
 ## Entity & combat

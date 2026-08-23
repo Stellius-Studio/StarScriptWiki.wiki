@@ -103,6 +103,7 @@ Real implemented targeters (not YAML compositions of existing ones) StarScript a
 | [`lightLevel`](Skills-Targeters-lightlevel) | open-air locations matching a light-level range. |
 | [`raider`](Skills-Targeters-raider) | mobs currently part of (or eligible for) a raid. |
 | [`jobsite`](Skills-Targeters-jobsite) | a villager's real claimed (or pending) workstation location. |
+| [`triggeredItem`](Skills-Targeters-triggereditem) (`@triggereditem`) | the item that triggered this script — lets item mechanics edit it directly, no `slot=` needed. |
 
 ## See Also
 - [Scripts](Skills-Scripts) — how targeters fit into a script's `Skills:` list.

@@ -8,11 +8,12 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 |----------|-------------|
 | [`ban`](Skills-Mechanics-ban) | bans a player. |
 | [`pardon`](Skills-Mechanics-pardon) | unbans a player. |
-| [`kick`](Skills-Triggers-kick) | kicks a player. |
+| [`kick`](Skills-Mechanics-kick) | kicks a player. |
 | [`op`](Skills-Mechanics-op) | sets or clears operator status. |
 | [`pvp`](Skills-Mechanics-pvp) | toggles PvP for a world. |
 | [`whitelist`](Skills-Mechanics-whitelist) | toggles the server whitelist. |
-| [`connect`](Skills-Triggers-connect) | sends a player to another backend server, such as BungeeCord or Velocity. |
+| [`connect`](Skills-Mechanics-connect) | sends a player to another backend server, such as BungeeCord or Velocity. |
+| [`sendpluginmessage`](Skills-Mechanics-sendpluginmessage) | relays a custom multi-field payload to another backend server or a named player, over the same proxy channel family as `connect`. |
 | [`stopserver`](Skills-Mechanics-stopserver) | shuts down the server. |
 
 
@@ -30,10 +31,25 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`setdespawn`](Skills-Mechanics-setdespawn) | overrides an entity's natural despawn behaviour (TRUE/FALSE/PERSISTENT). |
 
 
+## Villager
+| Mechanic | Description |
+|----------|-------------|
+| [`addvillagertrade`](Skills-Mechanics-addvillagertrade) | adds a trade, with custom items/enchants/NBT/attributes and optional permanent use limits. |
+| [`removevillagertrade`](Skills-Mechanics-removevillagertrade) | removes one trade by its slot. |
+| [`clearvillagertrades`](Skills-Mechanics-clearvillagertrades) | removes every trade. |
+| [`getvillagertrades`](Skills-Mechanics-getvillagertrades) | reads a summary of current trades/slots into a skill variable. |
+| [`setvillagerprofession`](Skills-Mechanics-setvillagerprofession) | sets a villager's profession. |
+| [`setvillagertype`](Skills-Mechanics-setvillagertype) | sets a villager's biome type (robe color). |
+| [`setvillagerlevel`](Skills-Mechanics-setvillagerlevel) | sets a villager's trade level directly. |
+| [`setvillagerexperience`](Skills-Mechanics-setvillagerexperience) | sets or adds a villager's trading experience. |
+
+
 ## Player data
 | Mechanic | Description |
 |----------|-------------|
 | [`queueskill`](Skills-Mechanics-queueskill) | persists a skill to auto-cast the next time a (possibly offline) player joins. |
+| [`serializeplayerdata`](Skills-Mechanics-serializeplayerdata) | captures inventory/enderchest/stats/effects/pdc/advancements into a portable string. |
+| [`deserializeplayerdata`](Skills-Mechanics-deserializeplayerdata) | applies a string from `serializeplayerdata` back onto a player. |
 
 
 ## Item cosmetics
@@ -44,9 +60,10 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`itemtooltip`](Skills-Mechanics-itemtooltip) | hides or shows an item's tooltip. |
 
 
-## Item illusions (PacketEvents, client-side only)
-Requires the PacketEvents plugin. The real item on the server is never changed — only the chosen
-`audience=` sees the fake.
+## Client-side illusions & overrides (PacketEvents)
+Requires the PacketEvents plugin. None of these change the real server-side state — only the
+chosen player(s)/`audience=` sees the override; everyone else, and the server itself, sees the
+real thing underneath.
 
 | Mechanic | Description |
 |----------|-------------|
@@ -54,6 +71,14 @@ Requires the PacketEvents plugin. The real item on the server is never changed �
 | [`itemfakematerial`](Skills-Mechanics-itemfakematerial) | makes an item appear as a different material to a chosen audience. |
 | [`itemrestoremodel`](Skills-Mechanics-itemrestoremodel) | ends a fake item model/material illusion. |
 | [`itemrestorematerial`](Skills-Mechanics-itemrestorematerial) | ends a fake item material/model illusion (symmetric alias of `itemrestoremodel`). |
+| [`setfakeblock`](Skills-Mechanics-setfakeblock) | shows a player a different block than what's really there. |
+| [`setserverbrand`](Skills-Mechanics-setserverbrand) | overrides the F3 server-brand string a player's client shows. |
+| [`setserverlinks`](Skills-Mechanics-setserverlinks) | sends a player a custom server-links (pause menu) list. |
+| [`setsimulationdistance`](Skills-Mechanics-setsimulationdistance) | overrides the simulation-distance value a player's client shows. |
+| [`setviewdistance`](Skills-Mechanics-setviewdistance) | overrides the view-distance value a player's client shows. |
+| [`setplayerdifficulty`](Skills-Mechanics-setplayerdifficulty) | overrides the difficulty a player's client displays. |
+| [`sendresourcepack`](Skills-Mechanics-sendresourcepack) | sends a resource pack by URL/hash, with a removable id. |
+| [`removeresourcepack`](Skills-Mechanics-removeresourcepack) | removes a resource pack previously sent by `sendresourcepack`. |
 
 
 ## Item components
@@ -123,6 +148,17 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 | [`cleartablist`](Skills-Mechanics-cleartablist) | resets a player's tablist header, footer, and name. |
 
 
+## Menus / GUI
+See [Menus](Skills-Menus) for the full `Menu:` schema, [Functional
+Archetypes](Skills-Menus-Archetypes) for Furnace/Anvil/Workbench/Stonecutter/Grindstone/Brewing,
+and [Augments & Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persisted
+free storage.
+
+| Mechanic | Description |
+|----------|-------------|
+| [`openstarmenu`](Skills-Mechanics-openstarmenu) | opens a script's `Menu:` definition to a player, by script name. |
+
+
 ## Remote inventory viewing
 | Mechanic | Description |
 |----------|-------------|
@@ -136,6 +172,25 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 | [`worldborder`](Skills-Mechanics-worldborder) | resizes or repositions a world border. |
 | [`worldload`](Skills-Mechanics-worldload) | loads or generates a world. |
 | [`worldsave`](Skills-Mechanics-worldsave) | saves or unloads a world. |
+| [`changebiome`](Skills-Mechanics-changebiome) | makes a real, persisted biome change across a radius, permanent or temporary. |
+| [`setplayerbiome`](Skills-Mechanics-setplayerbiome) | a client-only biome illusion visible to one player. |
+| [`reloadchunks`](Skills-Mechanics-reloadchunks) | forces chunks around a player to unload and reload. |
+
+
+## Block state & NBT (locations)
+Block-level counterparts to the item [NBT](#nbt) mechanics below — these act on the block/tile
+entity at a target **location**, not an item.
+
+| Mechanic | Description |
+|----------|-------------|
+| [`getblockstate`](Skills-Mechanics-getblockstate) | reads one BlockData state from a block. |
+| [`setblockstate`](Skills-Mechanics-setblockstate) | sets one BlockData state on a block. |
+| [`mergeblockdata`](Skills-Mechanics-mergeblockdata) | merges a full blockdata string onto a block (same type only). |
+| [`swapblock`](Skills-Mechanics-swapblock) | changes a block's material, translating states across the type change. |
+| [`getblocknbt`](Skills-Mechanics-getblocknbt) | reads one NBT tag from a tile entity. |
+| [`setblocknbt`](Skills-Mechanics-setblocknbt) | writes one NBT tag on a tile entity. |
+| [`mergeblocknbt`](Skills-Mechanics-mergeblocknbt) | merges a full raw NBT compound string into a tile entity. |
+| [`removeblocknbt`](Skills-Mechanics-removeblocknbt) | removes one NBT tag from a tile entity. |
 
 
 ## Persistent storage

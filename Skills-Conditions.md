@@ -80,6 +80,10 @@ entity-state checks:
 | [`isredstonepowered`](Skills-Conditions-isredstonepowered) | true if the block's redstone power level matches a range. |
 | [`isslimechunk`](Skills-Conditions-isslimechunk) | true if the chunk is a slime chunk. |
 | [`precipitation`](Skills-Conditions-precipitation) | true if the location's possible precipitation type matches. |
+| [`hasblockstate`](Skills-Conditions-hasblockstate) | true if a block has the given BlockData state. |
+| [`blockstatevaluematches`](Skills-Conditions-blockstatevaluematches) | true if a block's BlockData state value matches. |
+| [`hasblocknbt`](Skills-Conditions-hasblocknbt) | true if a tile entity has the given NBT tag. |
+| [`chunkcontainsblockdata`](Skills-Conditions-chunkcontainsblockdata) | true if the chunk has at least one block matching a blockdata string. |
 
 
 ## Item / equippable-component state
@@ -139,6 +143,18 @@ entity-state checks:
 | [`iswhitelistenabled`](Skills-Conditions-iswhitelistenabled) | true if the server whitelist is enabled. |
 | [`istextdisplayshadowed`](Skills-Conditions-istextdisplayshadowed) | true if the text display has shadow enabled. |
 | [`istextdisplayseethrough`](Skills-Conditions-istextdisplayseethrough) | true if the text display is see-through. |
+| [`timecompare`](Skills-Conditions-timecompare) | compares two epoch-second values, e.g. an expiry/cooldown check against a stored timestamp. |
+
+
+## Client-facing checks (PacketEvents)
+Requires the [PacketEvents](https://www.spigotmc.org/resources/packetevents.80279/) plugin.
+
+| Condition | Description |
+|-----------|-------------|
+| [`clienttype`](Skills-Conditions-clienttype) | classifies the caster's client mod-loader (vanilla/Forge/Fabric/NeoForge/other). |
+| [`clientversion`](Skills-Conditions-clientversion) | compares the caster's real client protocol version against a target release. |
+| [`ping`](Skills-Conditions-ping) | compares the caster's round-trip ping against a target. |
+| [`viewdistance`](Skills-Conditions-viewdistance) | compares the caster's client-configured view distance against a target. |
 
 
 ## Event-scoped

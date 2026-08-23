@@ -47,6 +47,7 @@ Getting Started
 -   [Mechanics](Skills-Mechanics) — StarScript's custom mechanics.
 -   [Conditions](Skills-Conditions) — StarScript's custom conditions.
 -   [Targeters](Skills-Targeters) — StarScript's custom targeters.
+-   [Menus](Skills-Menus) — GUI scripts: the `Menu:` schema, functional archetypes (furnace/anvil/workbench/...), and augments.
 -   [Extension Scripting](Skills-extensions) — write your own mechanics/conditions/targeters in Java or JavaScript, or call Java directly from a script (Premium).
 -   [Placeholders](Skills-Placeholders) — StarScript's placeholders.
 -   [MetaKeywords](Skills-MetaKeywords) — chain `.uppercase`/`.sort`/`.add{amount=}`-style transforms onto any placeholder.

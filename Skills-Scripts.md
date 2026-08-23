@@ -90,6 +90,25 @@ Exposes `<script.rank.display>` (and `%starscript_rank_display%` via Placeholder
 [Placeholders](Skills-Placeholders).
 
 
+## `Menu:` — GUI scripts
+```yaml
+WarpMenu:
+  Skills:
+  - openstarmenu{name=WarpMenu} @self
+  Menu:
+    Display: "<gold>Warp Menu"
+    Schema:
+    - 'X X X X X X X X X'
+    Icons:
+      Border: {Mapping: X, Material: GRAY_STAINED_GLASS_PANE, Display: " "}
+```
+Turns a script into a GUI, opened with [`openstarmenu`](Skills-Mechanics-openstarmenu) — see
+[Menus](Skills-Menus) for the full schema, [Functional Archetypes](Skills-Menus-Archetypes) for
+turning slots into a real furnace/anvil/crafting table/stonecutter/grindstone/brewing stand, and
+[Augments & Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persisted
+free storage.
+
+
 ## Skill variables
 Any mechanic or trigger that exposes contextual data does so as a skill variable, readable via
 `<skill.var.NAME>` in later lines of the same cast (e.g. `<skill.var.event-item>` set by many
@@ -141,5 +160,6 @@ the wait, the delayed skill is silently skipped rather than erroring on a stale 
 - [Triggers](Skills-Triggers) — the full trigger catalog (`~onX` tokens).
 - [Mechanics](Skills-Mechanics) — StarScript's custom mechanics.
 - [Conditions](Skills-Conditions) — StarScript's custom conditions.
+- [Menus](Skills-Menus) — GUI scripts, the `Menu:` schema.
 - [Extension Scripting](Skills-extensions) — write your own mechanics/conditions/targeters in Java/JS, or call Java directly with `Imports:` (Premium).
 - [Placeholders](Skills-Placeholders) — StarScript's placeholders.

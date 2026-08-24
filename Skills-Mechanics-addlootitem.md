@@ -1,9 +1,14 @@
 ## Description
-Adds an item to the pending loot list of an [`~onLootGenerate`](Skills-Triggers-lootGenerate)-bound
-script, so it's included in whatever the chest/dispenser/fishing loot roll actually generates.
+Adds an item to the pending loot/drop list of a script bound to
+[`~onLootGenerate`](Skills-Triggers-lootGenerate),
+[`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate), or
+[`~onBlockDropItem`](Skills-Triggers-blockDropItem), so it's included in whatever actually
+generates/drops.
 
-Only meaningful on a script bound to `~onLootGenerate` — anywhere else there is no pending loot
-list to edit, and the mechanic reports `CONDITION_FAILED`.
+Only meaningful on one of those three triggers — anywhere else there is no pending list to edit,
+and the mechanic reports `CONDITION_FAILED`. On `~onBlockDropItem` specifically, the new item is
+spawned as a real dropped-item entity anchored to an existing drop's location — a block that
+dropped nothing at all has no anchor, so this silently no-ops there.
 
 
 ## Config
@@ -27,5 +32,6 @@ Skills:
 
 ## See Also
 - [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems) / [`getlootitems`](Skills-Mechanics-getlootitems) — the other loot-list mechanics.
-- [`~onLootGenerate`](Skills-Triggers-lootGenerate) — the trigger this mechanic requires.
+- [`haslootitem`](Skills-Conditions-haslootitem) — check the pending list without editing it.
+- [`~onLootGenerate`](Skills-Triggers-lootGenerate) / [`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate) / [`~onBlockDropItem`](Skills-Triggers-blockDropItem) — the triggers this mechanic works on.
 - [`rolllootable`](Skills-Mechanics-rolllootable) — roll a loot table on demand, independent of a trigger.

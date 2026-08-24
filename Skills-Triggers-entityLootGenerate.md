@@ -45,5 +45,7 @@ Skills:
 
 ## See Also
 - [`~onLootGenerate`](Skills-Triggers-lootGenerate) — the block/container counterpart to this trigger.
+- [`~onBlockDropItem`](Skills-Triggers-blockDropItem) — the ordinary block-break-drops counterpart.
 - [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems) / [`getlootitems`](Skills-Mechanics-getlootitems) — edit the pending drop list this trigger exposes.
+- [`haslootitem`](Skills-Conditions-haslootitem) — check the pending drop list without editing it.
 - [Triggers](Skills-Triggers) — the full trigger catalog.

@@ -131,22 +131,27 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 
 
 ## Loot tables
-Edits block/container loot as it generates (chests, dispensers, fishing) and non-MythicMobs
-entity death drops — MythicMobs-tracked mobs are skipped, since MythicMobs already owns loot for
-its own mobs. See [`lootGenerate`](Skills-Triggers-lootGenerate)/
-[`entityLootGenerate`](Skills-Triggers-entityLootGenerate) for the triggers the first four
-mechanics require. `rolllootable` and `marklootchest`/`unmarklootchest` support both vanilla and
-MythicMobs (`DropTables:`) tables.
+Edits block/container loot as it generates (chests, dispensers, fishing), non-MythicMobs entity
+death drops, and ordinary block-break drops — MythicMobs-tracked mobs are skipped, since
+MythicMobs already owns loot for its own mobs. `addlootitem`/`removelootitem`/`clearlootitems`/
+`getlootitems` all work transparently across [`lootGenerate`](Skills-Triggers-lootGenerate)/
+[`entityLootGenerate`](Skills-Triggers-entityLootGenerate)/
+[`blockDropItem`](Skills-Triggers-blockDropItem) — whichever trigger a script binds to.
+`rolllootable` and `marklootchest`/`unmarklootchest` support both vanilla and MythicMobs
+(`DropTables:`) tables. `cancelblockbreak`/`cancelblockdrops` are the earlier-stage counterparts
+for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exist to edit.
 
 | Mechanic | Description |
 |----------|-------------|
-| [`addlootitem`](Skills-Mechanics-addlootitem) | adds an item to the pending loot list. |
-| [`removelootitem`](Skills-Mechanics-removelootitem) | removes matching items from the pending loot list. |
-| [`clearlootitems`](Skills-Mechanics-clearlootitems) | clears the entire pending loot list. |
-| [`getlootitems`](Skills-Mechanics-getlootitems) | reads the pending loot list into skill variables. |
+| [`addlootitem`](Skills-Mechanics-addlootitem) | adds an item to the pending loot/drop list. |
+| [`removelootitem`](Skills-Mechanics-removelootitem) | removes matching items from the pending loot/drop list. |
+| [`clearlootitems`](Skills-Mechanics-clearlootitems) | clears the entire pending loot/drop list. |
+| [`getlootitems`](Skills-Mechanics-getlootitems) | reads the pending loot/drop list into skill variables. |
 | [`rolllootable`](Skills-Mechanics-rolllootable) | rolls a named loot table on demand, independent of a trigger. |
 | [`marklootchest`](Skills-Mechanics-marklootchest) | marks a container to auto-roll a table on first open, with optional respawn. |
 | [`unmarklootchest`](Skills-Mechanics-unmarklootchest) | removes a marklootchest marker. |
+| [`cancelblockbreak`](Skills-Mechanics-cancelblockbreak) | prevents a block from breaking at all. |
+| [`cancelblockdrops`](Skills-Mechanics-cancelblockdrops) | lets a block break while suppressing its vanilla drops and/or experience. |
 
 
 ## Server list

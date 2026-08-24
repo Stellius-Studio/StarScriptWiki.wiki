@@ -165,6 +165,8 @@ trigger:
 |-----------|-------------|
 | [`eggwillhatch`](Skills-Conditions-eggwillhatch) | reads whether an [`eggThrow`](Skills-Triggers-eggThrow) event will hatch. |
 | [`willconsumefirework`](Skills-Conditions-willconsumefirework) | reads whether an [`elytraBoost`](Skills-Triggers-elytraBoost) event will consume the firework. |
+| [`haslootitem`](Skills-Conditions-haslootitem) | true if the pending loot/drop list ([`lootGenerate`](Skills-Triggers-lootGenerate)/[`entityLootGenerate`](Skills-Triggers-entityLootGenerate)/[`blockDropItem`](Skills-Triggers-blockDropItem)) contains a matching item. |
+| [`islootgeneratetable`](Skills-Conditions-islootgeneratetable) | true if the current [`lootGenerate`](Skills-Triggers-lootGenerate) event's table matches a given namespaced key. |
 
 
 ## Advancements

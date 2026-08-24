@@ -1,11 +1,11 @@
 ## Description
 Fires whenever a player gets a new item, covering every real acquisition path at once instead of
-just one: world pickup (`EntityPickupItemEvent`), hopper pickup into a player inventory
+just one: world pickup (`EntityPickupItemEvent`), pickup into a player inventory
 (`InventoryPickupItemEvent`), crafting (`CraftItemEvent`), taking output from a furnace
 (`FurnaceExtractEvent`), enchanting (`EnchantItemEvent`), villager/wandering-trader trades
 (`PlayerTradeEvent`), trades with a standalone merchant GUI (`PlayerPurchaseEvent`), catching an
 item while fishing (`PlayerFishEvent`, `CAUGHT_FISH` state only), filling a bucket
-(`PlayerBucketFillEvent`), and a hopper/container moving an item into a player's inventory
+(`PlayerBucketFillEvent`), and a container moving an item into a player's inventory
 (`InventoryMoveItemEvent`).
 
 This fires *alongside* the existing single-purpose triggers ([`itemPickup`](Skills-Triggers-itemPickup),
@@ -23,11 +23,6 @@ Every branch except `furnaceExtract` (see below) sets `event-item-object`, letti
 (only a material type and amount) — that one branch sets `event-item`/`event-item-amount` only,
 with no `event-item-object` and nothing for `@triggereditem` to act on.
 
-Creative-mode "pick block/entity" (middle-click to grab an item into your hotbar) is
-deliberately **not** covered — that event exposes no `ItemStack` at all (only a source/target
-hotbar slot and the block/entity picked), so there's nothing usable to attach. Likewise
-`InventoryClickEvent`/`InventoryDragEvent`/creative-inventory item spawning aren't covered —
-those move items a player already owns around, they don't introduce a new item.
 
 
 ## Performance note

@@ -130,6 +130,25 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 | [`clearcomponent`](Skills-Mechanics-clearcomponent) | removes a given data component from an item. |
 
 
+## Loot tables
+Edits block/container loot as it generates (chests, dispensers, fishing) and non-MythicMobs
+entity death drops — MythicMobs-tracked mobs are skipped, since MythicMobs already owns loot for
+its own mobs. See [`lootGenerate`](Skills-Triggers-lootGenerate)/
+[`entityLootGenerate`](Skills-Triggers-entityLootGenerate) for the triggers the first four
+mechanics require. `rolllootable` and `marklootchest`/`unmarklootchest` support both vanilla and
+MythicMobs (`DropTables:`) tables.
+
+| Mechanic | Description |
+|----------|-------------|
+| [`addlootitem`](Skills-Mechanics-addlootitem) | adds an item to the pending loot list. |
+| [`removelootitem`](Skills-Mechanics-removelootitem) | removes matching items from the pending loot list. |
+| [`clearlootitems`](Skills-Mechanics-clearlootitems) | clears the entire pending loot list. |
+| [`getlootitems`](Skills-Mechanics-getlootitems) | reads the pending loot list into skill variables. |
+| [`rolllootable`](Skills-Mechanics-rolllootable) | rolls a named loot table on demand, independent of a trigger. |
+| [`marklootchest`](Skills-Mechanics-marklootchest) | marks a container to auto-roll a table on first open, with optional respawn. |
+| [`unmarklootchest`](Skills-Mechanics-unmarklootchest) | removes a marklootchest marker. |
+
+
 ## Server list
 | Mechanic | Description |
 |----------|-------------|

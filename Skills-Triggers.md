@@ -167,6 +167,8 @@ no trigger token runs on every event this script is bound to.
 | [`broadcast`](Skills-Triggers-broadcast) | fires when a broadcast message event occurs. |
 | [`weatherChange`](Skills-Triggers-weatherChange) | fires when weather changes. |
 | [`worldLoad`](Skills-Triggers-worldLoad) | fires when a world loads. |
+| [`lootGenerate`](Skills-Triggers-lootGenerate) | fires when a block/container loot table generates loot, with a live editable loot list. |
+| [`entityLootGenerate`](Skills-Triggers-entityLootGenerate) | fires when a non-MythicMobs entity dies, with a live editable drop list. |
 
 
 ## Scheduled

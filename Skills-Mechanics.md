@@ -29,6 +29,7 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`wardendisturbance`](Skills-Mechanics-wardendisturbance) | controls a Warden's anger and disturbance sensing. |
 | [`ageentity`](Skills-Mechanics-ageentity) | ages a baby animal to adult (or sets a specific age), or sets a dropped item's despawn timer. |
 | [`setdespawn`](Skills-Mechanics-setdespawn) | overrides an entity's natural despawn behaviour (TRUE/FALSE/PERSISTENT). |
+| [`sethealthscale`](Skills-Mechanics-sethealthscale) | sets how many hearts a player's client renders their health bar as, independent of real max health. |
 
 
 ## Villager

@@ -19,6 +19,22 @@ MyScript:
 <script.rank.display>
 ```
 
+Every key here is also reachable as a PlaceholderAPI **relational** placeholder,
+`%rel_starscript_KEY%` — the same template string, resolved with the FIRST compared player as
+`<caster.*>` and the SECOND as `<trigger.*>`:
+
+```yaml
+FriendLabel:
+  Placeholders:
+    friendlabel: "<trigger.name> is <caster.name>'s friend"
+```
+```
+%rel_starscript_friendlabel%
+```
+
+See `papirel.*` below for reading another plugin's own relational placeholders from inside a
+StarScript skill line (the opposite direction from this section).
+
 
 ## `script.count`
 The number of currently-loaded StarScript scripts.
@@ -55,6 +71,15 @@ otherwise).
 
 See [ping](Skills-Conditions-ping) / [viewdistance](Skills-Conditions-viewdistance) / [clienttype](Skills-Conditions-clienttype) / [clientversion](Skills-Conditions-clientversion)
 for the condition equivalents.
+
+
+## `script.itemexists.NAME`
+True/false — whether `NAME` is a registered MythicMobs item's internal name (the same lookup
+`giveitem`/`generateitem` use).
+
+```
+<script.itemexists.IronIngot>   → true
+```
 
 
 ## `script.storage.KEY`
@@ -135,6 +160,24 @@ targeter.
 For actually affecting an offline player, see [queueskill](Skills-Mechanics-queueskill).
 
 
+## `lpprefix` / `lpsuffix` / `lpprimarygroup` / `lpmeta.KEY` (LuckPerms)
+Registered per entity-scope, the same way MythicMobs registers its own built-ins like
+`<caster.health>` — so `<caster.lpprefix>`, `<target.lpprefix>`, `<trigger.lpprefix>`,
+`<parent.lpprefix>`, and `<owner.lpprefix>` all resolve directly, no `script.` prefix needed.
+Empty string if the scoped entity isn't a real online player, or has no value set.
+
+```
+<caster.lpprefix>          → [VIP]
+<target.lpsuffix>
+<caster.lpprimarygroup>    → vip
+<caster.lpmeta.rank-weight>
+```
+
+### Requirements
+Needs the [LuckPerms](https://luckperms.net/) plugin installed alongside StarScript (soft
+dependency) — empty string for all of these otherwise.
+
+
 ## `papi.PLACEHOLDER` / `papi.PLACEHOLDER.player=UUID_OR_NAME`
 Resolves one [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
 placeholder mid-expression — either playerless (server-scoped, e.g. `server_tps`) or scoped to a
@@ -157,6 +200,28 @@ already yields a different value per loop iteration without needing `player=` at
 player value (e.g. `player=<target.uuid>`) aren't supported yet.
 
 
+## `papirel.PLACEHOLDER.player1=UUID_OR_NAME.player2=UUID_OR_NAME`
+Resolves a PlaceholderAPI **relational** placeholder — PAPI's `%rel_expansion_params%` form,
+used by plugins whose value depends on a comparison between two players (a friends list, a
+relationship-scoped RP nickname, etc), rather than one. Genuinely different from `papi.*` above:
+`papi.*` can never invoke a relational expansion, since PAPI keys relational values off a pair of
+players, not a single one.
+
+Written the same way as `papi.*` — no surrounding `%`, and no `rel_` prefix (added internally).
+Both players must resolve to a real **online** player; PAPI's relational API has no
+offline-player form at all.
+
+```
+<papirel.friends.player1=Steve.player2=Alex>
+<caster.papirel.friends.player2=Alex>
+```
+
+`player1=` defaults to whatever player the placeholder is being evaluated in context of (same
+fallback `papi.*` uses for its own `player=`) — so the second form above reads as "this
+relational value between the caster and Alex." `player2=` has no such fallback and must always
+be given explicitly; a relational placeholder is meaningless without a second party.
+
+
 ## PlaceholderAPI equivalents
 Requires PlaceholderAPI to be installed. All `script.` placeholders above are mirrored under the
 `starscript` PAPI identifier, with dots replaced by underscores (PAPI's own separator
@@ -166,6 +231,7 @@ convention):
 |-------------------------------|---------------------------------------|
 | `<script.KEY>`                  | `%starscript_KEY%` (dots → underscores) |
 | `<script.count>`                | `%starscript_count%`                  |
+| `<script.itemexists.NAME>`      | `%starscript_itemexists_NAME%`        |
 | `<script.storage.KEY>`          | `%starscript_storage_KEY%`            |
 | `<script.ext.NAME>`             | `%starscript_ext_NAME%`               |
 | `<script.unixtime>`             | `%starscript_unixtime%`               |
@@ -174,6 +240,7 @@ convention):
 | `<script.viewdistance>`         | `%starscript_viewdistance%`           |
 | `<script.clienttype>`           | `%starscript_clienttype%`             |
 | `<script.clientversion>`        | `%starscript_clientversion%` (requires PacketEvents) |
+| `<script.KEY>` (relational)     | `%rel_starscript_KEY%` — see `script.<key>` above     |
 
 ```
 /papi parse <player> %starscript_storage_coins%
@@ -188,3 +255,5 @@ convention):
 - [MetaKeywords](Skills-MetaKeywords) — the chained value-transform system (`.uppercase`, `.sort`, `.add{amount=}`, etc.) usable on these placeholders.
 - [Scripts](Skills-Scripts) — the `Placeholders:` YAML section that backs `script.<key>`.
 - [Extension Scripting](Skills-extensions) — write your own placeholder in Java/JS, backing `script.ext.NAME` (Premium).
+- [islpgroup](Skills-Conditions-islpgroup) / [haslpmeta](Skills-Conditions-haslpmeta) — condition equivalents for the LuckPerms placeholders above.
+- [setlpgroup](Skills-Mechanics-setlpgroup) / [addlpgroup](Skills-Mechanics-addlpgroup) / [addlppermission](Skills-Mechanics-addlppermission) — mutate the LuckPerms state these placeholders read.

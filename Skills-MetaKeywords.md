@@ -110,6 +110,8 @@ placeholders alike, with type-appropriate arithmetic:
 | `div` | `amount=` | Divides by `amount` |
 | `precision` | `amount=` | Rounds to `amount` decimal places (Double/Float only) |
 | `round` | none | Rounds to a whole number (Double/Float only — note: rounding a Double returns a Long, rounding a Float returns an Integer, which affects what you can chain next) |
+| `pow` | `amount=` (default `1`) | Raises the value to the power of `amount` (Double only) |
+| `sqrt` | none | Square root of the value (Double only) |
 
 Example: `<caster.hp.add{amount=10}.mul{amount=2}>` — add 10 to the caster's health, then double
 the result.

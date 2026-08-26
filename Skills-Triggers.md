@@ -183,6 +183,9 @@ These aren't Bukkit events — they're driven by StarScript's own scheduler.
 | [`serverStorageUpdate`](Skills-Triggers-serverStorageUpdate) | fires when a watched database row or file changes, including changes made by something other than StarScript. |
 | [`resourcePackResponse`](Skills-Triggers-resourcePackResponse) | fires on a resource-pack response packet, with the specific pack's id (needs PacketEvents). |
 | [`biomeSwapped`](Skills-Triggers-biomeSwapped) | fires when `changebiome` actually mutates real world biome data, including a temporary change's rollback. |
+| [`permissionUpdate`](Skills-Triggers-permissionUpdate) | fires whenever a player's effective permissions are recalculated (needs LuckPerms). |
+| [`promote`](Skills-Triggers-promote) | fires when a player is promoted up a LuckPerms Track (needs LuckPerms). |
+| [`demote`](Skills-Triggers-demote) | fires when a player is demoted down a LuckPerms Track (needs LuckPerms). |
 | [`menuIconClick`](Skills-Triggers-menuIconClick) | fires when a player clicks an `Icons:`-defined button in any StarScript-opened `Menu:`. |
 | [`consoleMessage`](Skills-Triggers-consoleMessage) | fires on every console/log line server-wide. Disabled by default — see the page for the config flag. |
 

@@ -1,5 +1,7 @@
 ## Description
-Fires when a player clicks a slot in an open inventory (`InventoryClickEvent`).
+Fires when a player clicks a slot in an open inventory (`InventoryClickEvent`). When the clicked
+inventory is backed by a real block (an anvil, a chest, etc.), the trigger also sets a LOCATION
+target at that block, reachable via `@targetedLocation`.
 
 
 ## Config
@@ -12,15 +14,34 @@ Fires when a player clicks a slot in an open inventory (`InventoryClickEvent`).
 
 
 ## Skill Variables
-| Variable      | Description                          |
-|-----------------|-------------------------------------------|
-| `event-slot`      | The clicked slot index                       |
-| `event-click`     | The click type name                          |
-| `event-item`      | The clicked slot's item material name (`AIR` if empty) |
+| Variable                 | Description                                                              |
+|----------------------------|-----------------------------------------------------------------------------|
+| `event-slot`                 | The clicked slot index                                                        |
+| `event-raw-slot`             | The raw/combined slot index spanning both inventories (Bukkit's `getRawSlot()`) |
+| `event-clicked-top`          | Boolean — whether the click landed in the TOP inventory of the view (e.g. an anvil's own slots) rather than the player's own inventory |
+| `event-click`                | The click type name                                                            |
+| `event-item`                 | The clicked slot's item material name (`AIR` if empty)                          |
+| `event-item-object`          | The clicked slot's item, as a real item object (absent if the slot is empty)     |
+| `event-cursor-item-object`   | The item currently on the player's cursor, as a real item object (absent if the cursor is empty) |
 
 
 ## Examples
 ```yaml
 Skills:
 - message{m="<aqua>Clicked slot <skill.var.event-slot>"} @self ~onInventoryClick
+```
+
+`event-clicked-top` is a Java boolean, not a string — compare it with `CompareValues` using
+`type=STRING`:
+
+```yaml
+Skills:
+- message{m="<aqua>Clicked the top inventory."} @self ~onInventoryClick ?CompareValues{value1=<skill.var.event-clicked-top>;value2=true;type=STRING}
+```
+
+Reaching the block behind the open inventory (e.g. changing the anvil block itself on a click):
+
+```yaml
+Skills:
+- swapblock{material=CHIPPED_ANVIL;chance=0.05} @targetedLocation ~onInventoryClick{type=ANVIL;slot=2}
 ```

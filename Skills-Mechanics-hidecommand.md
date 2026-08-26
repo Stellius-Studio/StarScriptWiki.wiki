@@ -25,9 +25,9 @@ By default the rule is scoped to the cast target (`@self` for the usual `~onConn
 other single-player target). Pass `global=true` to hide the command for every player instead —
 useful for a command you never want anyone tab-completing, regardless of permission.
 
-Gate visibility by permission using this mechanic's own `Conditions:` (a plain MythicMobs
-`permission` condition works exactly as it does on any other mechanic) — `hidecommand` itself has
-no permission-awareness beyond what the cast's conditions already provide.
+Gate visibility by permission using an inline `?condition` on the same skill line (e.g.
+`?!permission{p=fawe.tab}` to apply only to players who lack that permission) — `hidecommand`
+itself has no permission-awareness beyond whatever the line's own conditions provide.
 
 Reversed by [`showcommand`](Skills-Mechanics-showcommand), which removes a rule matching the same
 `path=`/`global=` exactly.
@@ -44,9 +44,7 @@ Reversed by [`showcommand`](Skills-Mechanics-showcommand), which removes a rule 
 ```yaml
 HideFaweFromNonStaff:
   Skills:
-  - 'hidecommand{path="worldedit:/ **"} @self ~onConnect'
-    Conditions:
-    - 'permission{p=fawe.tab} false'
+  - 'hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onConnect'
 ```
 > Hides every WorldEdit `//` subcommand from tab-complete for players who lack `fawe.tab` —
 > they can still run the commands if they otherwise have permission, they just won't see them

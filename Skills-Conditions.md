@@ -84,6 +84,8 @@ entity-state checks:
 | [`blockstatevaluematches`](Skills-Conditions-blockstatevaluematches) | true if a block's BlockData state value matches. |
 | [`hasblocknbt`](Skills-Conditions-hasblocknbt) | true if a tile entity has the given NBT tag. |
 | [`chunkcontainsblockdata`](Skills-Conditions-chunkcontainsblockdata) | true if the chunk has at least one block matching a blockdata string. |
+| [`isblocktagged`](Skills-Conditions-isblocktagged) | true if the target block belongs to a given vanilla block tag. |
+| [`isblocksolid`](Skills-Conditions-isblocksolid) | true if the target block's material is solid. |
 
 
 ## Item / equippable-component state
@@ -105,6 +107,9 @@ entity-state checks:
 | [`willdespawn`](Skills-Conditions-willdespawn) | true if the item or entity will despawn. |
 | [`hascomponent`](Skills-Conditions-hascomponent) | true if the item has the specified data component. |
 | [`isdamageresistant`](Skills-Conditions-isdamageresistant) | true if the item has damage resistance. |
+| [`itemmodel`](Skills-Conditions-itemmodel) | true if the caster's held item's client-side model key equals a given value. |
+| [`custommodeldataequals`](Skills-Conditions-custommodeldataequals) | true if the caster's main-hand item's legacy custom model data equals a given value. |
+| [`triggeritemmaterial`](Skills-Conditions-triggeritemmaterial) | true if the resolved item's vanilla material is one of a given list. |
 
 
 ## Material one-liners
@@ -137,6 +142,9 @@ entity-state checks:
 | [`hasresourcepack`](Skills-Conditions-hasresourcepack) | true if the player has accepted or has the resource pack. |
 | [`hasscoreboardtag`](Skills-Conditions-hasscoreboardtag) | true if the entity has the scoreboard tag. |
 | [`isbanned`](Skills-Conditions-isbanned) | true if the player, profile, or IP is banned. |
+| [`isleashed`](Skills-Conditions-isleashed) | true if the target is currently leashed. |
+| [`ownedbyother`](Skills-Conditions-ownedbyother) | true if the target is a tameable entity owned by someone other than the caster. |
+| [`hascustomname`](Skills-Conditions-hascustomname) | true if the target has a custom name string set. |
 | [`isserverop`](Skills-Conditions-isserverop) | true if the player is an operator. |
 | [`ispluginenabled`](Skills-Conditions-ispluginenabled) | true if the plugin is enabled. |
 | [`ispressingkey`](Skills-Conditions-ispressingkey) | true if the tracked client key is currently pressed. |
@@ -155,6 +163,15 @@ Requires the [PacketEvents](https://www.spigotmc.org/resources/packetevents.8027
 | [`clientversion`](Skills-Conditions-clientversion) | compares the caster's real client protocol version against a target release. |
 | [`ping`](Skills-Conditions-ping) | compares the caster's round-trip ping against a target. |
 | [`viewdistance`](Skills-Conditions-viewdistance) | compares the caster's client-configured view distance against a target. |
+
+
+## LuckPerms
+Requires the [LuckPerms](https://luckperms.net/) plugin.
+
+| Condition | Description |
+|-----------|-------------|
+| [`islpgroup`](Skills-Conditions-islpgroup) | checks whether the caster is a member (directly or via inheritance) of a LuckPerms group. |
+| [`haslpmeta`](Skills-Conditions-haslpmeta) | checks the caster's LuckPerms meta value for a key, optionally against an exact value. |
 
 
 ## Event-scoped

@@ -51,6 +51,8 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`queueskill`](Skills-Mechanics-queueskill) | persists a skill to auto-cast the next time a (possibly offline) player joins. |
 | [`serializeplayerdata`](Skills-Mechanics-serializeplayerdata) | captures inventory/enderchest/stats/effects/pdc/advancements into a portable string. |
 | [`deserializeplayerdata`](Skills-Mechanics-deserializeplayerdata) | applies a string from `serializeplayerdata` back onto a player. |
+| [`deathkeeparmor`](Skills-Mechanics-deathkeeparmor) | snapshots worn armor and slot-matched drops on death, with a durability penalty. |
+| [`restoredeathkeep`](Skills-Mechanics-restoredeathkeep) | restores armor/items snapshotted by `deathkeeparmor`. |
 
 
 ## Item cosmetics
@@ -59,6 +61,38 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`itemcolor`](Skills-Mechanics-itemcolor) | recolors leather armor, potions, or maps. |
 | [`itemglint`](Skills-Mechanics-itemglint) | forces or clears an item's enchant glint. |
 | [`itemtooltip`](Skills-Mechanics-itemtooltip) | hides or shows an item's tooltip. |
+| [`setcustommodeldata`](Skills-Mechanics-setcustommodeldata) | sets the caster's main-hand item's legacy single-int custom model data. |
+
+
+## Item lore
+| Mechanic | Description |
+|----------|-------------|
+| [`setloreline`](Skills-Mechanics-setloreline) | replaces an item's lore, or one line of it, with MiniMessage text. |
+| [`addloreline`](Skills-Mechanics-addloreline) | appends one MiniMessage lore line to an item. |
+| [`clearlore`](Skills-Mechanics-clearlore) | removes an item's entire lore. |
+| [`getlore`](Skills-Mechanics-getlore) | reads an item's lore (or one line of it) into a skill variable. |
+
+
+## Durability
+| Mechanic | Description |
+|----------|-------------|
+| [`setdurability`](Skills-Mechanics-setdurability) | sets an item's remaining durability. |
+| [`setmaxdurability`](Skills-Mechanics-setmaxdurability) | overrides an item's max durability. |
+
+
+## Entity metadata
+| Mechanic | Description |
+|----------|-------------|
+| [`setmetadata`](Skills-Mechanics-setmetadata) | sets Bukkit metadata on the caster/target entity. |
+| [`getmetadata`](Skills-Mechanics-getmetadata) | reads Bukkit metadata on the caster/target entity into a skill variable. |
+| [`removemetadata`](Skills-Mechanics-removemetadata) | removes Bukkit metadata from the caster/target entity. |
+
+
+## Entity snapshots
+| Mechanic | Description |
+|----------|-------------|
+| [`getentitysnapshot`](Skills-Mechanics-getentitysnapshot) | captures the target entity's full NBT as a SNBT string, optionally removing it. |
+| [`spawnentitysnapshot`](Skills-Mechanics-spawnentitysnapshot) | spawns an entity from a SNBT snapshot string at the target location. |
 
 
 ## Client-side illusions & overrides (PacketEvents)
@@ -186,6 +220,20 @@ of permission, and overriding suggestion values at a specific argument position.
 | [`setargcomplete`](Skills-Mechanics-setargcomplete) | overrides tab-complete suggestions at an argument position. |
 
 
+## LuckPerms
+Group/permission-mutating mechanics — MythicMobs has no equivalent of its own (its `permission`
+condition is read-only). Requires the [LuckPerms](https://luckperms.net/) plugin installed
+alongside StarScript (soft dependency).
+
+| Mechanic | Description |
+|----------|-------------|
+| [`setlpgroup`](Skills-Mechanics-setlpgroup) | sets a player's LuckPerms primary group. |
+| [`addlpgroup`](Skills-Mechanics-addlpgroup) | adds a player to a LuckPerms group (secondary membership). |
+| [`removelpgroup`](Skills-Mechanics-removelpgroup) | removes a player's secondary membership in a LuckPerms group. |
+| [`addlppermission`](Skills-Mechanics-addlppermission) | grants (or negates) a raw LuckPerms permission node on a player, optionally temporary. |
+| [`removelppermission`](Skills-Mechanics-removelppermission) | removes a raw LuckPerms permission node from a player. |
+
+
 ## Menus / GUI
 See [Menus](Skills-Menus) for the full `Menu:` schema, [Functional
 Archetypes](Skills-Menus-Archetypes) for Furnace/Anvil/Workbench/Stonecutter/Grindstone/Brewing,
@@ -213,6 +261,8 @@ free storage.
 | [`changebiome`](Skills-Mechanics-changebiome) | makes a real, persisted biome change across a radius, permanent or temporary. |
 | [`setplayerbiome`](Skills-Mechanics-setplayerbiome) | a client-only biome illusion visible to one player. |
 | [`reloadchunks`](Skills-Mechanics-reloadchunks) | forces chunks around a player to unload and reload. |
+| [`countplayers`](Skills-Mechanics-countplayers) | counts online players in the target world, optionally filtered by a real condition string. |
+| [`extendblock`](Skills-Mechanics-extendblock) | extends a run of matching blocks in a direction, placing one at the first opening found. |
 
 
 ## Block state & NBT (locations)
@@ -328,6 +378,9 @@ players).
 | [`setnbt`](Skills-Mechanics-setnbt) | writes one NBT tag on an item. |
 | [`removenbt`](Skills-Mechanics-removenbt) | removes one NBT tag on an item. |
 | [`mergenbt`](Skills-Mechanics-mergenbt) | merges a full raw NBT compound string into an item. |
+| [`getstatarray`](Skills-Mechanics-getstatarray) | reads an item's mythicmobs:stats NBT array into a flat name=value skill variable. |
+| [`setstatarray`](Skills-Mechanics-setstatarray) | overwrites an item's mythicmobs:stats NBT array from a flat name=value string. |
+| [`generateitem`](Skills-Mechanics-generateitem) | generates a MythicMobs item into a skill variable without giving/dropping it. |
 
 
 ## Per-player sidebar (FastBoard)

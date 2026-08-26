@@ -40,13 +40,14 @@ Skills:
 # Full pattern: give a player a large real max health (MythicMobs' own setmaxhealth),
 # but keep a normal-looking 10-heart display. A fresh join is always full health, so
 # healing to the new max afterward keeps this correct regardless of setmaxhealth's
-# mode= - no dependency on that field at all. delay=20 avoids a client-side race on
-# join, the same guard MythicLib's own health-scale option uses for this exact reason.
+# mode= - no dependency on that field at all. ~onPlayerReady (needs PacketEvents) fires
+# from the client's own genuine "finished loading" signal, avoiding any delay= guesswork;
+# swap in ~onJoin{delay=20} instead if PacketEvents isn't installed.
 BigHealthPlayer:
   Skills:
-  - setmaxhealth{amount=200} @self ~onJoin{delay=20}
-  - setHealth{amount=200} @self ~onJoin{delay=20}
-  - sethealthscale{scale=20} @self ~onJoin{delay=20}
+  - setmaxhealth{amount=200} @self ~onPlayerReady
+  - setHealth{amount=200} @self ~onPlayerReady
+  - sethealthscale{scale=20} @self ~onPlayerReady
 ```
 
 With the script above, a player's real max health is 200 (10x a normal player), but their client
@@ -57,4 +58,5 @@ percentage of real health remaining, not an absolute HP count.
 
 ## See Also
 - MythicMobs' own `setmaxhealth`/`setHealth` mechanics — set the real health values this mechanic's display scale sits on top of.
-- [`~onJoin`](Skills-Triggers-join) — typically where this gets applied, once per session.
+- [`~onPlayerReady`](Skills-Triggers-playerReady) — the recommended trigger for applying this once per session; avoids the `~onJoin` client-loading race entirely (needs PacketEvents).
+- [`~onJoin`](Skills-Triggers-join) — fallback if PacketEvents isn't installed; use `delay=20` to avoid the same race.

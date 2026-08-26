@@ -4,6 +4,10 @@ settling in. A `message{...}` (or similar) line on `~onJoin` with no delay can f
 never actually show up for the player — add `delay=20` (1 second) to give the client a moment;
 see [Universal trigger token options](Skills-Scripts#universal-trigger-token-options).
 
+If PacketEvents is installed, [`~onPlayerReady`](Skills-Triggers-playerReady) is a real
+alternative to guessing a `delay=` value — it fires from the client's own genuine
+"finished loading" signal instead of an arbitrary tick count.
+
 
 ## Config
 | Attribute | Description                                              | Default |
@@ -31,3 +35,4 @@ Skills:
 
 ## See Also
 - [quit](Skills-Triggers-quit) — the logout equivalent.
+- [`~onPlayerReady`](Skills-Triggers-playerReady) — fires once the client has actually finished loading in, instead of guessing a `delay=`.

@@ -13,6 +13,7 @@ no trigger token runs on every event this script is bound to.
 | Trigger | Description |
 |---------|-------------|
 | [`join`](Skills-Triggers-join) | fires when a player joins the server. |
+| [`playerReady`](Skills-Triggers-playerReady) | fires once the player's client has actually finished loading in (needs PacketEvents) — a real replacement for guessing an `~onJoin` delay=. |
 | [`quit`](Skills-Triggers-quit) | fires when a player leaves the server. |
 | [`respawn`](Skills-Triggers-respawn) | fires when a player respawns. |
 | [`worldChange`](Skills-Triggers-worldChange) | fires when a player changes worlds. |

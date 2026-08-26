@@ -173,6 +173,19 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 | [`cleartablist`](Skills-Mechanics-cleartablist) | resets a player's tablist header, footer, and name. |
 
 
+## Tab-complete control
+Standing rules controlling what a player sees in tab-complete, enforced against any plugin's
+commands (not just StarScript's own) — hiding whole commands or specific subcommands regardless
+of permission, and overriding suggestion values at a specific argument position. See
+[`hidecommand`](Skills-Mechanics-hidecommand) for the shared `path=` wildcard syntax.
+
+| Mechanic | Description |
+|----------|-------------|
+| [`hidecommand`](Skills-Mechanics-hidecommand) | hides a command or subcommand path from tab-complete. |
+| [`showcommand`](Skills-Mechanics-showcommand) | reverses a `hidecommand` rule. |
+| [`setargcomplete`](Skills-Mechanics-setargcomplete) | overrides tab-complete suggestions at an argument position. |
+
+
 ## Menus / GUI
 See [Menus](Skills-Menus) for the full `Menu:` schema, [Functional
 Archetypes](Skills-Menus-Archetypes) for Furnace/Anvil/Workbench/Stonecutter/Grindstone/Brewing,

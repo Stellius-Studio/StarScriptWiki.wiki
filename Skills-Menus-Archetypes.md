@@ -1,19 +1,20 @@
 ## Introduction
 A functional archetype section is a sibling of [`Menu:`](Skills-Menus)/`Skills:` that turns some
-of a menu's slots from decoration into a real working furnace/anvil/crafting table/stonecutter/
-grindstone/brewing stand. `Menu:` stays purely visual (`Display:`/`Schema:`/`Icons:`); every field
-below controls actual game behavior instead.
+of a menu's slots from decoration into a real working furnace/anvil/crafting table/station/
+stonecutter/grindstone/brewing stand. `Menu:` stays purely visual (`Display:`/`Schema:`/`Icons:`);
+every field below controls actual game behavior instead.
 
 A script can declare **more than one** functional section at once (a Furnace section AND an
 Anvil section in the same menu, for example) — they all get assembled into one composite GUI by
 whichever `open<Archetype>` mechanic (or [`openstarmenu`](Skills-Mechanics-openstarmenu)) opens
 it. Every slot a section claims (via its `Icons:` `Mapping:` references) must already exist
-somewhere in `Menu: Schema:`.
+somewhere in `Menu: Schema:`. `Station:` has no `open*` alias of its own — open it with
+`openstarmenu`.
 
-Five of the six archetypes (all but Workbench) share one shape: a top-level section holding a
-`Groups:` list, where each group is one self-contained station with its own input/output/fuel
-slots AND its own nested `Recipes:` list. Multiple groups in one section means multiple
-independent stations in the same menu (e.g. two separate furnaces).
+Most archetypes (all but Workbench) share one shape: a top-level section holding a `Groups:`
+list, where each group is one self-contained station with its own slots AND its own nested
+`Recipes:` list. Multiple groups in one section means multiple independent stations in the same
+menu (e.g. two separate furnaces).
 
 **Vanilla-recipe fallback, at a glance:** Workbench, Furnace (per-recipe, via `Vanilla: true`),
 Stonecutter, Brewing, and Anvil (group-level, via `Vanilla: true` — see its own section below for
@@ -157,6 +158,112 @@ every recipe defined by hand. (Furnace/Stonecutter/Brewing/Anvil also fall back 
 server-computed results, each in its own archetype-appropriate way — see their own sections below.
 Grindstone is the one archetype with no vanilla fallback at all, since a real grindstone's
 repair/disenchant math isn't exposed as queryable data anywhere.)
+
+Taking the result runs a real craft: the result is given to the player, and each contributing grid
+cell is decremented by one. Shift-clicking the result crafts repeatedly until an ingredient runs
+out or the player's inventory is full.
+
+
+## `Station:`
+A domain-neutral **timed multi-ingredient** crafting station — cooking, alchemy, smithing,
+assembly, rituals. Unlike `Workbench:` (a fixed 3×3 shaped grid) a Station matches an
+**order-independent set** of ingredients, each optionally with a count, and keeps working in the
+background after the menu closes (persisted per `Storage:` key, exactly like `Furnace:`).
+
+```yaml
+Station:
+  Storage: my-station     # required — the persistence key
+  Personal: true          # per-player (default false = one shared station)
+  Groups:
+  - Ingredients: [S1, S2, S3, S4]   # the unordered input slots (Mapping: tokens)
+    Craft: C                        # the button slot
+    Output: O                       # one Mapping: token, or a list of them
+    # Fuel: F                       # optional; only engages if a recipe declares Fuel:
+    Recipes:
+    - Ingredients:
+      - Item: MythicItem:onion            # bare token form: just an Item
+      - Item: minecraft:water_bucket
+        Return: minecraft:bucket          # hand the empty bucket back after the craft
+      - Item: minecraft:chicken
+      Output: MythicItem:broth
+      Time: 200
+    - Ingredients:
+      - minecraft:carrot*3               # *N = a required count
+      - MythicItem:vegetable_stock
+      - Item: MythicItem:wild_thyme
+        Skills:                           # runs on completion (see "The skill hook")
+        - 'setnbt{slot=var:station-output;custom=true;key=meal-skills;value=Thyme} @self'
+      Output: [MythicItem:soup, minecraft:bowl]   # multi-output
+      Time: 300
+      OverCookTime: 600                   # ticks the finished result may sit before it burns
+      OverCookOutput: MythicItem:burnt_soup
+      Skills:                             # recipe-level completion hook
+      - 'message{m="You made a soup."} @self'
+```
+
+| Section field | Description | Default |
+|-------|-------------|---------|
+| `Storage` | Persistence key — required for the region to open (a warning is logged and it's skipped without one). | (required) |
+| `Personal` | `true` scopes progress/contents to each player instead of one shared station. | `false` |
+| `Groups` | One or more stations, each with `Ingredients:`/`Craft:`/`Output:` (+ optional `Fuel:`) `Mapping:` references and its own `Recipes:` list. | (none) |
+
+**Recipe fields:**
+
+| Field | Description |
+|-------|-------------|
+| `Ingredients` | A **list**. Each entry is either a bare token string (`- minecraft:carrot*3`) or a map `{ Item: <token*N>, Skills: [...], Return: <keep\|token> }`. Matching is a multiset: the ingredient slots must collectively hold ≥ `count` items satisfying each entry's `Item:` token. |
+| `Output` | A single result token or a list of tokens, each optionally `*N`. |
+| `Time` | Ticks to cook (default `200`). Progress persists and continues in the background. |
+| `Fuel` | Optional item token consumed over the cook (only used when the group declares a `Fuel:` slot). |
+| `Skills` | Recipe-level skill lines run once on completion — see below. |
+| `OverCookTime` | Ticks the finished result may sit uncollected in the output slot before it overcooks (`0` = never). |
+| `OverCookOutput` | Token or list the result becomes when it overcooks. Empty ⇒ no overcook even with `OverCookTime > 0`. |
+| `Conditions` | Skill condition lines, evaluated once when the GUI opens (a failing recipe is excluded from that session), same as `Furnace:`. |
+
+**Per-component `Return:`** (vanilla's bucket/bottle handoff, made explicit and per-recipe):
+
+- omitted → the component is consumed (`count` removed).
+- `Return: keep` → **not** consumed — matched and required, but left in place (a tool/catalyst).
+- `Return: <token>` → any resolver token; `count` consumed, `count` of the resolved item returned
+  (into the emptied ingredient slot → the crafter's inventory → dropped at their feet). An
+  explicit `*N` on the return token fixes the returned amount instead.
+
+**Every item field** (`Item:` / `Return:` / `Output:` / `Fuel:`) takes the full resolver
+vocabulary: bare/namespaced vanilla, `MythicItem:`, `Crucible:`, `Nexo:`, `ItemsAdder:`.
+
+**Opening:** like every other archetype, `openstarmenu{name=<script>}` opens a `Station:` menu —
+there is no separate `open*` mechanic for it.
+
+### The skill hook
+
+On completion the Station runs the recipe's `Skills:` lines, then each matched component's
+`Skills:` lines, as **one skill chain** (one execution — a `<skill.var.x>` set by one line is
+visible to the next), with:
+
+- the crafting player as caster,
+- the **freshly-crafted output item** bound to the skill variable `station-output` — address it
+  with `slot=var:station-output` on `setnbt`/`getnbt`/any item mechanic. A mechanic that mutates
+  it writes the very stack the Station then places in the output slot.
+- string vars `craft-recipe` (the first output token) and `craft-station` (the script name).
+
+The region itself stamps nothing and knows nothing about skills — the lines do the work. A common
+pattern: the recipe `Skills:` seeds an NBT tag, each component appends its own id to it, and a
+separate `~onItemConsume` script reads that tag back (`getnbt`) and dispatches
+(`forEachValue` → `variableskill{s=<skill.value>}`) — so a crafted item's effect is composed from
+what went into it. If nobody is viewing the menu when a background cook finishes, the hook is
+skipped and the item is placed unstamped.
+
+### Overcook
+
+If a recipe sets `OverCookTime` (> 0) and `OverCookOutput`, the finished result is watched in the
+output slot after completion. If it's still sitting there `OverCookTime` ticks later, it swaps to
+the resolved `OverCookOutput`. Taking the result (any change to the output slots) cancels the
+pending overcook.
+
+### Water buckets
+
+`Item: minecraft:water_bucket` on its own is consumed whole — no empty bucket back. Add
+`Return: minecraft:bucket` to hand it back.
 
 
 ## `Stonecutter:`

@@ -11,7 +11,9 @@ one GUI) — every `open<Archetype>` mechanic (`openfurnace`, `openanvil`, `open
 `openstorage`, `openstonecutter`, `opengrindstone`, `openbrewing`) opens the exact same assembled
 menu; they're kept as separate mechanic names purely so a skill line reads with clear intent,
 not because they do different things. If you don't need that readability, [`openstarmenu`](Skills-Mechanics-openstarmenu)
-alone is enough for any menu, however many sections it combines.
+alone is enough for any menu, however many sections it combines — and it's the only way to open a
+menu whose functional section is [`Station:`](Skills-Menus-Archetypes#station) (a timed
+multi-ingredient crafting station), which has no `open*` alias of its own.
 
 
 ## The `Menu:` section
@@ -156,7 +158,7 @@ real item-handling behavior, which always takes priority for the slot's actual c
 
 
 ## See Also
-- [Functional Archetypes](Skills-Menus-Archetypes) — Furnace/Anvil/Workbench/Stonecutter/Grindstone/Brewing sections.
+- [Functional Archetypes](Skills-Menus-Archetypes) — Furnace/Anvil/Workbench/Station/Stonecutter/Grindstone/Brewing sections.
 - [Augments & Storage](Skills-Menus-Augments) — dynamic archetype-swapping slots, and persisted free storage.
 - [`openstarmenu`](Skills-Mechanics-openstarmenu) — opens a script's `Menu:` to a player.
 - [`~onMenuIconClick`](Skills-Triggers-menuIconClick) — the independent click trigger, with its own filter config.

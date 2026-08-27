@@ -178,6 +178,7 @@ These aren't Bukkit events — they're driven by StarScript's own scheduler.
 | Trigger | Description |
 |---------|-------------|
 | [`serverStart`](Skills-Triggers-serverStart) | scheduler trigger at server startup lifecycle. |
+| [`disable`](Skills-Triggers-disable) | fires once on an orderly shutdown / `/reload`, synchronously, before scripts unbind. |
 | [`timer`](Skills-Triggers-timer) | fixed tick-count interval scheduling. |
 | [`cron`](Skills-Triggers-cron) | wall-clock scheduling via a standard Unix 5-field cron expression. |
 | [`serverStorageUpdate`](Skills-Triggers-serverStorageUpdate) | fires when a watched database row or file changes, including changes made by something other than StarScript. |

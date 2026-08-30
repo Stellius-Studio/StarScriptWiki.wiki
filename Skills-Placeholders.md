@@ -146,6 +146,64 @@ viewing.
 <server.simdist>       → 10                     (simulation distance, from the viewer's world if any, else the main world)
 ```
 
+### `server.knownplayers` — every player who has ever joined
+`Bukkit.getOfflinePlayers()`, as a **List**. Bare form yields UUID strings; add `.names` for
+names. Large on an established server — filter/slice with the usual list sub-args.
+
+```
+<server.knownplayers>         → 0c1e...,7f3a...,...   (UUID strings)
+<server.knownplayers.names>   → Steve,Alex,Notch
+<server.knownplayers.size>    → 148
+```
+
+
+## `data.<kind>` — numeric limits & Minecraft constants
+Constant limits, resolved fresh. Two families:
+
+**Type ranges** — `data.max.TYPE` / `data.min.TYPE` for `byte`, `short`, `int`, `long`, `float`,
+`double` (the Java `MIN_VALUE`/`MAX_VALUE` pair; `float`/`double` min is `-MAX_VALUE`, the most
+negative finite value). Handy for clamps and "set to max" idioms.
+
+**Server limits** — `data.limit.KIND`:
+
+```
+<data.max.int>              → 2147483647
+<data.min.long>             → -9223372036854775808
+<data.limit.tps>            → 20                (the target tick rate)
+<data.limit.playerslots>    → 20                (Bukkit.getMaxPlayers())
+<data.limit.viewdistance>   → 10
+<data.limit.simdist>        → 10
+<data.limit.monsters>       → 70                (per-world monster spawn cap)
+<data.limit.animals>        → 10
+<data.limit.wateranimals>   → 5
+<data.limit.ambient>        → 15
+```
+
+
+## `<script.loc.death>` / `.respawn` / `.lastseen` — stored locations
+Location read-backs that survive relog (read from playerdata when the player is offline).
+Resolves the current entity by default; add a `player=NAME` segment to target someone else,
+online or offline.
+
+```
+<script.loc.death>              → world,120,64,-88      (last death location, or "" if none)
+<script.loc.respawn>            → world,10,70,10        (bed / anchor / world-spawn fallback)
+<script.loc.lastseen>           → world_nether,4,80,4   (live location if online, else last-logged position)
+<script.loc.death.player=Steve> → world,120,64,-88
+```
+
+Format is `world,blockX,y,blockZ`. Available identically as an MInst (MythicEnchants) placeholder,
+since both resolve through MythicMobs' placeholder manager.
+
+
+## `<script.stuckarrows>` — arrows in the body
+The current entity's `LivingEntity#getArrowsInBody()` (`"0"` if not a living entity). Set it with
+[`setstuckarrows`](Skills-Mechanics-setstuckarrows).
+
+```
+<script.stuckarrows>   → 3
+```
+
 
 ## `offlineplayer.UUID_OR_NAME.name` / `.uuid` / `.var.KEY`
 Looks up a player by UUID or name whether or not they're currently online. Read-only — see

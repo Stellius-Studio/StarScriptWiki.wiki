@@ -1,15 +1,62 @@
 ## Introduction
 A functional archetype section is a sibling of [`Menu:`](Skills-Menus)/`Skills:` that turns some
-of a menu's slots from decoration into a real working furnace/anvil/crafting table/station/
-stonecutter/grindstone/brewing stand. `Menu:` stays purely visual (`Display:`/`Schema:`/`Icons:`);
-every field below controls actual game behavior instead.
+of a menu's slots from decoration into a real working furnace / anvil / crafting table / station /
+stonecutter / grindstone / brewing stand / loom / cartography table / smithing table / enchanting
+table. `Menu:` stays purely visual (`Display:`/`Schema:`/`Icons:`); every field below controls
+actual game behavior instead.
 
 A script can declare **more than one** functional section at once (a Furnace section AND an
 Anvil section in the same menu, for example) — they all get assembled into one composite GUI by
 whichever `open<Archetype>` mechanic (or [`openstarmenu`](Skills-Mechanics-openstarmenu)) opens
 it. Every slot a section claims (via its `Icons:` `Mapping:` references) must already exist
-somewhere in `Menu: Schema:`. `Station:` has no `open*` alias of its own — open it with
-`openstarmenu`.
+somewhere in `Menu: Schema:`. Every `open<Archetype>` mechanic is interchangeable —
+`openfurnace`, `openanvil`, `openworkbench`, `openstonecutter`, `opengrindstone`, `openbrewing`,
+`openloom`, `opencartography`, `opensmithing`, `openenchanting`, and the generic `openstarmenu`
+all resolve a script by name and assemble whichever sections it declares; the distinct names
+just document intent. `Station:` has no `open*` alias of its own — open it with `openstarmenu`.
+
+### `vanilla=true` — the real native window
+
+Every named `open<Archetype>` mechanic also takes **`vanilla=true`** (aliases `native`, `real`,
+`digital`). That skips the script system entirely and opens the **genuine native
+`InventoryType`** for that station — a real anvil / enchanting table / loom / smithing table /
+stonecutter / grindstone / cartography table / crafting table, with all its native client and
+server behavior — as a "digital" one that needs no placed block. `name=` is not required.
+
+```yaml
+- openanvil{vanilla=true} @self          # the real anvil UI, real rename/repair/enchant-merge
+- openenchanting{vanilla=true} @self     # the real table — MythicEnchants' table hook applies to it
+- openworkbench{vanilla=true} @self      # the real 3×3 + recipe book
+```
+
+`openstarmenu` and `openstorage` have no single native type, so `vanilla=true` is a config error
+there.
+
+#### Digital furnace & brewing stand
+
+`openfurnace{vanilla=true}` / `openbrewing{vanilla=true}` also open the **real native**
+furnace / brewing-stand window (with the flame and bubble progress arrows) — and, unlike a
+plain block-less native inventory, they are **fully functional and persistent**. The plugin
+ticks the smelt / brew simulation itself while the window is open and drives the native
+progress arrows; on close, disconnect, or server stop it saves that player's contents **and**
+in-progress fuel / cook / brew state, reloading them the next time they open one. Progress only
+advances while the window is open (a closed one is paused — the honest behavior for a block-less
+station).
+
+Smelting uses every real server furnace recipe (vanilla + datapack + plugin); fuel uses the
+vanilla burn-time table; brewing uses every registered potion mix. Optional tuning:
+
+| Field | Meaning | Default |
+|-------|---------|---------|
+| `fuel` | Comma list of `MATERIAL:ticks` — add new fuels or re-time existing ones (`fuel=NETHERITE_INGOT:12000,MY_LOG:400`). `:0` makes a material not burn. Checked before the vanilla table. | (vanilla table) |
+| `cookspeed` | Smelt-time multiplier (`2.0` = twice as fast). | `1.0` |
+| `brewtime` | Brew duration in ticks. | `400` |
+| `brewsperfuel` | Brews one blaze powder is worth. | `20` |
+
+```yaml
+- 'openfurnace{vanilla=true;fuel=BLAZE_ROD:4800;cookspeed=1.5} @self'
+- 'openbrewing{vanilla=true;brewtime=200} @self'
+```
 
 Most archetypes (all but Workbench) share one shape: a top-level section holding a `Groups:`
 list, where each group is one self-contained station with its own slots AND its own nested
@@ -17,12 +64,13 @@ list, where each group is one self-contained station with its own slots AND its 
 menu (e.g. two separate furnaces).
 
 **Vanilla-recipe fallback, at a glance:** Workbench, Furnace (per-recipe, via `Vanilla: true`),
-Stonecutter, Brewing, and Anvil (group-level, via `Vanilla: true` — see its own section below for
-why this one works differently under the hood) all fall back to real server-computed results for
-anything your own `Recipes:` don't match — each section still gives you a genuinely working
-archetype even with zero custom recipes declared. Grindstone is the one archetype with **no**
-vanilla fallback at all — a real grindstone's repair/disenchant math isn't exposed as queryable
-data anywhere, so it's entirely script/recipe-driven.
+Stonecutter, Brewing, Anvil (group-level, via `Vanilla: true` — see its own section below for
+why this one works differently under the hood), Smithing (`Vanilla: true`), and Enchanting (its
+default) all fall back to real server-computed results for anything your own `Recipes:` don't
+match — each section still gives you a genuinely working archetype even with zero custom recipes
+declared. Grindstone, Loom, and Cartography are the exceptions with **no** vanilla fallback —
+their real math isn't exposed as queryable data anywhere, so they're entirely
+script/recipe-driven.
 
 
 ## `Furnace:`
@@ -356,6 +404,86 @@ real, working brewing stand for free, with custom recipes layered on top. (Bukki
 `PotionBrewer` API has no read path for registered mixes, so this fallback is implemented via a
 verified reflective lookup into Paper server internals rather than a plain public-API call — worth
 knowing if you're auditing what StarScript touches outside documented APIs.)
+
+
+## `Loom:` / `Cartography:` / `Smithing:`
+
+Three variants of one "up-to-three ingredient slots → one result slot, recompute on every
+change" archetype — the same recompute discipline as `Stonecutter:`/`Grindstone:`. All plain
+chest-style GUIs, **not** the matching real `InventoryType`.
+
+```yaml
+Smithing:
+  Groups:
+  - Base: T        # smithing template slot (or: Loom = banner, Cartography = filled map)
+    Middle: B      # base item slot         (Loom = dye,       Cartography = paper/pane)
+    Addition: A    # material slot          (Loom = pattern item; Cartography unused)
+    Result: R
+    Vanilla: true
+    Recipes:
+    - Input: DIAMOND_SWORD       # matched against the Base slot
+      Combine: DIAMOND_BLOCK     # matched against the Middle slot (optional)
+      Addition: NETHERITE_INGOT  # matched against the Addition slot (optional)
+      Output: NETHERITE_SWORD
+```
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `Groups` | One or more stations. | (none) |
+| `Base` | Required — the first ingredient slot's `Mapping:` reference. | (required) |
+| `Middle` | Optional second ingredient slot. | (none) |
+| `Addition` | Optional third ingredient slot (only Smithing normally uses all three). | (none) |
+| `Result` | Required — the result slot's `Mapping:` reference. | (required) |
+| `Vanilla` | Fall back to real server recipes when no script recipe matches. **Smithing only** — see below. | `false` |
+| `Recipes` | Each recipe: `Input:` (= Base), `Combine:` (= Middle), `Addition:` (= third), `Output:`, `Conditions:`. Every item field takes the full [`RecipeItemResolver`](Skills-Menus-Archetypes) token grammar (vanilla / `MythicItem:` / `Crucible:` / `Nexo:` / `ItemsAdder:`). | (none) |
+
+Taking the result hands the item to the player and decrements each contributing ingredient by
+one; shift-click crafts repeatedly until an ingredient runs out.
+
+**`Vanilla: true` fallback:** only **Smithing** has one — it consults every real
+`SmithingRecipe` (vanilla trims / netherite upgrades, plus anything registered via
+[`registersmithingrecipe`](Skills-Mechanics-registersmithingrecipe)). Loom and Cartography have
+no Bukkit recipe registry at all (their results are computed entirely server-internal with no
+API), so a `Vanilla: true` Loom/Cartography group with no matching script recipe simply yields
+nothing — declare the results you want as `Recipes:`.
+
+**Opening:** `openloom` / `opencartography` / `opensmithing` (or the generic `openstarmenu`).
+
+
+## `Enchanting:`
+
+A working enchanting table: an item slot, an optional reagent slot, and up to three offer
+buttons. A plain chest-style GUI, **not** a real `InventoryType.ENCHANTING`.
+
+```yaml
+Enchanting:
+  Groups:
+  - Item: I
+    Reagent: L          # optional — lapis, or a MythicEnchants reagent item
+    Offers: [O1, O2, O3] # 1-3 offer-button Mapping: references, top to bottom
+    Power: -1            # -1 = scan bookshelves around the viewer; a number = fixed power
+    Charge: true         # deduct the XP cost + consume one reagent on a successful enchant
+```
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `Groups` | One or more stations. | (none) |
+| `Item` | Required — the item-to-enchant slot's `Mapping:` reference. | (required) |
+| `Reagent` | Optional reagent/lapis slot. The server's "assume lapis" config still applies when omitted. | (none) |
+| `Offers` | 1-3 `Mapping:` references for the offer buttons. | (required) |
+| `Power` | Fixed table power, or `-1` to scan around the viewer (MythicEnchants shelf-scan when its table is enabled, else the vanilla 15-bookshelf cap). | `-1` |
+| `Charge` | `false` makes every offer free (no XP, no reagent consumed). Creative-mode players are never charged. | `true` |
+
+**MythicEnchants:** when [MythicEnchants](Skills-Menus-Archetypes) is installed and its custom
+enchanting table is enabled, offers are computed and applied through its API — the exact same
+algorithm the real table uses, so custom enchants, reagent pools, and per-table power all work.
+Without it (or with its custom table disabled), a real vanilla enchant computation backs the
+offers.
+
+Clicking an offer applies it to the item, then (unless `Charge: false`) deducts the XP level
+cost and consumes one reagent. Offers repreview whenever the item or reagent changes.
+
+**Opening:** `openenchanting` (aliases `openenchant`, `openenchantingtable`), or `openstarmenu`.
 
 
 ## See Also

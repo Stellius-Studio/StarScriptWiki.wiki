@@ -131,6 +131,7 @@ entity-state checks:
 | Condition | Description |
 |-----------|-------------|
 | [`caninventoryfit`](Skills-Conditions-caninventoryfit) | true if an inventory can fit the given item set. |
+| [`fileexists`](Skills-Conditions-fileexists) | true if a sandboxed file or directory exists (needs `FileOps.Enabled`). |
 | [`canfly`](Skills-Conditions-canfly) | true if the player can fly. |
 | [`canseechatcolors`](Skills-Conditions-canseechatcolors) | true if the player can see chat colors. |
 | [`canseemessages`](Skills-Conditions-canseemessages) | true if the player can receive messages. |

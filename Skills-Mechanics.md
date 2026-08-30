@@ -30,6 +30,9 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`ageentity`](Skills-Mechanics-ageentity) | ages a baby animal to adult (or sets a specific age), or sets a dropped item's despawn timer. |
 | [`setdespawn`](Skills-Mechanics-setdespawn) | overrides an entity's natural despawn behaviour (TRUE/FALSE/PERSISTENT). |
 | [`sethealthscale`](Skills-Mechanics-sethealthscale) | sets how many hearts a player's client renders their health bar as, independent of real max health. |
+| [`playdead`](Skills-Mechanics-playdead) | makes an Axolotl play dead (or stop). |
+| [`setstuckarrows`](Skills-Mechanics-setstuckarrows) | sets the number of arrows stuck in the target entity's body. |
+| [`minecartphysics`](Skills-Mechanics-minecartphysics) | tunes a minecart's speed/drag or gives it a velocity shove. |
 
 
 ## Villager
@@ -43,6 +46,7 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`setvillagertype`](Skills-Mechanics-setvillagertype) | sets a villager's biome type (robe color). |
 | [`setvillagerlevel`](Skills-Mechanics-setvillagerlevel) | sets a villager's trade level directly. |
 | [`setvillagerexperience`](Skills-Mechanics-setvillagerexperience) | sets or adds a villager's trading experience. |
+| [`convertvillager`](Skills-Mechanics-convertvillager) | cures a zombie villager (with the vanilla countdown) or zombifies a villager. |
 
 
 ## Player data
@@ -93,6 +97,8 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 |----------|-------------|
 | [`getentitysnapshot`](Skills-Mechanics-getentitysnapshot) | captures the target entity's full NBT as a SNBT string, optionally removing it. |
 | [`spawnentitysnapshot`](Skills-Mechanics-spawnentitysnapshot) | spawns an entity from a SNBT snapshot string at the target location. |
+| [`captureentity`](Skills-Mechanics-captureentity) | snapshots an entity onto a carrier item (frog bucket / pet carrier) and removes it from the world. |
+| [`releaseentity`](Skills-Mechanics-releaseentity) | spawns a captured entity back from a carrier item and consumes it. |
 
 
 ## Client-side illusions & overrides (PacketEvents)
@@ -114,6 +120,7 @@ real thing underneath.
 | [`setplayerdifficulty`](Skills-Mechanics-setplayerdifficulty) | overrides the difficulty a player's client displays. |
 | [`sendresourcepack`](Skills-Mechanics-sendresourcepack) | sends a resource pack by URL/hash, with a removable id. |
 | [`removeresourcepack`](Skills-Mechanics-removeresourcepack) | removes a resource pack previously sent by `sendresourcepack`. |
+| [`opensign`](Skills-Mechanics-opensign) | opens the client sign-edit screen and runs a skill with the four submitted lines. |
 
 
 ## Item components
@@ -236,13 +243,14 @@ alongside StarScript (soft dependency).
 
 ## Menus / GUI
 See [Menus](Skills-Menus) for the full `Menu:` schema, [Functional
-Archetypes](Skills-Menus-Archetypes) for Furnace/Anvil/Workbench/Stonecutter/Grindstone/Brewing,
-and [Augments & Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persisted
-free storage.
+Archetypes](Skills-Menus-Archetypes) for Furnace / Anvil / Workbench / Station / Stonecutter /
+Grindstone / Brewing / Loom / Cartography / Smithing / Enchanting, and [Augments &
+Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persisted free storage.
 
 | Mechanic | Description |
 |----------|-------------|
 | [`openstarmenu`](Skills-Mechanics-openstarmenu) | opens a script's `Menu:` definition to a player, by script name. |
+| `openfurnace` / `openanvil` / `openworkbench` / `openstonecutter` / `opengrindstone` / `openbrewing` / `openloom` / `opencartography` / `opensmithing` / `openenchanting` | interchangeable aliases of `openstarmenu` — the distinct names document which archetype the target script declares. Each also takes `vanilla=true` (aliases `native` / `real` / `digital`) to open the **real native station window** for that type instead of a scripted menu — including a fully-functional, persistent digital furnace/brewing stand (`fuel=` / `cookspeed=` / `brewtime=` tunable). See [Functional Archetypes](Skills-Menus-Archetypes). |
 
 
 ## Remote inventory viewing
@@ -263,6 +271,20 @@ free storage.
 | [`reloadchunks`](Skills-Mechanics-reloadchunks) | forces chunks around a player to unload and reload. |
 | [`countplayers`](Skills-Mechanics-countplayers) | counts online players in the target world, optionally filtered by a real condition string. |
 | [`extendblock`](Skills-Mechanics-extendblock) | extends a run of matching blocks in a direction, placing one at the first opening found. |
+
+
+## Blocks
+| Mechanic | Description |
+|----------|-------------|
+| [`brushableitem`](Skills-Mechanics-brushableitem) | places a suspicious sand/gravel block that drops a custom item (+ weighted extras) when brushed. |
+| [`bannerlayer`](Skills-Mechanics-bannerlayer) | adds, sets, removes or clears a pattern layer on a banner block or held banner item. |
+
+
+## Screens & effects
+| Mechanic | Description |
+|----------|-------------|
+| [`showscreen`](Skills-Mechanics-showscreen) | shows the demo splash or the end credits screen to a player. |
+| [`spawnfirework`](Skills-Mechanics-spawnfirework) | spawns a firework rocket entity at the target location. |
 
 
 ## Block state & NBT (locations)
@@ -313,7 +335,7 @@ players).
 | [`addredis`](Skills-Mechanics-addredis) | increments a typed Redis-backed variable. |
 
 
-## JSON/YAML files
+## Files
 | Mechanic | Description |
 |----------|-------------|
 | [`readjson`](Skills-Mechanics-readjson) | reads a JSON file or key. |
@@ -322,6 +344,7 @@ players).
 | [`readyaml`](Skills-Mechanics-readyaml) | reads a YAML file or key. |
 | [`writeyaml`](Skills-Mechanics-writeyaml) | writes a YAML file or key. |
 | [`removeyamlkey`](Skills-Mechanics-removeyamlkey) | removes a YAML key. |
+| [`fileop`](Skills-Mechanics-fileop) | copy / move / rename / delete / mkdir / zip / unzip / write / read / list a sandboxed file or directory (off by default; needs `FileOps.Enabled`). |
 
 
 ## Statistics
@@ -335,6 +358,7 @@ players).
 | Mechanic | Description |
 |----------|-------------|
 | [`awardcriteria`](Skills-Mechanics-awardcriteria) | awards or revokes one advancement criterion for a player. |
+| [`grantadvancement`](Skills-Mechanics-grantadvancement) | grants or revokes an entire advancement (all criteria) for a player. |
 | [`loadadvancement`](Skills-Mechanics-loadadvancement) | registers a raw advancement JSON definition at runtime. |
 
 

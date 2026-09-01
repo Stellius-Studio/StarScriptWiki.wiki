@@ -466,6 +466,8 @@ selecting which equipment slot's item to act on.
 | [`snapshotmenchenchants`](Skills-Mechanics-snapshotmenchenchants) | serializes an item's enchantments to a skill variable. |
 | [`restoremenchenchants`](Skills-Mechanics-restoremenchenchants) | restores an item's enchantments from a prior snapshot variable. |
 | [`createmenchbook`](Skills-Mechanics-createmenchbook) | creates an enchanted book carrying the given enchantments. |
+| [`ensuremenchapplystate`](Skills-Mechanics-ensuremenchapplystate) | replays `ENCHANT_APPLY` for a player's items that were born already-enchanted, installing their apply-time effects. |
+| [`menchenchantimmunity`](Skills-Mechanics-menchenchantimmunity) | grants or clears a temporary flag making an entity immune to MythicEnchants enchant effects. |
 | [`getmenchcounter`](Skills-Mechanics-getmenchcounter) | reads a MythicEnchants player- or item-scoped counter. |
 | [`addmenchcounter`](Skills-Mechanics-addmenchcounter) | adds to a MythicEnchants player- or item-scoped counter. |
 | [`setmenchcounter`](Skills-Mechanics-setmenchcounter) | sets a MythicEnchants player- or item-scoped counter. |

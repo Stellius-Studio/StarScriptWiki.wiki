@@ -208,6 +208,7 @@ These aren't Bukkit events — they're driven by StarScript's own scheduler.
 ## MythicEnchants
 | Trigger | Description |
 |---------|-------------|
+| [`enchantApply`](Skills-Triggers-enchantApply) | MythicEnchants applies enchantments to a player's item — table, anvil, command, or (with `source=GENERATED`) an item born already-enchanted. |
 | [`anvilPrepareMench`](Skills-Triggers-anvilPrepareMench) | the vanilla anvil recomputes its result item for a MythicEnchants-tracked combine, and supports [`setanvilresult`](Skills-Mechanics-setanvilresult) to override the result. |
 | [`menchReload`](Skills-Triggers-menchReload) | MythicEnchants reloads its datapack, skills, and config. |
 | [`menchTriggerFire`](Skills-Triggers-menchTriggerFire) | a MythicEnchants enchantment's internal named trigger fires, and requires a `trigger=` filter. |

@@ -268,6 +268,7 @@ which equipment slot's item to check.
 | [`ismenchreagentdeclared`](Skills-Conditions-ismenchreagentdeclared) | true if a key has a declared reagent definition. |
 | [`menchmobenchantoverride`](Skills-Conditions-menchmobenchantoverride) | checks a mob's per-mob applicability override for an enchantment. |
 | [`menchhasmoboverrides`](Skills-Conditions-menchhasmoboverrides) | true if a mob has any ApplicableEnchants overrides defined. |
+| [`menchenchantimmune`](Skills-Conditions-menchenchantimmune) | true if the targeted entity carries a MythicEnchants enchantment-immunity flag. |
 | [`hasmenchvanillabindingcurse`](Skills-Conditions-hasmenchvanillabindingcurse) | true if an item is marked with a vanilla binding curse by MythicEnchants tracking. |
 | [`hasmenchvanillavanishingcurse`](Skills-Conditions-hasmenchvanillavanishingcurse) | true if an item is marked with a vanilla vanishing curse by MythicEnchants tracking. |
 | [`ismenchanvilflag`](Skills-Conditions-ismenchanvilflag) | checks an anvil or grindstone boolean config flag. |

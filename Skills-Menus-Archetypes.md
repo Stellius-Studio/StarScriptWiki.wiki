@@ -6,26 +6,26 @@ table. `Menu:` stays purely visual (`Display:`/`Schema:`/`Icons:`); every field 
 actual game behavior instead.
 
 A script can declare **more than one** functional section at once (a Furnace section AND an
-Anvil section in the same menu, for example) — they all get assembled into one composite GUI by
+Anvil section in the same menu, for example): they all get assembled into one composite GUI by
 whichever `open<Archetype>` mechanic (or [`openstarmenu`](Skills-Mechanics-openstarmenu)) opens
 it. Every slot a section claims (via its `Icons:` `Mapping:` references) must already exist
-somewhere in `Menu: Schema:`. Every `open<Archetype>` mechanic is interchangeable —
+somewhere in `Menu: Schema:`. Every `open<Archetype>` mechanic is interchangeable:
 `openfurnace`, `openanvil`, `openworkbench`, `openstonecutter`, `opengrindstone`, `openbrewing`,
 `openloom`, `opencartography`, `opensmithing`, `openenchanting`, and the generic `openstarmenu`
 all resolve a script by name and assemble whichever sections it declares; the distinct names
-just document intent. `Station:` has no `open*` alias of its own — open it with `openstarmenu`.
+just document intent. `Station:` has no `open*` alias of its own; open it with `openstarmenu`.
 
-### `vanilla=true` — the real native window
+### `vanilla=true`: the real native window
 
 Every named `open<Archetype>` mechanic also takes **`vanilla=true`** (aliases `native`, `real`,
 `digital`). That skips the script system entirely and opens the **genuine native
-`InventoryType`** for that station — a real anvil / enchanting table / loom / smithing table /
+`InventoryType`** for that station: a real anvil / enchanting table / loom / smithing table /
 stonecutter / grindstone / cartography table / crafting table, with all its native client and
-server behavior — as a "digital" one that needs no placed block. `name=` is not required.
+server behavior, as a "digital" one that needs no placed block. `name=` is not required.
 
 ```yaml
 - openanvil{vanilla=true} @self          # the real anvil UI, real rename/repair/enchant-merge
-- openenchanting{vanilla=true} @self     # the real table — MythicEnchants' table hook applies to it
+- openenchanting{vanilla=true} @self     # the real table, MythicEnchants' table hook applies to it
 - openworkbench{vanilla=true} @self      # the real 3×3 + recipe book
 ```
 
@@ -35,12 +35,12 @@ there.
 #### Digital furnace & brewing stand
 
 `openfurnace{vanilla=true}` / `openbrewing{vanilla=true}` also open the **real native**
-furnace / brewing-stand window (with the flame and bubble progress arrows) — and, unlike a
+furnace / brewing-stand window (with the flame and bubble progress arrows), and, unlike a
 plain block-less native inventory, they are **fully functional and persistent**. The plugin
 ticks the smelt / brew simulation itself while the window is open and drives the native
 progress arrows; on close, disconnect, or server stop it saves that player's contents **and**
 in-progress fuel / cook / brew state, reloading them the next time they open one. Progress only
-advances while the window is open (a closed one is paused — the honest behavior for a block-less
+advances while the window is open (a closed one is paused, the honest behavior for a block-less
 station).
 
 Smelting uses every real server furnace recipe (vanilla + datapack + plugin); fuel uses the
@@ -48,7 +48,7 @@ vanilla burn-time table; brewing uses every registered potion mix. Optional tuni
 
 | Field | Meaning | Default |
 |-------|---------|---------|
-| `fuel` | Comma list of `MATERIAL:ticks` — add new fuels or re-time existing ones (`fuel=NETHERITE_INGOT:12000,MY_LOG:400`). `:0` makes a material not burn. Checked before the vanilla table. | (vanilla table) |
+| `fuel` | Comma list of `MATERIAL:ticks`: add new fuels or re-time existing ones (`fuel=NETHERITE_INGOT:12000,MY_LOG:400`). `:0` makes a material not burn. Checked before the vanilla table. | (vanilla table) |
 | `cookspeed` | Smelt-time multiplier (`2.0` = twice as fast). | `1.0` |
 | `brewtime` | Brew duration in ticks. | `400` |
 | `brewsperfuel` | Brews one blaze powder is worth. | `20` |
@@ -64,11 +64,11 @@ list, where each group is one self-contained station with its own slots AND its 
 menu (e.g. two separate furnaces).
 
 **Vanilla-recipe fallback, at a glance:** Workbench, Furnace (per-recipe, via `Vanilla: true`),
-Stonecutter, Brewing, Anvil (group-level, via `Vanilla: true` — see its own section below for
+Stonecutter, Brewing, Anvil (group-level, via `Vanilla: true`; see its own section below for
 why this one works differently under the hood), Smithing (`Vanilla: true`), and Enchanting (its
 default) all fall back to real server-computed results for anything your own `Recipes:` don't
-match — each section still gives you a genuinely working archetype even with zero custom recipes
-declared. Grindstone, Loom, and Cartography are the exceptions with **no** vanilla fallback —
+match. Each section still gives you a genuinely working archetype even with zero custom recipes
+declared. Grindstone, Loom, and Cartography are the exceptions with **no** vanilla fallback:
 their real math isn't exposed as queryable data anywhere, so they're entirely
 script/recipe-driven.
 
@@ -103,19 +103,19 @@ Furnace:
 
 | Field | Description | Default |
 |-------|-------------|---------|
-| `Storage` | Persistence key — required for the region to actually open (a warning is logged and the region skipped without one). | (required) |
+| `Storage` | Persistence key, required for the region to actually open (a warning is logged and the region skipped without one). | (required) |
 | `Personal` | `true` scopes progress/contents to each individual player instead of one shared station everyone sees. | `false` |
 | `Groups` | One or more stations, each with `Input:`/`Fuel:`/`Output:` (`Icons:` `Mapping:` references) and its own `Recipes:` list. | (none) |
 
 **Recipe fields:** `Input` (item to match, required), `Vanilla` (`true` = look up the real
 vanilla smelting result instead of a custom `Output:`), `Output` (custom result item, ignored
 when `Vanilla: true`), `Time` (ticks to complete, default `200`), `Experience` (XP awarded,
-default `0`), `Conditions` (skill condition lines, evaluated once when the GUI opens — not
+default `0`), `Conditions` (skill condition lines, evaluated once when the GUI opens, not
 re-checked live per placement, so a recipe that fails its conditions is simply excluded from that
 session's available recipes rather than blocked per-attempt).
 
 Keeps progressing in the background even after every viewer closes the menu (persisted per
-`Storage:` key) — same as a real vanilla furnace continues smelting unattended.
+`Storage:` key), same as a real vanilla furnace continues smelting unattended.
 
 
 ## `Anvil:`
@@ -136,7 +136,7 @@ cost/output are fully script-driven for a matched `Recipes:` entry.
 
 | Field | Description | Default |
 |-------|-------------|---------|
-| `Groups` | One or more stations, each with `Input:`/`Combine:`/`Result:` (`Mapping:` references — `Combine:` is optional, for a single-item recipe) and its own `Recipes:` list. | (none) |
+| `Groups` | One or more stations, each with `Input:`/`Combine:`/`Result:` (`Mapping:` references; `Combine:` is optional, for a single-item recipe) and its own `Recipes:` list. | (none) |
 
 **Recipe fields:** `Input` (required), `Combine` (second ingredient, optional), `Output` (result
 item), `Cost` (levels charged), `ItemCost` (how many of the combine item consumed), `MaxCost`
@@ -159,19 +159,19 @@ Anvil:
       Cost: 10
 ```
 
-**Group fields (in addition to the ones above):** `Vanilla` (`true` — unlike Furnace's per-recipe
+**Group fields (in addition to the ones above):** `Vanilla` (`true`; unlike Furnace's per-recipe
 flag, this is a **group-level** setting: when no `Recipes:` entry matches the current
 `Input:`/`Combine:`, fall back to a REAL vanilla anvil computation instead of leaving the result
-empty), `Name` (optional rename text applied by that vanilla fallback — there's no in-GUI text
+empty), `Name` (optional rename text applied by that vanilla fallback, since there's no in-GUI text
 field in this chest-style system the way a real anvil has, so a name is supplied directly as
 config instead).
 
 The vanilla fallback gives you genuine repair (same-item or matching-material), enchantment
 merging (with vanilla's real compatibility/max-level rules), renaming, and vanilla's real
-prior-work cost formula — computed by actually constructing a real (never shown to any player)
+prior-work cost formula, computed by actually constructing a real (never shown to any player)
 vanilla anvil calculation bound to the requesting player, reading back its result, and discarding
 it. **If [MythicEnchants](https://github.com/stelliusstudio/mythicenchants) is installed, its own
-anvil logic applies automatically** — no separate configuration needed — since MythicEnchants
+anvil logic applies automatically**, with no separate configuration needed, since MythicEnchants
 hooks the exact same underlying computation a real vanilla anvil uses, and this fallback drives
 that same real computation rather than reimplementing it.
 
@@ -197,13 +197,13 @@ A plain chest-style GUI, **not** a real `InventoryType.WORKBENCH`.
 |-------|-------------|---------|
 | `Grid` | Exactly 9 `Icons:` `Mapping:` references, row-major, for the 3×3 crafting grid slots. | (required, exactly 9) |
 | `Result` | The result slot's `Mapping:` reference. | (required) |
-| `Recipes` | Top-level list (not nested under `Groups:` — Workbench has only one station per section). Each entry's `Grid:` is a 9-item shaped pattern to match against the grid's actual contents. | (none) |
+| `Recipes` | Top-level list (not nested under `Groups:`, since Workbench has only one station per section). Each entry's `Grid:` is a 9-item shaped pattern to match against the grid's actual contents. | (none) |
 
 An input that matches no custom `Recipes:` entry automatically falls back to a REAL vanilla
-`Bukkit.getCraftingRecipe(...)` lookup, tried for every grid state — a Workbench section gives you
+`Bukkit.getCraftingRecipe(...)` lookup, tried for every grid state: a Workbench section gives you
 a normal crafting table for free, with custom recipes layered on top, not a blank slate that needs
 every recipe defined by hand. (Furnace/Stonecutter/Brewing/Anvil also fall back to real
-server-computed results, each in its own archetype-appropriate way — see their own sections below.
+server-computed results, each in its own archetype-appropriate way; see their own sections below.
 Grindstone is the one archetype with no vanilla fallback at all, since a real grindstone's
 repair/disenchant math isn't exposed as queryable data anywhere.)
 
@@ -213,14 +213,14 @@ out or the player's inventory is full.
 
 
 ## `Station:`
-A domain-neutral **timed multi-ingredient** crafting station — cooking, alchemy, smithing,
-assembly, rituals. Unlike `Workbench:` (a fixed 3×3 shaped grid) a Station matches an
+A domain-neutral **timed multi-ingredient** crafting station, for cooking, alchemy, smithing,
+assembly, or rituals. Unlike `Workbench:` (a fixed 3×3 shaped grid) a Station matches an
 **order-independent set** of ingredients, each optionally with a count, and keeps working in the
 background after the menu closes (persisted per `Storage:` key, exactly like `Furnace:`).
 
 ```yaml
 Station:
-  Storage: my-station     # required — the persistence key
+  Storage: my-station     # required: the persistence key
   Personal: true          # per-player (default false = one shared station)
   Groups:
   - Ingredients: [S1, S2, S3, S4]   # the unordered input slots (Mapping: tokens)
@@ -251,7 +251,7 @@ Station:
 
 | Section field | Description | Default |
 |-------|-------------|---------|
-| `Storage` | Persistence key — required for the region to open (a warning is logged and it's skipped without one). | (required) |
+| `Storage` | Persistence key, required for the region to open (a warning is logged and it's skipped without one). | (required) |
 | `Personal` | `true` scopes progress/contents to each player instead of one shared station. | `false` |
 | `Groups` | One or more stations, each with `Ingredients:`/`Craft:`/`Output:` (+ optional `Fuel:`) `Mapping:` references and its own `Recipes:` list. | (none) |
 
@@ -263,7 +263,7 @@ Station:
 | `Output` | A single result token or a list of tokens, each optionally `*N`. |
 | `Time` | Ticks to cook (default `200`). Progress persists and continues in the background. |
 | `Fuel` | Optional item token consumed over the cook (only used when the group declares a `Fuel:` slot). |
-| `Skills` | Recipe-level skill lines run once on completion — see below. |
+| `Skills` | Recipe-level skill lines run once on completion; see below. |
 | `OverCookTime` | Ticks the finished result may sit uncollected in the output slot before it overcooks (`0` = never). |
 | `OverCookOutput` | Token or list the result becomes when it overcooks. Empty ⇒ no overcook even with `OverCookTime > 0`. |
 | `Conditions` | Skill condition lines, evaluated once when the GUI opens (a failing recipe is excluded from that session), same as `Furnace:`. |
@@ -271,7 +271,7 @@ Station:
 **Per-component `Return:`** (vanilla's bucket/bottle handoff, made explicit and per-recipe):
 
 - omitted → the component is consumed (`count` removed).
-- `Return: keep` → **not** consumed — matched and required, but left in place (a tool/catalyst).
+- `Return: keep` → **not** consumed: matched and required, but left in place (a tool/catalyst).
 - `Return: <token>` → any resolver token; `count` consumed, `count` of the resolved item returned
   (into the emptied ingredient slot → the crafter's inventory → dropped at their feet). An
   explicit `*N` on the return token fixes the returned amount instead.
@@ -279,25 +279,25 @@ Station:
 **Every item field** (`Item:` / `Return:` / `Output:` / `Fuel:`) takes the full resolver
 vocabulary: bare/namespaced vanilla, `MythicItem:`, `Crucible:`, `Nexo:`, `ItemsAdder:`.
 
-**Opening:** like every other archetype, `openstarmenu{name=<script>}` opens a `Station:` menu —
+**Opening:** like every other archetype, `openstarmenu{name=<script>}` opens a `Station:` menu;
 there is no separate `open*` mechanic for it.
 
 ### The skill hook
 
 On completion the Station runs the recipe's `Skills:` lines, then each matched component's
-`Skills:` lines, as **one skill chain** (one execution — a `<skill.var.x>` set by one line is
+`Skills:` lines, as **one skill chain** (one execution, so a `<skill.var.x>` set by one line is
 visible to the next), with:
 
 - the crafting player as caster,
-- the **freshly-crafted output item** bound to the skill variable `station-output` — address it
+- the **freshly-crafted output item** bound to the skill variable `station-output`; address it
   with `slot=var:station-output` on `setnbt`/`getnbt`/any item mechanic. A mechanic that mutates
   it writes the very stack the Station then places in the output slot.
 - string vars `craft-recipe` (the first output token) and `craft-station` (the script name).
 
-The region itself stamps nothing and knows nothing about skills — the lines do the work. A common
+The region itself stamps nothing and knows nothing about skills: the lines do the work. A common
 pattern: the recipe `Skills:` seeds an NBT tag, each component appends its own id to it, and a
 separate `~onItemConsume` script reads that tag back (`getnbt`) and dispatches
-(`forEachValue` → `variableskill{s=<skill.value>}`) — so a crafted item's effect is composed from
+(`forEachValue` → `variableskill{s=<skill.value>}`), so a crafted item's effect is composed from
 what went into it. If nobody is viewing the menu when a background cook finishes, the hook is
 skipped and the item is placed unstamped.
 
@@ -310,7 +310,7 @@ pending overcook.
 
 ### Water buckets
 
-`Item: minecraft:water_bucket` on its own is consumed whole — no empty bucket back. Add
+`Item: minecraft:water_bucket` on its own is consumed whole, with no empty bucket back. Add
 `Return: minecraft:bucket` to hand it back.
 
 
@@ -328,7 +328,7 @@ Stonecutter:
     - Input: STONE
       Output: STONE_STAIRS
 ```
-A plain chest-style GUI, **not** a real `InventoryType.STONECUTTER`. No fuel/cost/combine — a
+A plain chest-style GUI, **not** a real `InventoryType.STONECUTTER`. No fuel/cost/combine, since a
 real stonecutter has neither.
 
 | Field | Description | Default |
@@ -337,13 +337,13 @@ real stonecutter has neither.
 | `PrevPage` / `NextPage` | Optional `Mapping:` references for page-flip buttons, when more matching recipes exist than fit in `Results:` at once. | (none) |
 
 Every `Recipes:` entry whose `Input:` matches the current input item is shown, one per result
-slot — mirroring real vanilla's client-side multi-recipe list for a single input, paged via
+slot, mirroring real vanilla's client-side multi-recipe list for a single input, paged via
 `PrevPage:`/`NextPage:` when there are more matches than result slots.
 
 Script-declared `Recipes:` matches are shown first, followed by every real server-registered
 `StonecuttingRecipe` (vanilla defaults or plugin-added, e.g. via
 [`registerstonecuttingrecipe`](Skills-Mechanics-registerstonecuttingrecipe)) whose input choice
-also accepts the current item — a Stonecutter section gives you every real vanilla stonecutting
+also accepts the current item: a Stonecutter section gives you every real vanilla stonecutting
 option for free, with custom recipes appearing first in the list.
 
 
@@ -359,7 +359,7 @@ Grindstone:
       Output: DIAMOND_SWORD
 ```
 A plain chest-style GUI, **not** a real `InventoryType.GRINDSTONE`. No vanilla-recipe fallback
-(a real grindstone has no queryable recipe list to fall back on) — fully script/recipe-driven,
+(a real grindstone has no queryable recipe list to fall back on): fully script/recipe-driven,
 same as Furnace's custom path.
 
 | Field | Description | Default |
@@ -367,7 +367,7 @@ same as Furnace's custom path.
 | `Groups` | One or more stations, each with `Input:`/`Lower:`/`Result:` (`Lower:` optional, mirrors Anvil's `Combine:`) and its own `Recipes:` list. | (none) |
 
 **Recipe fields:** same shape as `Anvil:` (`Input`, `Combine` maps here conceptually to `Lower`,
-`Output`, `Conditions`) — no `Cost`/`ItemCost`/`MaxCost`, a grindstone has no level-cost concept.
+`Output`, `Conditions`); no `Cost`/`ItemCost`/`MaxCost`, a grindstone has no level-cost concept.
 
 
 ## `Brewing:`
@@ -387,11 +387,11 @@ A plain chest-style GUI, **not** a real `InventoryType.BREWING`.
 
 | Field | Description | Default |
 |-------|-------------|---------|
-| `Storage` | Persistence key — required for the region to open, same as Furnace. | (required) |
-| `Personal` | Same as Furnace's — scope to one player instead of a shared station. | `false` |
+| `Storage` | Persistence key, required for the region to open, same as Furnace. | (required) |
+| `Personal` | Same as Furnace's: scope to one player instead of a shared station. | `false` |
 | `Groups` | One or more stations, each with `Ingredient:`/`Fuel:`/`Bottles:` (`Bottles:` is 1-3 `Mapping:` references, mirroring a real brewing stand's 3-bottle rack) and its own `Recipes:` list. | (none) |
 
-One shared ingredient/fuel/timer per group; each bottle slot is transformed **in place** — there's
+One shared ingredient/fuel/timer per group; each bottle slot is transformed **in place**, so there's
 no separate `Result:` slot the way Furnace/Anvil/Grindstone have one, since a real brewing stand
 transforms the bottles that are already there. Keeps progressing in the background after the menu
 closes, same as Furnace.
@@ -399,17 +399,17 @@ closes, same as Furnace.
 Script-declared `Recipes:` are checked first; a bottle/ingredient combination that matches none of
 them falls back to every real server-registered potion mix (vanilla defaults, or anything added
 via `Bukkit.getPotionBrewer().addPotionMix(...)`, including this plugin's own
-[`registerbrewingrecipe`](Skills-Mechanics-registerbrewingrecipe)) — a Brewing section gives you a
+[`registerbrewingrecipe`](Skills-Mechanics-registerbrewingrecipe)): a Brewing section gives you a
 real, working brewing stand for free, with custom recipes layered on top. (Bukkit's public
 `PotionBrewer` API has no read path for registered mixes, so this fallback is implemented via a
-verified reflective lookup into Paper server internals rather than a plain public-API call — worth
+verified reflective lookup into Paper server internals rather than a plain public-API call, worth
 knowing if you're auditing what StarScript touches outside documented APIs.)
 
 
 ## `Loom:` / `Cartography:` / `Smithing:`
 
 Three variants of one "up-to-three ingredient slots → one result slot, recompute on every
-change" archetype — the same recompute discipline as `Stonecutter:`/`Grindstone:`. All plain
+change" archetype, the same recompute discipline as `Stonecutter:`/`Grindstone:`. All plain
 chest-style GUIs, **not** the matching real `InventoryType`.
 
 ```yaml
@@ -430,22 +430,22 @@ Smithing:
 | Field | Description | Default |
 |-------|-------------|---------|
 | `Groups` | One or more stations. | (none) |
-| `Base` | Required — the first ingredient slot's `Mapping:` reference. | (required) |
+| `Base` | Required: the first ingredient slot's `Mapping:` reference. | (required) |
 | `Middle` | Optional second ingredient slot. | (none) |
 | `Addition` | Optional third ingredient slot (only Smithing normally uses all three). | (none) |
-| `Result` | Required — the result slot's `Mapping:` reference. | (required) |
-| `Vanilla` | Fall back to real server recipes when no script recipe matches. **Smithing only** — see below. | `false` |
+| `Result` | Required: the result slot's `Mapping:` reference. | (required) |
+| `Vanilla` | Fall back to real server recipes when no script recipe matches. **Smithing only**, see below. | `false` |
 | `Recipes` | Each recipe: `Input:` (= Base), `Combine:` (= Middle), `Addition:` (= third), `Output:`, `Conditions:`. Every item field takes the full [`RecipeItemResolver`](Skills-Menus-Archetypes) token grammar (vanilla / `MythicItem:` / `Crucible:` / `Nexo:` / `ItemsAdder:`). | (none) |
 
 Taking the result hands the item to the player and decrements each contributing ingredient by
 one; shift-click crafts repeatedly until an ingredient runs out.
 
-**`Vanilla: true` fallback:** only **Smithing** has one — it consults every real
+**`Vanilla: true` fallback:** only **Smithing** has one; it consults every real
 `SmithingRecipe` (vanilla trims / netherite upgrades, plus anything registered via
 [`registersmithingrecipe`](Skills-Mechanics-registersmithingrecipe)). Loom and Cartography have
 no Bukkit recipe registry at all (their results are computed entirely server-internal with no
 API), so a `Vanilla: true` Loom/Cartography group with no matching script recipe simply yields
-nothing — declare the results you want as `Recipes:`.
+nothing: declare the results you want as `Recipes:`.
 
 **Opening:** `openloom` / `opencartography` / `opensmithing` (or the generic `openstarmenu`).
 
@@ -459,7 +459,7 @@ buttons. A plain chest-style GUI, **not** a real `InventoryType.ENCHANTING`.
 Enchanting:
   Groups:
   - Item: I
-    Reagent: L          # optional — lapis, or a MythicEnchants reagent item
+    Reagent: L          # optional: lapis, or a MythicEnchants reagent item
     Offers: [O1, O2, O3] # 1-3 offer-button Mapping: references, top to bottom
     Power: -1            # -1 = scan bookshelves around the viewer; a number = fixed power
     Charge: true         # deduct the XP cost + consume one reagent on a successful enchant
@@ -468,14 +468,14 @@ Enchanting:
 | Field | Description | Default |
 |-------|-------------|---------|
 | `Groups` | One or more stations. | (none) |
-| `Item` | Required — the item-to-enchant slot's `Mapping:` reference. | (required) |
+| `Item` | Required: the item-to-enchant slot's `Mapping:` reference. | (required) |
 | `Reagent` | Optional reagent/lapis slot. The server's "assume lapis" config still applies when omitted. | (none) |
 | `Offers` | 1-3 `Mapping:` references for the offer buttons. | (required) |
 | `Power` | Fixed table power, or `-1` to scan around the viewer (MythicEnchants shelf-scan when its table is enabled, else the vanilla 15-bookshelf cap). | `-1` |
 | `Charge` | `false` makes every offer free (no XP, no reagent consumed). Creative-mode players are never charged. | `true` |
 
 **MythicEnchants:** when [MythicEnchants](Skills-Menus-Archetypes) is installed and its custom
-enchanting table is enabled, offers are computed and applied through its API — the exact same
+enchanting table is enabled, offers are computed and applied through its API, the exact same
 algorithm the real table uses, so custom enchants, reagent pools, and per-table power all work.
 Without it (or with its custom table disabled), a real vanilla enchant computation backs the
 offers.
@@ -487,6 +487,6 @@ cost and consumes one reagent. Offers repreview whenever the item or reagent cha
 
 
 ## See Also
-- [Menus](Skills-Menus) — the `Menu:`/`Icons:` visual schema every archetype above sits on top of.
-- [Augments & Storage](Skills-Menus-Augments) — dynamic archetype-swapping slots, and persisted free storage.
-- [`openstarmenu`](Skills-Mechanics-openstarmenu) / `openfurnace` / `openanvil` / `openworkbench` / `openstorage` / `openstonecutter` / `opengrindstone` / `openbrewing` — all open the same assembled menu; see [`openstarmenu`](Skills-Mechanics-openstarmenu)'s page for why they're interchangeable.
+- [Menus](Skills-Menus): the `Menu:`/`Icons:` visual schema every archetype above sits on top of.
+- [Augments & Storage](Skills-Menus-Augments): dynamic archetype-swapping slots, and persisted free storage.
+- [`openstarmenu`](Skills-Mechanics-openstarmenu) / `openfurnace` / `openanvil` / `openworkbench` / `openstorage` / `openstonecutter` / `opengrindstone` / `openbrewing`: all open the same assembled menu; see [`openstarmenu`](Skills-Mechanics-openstarmenu)'s page for why they're interchangeable.

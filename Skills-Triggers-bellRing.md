@@ -19,4 +19,4 @@ Skills:
 
 
 ## See Also
-- [isbellringing](Skills-Conditions-isbellringing) / [isbellresonating](Skills-Conditions-isbellresonating) — bell state conditions.
+- [isbellringing](Skills-Conditions-isbellringing) / [isbellresonating](Skills-Conditions-isbellresonating): bell state conditions.

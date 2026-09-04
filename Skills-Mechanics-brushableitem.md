@@ -1,6 +1,6 @@
 ## Description
 Places a **suspicious sand / gravel** block at the target location that drops a **custom item**
-when a player brushes it — with optional **weighted extra drops**.
+when a player brushes it, with optional **weighted extra drops**.
 
 Vanilla handles the brushing itself: the brush speed, the dust particles, the sound, and the
 `dusted` visual are all untouched. This mechanic only decides what comes out.
@@ -15,7 +15,7 @@ installed; an unrecognised/unavailable prefix simply fails to resolve).
 |-----------|---------|-------------|---------|
 | output    | item, drop | The item token dropped when the block is fully brushed. Resolved fresh per cast (supports `<skill.var.x>` etc). | none (required) |
 | amount    | a       | Stack size of the `output` drop | 1 |
-| extras    | extra   | Comma-separated `token:chance` list — each entry rolled **independently** on brush, e.g. `minecraft:emerald:0.25, Nexo:gold_coin:0.5`. A malformed entry is skipped. | (none) |
+| extras    | extra   | Comma-separated `token:chance` list; each entry rolled **independently** on brush, e.g. `minecraft:emerald:0.25, Nexo:gold_coin:0.5`. A malformed entry is skipped. | (none) |
 | block     | material, type | `SUSPICIOUS_SAND` or `SUSPICIOUS_GRAVEL` | `SUSPICIOUS_SAND` |
 | physics   |         | Whether placing the block triggers a neighbour update | true |
 
@@ -37,13 +37,13 @@ BuryCaches:
 
 
 ## Notes
-- **`~onBlockDropItem` interop** — brushing a suspicious block fires
+- **`~onBlockDropItem` interop**: brushing a suspicious block fires
   [`~onBlockDropItem`](Skills-Triggers-blockDropItem), so a script can still add or remove drops
   on top of this mechanic's output + extras with
   [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem)
   bound to `~onBlockDropItem{block=SUSPICIOUS_SAND}`.
 - A brushable block placed by this mechanic carries a persistent marker, so the extras roll only
-  ever applies to blocks it created — hand-placed vanilla suspicious sand keeps its normal
+  ever applies to blocks it created; hand-placed vanilla suspicious sand keeps its normal
   archaeology loot.
 
 
@@ -52,5 +52,5 @@ None.
 
 
 ## See Also
-- [`setblocknbt`](Skills-Mechanics-setblocknbt) — the low-level tile-entity NBT write this replaces for the brushable-block case.
-- [`addlootitem`](Skills-Mechanics-addlootitem) / [`~onBlockDropItem`](Skills-Triggers-blockDropItem) — layer extra script-driven drops on top.
+- [`setblocknbt`](Skills-Mechanics-setblocknbt): the low-level tile-entity NBT write this replaces for the brushable-block case.
+- [`addlootitem`](Skills-Mechanics-addlootitem) / [`~onBlockDropItem`](Skills-Triggers-blockDropItem): layer extra script-driven drops on top.

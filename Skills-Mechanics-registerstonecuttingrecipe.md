@@ -1,5 +1,5 @@
 ## Description
-Registers a real vanilla stonecutter recipe — shows up in the real stonecutter UI and
+Registers a real vanilla stonecutter recipe that shows up in the real stonecutter UI and
 StarScript's own `Stonecutter:` GUI regions (which now also fall back to real vanilla
 stonecutting recipes, appended after any script-declared matches).
 

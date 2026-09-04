@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [istextdisplayshadowed](Skills-Conditions-istextdisplayshadowed) — the shadowed flag.
+- [istextdisplayshadowed](Skills-Conditions-istextdisplayshadowed): the shadowed flag.

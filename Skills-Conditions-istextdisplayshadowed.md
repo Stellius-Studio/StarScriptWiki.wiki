@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [istextdisplayseethrough](Skills-Conditions-istextdisplayseethrough) — the see-through flag.
+- [istextdisplayseethrough](Skills-Conditions-istextdisplayseethrough): the see-through flag.

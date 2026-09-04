@@ -1,6 +1,6 @@
 ## Description
 Captures the block region between two corners into a named structure template, saved via
-Bukkit's `StructureManager` — no WorldEdit/FAWE dependency, unlike MythicMobs' own
+Bukkit's `StructureManager`, with no WorldEdit/FAWE dependency, unlike MythicMobs' own
 `WEPasteSchematic`. The world used is the caster's/target's own world.
 
 

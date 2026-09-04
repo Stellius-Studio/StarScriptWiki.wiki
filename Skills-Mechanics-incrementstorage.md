@@ -1,7 +1,7 @@
 ## Description
 Reads a persistent storage value as a number, adds an amount (positive or negative), and writes
 the result back. An unset or non-numeric existing value is treated as `default=` (itself `0` by
-default) — set `default=` when a counter needs to start somewhere other than zero the first time
+default); set `default=` when a counter needs to start somewhere other than zero the first time
 it's incremented.
 
 
@@ -12,8 +12,8 @@ it's incremented.
 | amount    |         | Amount to add (use a negative number to decrement)                  | 1       |
 | default   |         | Starting value used when the stored value is unset or non-numeric   | 0       |
 | var       |         | Optional skill variable to receive the new value                    | (not set) |
-| scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group — see `group=` below) | player  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
+| scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group, see `group=` below) | player  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID); supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
 
 
 ## Examples

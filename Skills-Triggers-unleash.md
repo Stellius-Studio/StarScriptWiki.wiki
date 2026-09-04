@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [leash](Skills-Triggers-leash) — the counterpart trigger.
+- [leash](Skills-Triggers-leash): the counterpart trigger.

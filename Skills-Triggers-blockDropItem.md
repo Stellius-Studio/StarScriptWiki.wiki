@@ -2,18 +2,18 @@
 Fires after a block is broken and its drops have been computed (`BlockDropItemEvent`). The target
 location is the broken block.
 
-This is the real interception point for editing ordinary block-break drops —
+This is the real interception point for editing ordinary block-break drops.
 [`~onLootGenerate`](Skills-Triggers-lootGenerate) never fires for them (confirmed from real Paper
 source: `Block.dropResources` never calls `LootTable.fill(...)`), and
 [`~onBlockBreak`](Skills-Triggers-blockBreak) fires too early, before any drops exist at all.
-`event-block-drops` exposes the event's own live, mutable list — pair this trigger with
+`event-block-drops` exposes the event's own live, mutable list; pair this trigger with
 [`addlootitem`](Skills-Mechanics-addlootitem)/[`removelootitem`](Skills-Mechanics-removelootitem)/
 [`clearlootitems`](Skills-Mechanics-clearlootitems)/[`getlootitems`](Skills-Mechanics-getlootitems)
-to actually edit what drops — the same mechanics [`~onLootGenerate`](Skills-Triggers-lootGenerate)
+to actually edit what drops, the same mechanics [`~onLootGenerate`](Skills-Triggers-lootGenerate)
 uses, transparently supporting both list shapes.
 
 Unlike `~onLootGenerate`'s list (plain `ItemStack`s not yet in the world), this list holds real
-already-spawned dropped-item **entities** — so `addlootitem` here spawns a genuine item entity
+already-spawned dropped-item **entities**, so `addlootitem` here spawns a genuine item entity
 anchored to an existing drop's location (a block that dropped nothing at all has no anchor, so
 `addlootitem` silently no-ops in that specific case), and `removelootitem`/`clearlootitems`
 despawn the entities they remove, not just untrack them.
@@ -22,14 +22,14 @@ despawn the entities they remove, not just untrack them.
 ## Config
 | Attribute | Description                                      | Default |
 |-----------|------------------------------------------------------|---------|
-| block     | Only fire if the broken block matches this material name | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the broken block | any     |
 
 
 ## Skill Variables
 | Variable            | Description                    |
 |-----------------------|--------------------------------------|
 | `event-block`          | The broken block's material name        |
-| `event-block-drops`    | The live, mutable dropped-item entity list — edit via the `*lootitem(s)` mechanics |
+| `event-block-drops`    | The live, mutable dropped-item entity list, edited via the `*lootitem(s)` mechanics |
 
 
 ## Examples
@@ -64,7 +64,7 @@ FortuneStone:
 
 
 ## See Also
-- [`~onBlockBreak`](Skills-Triggers-blockBreak) — fires earlier, before any drops exist; use [`cancelblockbreak`](Skills-Mechanics-cancelblockbreak)/[`cancelblockdrops`](Skills-Mechanics-cancelblockdrops) there to prevent the break or suppress drops entirely.
-- [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems) / [`getlootitems`](Skills-Mechanics-getlootitems) — edit the pending drop list this trigger exposes.
-- [`haslootitem`](Skills-Conditions-haslootitem) — check the pending drop list without editing it.
-- [`~onLootGenerate`](Skills-Triggers-lootGenerate) / [`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate) — the block/container-loot-table and entity-death-drops counterparts.
+- [`~onBlockBreak`](Skills-Triggers-blockBreak): fires earlier, before any drops exist; use [`cancelblockbreak`](Skills-Mechanics-cancelblockbreak)/[`cancelblockdrops`](Skills-Mechanics-cancelblockdrops) there to prevent the break or suppress drops entirely.
+- [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems) / [`getlootitems`](Skills-Mechanics-getlootitems): edit the pending drop list this trigger exposes.
+- [`haslootitem`](Skills-Conditions-haslootitem): check the pending drop list without editing it.
+- [`~onLootGenerate`](Skills-Triggers-lootGenerate) / [`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate): the block/container-loot-table and entity-death-drops counterparts.

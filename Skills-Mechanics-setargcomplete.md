@@ -1,11 +1,11 @@
 ## Description
 Overrides the tab-complete suggestions offered at a specific argument position of a command or
-subcommand, for any plugin's command — not just StarScript's own `Commands:`-defined ones (which
+subcommand, for any plugin's command, not just StarScript's own `Commands:`-defined ones (which
 already have their own simpler `tabcomplete:` map, see [Custom Commands](Skills-CustomCommands)).
 
 `path=` is the same space-separated token pattern `hidecommand` uses (see
 [`hidecommand`](Skills-Mechanics-hidecommand) for the full wildcard rules), naming the
-command/subcommand tokens that come *before* the argument being completed — e.g. `path="warp"`
+command/subcommand tokens that come *before* the argument being completed, e.g. `path="warp"`
 overrides the suggestions for the first argument of `/warp <here>`, while `path="warp set"`
 overrides the suggestions one level deeper, for `/warp set <here>`.
 
@@ -14,7 +14,7 @@ is used as a case-insensitive prefix filter over `values=`, matching how StarScr
 `Commands:` `tabcomplete:` already behaves.
 
 Enforced entirely through `AsyncTabCompleteEvent`, since suggestion-position is only visible on
-the live buffer — this mechanic has no join-time/`PlayerCommandSendEvent` component, unlike
+the live buffer; this mechanic has no join-time/`PlayerCommandSendEvent` component, unlike
 `hidecommand`'s root-visibility half.
 
 Scoped to the cast target by default (`@self`); pass `global=true` to apply the same override to
@@ -36,7 +36,7 @@ WarpArgSuggestions:
   Skills:
   - 'setargcomplete{path="warp";values="spawn|mine|shop"} @self ~onConnect'
 ```
-> Typing `/warp <tab>` suggests `spawn`, `mine`, `shop` — even if `/warp` belongs to another
+> Typing `/warp <tab>` suggests `spawn`, `mine`, `shop`, even if `/warp` belongs to another
 > plugin entirely.
 
 ```yaml

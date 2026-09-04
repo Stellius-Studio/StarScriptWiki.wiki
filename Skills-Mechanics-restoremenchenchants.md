@@ -8,7 +8,7 @@ targeted entity's item.
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | snapshot  |         | The serialized snapshot string, e.g. `<skill.var.savedEnchants>`                    | none (required) |
-| slot      |         | Which equipment slot's item to modify — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to modify: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

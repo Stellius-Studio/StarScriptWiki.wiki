@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [pandastate](Skills-Mechanics-pandastate) — mechanic to toggle Panda animation states.
+- [pandastate](Skills-Mechanics-pandastate): mechanic to toggle Panda animation states.

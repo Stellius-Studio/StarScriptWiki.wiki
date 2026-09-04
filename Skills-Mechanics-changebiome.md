@@ -1,18 +1,18 @@
 ## Description
-Actually changes the REAL biome data across a radius — unlike
+Actually changes the REAL biome data across a radius. Unlike
 [setplayerbiome](Skills-Mechanics-setplayerbiome)'s client-only illusion, this is visible to
 every player, persisted to disk, and survives a normal server restart. Pure Bukkit under the
-hood — no PacketEvents dependency.
+hood, with no PacketEvents dependency.
 
-Targets a **location**, not an entity — use `@selfLocation` (alias `@casterLocation`) to center
+Targets a **location**, not an entity. Use `@selfLocation` (alias `@casterLocation`) to center
 it on the caster, or `@location{...}`/`@origin`/`@target` for anywhere else. **Don't use `@self`
-or `@trigger`** — those are entity targeters, and MythicMobs' entity-to-location fallback for a
+or `@trigger`**: those are entity targeters, and MythicMobs' entity-to-location fallback for a
 location-only mechanic like this one doesn't reliably reach it for a real player caster; the
 skill line dispatches without error but nothing happens. Always target a real location targeter
 directly.
 
 The radius is in **blocks**, measured from the target location's exact position (not rounded to
-a chunk boundary) — `radius=20` covers a real 20-block square around that point, internally
+a chunk boundary): `radius=20` covers a real 20-block square around that point, internally
 painted in whichever chunks it touches.
 
 Fires [~onBiomeSwapped](Skills-Triggers-biomeSwapped) once applied.
@@ -22,20 +22,20 @@ Nearby online players get their affected chunks force-refreshed immediately (via
 re-enter render distance.
 
 ### Permanent vs. temporary
-Omit `duration=` (or `0`/negative) for a **permanent** change — it's applied once and never
+Omit `duration=` (or `0`/negative) for a **permanent** change: it's applied once and never
 rolled back automatically, not even by a crash-recovery pass. The only way to undo a permanent
 change is the explicit [`/starscript rollbackbiomes`](Skills-Commands#starscript-rollbackbiomes)
 admin command (see below).
 
-Set `duration=` (ticks) for a **temporary** change — it auto-rolls-back to each affected column's
+Set `duration=` (ticks) for a **temporary** change: it auto-rolls-back to each affected column's
 real original biome once the duration elapses. Temporary changes also roll back:
 - Before a graceful server shutdown completes (never left applied across a normal restart).
-- On the NEXT boot too, if the previous shutdown wasn't clean (crash/force-kill) — checked against
+- On the NEXT boot too, if the previous shutdown wasn't clean (crash/force-kill), checked against
   the real expiry time, so a temporary change can never survive indefinitely no matter how the
   server went down.
 
 Every applied change (permanent or temporary) keeps a per-column snapshot of what was there
-before, stored in `data/biome-changes.yml` — written only while there's something to track, and
+before, stored in `data/biome-changes.yml`, written only while there's something to track, and
 deleted once nothing's left.
 
 
@@ -66,11 +66,11 @@ TemporaryHeatwave:
 
 ## Admin command
 `/starscript rollbackbiomes` reverts EVERY tracked changebiome application, permanent ones
-included — not just active temporary ones. Intended as a "run this before you remove StarScript"
+included, not just active temporary ones. Intended as a "run this before you remove StarScript"
 step so no world is left permanently altered by a mechanic that no longer exists to manage it.
 Reports how many changes it reverted.
 
 
 ## See Also
-- [~onBiomeSwapped](Skills-Triggers-biomeSwapped) — fires when a changebiome application or rollback happens.
-- [setplayerbiome](Skills-Mechanics-setplayerbiome) — client-only illusion version, visible to one player only, no persistence.
+- [~onBiomeSwapped](Skills-Triggers-biomeSwapped): fires when a changebiome application or rollback happens.
+- [setplayerbiome](Skills-Mechanics-setplayerbiome): client-only illusion version, visible to one player only, no persistence.

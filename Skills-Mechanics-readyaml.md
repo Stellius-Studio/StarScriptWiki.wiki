@@ -3,7 +3,7 @@ Reads a YAML file into a skill variable. With `path=` (a dotted key path, e.g.
 `options.Settings.example`), reads just that one value; without it, reads the entire file as
 YAML text.
 
-Files may be located at any path the script provides — there is no sandboxing to the plugin's
+Files may be located at any path the script provides; there is no sandboxing to the plugin's
 data folder. Reads are served from an in-memory cache after the first access.
 
 
@@ -36,6 +36,6 @@ None.
 
 
 ## See Also
-- [writeyaml](Skills-Mechanics-writeyaml) — write a YAML file.
-- [removeyamlkey](Skills-Mechanics-removeyamlkey) — delete a key from a YAML file.
-- [readjson](Skills-Mechanics-readjson) — the JSON equivalent.
+- [writeyaml](Skills-Mechanics-writeyaml): write a YAML file.
+- [removeyamlkey](Skills-Mechanics-removeyamlkey): delete a key from a YAML file.
+- [readjson](Skills-Mechanics-readjson): the JSON equivalent.

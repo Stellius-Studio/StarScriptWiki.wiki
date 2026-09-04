@@ -3,7 +3,7 @@ Every mob within `range=` and unobstructed line of sight of the caster (or `from
 targeter's location) that falls inside a `fov=` degree cone around that origin's facing
 direction. `types=` optionally restricts to specific mob types.
 
-Occlusion is a real ray-trace against blocks — a mob standing behind a wall inside the FOV cone
+Occlusion is a real ray-trace against blocks, so a mob standing behind a wall inside the FOV cone
 and range still doesn't count as "in sight."
 
 
@@ -36,4 +36,4 @@ None.
 
 
 ## See Also
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

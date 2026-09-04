@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [furnaceExtract](Skills-Triggers-furnaceExtract) — fires when the smelted item is taken out.
+- [furnaceExtract](Skills-Triggers-furnaceExtract): fires when the smelted item is taken out.

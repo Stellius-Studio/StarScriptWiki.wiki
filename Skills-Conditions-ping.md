@@ -22,4 +22,4 @@ None.
 
 
 ## See Also
-- [viewdistance](Skills-Conditions-viewdistance) / [clientversion](Skills-Conditions-clientversion) / [clienttype](Skills-Conditions-clienttype) — other client-facing checks.
+- [viewdistance](Skills-Conditions-viewdistance) / [clientversion](Skills-Conditions-clientversion) / [clienttype](Skills-Conditions-clienttype): other client-facing checks.

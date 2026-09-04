@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [chunkLoad](Skills-Triggers-chunkLoad) — the counterpart trigger.
+- [chunkLoad](Skills-Triggers-chunkLoad): the counterpart trigger.

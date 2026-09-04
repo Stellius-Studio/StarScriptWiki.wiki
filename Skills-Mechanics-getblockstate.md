@@ -1,7 +1,7 @@
 ## Description
 Reads one BlockData state's raw string value (e.g. `north`, `true`, `3`) from the block at the
 target location into a skill variable (`<skill.var.NAME>`). With `all=true`, reads every state
-instead, as one comma-joined `key=value,key2=value2` string — the same format
+instead, as one comma-joined `key=value,key2=value2` string, the same format
 [mergeblockdata](Skills-Mechanics-mergeblockdata)'s `data=` bracket content uses, so the dump can
 be pasted straight back into a `mergeblockdata`/`swapblock` line's material string.
 

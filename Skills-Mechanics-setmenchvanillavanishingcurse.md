@@ -7,7 +7,7 @@ caster's or targeted entity's item.
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | state     |         | Whether the vanilla Curse of Vanishing marker should be set                        | true |
-| slot      |         | Which equipment slot's item to modify — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to modify: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

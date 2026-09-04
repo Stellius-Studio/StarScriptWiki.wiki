@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [sneak](Skills-Triggers-sneak) — the sneaking equivalent.
+- [sneak](Skills-Triggers-sneak): the sneaking equivalent.

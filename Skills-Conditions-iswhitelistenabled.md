@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [whitelist](Skills-Mechanics-whitelist) — mechanic to toggle the whitelist.
+- [whitelist](Skills-Mechanics-whitelist): mechanic to toggle the whitelist.

@@ -3,7 +3,7 @@ Counts online players in the target location's world, and optionally how many of
 a real MythicMobs/StarScript condition string, into skill variables.
 
 Keep `condition=` to a single simple condition token (e.g. `condition=issleeping` or
-`condition=gamemode{mode=SURVIVAL}`) — a `compound{...}` expression relies on pre-escaping this
+`condition=gamemode{mode=SURVIVAL}`), since a `compound{...}` expression relies on pre-escaping this
 nested config value doesn't go through, so it isn't guaranteed to parse correctly here.
 
 

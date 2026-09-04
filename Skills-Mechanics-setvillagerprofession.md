@@ -1,6 +1,6 @@
 ## Description
-Sets a villager's profession (e.g. `farmer`, `librarian`, `none`, `nitwit`) — changes their
-outfit and (for real professions) resets/regenerates their trade offers the same way a job-site
+Sets a villager's profession (e.g. `farmer`, `librarian`, `none`, `nitwit`), changing their
+outfit and (for real professions) resetting/regenerating their trade offers the same way a job-site
 block assignment does in vanilla.
 
 
@@ -19,5 +19,5 @@ MakeLibrarian:
 
 
 ## See Also
-- [setvillagertype](Skills-Mechanics-setvillagertype) — sets the villager's biome type (robe color).
-- [addvillagertrade](Skills-Mechanics-addvillagertrade) — add trades directly, independent of profession.
+- [setvillagertype](Skills-Mechanics-setvillagertype): sets the villager's biome type (robe color).
+- [addvillagertrade](Skills-Mechanics-addvillagertrade): add trades directly, independent of profession.

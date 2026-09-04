@@ -8,7 +8,7 @@ to restore the snapshot onto an item later.
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | var       |         | The skill variable name to store the serialized snapshot into                      | none (required) |
-| slot      |         | Which equipment slot's item to read — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to read: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

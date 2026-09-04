@@ -6,7 +6,7 @@ Fires when a player harvests a block (e.g. a fully-grown crop) with the harvest 
 ## Config
 | Attribute | Description                                     | Default |
 |-----------|-----------------------------------------------------|---------|
-| block     | Only fire if the harvested block matches this material name | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the harvested block (e.g. `wheat[age=7]` for a fully-grown crop) | any     |
 
 
 ## Skill Variables
@@ -19,4 +19,10 @@ Fires when a player harvests a block (e.g. a fully-grown crop) with the harvest 
 ```yaml
 Skills:
 - message{m="<green>Harvested!"} @self ~onHarvestBlock{block=WHEAT}
+```
+
+```yaml
+# Only fires for a fully-grown wheat crop (age 7 = ripe).
+Skills:
+- message{m="<gold>Ripe wheat harvested!"} @self ~onHarvestBlock{block=wheat[age=7]}
 ```

@@ -1,6 +1,6 @@
 ## Description
-Removes the caster's/target's player from a region's member list. Does not affect ownership
-— use `setregionowner{remove=true}` to remove an owner.
+Removes the caster's/target's player from a region's member list. Does not affect ownership;
+use `setregionowner{remove=true}` to remove an owner.
 
 
 ## Attributes

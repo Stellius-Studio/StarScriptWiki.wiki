@@ -6,7 +6,7 @@ result if the targeted item's type doesn't support coloring (e.g. a plain block 
 ## Attributes
 | Attribute | Aliases | Description                                                        | Default |
 |-----------|---------|-------------------------------------------------------------------|---------|
-| slot      |         | Which item to affect — see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
+| slot      |         | Which item to affect: see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
 | color     | c       | The hex color to apply, e.g. `FF0000` (with or without a leading `#`) | FFFFFF  |
 
 
@@ -29,4 +29,4 @@ BluePotion:
 
 
 ## See Also
-- [`@triggereditem`](Skills-Targeters-triggereditem) — the full `slot=` reference, and how to target the item that triggered a script.
+- [`@triggereditem`](Skills-Targeters-triggereditem): the full `slot=` reference, and how to target the item that triggered a script.

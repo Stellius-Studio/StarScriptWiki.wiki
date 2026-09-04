@@ -20,5 +20,5 @@ None.
 
 
 ## See Also
-- [ispotioneffecthasparticles](Skills-Conditions-ispotioneffecthasparticles) — the particles equivalent.
-- [ispotiontypeinstant](Skills-Conditions-ispotiontypeinstant) — checks the type itself, not an active effect.
+- [ispotioneffecthasparticles](Skills-Conditions-ispotioneffecthasparticles): the particles equivalent.
+- [ispotiontypeinstant](Skills-Conditions-ispotiontypeinstant): checks the type itself, not an active effect.

@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [entityKill](Skills-Triggers-entityKill) — the mob-victim equivalent, with `entity=`/`mythicmob=` filters.
+- [entityKill](Skills-Triggers-entityKill): the mob-victim equivalent, with `entity=`/`mythicmob=` filters.

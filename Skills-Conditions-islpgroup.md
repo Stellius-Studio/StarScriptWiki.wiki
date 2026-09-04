@@ -1,5 +1,5 @@
 ## Description
-True if the caster (a real online player) is a member of a given LuckPerms group — checked via
+True if the caster (a real online player) is a member of a given LuckPerms group, checked via
 LuckPerms' own "effective" group inheritance, the same logic LuckPerms uses for permission
 checks. This means a member of a group that INHERITS from `group=` also passes, not just direct
 assignment (e.g. if `mvp` inherits from `vip`, a player only ever placed in `mvp` still passes
@@ -31,6 +31,6 @@ None.
 
 
 ## See Also
-- [haslpmeta](Skills-Conditions-haslpmeta) — check an arbitrary meta value instead of group membership.
-- [setlpgroup](Skills-Mechanics-setlpgroup) / [addlpgroup](Skills-Mechanics-addlpgroup) / [removelpgroup](Skills-Mechanics-removelpgroup) — mutate group membership.
-- [promote](Skills-Triggers-promote) / [demote](Skills-Triggers-demote) — react to group changes as they happen.
+- [haslpmeta](Skills-Conditions-haslpmeta): check an arbitrary meta value instead of group membership.
+- [setlpgroup](Skills-Mechanics-setlpgroup) / [addlpgroup](Skills-Mechanics-addlpgroup) / [removelpgroup](Skills-Mechanics-removelpgroup): mutate group membership.
+- [promote](Skills-Triggers-promote) / [demote](Skills-Triggers-demote): react to group changes as they happen.

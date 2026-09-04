@@ -11,23 +11,23 @@ item while fishing (`PlayerFishEvent`, `CAUGHT_FISH` state only), filling a buck
 This fires *alongside* the existing single-purpose triggers ([`itemPickup`](Skills-Triggers-itemPickup),
 [`craft`](Skills-Triggers-craft), [`enchantItem`](Skills-Triggers-enchantItem),
 [`trade`](Skills-Triggers-trade), [`fish`](Skills-Triggers-fish),
-[`bucketFill`](Skills-Triggers-bucketFill), [`furnaceExtract`](Skills-Triggers-furnaceExtract)) —
-it doesn't replace them. Use `~onAcquisition` when you want one token that reacts to "the player
+[`bucketFill`](Skills-Triggers-bucketFill), [`furnaceExtract`](Skills-Triggers-furnaceExtract)),
+and it doesn't replace them. Use `~onAcquisition` when you want one token that reacts to "the player
 got something new" regardless of how; use the specific trigger when you only care about one path.
 
 Every branch except `furnaceExtract` (see below) sets `event-item-object`, letting item mechanics
 (`setitemname`, `setnbt`, ...) edit the acquired item directly via
-[`@triggereditem`](Skills-Targeters-triggereditem) — no `slot=` needed.
+[`@triggereditem`](Skills-Targeters-triggereditem), no `slot=` needed.
 
 `furnaceExtract` has no `ItemStack` accessor available at all on the underlying Bukkit event
-(only a material type and amount) — that one branch sets `event-item`/`event-item-amount` only,
+(only a material type and amount), so that one branch sets `event-item`/`event-item-amount` only,
 with no `event-item-object` and nothing for `@triggereditem` to act on.
 
 
 
 ## Performance note
 A player clearing a mob farm or walking through an item explosion can pick up dozens of items in
-one second — if your `~onAcquisition` script does anything even a little heavy (particles,
+one second. If your `~onAcquisition` script does anything even a little heavy (particles,
 sounds, database writes), set `Acquisition.Throttle.Enabled: true` in `config.yml` to coalesce a
 burst into one delayed execution instead of running once per item. Off by default; see the
 comments above that block in `config.yml` for the full explanation and the `CooldownTicks` option.
@@ -38,7 +38,7 @@ variables, and `event-item-object` is the *last* item in the batch, not every it
 
 
 ## Config
-None — `~onAcquisition` has no filter config of its own; filter with `Conditions:`/inline
+None. `~onAcquisition` has no filter config of its own; filter with `Conditions:`/inline
 condition gating on the resulting item's variables instead.
 
 
@@ -46,10 +46,10 @@ condition gating on the resulting item's variables instead.
 | Variable            | Description                                                              |
 |----------------------|----------------------------------------------------------------------------------|
 | `event-item`          | The acquired item's material name. Set on every branch, including `furnaceExtract`. |
-| `event-item-object`   | The actual `ItemStack` — lets item mechanics with `@triggereditem` edit it. Absent on the `furnaceExtract` branch (no `ItemStack` accessor exists on that Bukkit event). |
-| `event-item-amount`   | Item amount — only set on the `furnaceExtract` branch.                          |
-| `event-item-count`    | Only set when `Acquisition.Throttle.Enabled` is true — how many items were batched. |
-| `event-item-names`    | Only set when throttling is on — comma-joined material names of everything batched. |
+| `event-item-object`   | The actual `ItemStack`, letting item mechanics with `@triggereditem` edit it. Absent on the `furnaceExtract` branch (no `ItemStack` accessor exists on that Bukkit event). |
+| `event-item-amount`   | Item amount; only set on the `furnaceExtract` branch.                          |
+| `event-item-count`    | Only set when `Acquisition.Throttle.Enabled` is true: how many items were batched. |
+| `event-item-names`    | Only set when throttling is on: comma-joined material names of everything batched. |
 
 
 ## Examples
@@ -70,6 +70,6 @@ Skills:
 
 
 ## See Also
-- [`itemPickup`](Skills-Triggers-itemPickup) — world-pickup-only equivalent, if you don't need every acquisition path.
-- [`@triggereditem`](Skills-Targeters-triggereditem) — edit the item this trigger fired for.
-- [Triggers](Skills-Triggers) — the full trigger catalog.
+- [`itemPickup`](Skills-Triggers-itemPickup): world-pickup-only equivalent, if you don't need every acquisition path.
+- [`@triggereditem`](Skills-Targeters-triggereditem): edit the item this trigger fired for.
+- [Triggers](Skills-Triggers): the full trigger catalog.

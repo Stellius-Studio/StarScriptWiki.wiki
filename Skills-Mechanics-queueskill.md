@@ -2,16 +2,16 @@
 Persists a named skill to auto-cast the next time the given (possibly offline) player joins.
 
 This exists because MythicMobs' skill-execution model has no way to cast a skill "at" a player
-who isn't currently a live entity — an offline player has no `Entity` to target. `queueskill`
+who isn't currently a live entity: an offline player has no `Entity` to target. `queueskill`
 sidesteps that by writing the skill name to persistent storage now, and firing it for real once
 the player actually logs in.
 
-Multiple queued skills per player are supported — each `queueskill` call appends to the list
+Multiple queued skills per player are supported: each `queueskill` call appends to the list
 rather than overwriting it, so several rewards/effects can be queued independently and all fire
 on the next join.
 
 `name=` resolution can trigger a one-time Mojang lookup for a player this server has never seen
-before — this is expected and handled safely off the main thread, so it won't cause lag. `uuid=`
+before. This is expected and handled safely off the main thread, so it won't cause lag. `uuid=`
 is exact and never triggers a lookup.
 
 
@@ -42,4 +42,4 @@ None.
 
 
 ## See Also
-- [offlineplayer](Skills-Placeholders-offlineplayer) — read info/stored data about an offline player (read-only companion to this write-side mechanic).
+- [offlineplayer](Skills-Placeholders-offlineplayer): read info/stored data about an offline player (read-only companion to this write-side mechanic).

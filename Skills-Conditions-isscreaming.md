@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [goathorns](Skills-Mechanics-goathorns) — mechanic to toggle a Goat's screaming flag.
+- [goathorns](Skills-Mechanics-goathorns): mechanic to toggle a Goat's screaming flag.

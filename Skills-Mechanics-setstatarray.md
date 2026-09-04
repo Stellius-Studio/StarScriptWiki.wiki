@@ -1,6 +1,6 @@
 ## Description
 The write counterpart of `getstatarray`: overwrites an item's `mythicmobs:stats` NBT compound
-from a flat `name=value,name2=value2` string. This is a full replace, not a merge — existing
+from a flat `name=value,name2=value2` string. This is a full replace, not a merge; existing
 entries not present in the new string are dropped.
 
 

@@ -4,7 +4,7 @@ client wouldn't otherwise notice (biome-color-affecting datapack/WorldEdit edits
 made while the player wasn't nearby, etc.) gets naturally resent through the server's normal
 chunk-tracking pipeline.
 
-Pure Bukkit under the hood, not PacketEvents — no dependency required. Synchronous: forces an
+Pure Bukkit under the hood, not PacketEvents, so no dependency required. Synchronous: forces an
 actual chunk unload+reload-from-disk rather than an in-memory resend, so a large `radius=` on a
 busy server can be noticeably heavier than a single-chunk call.
 

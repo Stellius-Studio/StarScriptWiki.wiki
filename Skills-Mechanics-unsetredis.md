@@ -9,8 +9,8 @@ connect, this returns `INVALID_CONFIG`.
 | Attribute | Aliases | Description                                                | Default |
 |-----------|---------|----------------------------------------------------------------|---------|
 | var       |         | The variable name to delete                                     | none (required) |
-| scope     |         | `global`, `player`, `skill`, or `custom` (an arbitrary shared group — see `group=` below) — must match how it was written | global  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
+| scope     |         | `global`, `player`, `skill`, or `custom` (an arbitrary shared group, see `group=` below); must match how it was written | global  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID); supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -33,5 +33,5 @@ None.
 
 
 ## See Also
-- [setredis](Skills-Mechanics-setredis) — write a value.
-- [unsetsql](Skills-Mechanics-unsetsql) / [unsetmongo](Skills-Mechanics-unsetmongo) — same shape, SQL/MongoDB-backed.
+- [setredis](Skills-Mechanics-setredis): write a value.
+- [unsetsql](Skills-Mechanics-unsetsql) / [unsetmongo](Skills-Mechanics-unsetmongo): same shape, SQL/MongoDB-backed.

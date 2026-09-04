@@ -1,7 +1,7 @@
 ## Description
 Fires when a player throws an egg (`PlayerEggThrowEvent`).
 
-`hatching=`/`hatchtype=`/`numhatches=` let a script force/prevent a hatch and pick what hatches —
+`hatching=`/`hatchtype=`/`numhatches=` let a script force/prevent a hatch and pick what hatches.
 Bukkit only exposes this as a one-shot decision on the event itself, so the override happens
 directly in this trigger's extractor before skill lines fire.
 
@@ -28,4 +28,4 @@ Skills:
 
 
 ## See Also
-- [eggwillhatch](Skills-Conditions-eggwillhatch) — condition wrapping `event-hatching`.
+- [eggwillhatch](Skills-Conditions-eggwillhatch): condition wrapping `event-hatching`.

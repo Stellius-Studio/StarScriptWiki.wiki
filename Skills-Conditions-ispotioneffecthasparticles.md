@@ -20,4 +20,4 @@ None.
 
 
 ## See Also
-- [ispotioneffecthasicon](Skills-Conditions-ispotioneffecthasicon) — the icon equivalent.
+- [ispotioneffecthasicon](Skills-Conditions-ispotioneffecthasicon): the icon equivalent.

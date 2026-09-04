@@ -1,6 +1,6 @@
 ## Description
 Writes a plugin-namespaced PDC value onto the caster's or targeted entity's item, via
-MythicEnchants' generic item-PDC helpers — a MythicEnchants-owned namespace, distinct from
+MythicEnchants' generic item-PDC helpers. This is a MythicEnchants-owned namespace, distinct from
 StarScript's own storage system, useful for scripts that need to read/write state another
 MythicEnchants-aware plugin/addon might also read.
 
@@ -10,8 +10,8 @@ MythicEnchants-aware plugin/addon might also read.
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | key       |         | The PDC key                                                                        | none (required) |
 | value     |         | The value to write                                                                 | none (required) |
-| type      |         | The value's type — `string`, `int`, `double`, or `boolean`                         | string |
-| slot      |         | Which equipment slot's item to modify — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| type      |         | The value's type: `string`, `int`, `double`, or `boolean`                          | string |
+| slot      |         | Which equipment slot's item to modify: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

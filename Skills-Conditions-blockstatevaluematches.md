@@ -1,6 +1,6 @@
 ## Description
 True if the target location's block has the given BlockData state and its raw string value
-equals `value=` (case-insensitive — state values are always lowercase enum/boolean/number
+equals `value=` (case-insensitive: state values are always lowercase enum/boolean/number
 tokens).
 
 

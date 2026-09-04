@@ -1,6 +1,6 @@
 ## Description
 Fires when a player crosses out of a persisted named region (see `createregion`). Detected by
-diffing the player's current region set on movement, teleport, and respawn — not tied to any
+diffing the player's current region set on movement, teleport, and respawn, not tied to any
 single Bukkit event.
 
 

@@ -1,6 +1,6 @@
 ## Description
 Evaluates an inline JavaScript snippet (GraalJS) against the current cast. Part of StarScript's
-[Extension Scripting](Skills-extensions) reflection layer — **Premium only**. Compiled once per
+[Extension Scripting](Skills-extensions) reflection layer. **Premium only**. Compiled once per
 skill line at load time, then re-invoked on every cast.
 
 
@@ -9,7 +9,7 @@ skill line at load time, then re-invoked on every cast.
 |-----------|---------|-------------------------------------------------------------------|------------|
 | js        |         | The JavaScript snippet body, wrapped as `function(ctx) { ... }`    | *required* |
 
-`ctx` inside the snippet is the same context object Java/JS extensions receive — `ctx.caster()`,
+`ctx` inside the snippet is the same context object Java/JS extensions receive: `ctx.caster()`,
 `ctx.targetEntity()`, `ctx.targetLocation()`, `ctx.origin()`, `ctx.config()`,
 `ctx.resolve(template)`, `ctx.variable(name)`/`ctx.variable(name, value)`. See
 [Extension Scripting](Skills-extensions) for the full JS API.
@@ -24,7 +24,7 @@ IgniteImmune:
 > Extinguishes the caster whenever they take damage.
 
 The whole line must be wrapped in single quotes when `js=` contains a space, since it isn't a
-simple unquoted value — see the [Scripts](Skills-Scripts) page's note on quoting `Skills:` lines.
+simple unquoted value; see the [Scripts](Skills-Scripts) page's note on quoting `Skills:` lines.
 
 
 ## Aliases

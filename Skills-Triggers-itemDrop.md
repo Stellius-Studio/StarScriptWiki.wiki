@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [itemPickup](Skills-Triggers-itemPickup) — the pickup equivalent.
+- [itemPickup](Skills-Triggers-itemPickup): the pickup equivalent.

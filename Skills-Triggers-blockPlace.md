@@ -6,7 +6,7 @@ location.
 ## Config
 | Attribute | Description                                                    | Default |
 |-----------|-----------------------------------------------------------------------|---------|
-| block     | Material filter, comma-separated list allowed (e.g. `TNT,OBSIDIAN`)         | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the placed block (e.g. `TNT,OBSIDIAN`) | any     |
 
 
 ## Skill Variables
@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [blockBreak](Skills-Triggers-blockBreak) — the breaking equivalent.
+- [blockBreak](Skills-Triggers-blockBreak): the breaking equivalent.

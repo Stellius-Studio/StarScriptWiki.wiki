@@ -29,8 +29,8 @@ Skills:
 - message{m="<gold>You slew the Zombie Boss!"} @self ~onEntityKill{mythicmob=ZombieBoss}
 ```
 
-`entity=` and `mythicmob=` can be combined — both must match if both are set.
+`entity=` and `mythicmob=` can be combined: both must match if both are set.
 
 
 ## See Also
-- [kill](Skills-Triggers-kill) — the player-victim equivalent.
+- [kill](Skills-Triggers-kill): the player-victim equivalent.

@@ -1,6 +1,6 @@
 ## Description
 Registers a new scoreboard team, or reconfigures it if the id already exists. Every field
-except `id=` is optional — only fields you provide are changed.
+except `id=` is optional, and only fields you provide are changed.
 
 
 ## Attributes

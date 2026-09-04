@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [mount](Skills-Triggers-mount) — the counterpart trigger.
+- [mount](Skills-Triggers-mount): the counterpart trigger.

@@ -1,5 +1,5 @@
 ## Description
-Writes a summary of a villager's current trade offers into a skill variable — one
+Writes a summary of a villager's current trade offers into a skill variable, one
 `tradeslot:item1xamount[/item2xamount]->resultxamount` entry per trade, `;`-separated, with
 `[limited]` appended for any slot that has a tracked `playerlimit=`/`totallimit=`. Mainly for
 finding the right `tradeslot=` for [removevillagertrade](Skills-Mechanics-removevillagertrade)

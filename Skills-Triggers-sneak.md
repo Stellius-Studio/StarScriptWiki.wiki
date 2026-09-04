@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [sprint](Skills-Triggers-sprint) — the sprinting equivalent.
+- [sprint](Skills-Triggers-sprint): the sprinting equivalent.

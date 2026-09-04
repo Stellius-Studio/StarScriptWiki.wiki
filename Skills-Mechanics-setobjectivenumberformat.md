@@ -7,7 +7,7 @@ Sets how an objective's scores are displayed on the scoreboard.
 |------------|---------|---------------------------------------------------------------------------------|---------|
 | objective  |         | The objective's id                                                                | none (required) |
 | format     |         | `blank` (hide numbers), `fixed` (literal text), or `styled` (styled number)       | fixed   |
-| value      |         | Required for `fixed`/`styled` — literal text for `fixed`, MiniMessage style for `styled` | none |
+| value      |         | Required for `fixed`/`styled`: literal text for `fixed`, MiniMessage style for `styled` | none |
 
 
 ## Examples

@@ -19,4 +19,4 @@ None.
 
 
 ## See Also
-- [isequipdispensable](Skills-Conditions-isequipdispensable), [isequipswappable](Skills-Conditions-isequipswappable), [isequipdamageonhurt](Skills-Conditions-isequipdamageonhurt) — the other equippable-component checks.
+- [isequipdispensable](Skills-Conditions-isequipdispensable), [isequipswappable](Skills-Conditions-isequipswappable), and [isequipdamageonhurt](Skills-Conditions-isequipdamageonhurt): the other equippable-component checks.

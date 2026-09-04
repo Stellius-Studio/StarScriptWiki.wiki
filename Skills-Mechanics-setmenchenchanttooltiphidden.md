@@ -6,7 +6,7 @@ Hides or shows the caster's or targeted entity's item's real enchantment tooltip
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | hidden    |         | Whether the real enchantment tooltip should be hidden                              | true |
-| slot      |         | Which equipment slot's item to modify — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to modify: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

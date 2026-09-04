@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [allayduplication](Skills-Mechanics-allayduplication) — control an Allay's duplication ability.
+- [allayduplication](Skills-Mechanics-allayduplication): control an Allay's duplication ability.

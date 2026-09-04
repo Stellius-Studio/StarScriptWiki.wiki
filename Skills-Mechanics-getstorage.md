@@ -9,8 +9,8 @@ the same cast chain can read it via `<skill.var.NAME>`.
 | key       |         | The storage key to read                                         | none (required) |
 | var       |         | The skill variable name to store the result in                  | same as `key` |
 | default   |         | Fallback value if the key is unset                              | (empty) |
-| scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group — see `group=` below) | player  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
+| scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group, see `group=` below) | player  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID); supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -35,4 +35,4 @@ None.
 
 
 ## See Also
-- [setstorage](Skills-Mechanics-setstorage) — write a value to storage.
+- [setstorage](Skills-Mechanics-setstorage): write a value to storage.

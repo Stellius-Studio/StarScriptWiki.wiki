@@ -1,5 +1,5 @@
 ## Description
-Pushes updated advancement, tag, and recipe data to every connected client — broader than
+Pushes updated advancement, tag, and recipe data to every connected client. Broader than
 `updateserverrecipes`, useful right after registering/removing advancements or recipes at
 runtime.
 

@@ -1,5 +1,5 @@
 ## Description
-Sets an item's REMAINING durability to an absolute value (Skript's own "durability" concept — the
+Sets an item's REMAINING durability to an absolute value (Skript's own "durability" concept, the
 inverse of raw accumulated damage). Clamped to `[0, max durability]`; a value of `0` leaves the
 item at 1 durability short of breaking rather than destroying it.
 

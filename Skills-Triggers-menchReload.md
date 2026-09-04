@@ -1,5 +1,5 @@
 ## Description
-Fires when MythicEnchants reloads (`MenchReloadEvent`) — datapack regeneration, a skills reload,
+Fires when MythicEnchants reloads (`MenchReloadEvent`): datapack regeneration, a skills reload,
 or a config reload. Not player-scoped (there's no casting entity for a server-wide reload), so
 this trigger's skill context uses a virtual location at the default world's spawn point instead of
 a player/entity.
@@ -8,13 +8,13 @@ a player/entity.
 ## Config
 | Attribute | Description                                                 | Default |
 |-----------|------------------------------------------------------------------|---------|
-| kind      | Only fire if the reload kind matches — `DATAPACK`, `SKILLS`, or `CONFIGS` | any     |
+| kind      | Only fire if the reload kind matches: `DATAPACK`, `SKILLS`, or `CONFIGS` | any     |
 
 
 ## Skill Variables
 | Variable      | Description                          |
 |---------------|-------------------------------------------|
-| `event-kind`    | The reload kind — `DATAPACK`, `SKILLS`, or `CONFIGS` |
+| `event-kind`    | The reload kind: `DATAPACK`, `SKILLS`, or `CONFIGS` |
 
 
 ## Examples

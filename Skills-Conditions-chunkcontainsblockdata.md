@@ -6,7 +6,7 @@ blockdata string. Useful to check before looping every block in a chunk.
 ## Attributes
 | Attribute | Aliases | Description                                                                          | Default |
 |-----------|---------|-------------------------------------------------------------------------------------------|---------|
-| data      |         | The blockdata string to check for, e.g. `minecraft:sand` or `minecraft:chest[facing=north]` — unset states act as wildcards | none (required) |
+| data      |         | The blockdata string to check for, e.g. `minecraft:sand` or `minecraft:chest[facing=north]`; unset states act as wildcards | none (required) |
 
 
 ## Examples

@@ -1,6 +1,6 @@
 ## Description
 Checks the caster's LuckPerms meta value for `key=` (a value set via LuckPerms' meta nodes,
-usually per-group — e.g. `rank-weight`, `discord-color`).
+usually per-group, e.g. `rank-weight`, `discord-color`).
 
 With no `value=`: true if the key has any value at all (presence check).
 With `value=`: true only if the stored value equals it (case-sensitive).
@@ -17,7 +17,7 @@ dependency).
 | Attribute | Aliases | Description                                                   | Default |
 |-----------|---------|---------------------------------------------------------------------|---------|
 | key       | k       | The LuckPerms meta key to check                                       | none (required) |
-| value     | v       | If set, the meta value must equal this exactly (case-sensitive)       | (unset — presence-only check) |
+| value     | v       | If set, the meta value must equal this exactly (case-sensitive)       | (unset; presence-only check) |
 
 
 ## Examples
@@ -37,5 +37,5 @@ None.
 
 
 ## See Also
-- [islpgroup](Skills-Conditions-islpgroup) — check group membership instead of an arbitrary meta value.
-- [lpmeta.KEY](Skills-Placeholders) — read the actual meta value into text, rather than just checking it.
+- [islpgroup](Skills-Conditions-islpgroup): check group membership instead of an arbitrary meta value.
+- [lpmeta.KEY](Skills-Placeholders): read the actual meta value into text, rather than just checking it.

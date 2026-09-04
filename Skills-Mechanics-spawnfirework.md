@@ -9,7 +9,7 @@ a firework *item*. Skript's "launch firework".
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
 | effects   | effect, e | One or more `;`-separated explosion specs, each in the same `shape:colors:fade:trail:flicker` grammar `fireworkexplosioncomponent` uses, e.g. `largeball:#FF0000,#FFFFFF:#000000:true:true` | (none) |
-| power     | flight, p | Flight duration, `0`–`127` — higher flies longer before detonating | 1 |
+| power     | flight, p | Flight duration, `0`–`127`; higher flies longer before detonating | 1 |
 | detonate  |         | `true` explodes immediately with no flight | false |
 
 

@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [shoot](Skills-Triggers-shoot) — the more general projectile-launch trigger.
+- [shoot](Skills-Triggers-shoot): the more general projectile-launch trigger.

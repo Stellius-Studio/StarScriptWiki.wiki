@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [unleash](Skills-Triggers-unleash) — the counterpart trigger.
+- [unleash](Skills-Triggers-unleash): the counterpart trigger.

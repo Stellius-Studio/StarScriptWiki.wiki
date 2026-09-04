@@ -1,6 +1,6 @@
 ## Description
 True if a persistent storage entry (the same store behind
-[setstorage](Skills-Mechanics-setstorage)) is set — or, with `value=`, true only if it equals a
+[setstorage](Skills-Mechanics-setstorage)) is set, or, with `value=`, true only if it equals a
 given value. Reads storage directly, so you don't need a separate
 [getstorage](Skills-Mechanics-getstorage) + `CompareValues` pair just to gate a line on stored
 state.
@@ -13,10 +13,10 @@ With `value=`: true only if the stored value equals it (case-insensitive by defa
 | Attribute  | Aliases | Description                                                             | Default |
 |------------|---------|--------------------------------------------------------------------------|---------|
 | key        |         | The storage key to check                                                    | none (required) |
-| value      |         | If set, the stored value must equal this (placeholders resolved fresh on every check, e.g. `<skill.var.x>`) | (unset — presence-only check) |
+| value      |         | If set, the stored value must equal this (placeholders resolved fresh on every check, e.g. `<skill.var.x>`) | (unset; presence-only check) |
 | ignorecase |         | If `true`, the `value=` comparison is case-insensitive (only applies when `value=` is set) | true |
-| scope      |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group — see `group=` below) | player  |
-| group      |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name reads the SAME storage entry. Required when `scope=custom`. | (none) |
+| scope      |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group; see `group=` below) | player  |
+| group      |         | Group name for `scope=custom` (e.g. a quest party ID); supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name reads the SAME storage entry. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -40,7 +40,7 @@ Skills:
 
 
 ## See Also
-- [setstorage](Skills-Mechanics-setstorage) — write a value to storage (also documents `scope=`/`group=`).
-- [getstorage](Skills-Mechanics-getstorage) — read a stored value into a skill variable when you
+- [setstorage](Skills-Mechanics-setstorage): write a value to storage (also documents `scope=`/`group=`).
+- [getstorage](Skills-Mechanics-getstorage): read a stored value into a skill variable when you
   need the actual value, not just a yes/no check.
-- [removestorage](Skills-Mechanics-removestorage) — delete a stored value.
+- [removestorage](Skills-Mechanics-removestorage): delete a stored value.

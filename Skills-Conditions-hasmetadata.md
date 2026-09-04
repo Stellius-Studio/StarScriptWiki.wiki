@@ -1,5 +1,5 @@
 ## Description
-True if the caster has metadata set under the given key (via Bukkit's `Metadatable` API — often
+True if the caster has metadata set under the given key (via Bukkit's `Metadatable` API, often
 set by other plugins).
 
 

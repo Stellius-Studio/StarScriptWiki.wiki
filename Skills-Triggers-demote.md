@@ -1,5 +1,5 @@
 ## Description
-Fires when a player is demoted down a LuckPerms **Track** — driven by LuckPerms' own
+Fires when a player is demoted down a LuckPerms **Track**, driven by LuckPerms' own
 `UserDemoteEvent`. Symmetric with [promote](Skills-Triggers-promote); see that page for the
 shared config/variables/requirements.
 
@@ -27,5 +27,5 @@ AnnounceDemotion:
 
 
 ## See Also
-- [promote](Skills-Triggers-promote) — the reverse direction, and the full LuckPerms requirements note.
-- [permissionUpdate](Skills-Triggers-permissionUpdate) — the broader "anything about this player's permissions changed" trigger.
+- [promote](Skills-Triggers-promote): the reverse direction, and the full LuckPerms requirements note.
+- [permissionUpdate](Skills-Triggers-permissionUpdate): the broader "anything about this player's permissions changed" trigger.

@@ -1,7 +1,7 @@
 ## Description
-Sets Bukkit metadata (the legacy `Metadatable` API — Skript's own "metadata value X of Y" set
-effect) on the caster or targeted entity. This is in-memory, entity-scoped data, cleared on
-server restart or entity unload — not persistent NBT/PDC storage.
+Sets Bukkit metadata (the legacy `Metadatable` API, the same one behind Skript's own "metadata
+value X of Y" set effect) on the caster or targeted entity. This is in-memory, entity-scoped data,
+cleared on server restart or entity unload, not persistent NBT/PDC storage.
 
 
 ## Attributes

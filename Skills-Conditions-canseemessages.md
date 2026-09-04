@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [canseechatcolors](Skills-Conditions-canseechatcolors) — chat colors client option.
+- [canseechatcolors](Skills-Conditions-canseechatcolors): chat colors client option.

@@ -9,7 +9,7 @@ dependency, unlike MythicMobs' own `WEPasteSchematic`.
 | id              |         | The structure's namespaced key to place                                          | none (required) |
 | rotation        |         | `none`, `cw90`, `cw180`, or `ccw90`                                              | none    |
 | mirror          |         | `none`, `frontback`, or `leftright`                                             | none    |
-| integrity       |         | `0.0`-`1.0` — chance for each block to actually be placed                       | 1.0     |
+| integrity       |         | `0.0`-`1.0`: chance for each block to actually be placed                       | 1.0     |
 | includeentities |         | Whether to place entities that were captured with the structure                  | true    |
 | palette         |         | Palette index to use, or `-1` for a random palette                              | -1      |
 

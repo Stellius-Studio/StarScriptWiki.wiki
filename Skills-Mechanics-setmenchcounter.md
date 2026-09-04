@@ -8,9 +8,9 @@ entirely.
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | key       |         | The counter's key                                                            | none (required) |
 | value     |         | The exact value to set (`0` removes the counter)                             | none (required) |
-| duration  |         | How long until the counter expires — `<n>t`/`<n>s`/`never` grammar           | never |
-| scope     |         | Where the counter lives — `player` or `item`                                 | player |
-| slot      |         | Which equipment slot's item to store the counter on (`scope=item` only) — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| duration  |         | How long until the counter expires: `<n>t`/`<n>s`/`never` grammar            | never |
+| scope     |         | Where the counter lives: `player` or `item`                                  | player |
+| slot      |         | Which equipment slot's item to store the counter on (`scope=item` only): `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

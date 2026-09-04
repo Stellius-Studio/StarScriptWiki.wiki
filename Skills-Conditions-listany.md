@@ -28,4 +28,4 @@ None.
 
 
 ## See Also
-- [listall](Skills-Conditions-listall) — requires every element to match.
+- [listall](Skills-Conditions-listall): requires every element to match.

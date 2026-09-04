@@ -6,7 +6,7 @@ Removes a plugin-namespaced PDC value from the caster's or targeted entity's ite
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | key       |         | The PDC key to remove                                                              | none (required) |
-| slot      |         | Which equipment slot's item to modify — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to modify: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

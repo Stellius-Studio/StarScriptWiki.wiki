@@ -27,5 +27,5 @@ None.
 
 
 ## See Also
-- [jobsite](Skills-Targeters-jobsite) — a real vanilla-tracked job site, rather than a generic block scan.
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [jobsite](Skills-Targeters-jobsite): a real vanilla-tracked job site, rather than a generic block scan.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

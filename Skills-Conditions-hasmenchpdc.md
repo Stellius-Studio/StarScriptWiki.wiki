@@ -7,7 +7,7 @@ True if the caster's item has a plugin-namespaced PDC value stored under the giv
 | Attribute | Aliases | Description                                                                | Default |
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | key       |         | The PDC key to check                                                         | none (required) |
-| slot      |         | Which equipment slot's item to check — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to check: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

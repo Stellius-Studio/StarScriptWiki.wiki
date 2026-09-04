@@ -25,5 +25,5 @@ None.
 
 
 ## See Also
-- [stringmatches](Skills-Conditions-stringmatches) — regex-based matching.
-- [startswith](Skills-Conditions-startswith) / [endswith](Skills-Conditions-endswith) — prefix/suffix matching.
+- [stringmatches](Skills-Conditions-stringmatches): regex-based matching.
+- [startswith](Skills-Conditions-startswith) / [endswith](Skills-Conditions-endswith): prefix/suffix matching.

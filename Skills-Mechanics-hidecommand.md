@@ -1,5 +1,5 @@
 ## Description
-Registers a standing rule that hides a command — or one specific subcommand path — from
+Registers a standing rule that hides a command (or one specific subcommand path) from
 tab-complete, for any plugin's commands, not just StarScript's own (e.g. WorldEdit's `//`
 commands, or one specific subcommand of a large plugin like `/mm mobs spawn`).
 
@@ -22,11 +22,11 @@ structure. This is why a single mechanic accepts both shapes of `path=` rather t
 root-only.
 
 By default the rule is scoped to the cast target (`@self` for the usual `~onConnect` case, or any
-other single-player target). Pass `global=true` to hide the command for every player instead —
-useful for a command you never want anyone tab-completing, regardless of permission.
+other single-player target). Pass `global=true` to hide the command for every player instead,
+which is useful for a command you never want anyone tab-completing, regardless of permission.
 
 Gate visibility by permission using an inline `?condition` on the same skill line (e.g.
-`?!permission{p=fawe.tab}` to apply only to players who lack that permission) — `hidecommand`
+`?!permission{p=fawe.tab}` to apply only to players who lack that permission). `hidecommand`
 itself has no permission-awareness beyond whatever the line's own conditions provide.
 
 Reversed by [`showcommand`](Skills-Mechanics-showcommand), which removes a rule matching the same
@@ -46,8 +46,8 @@ HideFaweFromNonStaff:
   Skills:
   - 'hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onConnect'
 ```
-> Hides every WorldEdit `//` subcommand from tab-complete for players who lack `fawe.tab` —
-> they can still run the commands if they otherwise have permission, they just won't see them
+> Hides every WorldEdit `//` subcommand from tab-complete for players who lack `fawe.tab`.
+> They can still run the commands if they otherwise have permission, they just won't see them
 > listed. Staff with `fawe.tab` keep seeing everything.
 
 ```yaml

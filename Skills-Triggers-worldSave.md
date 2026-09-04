@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [worldsave](Skills-Mechanics-worldsave) — the mechanic to save a world on demand.
+- [worldsave](Skills-Mechanics-worldsave): the mechanic to save a world on demand.

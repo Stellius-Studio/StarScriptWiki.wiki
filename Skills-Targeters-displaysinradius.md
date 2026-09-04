@@ -30,4 +30,4 @@ FindInteractionHitboxes:
 
 
 ## See Also
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

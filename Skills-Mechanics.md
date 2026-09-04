@@ -1,5 +1,5 @@
 ## Introduction
-StarScript scripts get every MythicMobs mechanic for free — the mechanics below are
+StarScript scripts get every MythicMobs mechanic for free. The mechanics below are
 StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in equivalent for.
 
 
@@ -102,7 +102,7 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 
 
 ## Client-side illusions & overrides (PacketEvents)
-Requires the PacketEvents plugin. None of these change the real server-side state — only the
+Requires the PacketEvents plugin. None of these change the real server-side state; only the
 chosen player(s)/`audience=` sees the override; everyone else, and the server itself, sees the
 real thing underneath.
 
@@ -124,7 +124,7 @@ real thing underneath.
 
 
 ## Item components
-Modern (1.21.2+) per-item data-component mechanics — a 1:1 port of SkBee's item-component
+Modern (1.21.2+) per-item data-component mechanics, a 1:1 port of SkBee's item-component
 expressions/sections. Every mechanic below shares a `slot=` config field (`hand` (default),
 `offhand`, `head`, `chest`, `legs`, `feet`) selecting which equipment slot's item to modify.
 
@@ -174,11 +174,11 @@ expressions/sections. Every mechanic below shares a `slot=` config field (`hand`
 
 ## Loot tables
 Edits block/container loot as it generates (chests, dispensers, fishing), non-MythicMobs entity
-death drops, and ordinary block-break drops — MythicMobs-tracked mobs are skipped, since
+death drops, and ordinary block-break drops. MythicMobs-tracked mobs are skipped, since
 MythicMobs already owns loot for its own mobs. `addlootitem`/`removelootitem`/`clearlootitems`/
 `getlootitems` all work transparently across [`lootGenerate`](Skills-Triggers-lootGenerate)/
 [`entityLootGenerate`](Skills-Triggers-entityLootGenerate)/
-[`blockDropItem`](Skills-Triggers-blockDropItem) — whichever trigger a script binds to.
+[`blockDropItem`](Skills-Triggers-blockDropItem), whichever trigger a script binds to.
 `rolllootable` and `marklootchest`/`unmarklootchest` support both vanilla and MythicMobs
 (`DropTables:`) tables. `cancelblockbreak`/`cancelblockdrops` are the earlier-stage counterparts
 for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exist to edit.
@@ -216,7 +216,7 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 
 ## Tab-complete control
 Standing rules controlling what a player sees in tab-complete, enforced against any plugin's
-commands (not just StarScript's own) — hiding whole commands or specific subcommands regardless
+commands (not just StarScript's own): hiding whole commands or specific subcommands regardless
 of permission, and overriding suggestion values at a specific argument position. See
 [`hidecommand`](Skills-Mechanics-hidecommand) for the shared `path=` wildcard syntax.
 
@@ -228,7 +228,7 @@ of permission, and overriding suggestion values at a specific argument position.
 
 
 ## LuckPerms
-Group/permission-mutating mechanics — MythicMobs has no equivalent of its own (its `permission`
+Group/permission-mutating mechanics. MythicMobs has no equivalent of its own (its `permission`
 condition is read-only). Requires the [LuckPerms](https://luckperms.net/) plugin installed
 alongside StarScript (soft dependency).
 
@@ -250,7 +250,7 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 | Mechanic | Description |
 |----------|-------------|
 | [`openstarmenu`](Skills-Mechanics-openstarmenu) | opens a script's `Menu:` definition to a player, by script name. |
-| `openfurnace` / `openanvil` / `openworkbench` / `openstonecutter` / `opengrindstone` / `openbrewing` / `openloom` / `opencartography` / `opensmithing` / `openenchanting` | interchangeable aliases of `openstarmenu` — the distinct names document which archetype the target script declares. Each also takes `vanilla=true` (aliases `native` / `real` / `digital`) to open the **real native station window** for that type instead of a scripted menu — including a fully-functional, persistent digital furnace/brewing stand (`fuel=` / `cookspeed=` / `brewtime=` tunable). See [Functional Archetypes](Skills-Menus-Archetypes). |
+| `openfurnace` / `openanvil` / `openworkbench` / `openstonecutter` / `opengrindstone` / `openbrewing` / `openloom` / `opencartography` / `opensmithing` / `openenchanting` | interchangeable aliases of `openstarmenu`; the distinct names document which archetype the target script declares. Each also takes `vanilla=true` (aliases `native` / `real` / `digital`) to open the **real native station window** for that type instead of a scripted menu, including a fully-functional, persistent digital furnace/brewing stand (`fuel=` / `cookspeed=` / `brewtime=` tunable). See [Functional Archetypes](Skills-Menus-Archetypes). |
 
 
 ## Remote inventory viewing
@@ -288,7 +288,7 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 
 
 ## Block state & NBT (locations)
-Block-level counterparts to the item [NBT](#nbt) mechanics below — these act on the block/tile
+Block-level counterparts to the item [NBT](#nbt) mechanics below. These act on the block/tile
 entity at a target **location**, not an item.
 
 | Mechanic | Description |
@@ -313,7 +313,7 @@ entity at a target **location**, not an item.
 
 
 ## Typed variables (SQL / MongoDB / Redis)
-Three parallel, independently-scoped typed variable stores — pick whichever backend fits your
+Three parallel, independently-scoped typed variable stores. Pick whichever backend fits your
 setup, or use more than one at once. Unlike the persistent storage mechanics above (which default
 to `scope=player`), these default to `scope=global` (suited to scoreboard-style stats, e.g.
 `score_red`); all three also support `scope=skill` (per-casting-entity, mobs included, not just
@@ -428,7 +428,7 @@ players).
 
 
 ## Recipes
-Real vanilla `Bukkit.addRecipe`/`PotionBrewer` recipe registration — these show up in the actual
+Real vanilla `Bukkit.addRecipe`/`PotionBrewer` recipe registration. These show up in the actual
 crafting table/furnace/stonecutter/brewing stand/recipe book, not just StarScript's own
 functional GUI regions (which fall back to real vanilla recipes automatically for Workbench/
 Furnace/Stonecutter, and to StarScript's own `registerbrewingrecipe` recipes for Brewing).
@@ -493,7 +493,7 @@ selecting which equipment slot's item to act on.
 
 
 ## Java/JS reflection (Premium)
-Call Java directly from any script, or run an inline JavaScript snippet — no extension bundle
+Call Java directly from any script, or run an inline JavaScript snippet, no extension bundle
 needed. See [`Extension Scripting`](Skills-extensions) for the full guide, including writing whole
 mechanics/conditions/targeters in Java or JS.
 

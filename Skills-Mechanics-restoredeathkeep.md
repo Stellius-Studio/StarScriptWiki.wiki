@@ -7,7 +7,7 @@ inventory is full). Clears the stored snapshot after a successful restore.
 ## Attributes
 | Attribute | Aliases | Description                                                | Default |
 |-----------|---------|-----------------------------------------------------------------|---------|
-| key       |         | Storage key prefix — must match the paired `deathkeeparmor` call's `key=` | deathkeep |
+| key       |         | Storage key prefix; must match the paired `deathkeeparmor` call's `key=` | deathkeep |
 
 
 ## Examples

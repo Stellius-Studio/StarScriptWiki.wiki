@@ -9,7 +9,7 @@ override/vanilla behaviour), and `state=` selects which of those to require.
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | mob       |         | The uppercase internal MythicMobs mob name                                         | none (required) |
 | enchant   |         | The enchantment's namespaced id                                                    | none (required) |
-| state     |         | Which override state to require — `true`, `false`, or `any` (true when ANY override is defined, regardless of its value) | any |
+| state     |         | Which override state to require: `true`, `false`, or `any` (true when ANY override is defined, regardless of its value) | any |
 
 
 ## Examples

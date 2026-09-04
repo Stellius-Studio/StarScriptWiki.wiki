@@ -27,7 +27,7 @@ Skills:
 - message{m="<skill.var.dump>"} @trigger
 ```
 A compound-typed tag's value in the dump is its own nested NBT-Json rendering (not flattened);
-a list-typed tag's value is reported as `[list:TYPE]` rather than its contents — read a specific
+a list-typed tag's value is reported as `[list:TYPE]` rather than its contents; read a specific
 list with `key=`/`type=` (or, for a whole list, cycle through it with a numeric index/`type=` and
 a separate skill loop) instead.
 

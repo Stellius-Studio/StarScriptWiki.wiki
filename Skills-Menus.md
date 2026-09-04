@@ -1,17 +1,17 @@
 ## Introduction
-A `Menu:` section turns a script into a GUI — MythicMobs/MythicRPG custom-menu styled
+A `Menu:` section turns a script into a GUI, MythicMobs/MythicRPG custom-menu styled
 (`Display:`/`Schema:`/`Icons:`), opened for a player with [`openstarmenu`](Skills-Mechanics-openstarmenu).
 
-`Menu:` itself is **purely visual** — it never decides what's functionally IN the GUI. What makes
+`Menu:` itself is **purely visual**: it never decides what's functionally IN the GUI. What makes
 a menu into a working furnace, anvil, crafting table, or persisted storage chest is entirely
-which *sibling sections* the same script also declares — see [Functional
+which *sibling sections* the same script also declares; see [Functional
 Archetypes](Skills-Menus-Archetypes) and [Augments & Storage](Skills-Menus-Augments). A script can
 combine several at once (a Furnace section AND an Anvil section AND free Storage slots, all in
-one GUI) — every `open<Archetype>` mechanic (`openfurnace`, `openanvil`, `openworkbench`,
+one GUI): every `open<Archetype>` mechanic (`openfurnace`, `openanvil`, `openworkbench`,
 `openstorage`, `openstonecutter`, `opengrindstone`, `openbrewing`) opens the exact same assembled
 menu; they're kept as separate mechanic names purely so a skill line reads with clear intent,
 not because they do different things. If you don't need that readability, [`openstarmenu`](Skills-Mechanics-openstarmenu)
-alone is enough for any menu, however many sections it combines — and it's the only way to open a
+alone is enough for any menu, however many sections it combines, and it's the only way to open a
 menu whose functional section is [`Station:`](Skills-Menus-Archetypes#station) (a timed
 multi-ingredient crafting station), which has no `open*` alias of its own.
 
@@ -37,18 +37,18 @@ WarpMenu:
 | Field | Description | Default |
 |-------|-------------|---------|
 | `Display` | The inventory's title (MiniMessage supported). | `"Menu"` |
-| `Schema` | Rows of whitespace-separated tokens, one token per slot, left to right, top to bottom. Every row must tokenize to the same length. `.` is a conventional "empty slot" placeholder — any token with no matching `Icons:` `Mapping:` is simply left empty. | (none) |
+| `Schema` | Rows of whitespace-separated tokens, one token per slot, left to right, top to bottom. Every row must tokenize to the same length. `.` is a conventional "empty slot" placeholder: any token with no matching `Icons:` `Mapping:` is simply left empty. | (none) |
 | `Size` | Inventory size in slots. | `max(9, schema rows × row length)` |
-| `Type` | A `MenuType` name (`FURNACE`/`ANVIL`/`WORKBENCH`/`STORAGE`/`STONECUTTER`/`GRINDSTONE`/`BREWING`/`GENERIC`), or a plain Bukkit `InventoryType` name (e.g. `HOPPER`). **Not consulted for what the menu actually contains** — purely cosmetic/legacy; see below. | `GENERIC` |
-| `Storage` / `Personal` | The older, still-supported way to declare a free-storage region without a dedicated [`Storage:`](Skills-Menus-Augments#storage) section — `Storage:` (the sibling section) takes priority when both are present. | (none) / `false` |
+| `Type` | A `MenuType` name (`FURNACE`/`ANVIL`/`WORKBENCH`/`STORAGE`/`STONECUTTER`/`GRINDSTONE`/`BREWING`/`GENERIC`), or a plain Bukkit `InventoryType` name (e.g. `HOPPER`). **Not consulted for what the menu actually contains**, purely cosmetic/legacy; see below. | `GENERIC` |
+| `Storage` / `Personal` | The older, still-supported way to declare a free-storage region without a dedicated [`Storage:`](Skills-Menus-Augments#storage) section; `Storage:` (the sibling section) takes priority when both are present. | (none) / `false` |
 
 ### About `Type:`
 `Type:` exists so a script's intent reads naturally (`Type: FURNACE` for a furnace-flavored menu)
 but **does nothing at runtime** except for the plain `GENERIC` value, which is the escape hatch
 for a purely decorative menu that wants a specific Bukkit `InventoryType` (e.g. `HOPPER`) instead
-of the default chest-style grid. Every other value — including `SMOKER`/`BLAST_FURNACE`, which
+of the default chest-style grid. Every other value, including `SMOKER`/`BLAST_FURNACE`, which
 have no dedicated section of their own (they're just a [`Furnace:`](Skills-Menus-Archetypes#furnace)
-section with a smaller per-recipe `Time:`) — is accepted purely for readability. What a menu
+section with a smaller per-recipe `Time:`), is accepted purely for readability. What a menu
 actually contains always comes from which sibling sections (`Furnace:`, `Anvil:`, `Workbench:`,
 ...) the script declares, never from `Type:`.
 
@@ -57,7 +57,7 @@ actually contains always comes from which sibling sections (`Furnace:`, `Anvil:`
 Each `Icons:` entry is one button/decoration, keyed by a descriptive name (used in
 [`~onMenuIconClick`](Skills-Triggers-menuIconClick)'s `icon=` filter and error messages) and
 placed via its own `Mapping:` token, which must appear somewhere in `Schema:`. Two `Icons:`
-entries can never share a `Mapping:` — that's a load error, not a silent overwrite.
+entries can never share a `Mapping:`: that's a load error, not a silent overwrite.
 
 | Field | Description | Default |
 |-------|-------------|---------|
@@ -65,19 +65,19 @@ entries can never share a `Mapping:` — that's a load error, not a silent overw
 | `Material` | The icon's item material. Mutually exclusive with `Frames:`. | `AIR` |
 | `Display` | The icon's display name (MiniMessage supported). Mutually exclusive with `Frames:`. | (none) |
 | `Lore` | The icon's lore lines. Mutually exclusive with `Frames:`. | (none) |
-| `Frames` | A list of animation frames (each its own `Material`/`Display`/`Lore`/model map) — see [Animation](#animation) below. Mutually exclusive with `Material`/`Display`/`Lore`. | (none) |
+| `Frames` | A list of animation frames (each its own `Material`/`Display`/`Lore`/model map); see [Animation](#animation) below. Mutually exclusive with `Material`/`Display`/`Lore`. | (none) |
 | `Interval` | Ticks between frame advances. Required (and must be positive) when `Frames:` is set. | (none) |
-| `CustomModelId` | Legacy single-int custom model data, for resource packs keyed off the old system. Sugar for a single `CustomModelFloats` entry — the old int form IS a single float in the modern component (confirmed against real Paper 1.21.11 source). | (none) |
-| `CustomModelFloats` / `CustomModelFlags` / `CustomModelStrings` / `CustomModelColors` | The modern (1.21.4+) list-based custom model data component — same fields [`custommodeldatacomponent`](Skills-Mechanics-custommodeldatacomponent) sets on a live item, applied directly to this icon instead. `CustomModelColors` is a list of hex `RRGGBB` strings. | (none) |
-| `Model` | Overrides the icon's client-side model key (e.g. `mynamespace:custom_sword`) — the same, independent mechanism [`setitemmodel`](Skills-Mechanics-setitemmodel) sets on a live item. | (none) |
+| `CustomModelId` | Legacy single-int custom model data, for resource packs keyed off the old system. Sugar for a single `CustomModelFloats` entry: the old int form IS a single float in the modern component (confirmed against real Paper 1.21.11 source). | (none) |
+| `CustomModelFloats` / `CustomModelFlags` / `CustomModelStrings` / `CustomModelColors` | The modern (1.21.4+) list-based custom model data component, the same fields [`custommodeldatacomponent`](Skills-Mechanics-custommodeldatacomponent) sets on a live item, applied directly to this icon instead. `CustomModelColors` is a list of hex `RRGGBB` strings. | (none) |
+| `Model` | Overrides the icon's client-side model key (e.g. `mynamespace:custom_sword`), the same, independent mechanism [`setitemmodel`](Skills-Mechanics-setitemmodel) sets on a live item. | (none) |
 | `Skills` | Skill lines run on ANY click of this icon, as a fallback. | (none) |
-| `Click` | Per-`ClickType` line lists (`LEFT`, `RIGHT`, `SHIFT_LEFT`, `MIDDLE`, `DROP`, ... — any of Bukkit's 14 `ClickType` values) that **replace** `Skills:` for that one click type, rather than running in addition to it. | (none) |
-| `Conditions` / `ClickConditions` | Skill condition lines (same syntax as a script's own `Conditions:`) gating whether `Skills:`/`Click:` runs at all for this icon — both keys are equivalent and merge into one combined check list. | (none) |
+| `Click` | Per-`ClickType` line lists (`LEFT`, `RIGHT`, `SHIFT_LEFT`, `MIDDLE`, `DROP`, ... any of Bukkit's 14 `ClickType` values) that **replace** `Skills:` for that one click type, rather than running in addition to it. | (none) |
+| `Conditions` / `ClickConditions` | Skill condition lines (same syntax as a script's own `Conditions:`) gating whether `Skills:`/`Click:` runs at all for this icon; both keys are equivalent and merge into one combined check list. | (none) |
 
 An icon is free to have `Skills:`/`Click:` lines with no `Conditions:` at all (always runs), or
-`Conditions:` with no lines (a pure decoration that still emits `~onMenuIconClick`). Every icon —
+`Conditions:` with no lines (a pure decoration that still emits `~onMenuIconClick`). Every icon,
 whether it sits on a purely decorative slot or on top of a functional archetype's input/output
-slot — can act as a clickable button this way; nothing about being "just decoration" limits what
+slot, can act as a clickable button this way; nothing about being "just decoration" limits what
 an icon can do.
 
 ```yaml
@@ -115,11 +115,11 @@ Icons:
 ```
 An icon with `Frames:` (instead of a single static `Material:`/`Display:`/`Lore:`) cycles through
 every listed frame, advancing one frame every `Interval:` ticks, looping indefinitely. Each frame
-is its own independent set of fields — nothing carries over between frames that don't repeat a
+is its own independent set of fields; nothing carries over between frames that don't repeat a
 field.
 
-Every field a static icon can have — `Material`/`Display`/`Lore` AND `CustomModelId`/
-`CustomModelFloats`/`CustomModelFlags`/`CustomModelStrings`/`CustomModelColors`/`Model` — is also
+Every field a static icon can have, `Material`/`Display`/`Lore` AND `CustomModelId`/
+`CustomModelFloats`/`CustomModelFlags`/`CustomModelStrings`/`CustomModelColors`/`Model`, is also
 available per-frame, so an animation can cycle through different resource-pack models/textures,
 not just different vanilla materials:
 ```yaml
@@ -134,32 +134,32 @@ Icons:
 ```
 
 
-## Click routing — `Skills:`/`Click:` vs `~onMenuIconClick`
+## Click routing: `Skills:`/`Click:` vs `~onMenuIconClick`
 Every icon click fires BOTH mechanisms, independently:
 
-1. **The icon's own `Skills:`/`Click:` lines** (gated by its own `Conditions:`) — this is the
+1. **The icon's own `Skills:`/`Click:` lines** (gated by its own `Conditions:`): this is the
    icon acting as its own self-contained button, nothing to do with the trigger system at all.
-2. **[`~onMenuIconClick`](Skills-Triggers-menuIconClick)** — fires unconditionally on every click
+2. **[`~onMenuIconClick`](Skills-Triggers-menuIconClick)**: fires unconditionally on every click
    of every icon in every menu (functional or decorative), exposing `event-conditions-passed` so a
    *different* script can react even when the icon's own `Conditions:` denied its own lines. Use
    this to layer extra behavior onto an icon without editing the menu script itself, or to
    centralize logging/analytics across every menu on the server.
 
-Neither one replaces the other, and using one doesn't require using both — a purely decorative
+Neither one replaces the other, and using one doesn't require using both: a purely decorative
 icon with no `Skills:`/`Conditions:` of its own still fires `~onMenuIconClick` for anything
 listening for it.
 
 
 ## Functional slots don't stop being icons
 A slot claimed by a functional archetype (a furnace's input slot, a workbench's crafting grid
-square, ...) can still have its own `Icons:` entry with `Skills:`/`Conditions:`/`Click:` —
+square, ...) can still have its own `Icons:` entry with `Skills:`/`Conditions:`/`Click:`,
 useful for feedback (a sound/particle on successful insert) layered on top of the archetype's own
 real item-handling behavior, which always takes priority for the slot's actual contents.
 
 
 ## See Also
-- [Functional Archetypes](Skills-Menus-Archetypes) — Furnace/Anvil/Workbench/Station/Stonecutter/Grindstone/Brewing sections.
-- [Augments & Storage](Skills-Menus-Augments) — dynamic archetype-swapping slots, and persisted free storage.
-- [`openstarmenu`](Skills-Mechanics-openstarmenu) — opens a script's `Menu:` to a player.
-- [`~onMenuIconClick`](Skills-Triggers-menuIconClick) — the independent click trigger, with its own filter config.
-- [`openplayerinventory`](Skills-Mechanics-openplayerinventory) / [`openenderchest`](Skills-Mechanics-openenderchest) — a REAL player's own inventory/ender chest, not a `Menu:` at all.
+- [Functional Archetypes](Skills-Menus-Archetypes): Furnace/Anvil/Workbench/Station/Stonecutter/Grindstone/Brewing sections.
+- [Augments & Storage](Skills-Menus-Augments): dynamic archetype-swapping slots, and persisted free storage.
+- [`openstarmenu`](Skills-Mechanics-openstarmenu): opens a script's `Menu:` to a player.
+- [`~onMenuIconClick`](Skills-Triggers-menuIconClick): the independent click trigger, with its own filter config.
+- [`openplayerinventory`](Skills-Mechanics-openplayerinventory) / [`openenderchest`](Skills-Mechanics-openenderchest): a REAL player's own inventory/ender chest, not a `Menu:` at all.

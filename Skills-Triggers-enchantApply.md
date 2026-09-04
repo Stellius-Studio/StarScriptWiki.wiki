@@ -1,5 +1,5 @@
 ## Description
-Fires when MythicEnchants applies one or more enchantments to a player's item — through the
+Fires when MythicEnchants applies one or more enchantments to a player's item, through the
 enchanting table, an anvil, the `/enchant` or `/mench` command, or (with `source=GENERATED`)
 the first time a player equips or holds an item that was born already-enchanted (a MythicMobs
 drop, a MythicCrucible-built item, `/give` with enchant NBT, vanilla loot).
@@ -12,7 +12,7 @@ Mirrors MythicEnchants' own `~onEnchantApply` trigger.
 |-----------|-------------|---------|
 | enchant   | Only fire for this namespaced enchant id | any |
 | level     | Only fire when the applied level is at least this | any |
-| source    | Only fire for this apply source — `TABLE`, `ANVIL`, `COMMAND`, or `GENERATED` (item born already-enchanted) | any |
+| source    | Only fire for this apply source: `TABLE`, `ANVIL`, `COMMAND`, or `GENERATED` (item born already-enchanted) | any |
 
 
 ## Skill Variables

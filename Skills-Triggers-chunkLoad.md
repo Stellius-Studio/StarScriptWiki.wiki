@@ -24,5 +24,5 @@ Skills:
 
 
 ## See Also
-- [chunkUnload](Skills-Triggers-chunkUnload) — the counterpart trigger.
-- [ischunkloaded](Skills-Conditions-ischunkloaded) — condition to check chunk-loaded state directly.
+- [chunkUnload](Skills-Triggers-chunkUnload): the counterpart trigger.
+- [ischunkloaded](Skills-Conditions-ischunkloaded): condition to check chunk-loaded state directly.

@@ -1,13 +1,13 @@
 ## Description
-Writes a value into a YAML file. With `path=` (a dotted key path), sets that one value —
-creating intermediate sections as needed — without touching the rest of the file; without
+Writes a value into a YAML file. With `path=` (a dotted key path), sets that one value,
+creating intermediate sections as needed, without touching the rest of the file; without
 `path=`, `value=` is parsed as a whole YAML document and replaces the entire file.
 
 In single-path mode, the raw string is automatically coerced to a boolean or number when it
 unambiguously parses as one, so `value=true`/`value=5` round-trip as real YAML booleans/numbers
 rather than quoted strings.
 
-Files may be located at any path the script provides — there is no sandboxing to the plugin's
+Files may be located at any path the script provides; there is no sandboxing to the plugin's
 data folder. Writes update the in-memory cache immediately and persist to disk asynchronously.
 
 
@@ -38,6 +38,6 @@ None.
 
 
 ## See Also
-- [readyaml](Skills-Mechanics-readyaml) — read a YAML file.
-- [removeyamlkey](Skills-Mechanics-removeyamlkey) — delete a key from a YAML file.
-- [writejson](Skills-Mechanics-writejson) — the JSON equivalent.
+- [readyaml](Skills-Mechanics-readyaml): read a YAML file.
+- [removeyamlkey](Skills-Mechanics-removeyamlkey): delete a key from a YAML file.
+- [writejson](Skills-Mechanics-writejson): the JSON equivalent.

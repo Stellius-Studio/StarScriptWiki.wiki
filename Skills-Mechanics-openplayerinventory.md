@@ -1,5 +1,5 @@
 ## Description
-Opens the target player's real inventory to the caster — cast with no target, opens the
+Opens the target player's real inventory to the caster. Cast with no target to open the
 caster's own inventory to themself. This is the real, live inventory object (not a copy), so
 edits made in `edit=true` mode apply directly and instantly, the same as any Bukkit-native
 shared container. Useful as a moderation tool (view/edit a player's items remotely).

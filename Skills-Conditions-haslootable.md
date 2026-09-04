@@ -1,5 +1,5 @@
 ## Description
-True if the caster entity has a loot table assigned (some mobs are lootable — this checks the
+True if the caster entity has a loot table assigned (some mobs are lootable; this checks the
 entity itself, not a held item).
 
 

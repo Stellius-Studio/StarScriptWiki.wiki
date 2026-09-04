@@ -6,7 +6,7 @@ falling anvils, or lava.
 ## Config
 | Attribute | Description                                    | Default |
 |-----------|-----------------------------------------------------|---------|
-| block     | Only fire if the damaging block's type matches        | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the damaging block | any     |
 
 
 ## Skill Variables

@@ -7,7 +7,7 @@ true if the caster's item carries ANY cursed MythicEnchants enchantment.
 | Attribute | Aliases | Description                                                                | Default |
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | enchant   |         | The enchantment's namespaced id to check (omit to check the whole item instead) | none (item-wide check) |
-| slot      |         | Which equipment slot's item to check — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to check: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

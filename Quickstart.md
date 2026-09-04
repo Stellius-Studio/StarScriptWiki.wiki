@@ -1,5 +1,5 @@
 ## 1. Install
-Requires [MythicMobs](https://www.mythiccraft.io/) (hard dependency — StarScript won't enable
+Requires [MythicMobs](https://www.mythiccraft.io/) (hard dependency: StarScript won't enable
 without it). Drop `StarScript-<version>.jar` into `plugins/`, restart the server.
 
 On first start, StarScript creates:
@@ -9,13 +9,13 @@ plugins/StarScript/
   scripts/
     example.yml
 ```
-`scripts/example.yml` is a real, working example file — read it first, it doubles as inline
+`scripts/example.yml` is a real, working example file. Read it first: it doubles as inline
 documentation for the trigger/condition/YAML-quoting rules below.
 
 
 ## 2. Your first script
 Any `.yml` file under `plugins/StarScript/scripts/` (subfolders allowed) can hold any number of
-scripts — each top-level YAML key is one script name. Create
+scripts, with each top-level YAML key being one script name. Create
 `plugins/StarScript/scripts/hello.yml`:
 
 ```yaml
@@ -24,19 +24,19 @@ WelcomeScript:
   - message{m="<green>Welcome to the server, <trigger.name>!"} @self ~onJoin
 ```
 
-Reload with `/ss reload` (or restart). Join the server — you'll see the message.
+Reload with `/ss reload` (or restart). Join the server, and you'll see the message.
 
 **What each part means:**
-- `WelcomeScript` — the script's name. Also its registered MythicMobs skill name, so mobs/items
+- `WelcomeScript`: the script's name. Also its registered MythicMobs skill name, so mobs/items
   can invoke it via `skill{s=WelcomeScript}`.
-- `Skills:` — a list of skill lines, exactly like a MythicMobs mob's `Skills:` section. Every
+- `Skills:`: a list of skill lines, exactly like a MythicMobs mob's `Skills:` section. Every
   mechanic, condition, and targeter MythicMobs (and any installed addon) provides works here for
-  free — StarScript only adds new ones for genuine gaps (see [Mechanics](Skills-Mechanics)/[Conditions](Skills-Conditions)).
-- `message{m="..."}` — the mechanic. `<trigger.name>` is a normal MythicMobs placeholder (the
+  free; StarScript only adds new ones for genuine gaps (see [Mechanics](Skills-Mechanics)/[Conditions](Skills-Conditions)).
+- `message{m="..."}`: the mechanic. `<trigger.name>` is a normal MythicMobs placeholder (the
   player who triggered this line).
-- `@trigger` — the targeter: who the mechanic acts on. `@trigger` means "whoever caused the
+- `@trigger`: the targeter, i.e. who the mechanic acts on. `@trigger` means "whoever caused the
   event."
-- `~onJoin` — the trigger: WHEN this line fires. See [Triggers](Skills-Triggers) for the full catalog, or use
+- `~onJoin`: the trigger, i.e. WHEN this line fires. See [Triggers](Skills-Triggers) for the full catalog, or use
   any MythicMobs-native trigger name directly (no wrapping needed).
 
 
@@ -47,12 +47,12 @@ OreAlert:
   Skills:
   - message{m="<aqua>You mined <skill.var.event-block>!"} @self ~onBlockBreak{block=DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE}
 ```
-- `Cooldown: 5` — a per-player cooldown in seconds (parsed by MythicMobs, same as a mob's own
+- `Cooldown: 5`: a per-player cooldown in seconds (parsed by MythicMobs, same as a mob's own
   `Cooldown:`).
-- `~onBlockBreak{block=...}` — the trigger token's `{}` holds trigger-specific config; here it
+- `~onBlockBreak{block=...}`: the trigger token's `{}` holds trigger-specific config; here it
   filters to only these two block types.
-- `<skill.var.event-block>` — a skill variable. Many triggers expose contextual data this way
-  (the broken block's material, in this case) — check each trigger's wiki page for what it
+- `<skill.var.event-block>`: a skill variable. Many triggers expose contextual data this way
+  (the broken block's material, in this case); check each trigger's wiki page for what it
   exposes.
 
 To gate a line on something else, use a condition:
@@ -60,7 +60,7 @@ To gate a line on something else, use a condition:
 Skills:
 - message{m="<gold>Nice diamond, VIP!"} @self ~onBlockBreak{block=DIAMOND_ORE} ?hasscoreboardtag{tag=vip}
 ```
-`?condition{config}` goes after the targeter/trigger, at the end of the line — see [Conditions](Skills-Conditions) for
+`?condition{config}` goes after the targeter/trigger, at the end of the line. See [Conditions](Skills-Conditions) for
 StarScript's own additions on top of every built-in MythicMobs condition.
 
 
@@ -87,7 +87,7 @@ DailyReward:
   - incrementstorage{key=coins;amount=100;var=coins} @trigger
   - message{m="<gold>Claimed! Balance: <skill.var.coins>"} @trigger
 ```
-Registers a real `/daily` command that runs this script's `Skills:` list when used — see
+Registers a real `/daily` command that runs this script's `Skills:` list when used. See
 [Scripts](Skills-Scripts) for the full `Commands:`/`Placeholders:` schema.
 
 
@@ -103,22 +103,26 @@ Registers a real `/daily` command that runs this script's `Skills:` list when us
 
 ## Common pitfalls
 - **Colons in text**: a `Skills:` line is plain YAML text, and YAML treats `: ` (colon-space) as
-  a mapping separator — even inside quotes. If a line's text contains `: ` anywhere (e.g.
+  a mapping separator, even inside quotes. If a line's text contains `: ` anywhere (e.g.
   `message{m="Rank: VIP"}`), wrap the **whole line** in single quotes:
-  `- 'message{m="Rank: VIP"} @trigger'`. Skipping this silently drops the line — no crash, no
+  `- 'message{m="Rank: VIP"} @trigger'`. Skipping this silently drops the line: no crash, no
   visible error, just a missing trigger. If a script loads with fewer bindings than expected,
   check `/ss reload`'s console output for a warning about a line parsed as a YAML map instead of
   text.
-- **Lines with no trigger token** run on every one of the script's events — handy shorthand when
+- **A `#` preceded by a space inside a `{...}` block** (e.g. `block=#logs, #stone`) starts a YAML
+  comment and would truncate the line the same way, but StarScript auto-quotes it for you at load
+  time (with a console warning), so this one fixes itself. See [Block matcher
+  filters](Skills-Scripts#block-matcher-filters) for the `#tag` syntax this shows up with.
+- **Lines with no trigger token** run on every one of the script's events: handy shorthand when
   a whole script only has one trigger, easy to trip over when it has several.
 - **Trigger config vs. mechanic config**: `~onBlockBreak{block=X}` filters WHEN the line fires;
-  `message{m=X}` configures the mechanic itself — they're separate `{}` blocks on the same line
+  `message{m=X}` configures the mechanic itself. They're separate `{}` blocks on the same line
   and don't share keys.
 
 
 ## Where to go next
-- [Scripts](Skills-Scripts) — full script-file schema (`Commands:`, `Placeholders:`, skill variables).
-- [Triggers](Skills-Triggers) — the full trigger catalog.
-- [Mechanics](Skills-Mechanics) — StarScript's custom mechanics.
-- [Conditions](Skills-Conditions) — StarScript's custom conditions.
-- [Placeholders](Skills-Placeholders) / [MetaKeywords](Skills-MetaKeywords) — placeholders and the chained value-transform system.
+- [Scripts](Skills-Scripts): full script-file schema (`Commands:`, `Placeholders:`, skill variables).
+- [Triggers](Skills-Triggers): the full trigger catalog.
+- [Mechanics](Skills-Mechanics): StarScript's custom mechanics.
+- [Conditions](Skills-Conditions): StarScript's custom conditions.
+- [Placeholders](Skills-Placeholders) / [MetaKeywords](Skills-MetaKeywords): placeholders and the chained value-transform system.

@@ -6,8 +6,8 @@ Reads a MythicEnchants counter value into a skill variable.
 | Attribute | Aliases | Description                                                                | Default |
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | key       |         | The counter's key                                                            | none (required) |
-| scope     |         | Where the counter lives — `player` or `item`                                 | player |
-| slot      |         | Which equipment slot's item to read the counter from (`scope=item` only) — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| scope     |         | Where the counter lives: `player` or `item`                                  | player |
+| slot      |         | Which equipment slot's item to read the counter from (`scope=item` only): `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 | var       |         | The skill variable name to store the counter's value into                    | the `key` value |
 
 

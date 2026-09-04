@@ -5,7 +5,7 @@ Reads the pending loot/drop list of a script bound to
 [`~onBlockDropItem`](Skills-Triggers-blockDropItem) into skill variables, so a script can inspect
 what's about to generate/drop before deciding what to add or remove.
 
-Only meaningful on one of those three triggers — anywhere else there is no pending list to read,
+Only meaningful on one of those three triggers; anywhere else there is no pending list to read,
 and the mechanic reports `CONDITION_FAILED`.
 
 
@@ -31,6 +31,6 @@ Skills:
 
 
 ## See Also
-- [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems) — the other loot-list mechanics.
-- [`haslootitem`](Skills-Conditions-haslootitem) — a boolean check for a specific item, without reading the whole list.
-- [`~onLootGenerate`](Skills-Triggers-lootGenerate) / [`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate) / [`~onBlockDropItem`](Skills-Triggers-blockDropItem) — the triggers this mechanic works on.
+- [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems): the other loot-list mechanics.
+- [`haslootitem`](Skills-Conditions-haslootitem): a boolean check for a specific item, without reading the whole list.
+- [`~onLootGenerate`](Skills-Triggers-lootGenerate) / [`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate) / [`~onBlockDropItem`](Skills-Triggers-blockDropItem): the triggers this mechanic works on.

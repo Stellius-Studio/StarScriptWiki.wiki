@@ -6,7 +6,7 @@ damaged block.
 ## Config
 | Attribute | Description                                      | Default |
 |-----------|------------------------------------------------------|---------|
-| block     | Only fire if the damaged block matches this material name | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the damaged block | any     |
 
 
 ## Skill Variables

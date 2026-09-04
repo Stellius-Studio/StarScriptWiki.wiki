@@ -1,6 +1,6 @@
 ## Description
 Evaluates a static Java method or field via reflection and compares it against an expected value.
-Part of StarScript's [Extension Scripting](Skills-extensions) reflection layer — **Premium
+Part of StarScript's [Extension Scripting](Skills-extensions) reflection layer. **Premium
 only**.
 
 

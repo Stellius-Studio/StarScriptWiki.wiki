@@ -1,5 +1,5 @@
 ## Description
-True if the given enchantment is valid for the caster's item — registered, enabled, and passes
+True if the given enchantment is valid for the caster's item: registered, enabled, and passing
 any restriction/tag checks.
 
 
@@ -7,7 +7,7 @@ any restriction/tag checks.
 | Attribute | Aliases | Description                                                                | Default |
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | enchant   |         | The enchantment's namespaced id                                              | none (required) |
-| slot      |         | Which equipment slot's item to check — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to check: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

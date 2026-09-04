@@ -29,4 +29,4 @@ RevokeTemporaryFly:
 
 
 ## See Also
-- [addlppermission](Skills-Mechanics-addlppermission) — the reverse, including `value=false` explicit denial.
+- [addlppermission](Skills-Mechanics-addlppermission): the reverse, including `value=false` explicit denial.

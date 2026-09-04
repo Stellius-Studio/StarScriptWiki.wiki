@@ -5,9 +5,9 @@ Sets a firework rocket item's flight duration and the explosion effects it launc
 ## Attributes
 | Attribute      | Aliases | Description                                                              | Default |
 |-----------------|---------|----------------------------------------------------------------------------------|---------|
-| slot            |         | Which item to affect — see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
+| slot            |         | Which item to affect: see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
 | flightduration  |         | Flight duration, clamped 0-255                                                   | 1       |
-| explosions      |         | `;`-delimited explosion entries — see below                                      | none    |
+| explosions      |         | `;`-delimited explosion entries, see below                                       | none    |
 
 **`explosions=` entry syntax**: `;`-delimited `shape:colors:fadecolors:trail:twinkle` entries,
 where `shape` is one of `ball`, `largeball`, `star`, `creeper`, `burst`; `colors`/`fadecolors` are
@@ -27,4 +27,4 @@ None.
 
 
 ## See Also
-- [`@triggereditem`](Skills-Targeters-triggereditem) — the full `slot=` reference, and how to target the item that triggered a script.
+- [`@triggereditem`](Skills-Targeters-triggereditem): the full `slot=` reference, and how to target the item that triggered a script.

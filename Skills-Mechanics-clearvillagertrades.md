@@ -12,4 +12,4 @@ ClearAllTrades:
 
 
 ## See Also
-- [addvillagertrade](Skills-Mechanics-addvillagertrade) — add fresh trades afterward.
+- [addvillagertrade](Skills-Mechanics-addvillagertrade): add fresh trades afterward.

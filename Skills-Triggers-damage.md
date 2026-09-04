@@ -2,7 +2,7 @@
 Fires when a player takes damage from any source (`EntityDamageEvent`, player victims only).
 
 If MythicCrucible is installed, note it registers its own damage triggers at a higher event
-priority and can cancel this event first — see [Universal trigger token
+priority and can cancel this event first. See [Universal trigger token
 options](Skills-Scripts#universal-trigger-token-options) if this trigger needs to run
 regardless of what else is listening.
 
@@ -28,5 +28,5 @@ Skills:
 
 
 ## See Also
-- [damageByEntity](Skills-Triggers-damageByEntity) — fires specifically when another entity caused the damage, with the damager as target.
-- [attack](Skills-Triggers-attack) — fires on the attacker instead of the victim.
+- [damageByEntity](Skills-Triggers-damageByEntity): fires specifically when another entity caused the damage, with the damager as target.
+- [attack](Skills-Triggers-attack): fires on the attacker instead of the victim.

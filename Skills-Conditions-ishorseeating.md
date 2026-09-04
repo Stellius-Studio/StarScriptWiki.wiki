@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [ispandaeating](Skills-Conditions-ispandaeating) — the Panda equivalent.
+- [ispandaeating](Skills-Conditions-ispandaeating): the Panda equivalent.

@@ -1,10 +1,10 @@
 ## Description
 Grants (or clears) a temporary MythicEnchants **enchantment-immunity flag** on the caster or
-targeted entity — primarily for making a boss/elite briefly unaffected by enchant effects
+targeted entity, primarily for making a boss/elite briefly unaffected by enchant effects
 (Sharpness/Smite bonus damage, an attacker's on-hit debuff enchants, its own gear enchants).
 
 While an entity carries the flag, MythicEnchants' trigger dispatcher skips every covered enchant
-against it — no skill line, no `?condition`, no `<math:>` evaluation runs. Native `EnchantData:`
+against it: no skill line, no `?condition`, no `<math:>` evaluation runs. Native `EnchantData:`
 datapack effect components run inside Minecraft's own enchantment engine and are **not** affected;
 everything driven by `Skills:` lines (custom enchants, `EnchantData`+`Skills` hybrids, and
 `vanilla_enchants.yml` overrides) is covered. The flag lives on the entity's PDC and is pruned
@@ -17,9 +17,9 @@ Pairs with the [`menchenchantimmune`](Skills-Conditions-menchenchantimmune) cond
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
 | mode      | m       | `grant` (add/refresh the flag) or `clear` (remove it) | grant |
-| duration  | dur, d  | How long the flag lasts — `<n>t` (ticks), `<n>s` (seconds), or `-1`/`never`/`forever` (until cleared). `grant` only. | 200t |
-| scope     | sc      | Which direction to suppress — `incoming` (enchants used against the entity), `own` (the entity's own gear enchants), or `all` | incoming |
-| enchants  | enchant, e | Comma/space list of what to make immune to — `*`/`all` (every enchant), `namespace:*` wildcards (e.g. `minecraft:*`), and/or exact ids | * (all) |
+| duration  | dur, d  | How long the flag lasts: `<n>t` (ticks), `<n>s` (seconds), or `-1`/`never`/`forever` (until cleared). `grant` only. | 200t |
+| scope     | sc      | Which direction to suppress: `incoming` (enchants used against the entity), `own` (the entity's own gear enchants), or `all` | incoming |
+| enchants  | enchant, e | Comma/space list of what to make immune to: `*`/`all` (every enchant), `namespace:*` wildcards (e.g. `minecraft:*`), and/or exact ids | * (all) |
 
 
 ## Examples

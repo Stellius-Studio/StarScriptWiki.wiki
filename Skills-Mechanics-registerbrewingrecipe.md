@@ -1,8 +1,8 @@
 ## Description
-Registers a real vanilla brewing-stand recipe (a `PotionMix`) — shows up in the real brewing
+Registers a real vanilla brewing-stand recipe (a `PotionMix`) that shows up in the real brewing
 stand. **Note:** StarScript's own `Brewing:` GUI regions do NOT automatically pick up recipes
 registered this way (the Paper API used has no way to enumerate registered `PotionMix`es to
-match against) — declare the same recipe in the script's own `Recipes:` list under the
+match against), so declare the same recipe in the script's own `Recipes:` list under the
 `Brewing:` section if you also want it usable in a custom brewing GUI.
 
 

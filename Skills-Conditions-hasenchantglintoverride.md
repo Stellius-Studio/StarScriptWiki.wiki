@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [itemglint](Skills-Mechanics-itemglint) — mechanic to set/clear the glint override.
+- [itemglint](Skills-Mechanics-itemglint): mechanic to set/clear the glint override.

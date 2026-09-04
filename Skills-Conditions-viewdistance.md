@@ -1,5 +1,5 @@
 ## Description
-Compares the casting player's CLIENT-configured view distance (their own video-settings slider —
+Compares the casting player's CLIENT-configured view distance (their own video-settings slider,
 not the server's send/simulation distance) against a target chunk count. Inline-comparator syntax,
 matching MythicMobs' own `healthpercent{p=<50}` convention.
 
@@ -26,4 +26,4 @@ None.
 
 
 ## See Also
-- [ping](Skills-Conditions-ping) / [clientversion](Skills-Conditions-clientversion) / [clienttype](Skills-Conditions-clienttype) — other client-facing checks.
+- [ping](Skills-Conditions-ping) / [clientversion](Skills-Conditions-clientversion) / [clienttype](Skills-Conditions-clienttype): other client-facing checks.

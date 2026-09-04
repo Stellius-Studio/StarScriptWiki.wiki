@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [pvp](Skills-Mechanics-pvp) — mechanic to toggle PvP for a world.
+- [pvp](Skills-Mechanics-pvp): mechanic to toggle PvP for a world.

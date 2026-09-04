@@ -1,7 +1,7 @@
 ## Description
 True if the named potion effect type is instant (e.g. `INSTANT_HEALTH`, `INSTANT_DAMAGE`).
 
-This checks a static property of the type itself — no active effect needs to be present on the
+This checks a static property of the type itself; no active effect needs to be present on the
 caster.
 
 

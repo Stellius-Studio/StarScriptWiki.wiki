@@ -6,7 +6,7 @@ table into a skill variable. Writes an empty string if it matches no declared re
 ## Attributes
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
-| slot      |         | Which equipment slot's item to read — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to read: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 | var       |         | The skill variable name to store the reagent key into                              | reagentkey |
 
 

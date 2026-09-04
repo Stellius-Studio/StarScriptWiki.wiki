@@ -2,7 +2,7 @@
 Open-air locations within `radius=` matching a light-level range. `light=` filters on
 cumulative light (default `>0`); `blocklight=`/`skylight=` each OVERRIDE `light=` when set,
 filtering only on that specific light source instead of the combined reading. `onSurface=`
-(default true) additionally requires a solid block directly below — set false to include any
+(default true) additionally requires a solid block directly below; set false to include any
 matching air block in radius regardless of what's beneath it.
 
 All three light attributes accept range syntax: `>`, `<`, `>=`, `<=`, or an exact value.
@@ -13,8 +13,8 @@ All three light attributes accept range syntax: `>`, `<`, `>=`, `<=`, or an exac
 |-----------|---------|--------------|---------|
 | radius | r | Search radius around the caster | 16 |
 | light | | Cumulative light level range | `>0` |
-| blocklight | | Block-light-only range — overrides `light=` when set | unset |
-| skylight | | Sky-light-only range — overrides `light=` when set | unset |
+| blocklight | | Block-light-only range (overrides `light=` when set) | unset |
+| skylight | | Sky-light-only range (overrides `light=` when set) | unset |
 | onSurface | | Require a solid block directly below the candidate | true |
 
 
@@ -39,4 +39,4 @@ None.
 
 
 ## See Also
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

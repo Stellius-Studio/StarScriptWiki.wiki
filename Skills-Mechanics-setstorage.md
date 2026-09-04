@@ -13,9 +13,9 @@ the calling skill.
 | Attribute | Aliases | Description                                      | Default |
 |-----------|---------|-----------------------------------------------------|---------|
 | key       |         | The storage key                                     | none (required) |
-| value     |         | The value to store — placeholders resolved           | (empty) |
-| scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group — see `group=` below) | player  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
+| value     |         | The value to store, with placeholders resolved        | (empty) |
+| scope     |         | `player` (per-caster, players only), `skill` (per-caster, any entity), `global` (shared server-wide), or `custom` (an arbitrary shared group; see `group=` below) | player  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID), supporting placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same storage entry. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -45,8 +45,8 @@ None.
 
 
 ## See Also
-- [getstorage](Skills-Mechanics-getstorage) — read a stored value into a skill variable.
-- [removestorage](Skills-Mechanics-removestorage) — delete a stored value.
-- [incrementstorage](Skills-Mechanics-incrementstorage) — add to/subtract from a numeric stored value.
-- [`<script.storage.KEY>`](Skills-Placeholders#scriptstoragekey) and `%starscript_storage_<key>%` —
+- [getstorage](Skills-Mechanics-getstorage): read a stored value into a skill variable.
+- [removestorage](Skills-Mechanics-removestorage): delete a stored value.
+- [incrementstorage](Skills-Mechanics-incrementstorage): add to/subtract from a numeric stored value.
+- [`<script.storage.KEY>`](Skills-Placeholders#scriptstoragekey) and `%starscript_storage_<key>%`:
   read a stored value as a placeholder.

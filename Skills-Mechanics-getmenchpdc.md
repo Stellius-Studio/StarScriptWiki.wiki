@@ -7,8 +7,8 @@ variable.
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
 | key       |         | The PDC key to read                                                                | none (required) |
-| type      |         | The value's type — `string`, `int`, `double`, or `boolean`                         | string |
-| slot      |         | Which equipment slot's item to read — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| type      |         | The value's type: `string`, `int`, `double`, or `boolean`                          | string |
+| slot      |         | Which equipment slot's item to read: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 | var       |         | The skill variable name to store the value into                                    | the `key` value |
 
 

@@ -1,5 +1,5 @@
 ## Description
-Freezes or unfreezes the server's tick loop — equivalent to vanilla's `/tick freeze`.
+Freezes or unfreezes the server's tick loop, equivalent to vanilla's `/tick freeze`.
 
 
 ## Attributes

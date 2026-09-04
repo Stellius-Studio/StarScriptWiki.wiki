@@ -1,6 +1,6 @@
 ## Description
 Fires when a player is promoted up a LuckPerms **Track** (a defined rank ladder, e.g.
-`default: member -> vip -> mvp`) — driven by LuckPerms' own `UserPromoteEvent`.
+`default: member -> vip -> mvp`), driven by LuckPerms' own `UserPromoteEvent`.
 
 ### Requirements
 Needs the [LuckPerms](https://luckperms.net/) plugin installed alongside StarScript (soft
@@ -33,6 +33,6 @@ AnnouncePromotion:
 
 
 ## See Also
-- [demote](Skills-Triggers-demote) — the reverse direction.
-- [permissionUpdate](Skills-Triggers-permissionUpdate) — the broader "anything about this player's permissions changed" trigger.
-- [setlpgroup](Skills-Mechanics-setlpgroup) — changes a player's primary group directly (not track-based).
+- [demote](Skills-Triggers-demote): the reverse direction.
+- [permissionUpdate](Skills-Triggers-permissionUpdate): the broader "anything about this player's permissions changed" trigger.
+- [setlpgroup](Skills-Mechanics-setlpgroup): changes a player's primary group directly (not track-based).

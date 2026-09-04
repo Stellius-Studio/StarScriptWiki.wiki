@@ -2,7 +2,7 @@
 Controls a Goat's horns and screaming flag, and can trigger a real ram attack against the skill's
 resolved target.
 
-`ram=true` rams the skill's own target/trigger entity if one resolves as a living entity — this
+`ram=true` rams the skill's own target/trigger entity if one resolves as a living entity. This
 isn't a boolean flag on the Goat itself, it's a real triggered action.
 
 

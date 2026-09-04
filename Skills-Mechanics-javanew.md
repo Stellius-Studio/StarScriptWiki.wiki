@@ -1,6 +1,6 @@
 ## Description
 Constructs a Java object via reflection and stores it in a skill variable. Part of StarScript's
-[Extension Scripting](Skills-extensions) reflection layer — **Premium only**.
+[Extension Scripting](Skills-extensions) reflection layer. **Premium only**.
 
 
 ## Attributes

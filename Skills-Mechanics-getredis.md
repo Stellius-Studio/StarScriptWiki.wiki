@@ -12,8 +12,8 @@ connect, this returns `INVALID_CONFIG`.
 | var       |         | The variable name to read                                       | none (required) |
 | as        | var_out | The skill variable name to store the result in                  | same as `var` |
 | default   |         | Fallback value if the variable is unset                         | (empty) |
-| scope     |         | `global`, `player`, `skill`, or `custom` (an arbitrary shared group — see `group=` below) — must match how it was written | global  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
+| scope     |         | `global`, `player`, `skill`, or `custom` (an arbitrary shared group, see `group=` below); must match how it was written | global  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID); supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -38,5 +38,5 @@ None.
 
 
 ## See Also
-- [setredis](Skills-Mechanics-setredis) — write a value.
-- [getsql](Skills-Mechanics-getsql) / [getmongo](Skills-Mechanics-getmongo) — same shape, SQL/MongoDB-backed.
+- [setredis](Skills-Mechanics-setredis): write a value.
+- [getsql](Skills-Mechanics-getsql) / [getmongo](Skills-Mechanics-getmongo): same shape, SQL/MongoDB-backed.

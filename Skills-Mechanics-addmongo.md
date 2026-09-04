@@ -1,8 +1,8 @@
 ## Description
 Reads a MongoDB-backed variable as a number, adds an amount (positive or negative), and writes
 the result back. A missing variable is created as `FLOAT` starting from `0`. Fails
-(`INVALID_CONFIG`) if the variable already exists but is typed `STRING` or `BOOL` — those aren't
-addable.
+(`INVALID_CONFIG`) if the variable already exists but is typed `STRING` or `BOOL`, since those
+aren't addable.
 
 Requires `Storage.Mongo.Enabled: true` in config.yml. If Mongo isn't enabled or failed to
 connect, this returns `INVALID_CONFIG`.
@@ -13,8 +13,8 @@ connect, this returns `INVALID_CONFIG`.
 |-----------|---------|------------------------------------------------------------------|---------|
 | var       |         | The variable name to increment                                     | none (required) |
 | a         | amount  | Amount to add (use a negative number to decrement)                  | 1       |
-| scope     |         | `global`, `player`, `skill`, or `custom` (an arbitrary shared group — see `group=` below) — must match how it was written | global  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
+| scope     |         | `global`, `player`, `skill`, or `custom` (an arbitrary shared group, see `group=` below); must match how it was written | global  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID). Supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -37,5 +37,5 @@ AddPartyQuestProgress:
 
 
 ## See Also
-- [setmongo](Skills-Mechanics-setmongo) — write a value with an explicit type.
-- [addsql](Skills-Mechanics-addsql) / [addredis](Skills-Mechanics-addredis) — same shape, SQL/Redis-backed.
+- [setmongo](Skills-Mechanics-setmongo): write a value with an explicit type.
+- [addsql](Skills-Mechanics-addsql) / [addredis](Skills-Mechanics-addredis): same shape, SQL/Redis-backed.

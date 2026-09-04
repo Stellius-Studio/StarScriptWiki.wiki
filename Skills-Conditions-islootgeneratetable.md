@@ -3,7 +3,7 @@ True if the current [`~onLootGenerate`](Skills-Triggers-lootGenerate) event's lo
 `table=` (compares against `event-loot-table`, the trigger's own namespaced-key variable).
 
 False (never an error) on any other trigger. Equivalent to the trigger's own `source=` config
-filter, but usable mid-script — e.g. behind a compound condition alongside other checks, rather
+filter, but usable mid-script, e.g. behind a compound condition alongside other checks, rather
 than only at the trigger token itself.
 
 
@@ -22,5 +22,5 @@ Skills:
 
 
 ## See Also
-- [`~onLootGenerate`](Skills-Triggers-lootGenerate) — the trigger this condition reads from.
-- [`haslootitem`](Skills-Conditions-haslootitem) — check the pending item list instead of the table name.
+- [`~onLootGenerate`](Skills-Triggers-lootGenerate): the trigger this condition reads from.
+- [`haslootitem`](Skills-Conditions-haslootitem): check the pending item list instead of the table name.

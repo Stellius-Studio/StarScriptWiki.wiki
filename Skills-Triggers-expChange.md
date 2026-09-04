@@ -20,4 +20,4 @@ Skills:
 
 
 ## See Also
-- [levelChange](Skills-Triggers-levelChange) — fires specifically when the XP level itself changes.
+- [levelChange](Skills-Triggers-levelChange): fires specifically when the XP level itself changes.

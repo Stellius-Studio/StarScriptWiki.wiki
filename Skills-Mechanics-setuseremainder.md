@@ -6,7 +6,7 @@ leaving behind an empty bucket).
 ## Attributes
 | Attribute | Aliases | Description                                                              | Default |
 |-----------|---------|----------------------------------------------------------------------------------|---------|
-| slot      |         | Which item to affect — see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
+| slot      |         | Which item to affect: see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
 | item      |         | Material name of the resulting remainder item                                    | none (required) |
 
 
@@ -23,4 +23,4 @@ None.
 
 
 ## See Also
-- [`@triggereditem`](Skills-Targeters-triggereditem) — the full `slot=` reference, and how to target the item that triggered a script.
+- [`@triggereditem`](Skills-Targeters-triggereditem): the full `slot=` reference, and how to target the item that triggered a script.

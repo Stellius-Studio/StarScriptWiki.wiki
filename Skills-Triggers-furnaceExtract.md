@@ -24,4 +24,4 @@ Skills:
 
 
 ## See Also
-- [smelt](Skills-Triggers-smelt) — fires when the item finishes smelting.
+- [smelt](Skills-Triggers-smelt): fires when the item finishes smelting.

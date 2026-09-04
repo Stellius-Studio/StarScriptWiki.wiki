@@ -18,4 +18,4 @@ Skills:
 
 
 ## See Also
-- [bedLeave](Skills-Triggers-bedLeave) — the counterpart trigger.
+- [bedLeave](Skills-Triggers-bedLeave): the counterpart trigger.

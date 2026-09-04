@@ -1,6 +1,6 @@
 ## Description
 Sets a scoreboard team's nametag prefix. Registered together with `setteamsuffix` (same
-mechanic class, dispatched by which name it's invoked under) — see
+mechanic class, dispatched by which name it's invoked under); see
 [setteamsuffix](Skills-Mechanics-setteamsuffix) for the suffix equivalent.
 
 

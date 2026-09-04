@@ -5,7 +5,7 @@ container and/or advancement progress. Typically follows a `getstorage`/`getsql`
 `getredis` read on join, restoring data captured on a (possibly different) server that shares
 the same storage backend.
 
-**Every section defaults to off**, same as `serializeplayerdata` — a section must be explicitly
+**Every section defaults to off**, same as `serializeplayerdata`: a section must be explicitly
 requested here to be applied, even if it's present in `value=`. A requested section that's
 simply absent from `value=` (e.g. it wasn't captured) is safely skipped.
 

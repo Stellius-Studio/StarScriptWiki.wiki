@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [itemDrop](Skills-Triggers-itemDrop) — the drop equivalent.
+- [itemDrop](Skills-Triggers-itemDrop): the drop equivalent.

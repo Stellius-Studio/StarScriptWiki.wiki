@@ -4,7 +4,7 @@ pairs a `Stats:` skill-config field produces on the item) into a single `name=va
 skill variable.
 
 Note: this reads/writes the same `mythicmobs:stats` key MythicMobs/Crucible's own item-stat
-editor uses for its `ADDITIVE`/`MULTIPLICATIVE`/`COMPOUND` stat-modifier system — using this
+editor uses for its `ADDITIVE`/`MULTIPLICATIVE`/`COMPOUND` stat-modifier system, so using this
 alongside a Crucible item that also has real `Stats:` config on it will read/overwrite that data.
 
 

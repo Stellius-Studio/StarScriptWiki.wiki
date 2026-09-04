@@ -1,18 +1,18 @@
 ## Description
-Fires on every line written to the server console/log — not a Bukkit event, StarScript hooks
+Fires on every line written to the server console/log. Not a Bukkit event, StarScript hooks
 Log4j2's root logger directly, so this sees output from every plugin, not just its own.
 
 **Disabled by default.** Set `ConsoleMessageTrigger.Enabled: true` in `config.yml` before using
-`~onConsoleMessage` — a script using it while disabled logs a warning on load and the binding is
+`~onConsoleMessage`; a script using it while disabled logs a warning on load and the binding is
 skipped. Off by default deliberately: this is the one trigger with a broader blast radius than
 any other, since it affects every plugin's log output, not just StarScript's own events.
 
 Universal `cancel=true` suppresses the log line itself (it never reaches the console/log file at
-all) — decided synchronously, purely from `contains=`/`regex=`, before any script actually runs.
+all), decided synchronously, purely from `contains=`/`regex=`, before any script actually runs.
 A script's `Conditions:`/`Skills:` always run afterward on the main thread; nothing a script does
 can retroactively un-suppress a line once `cancel=` has already dropped it.
 
-A single shared filter checks every bound `~onConsoleMessage` script once per log line — not one
+A single shared filter checks every bound `~onConsoleMessage` script once per log line, not one
 filter per script.
 
 
@@ -22,7 +22,7 @@ filter per script.
 | contains  | Only fire when the line contains this exact substring                               | (any) |
 | regex     | Only fire when the line matches this regex (`.find()`, not a full-line match)         | (any) |
 
-A binding with neither `contains=` nor `regex=` set matches every single line — every plugin's
+A binding with neither `contains=` nor `regex=` set matches every single line: every plugin's
 every log message, all the time. Combine with `cancel=true` carefully: cancelling too broad a
 filter can silently swallow console output you still needed to see.
 
@@ -51,4 +51,4 @@ WatchForExceptions:
 
 
 ## See Also
-- [Triggers](Skills-Triggers) — the full trigger catalog.
+- [Triggers](Skills-Triggers): the full trigger catalog.

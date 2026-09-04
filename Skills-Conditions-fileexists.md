@@ -23,4 +23,4 @@ RestoreIfMissing:
 
 
 ## See Also
-- [`fileop`](Skills-Mechanics-fileop) — the file-manipulation mechanic this pairs with.
+- [`fileop`](Skills-Mechanics-fileop): the file-manipulation mechanic this pairs with.

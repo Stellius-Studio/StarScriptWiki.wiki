@@ -2,7 +2,7 @@
 Opens the real client **sign-edit screen** for a player and runs a skill with the four submitted
 lines bound as skill variables. Skript's "sign input" GUI.
 
-**Requires the PacketEvents plugin.** Pure packets — the player is shown a fake sign block two
+**Requires the PacketEvents plugin.** Pure packets: the player is shown a fake sign block two
 blocks below their feet; nothing in the world actually changes, and the illusion reverts the
 instant the screen closes. No block-physics side effects, no cleanup risk on crash / reload.
 
@@ -46,7 +46,7 @@ QuickAsk:
 ## Notes
 - If PacketEvents isn't installed, `opensign` isn't registered at all.
 - An outstanding prompt expires after 5 minutes if the client never submits.
-- There is no separate `~onSignInput` trigger — an `opensign` call carries its own inline
+- There is no separate `~onSignInput` trigger; an `opensign` call carries its own inline
   handler, exactly like a menu icon's `Skills:`.
 
 

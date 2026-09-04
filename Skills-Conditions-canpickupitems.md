@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [caninventoryfit](Skills-Conditions-caninventoryfit) — checks whether a specific item/amount would actually fit in the inventory, rather than this entity flag.
+- [caninventoryfit](Skills-Conditions-caninventoryfit): checks whether a specific item/amount would actually fit in the inventory, rather than this entity flag.

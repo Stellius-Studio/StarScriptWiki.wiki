@@ -5,7 +5,7 @@ Fires when a player empties a bucket into the world (`PlayerBucketEmptyEvent`).
 ## Config
 | Attribute | Description                       | Default |
 |-----------|----------------------------------------|---------|
-| block     | Material filter on the block clicked        | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the block clicked | any     |
 
 
 ## Skill Variables
@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [bucketFill](Skills-Triggers-bucketFill) — the filling equivalent.
+- [bucketFill](Skills-Triggers-bucketFill): the filling equivalent.

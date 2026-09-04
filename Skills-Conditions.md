@@ -1,7 +1,7 @@
 ## Introduction
 StarScript scripts get every MythicMobs condition for free (including MM's generic
 `CompareValues`, string-equals, and variable conditions). The conditions below are StarScript's
-own additions, for gaps MythicMobs had no built-in equivalent for — mostly text-pattern matching,
+own additions, for gaps MythicMobs had no built-in equivalent for, mostly text-pattern matching,
 CSV-list boolean logic, and a broad set of entity/item/block/player state checks Skript has that
 MythicMobs didn't cover.
 
@@ -176,8 +176,8 @@ Requires the [LuckPerms](https://luckperms.net/) plugin.
 
 
 ## Event-scoped
-Read a skill variable a specific trigger exposes — only meaningful on a skill bound to that
-trigger:
+Read a skill variable a specific trigger exposes: only meaningful on a skill bound to that
+trigger.
 
 | Condition | Description |
 |-----------|-------------|

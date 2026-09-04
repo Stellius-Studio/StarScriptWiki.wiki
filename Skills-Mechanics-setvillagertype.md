@@ -18,4 +18,4 @@ MakeDesertVillager:
 
 
 ## See Also
-- [setvillagerprofession](Skills-Mechanics-setvillagerprofession) — sets the villager's job/outfit.
+- [setvillagerprofession](Skills-Mechanics-setvillagerprofession): sets the villager's job/outfit.

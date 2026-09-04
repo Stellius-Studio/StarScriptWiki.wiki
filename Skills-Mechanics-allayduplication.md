@@ -1,5 +1,5 @@
 ## Description
-Controls an Allay's duplication ability — set/reset its duplication cooldown, toggle whether it's
+Controls an Allay's duplication ability: set/reset its duplication cooldown, toggle whether it's
 allowed to duplicate at all, or trigger an immediate duplication.
 
 `duplicate=true` fires a real `CreatureSpawnEvent`; if that spawn is cancelled (by another

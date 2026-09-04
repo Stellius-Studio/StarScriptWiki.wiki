@@ -1,14 +1,14 @@
 ## Introduction
 MythicMobs has a built-in **chained value-transform system** called MetaKeywords: any
-placeholder can have extra `.keyword` segments appended after it to transform its value —
-uppercase a string, sort a list, add to a number, extract a vector component, and so on. This
-works on StarScript's own placeholders (`<script.storage.KEY>`, `<script.storagelist.KEY>`)
-exactly the same way it works on any of MythicMobs' native placeholders (`<caster.hp>`,
-`<trigger.name>`, etc.) — it's not a StarScript feature, it's a MythicMobs capability
-StarScript's own placeholders automatically inherit.
+placeholder can have extra `.keyword` segments appended after it to transform its value,
+whether that's uppercasing a string, sorting a list, adding to a number, or extracting a vector
+component, and so on. This works on StarScript's own placeholders (`<script.storage.KEY>`,
+`<script.storagelist.KEY>`) exactly the same way it works on any of MythicMobs' native
+placeholders (`<caster.hp>`, `<trigger.name>`, etc.), since it's not a StarScript feature, it's a
+MythicMobs capability StarScript's own placeholders automatically inherit.
 
 This page documents it because it isn't written up anywhere in StarScript's own docs, and is
-easy to miss — a large amount of what looks like "we'd need a new mechanic/placeholder for that"
+easy to miss: a large amount of what looks like "we'd need a new mechanic/placeholder for that"
 (string manipulation, list sorting, basic math) is often already possible today by chaining a
 keyword onto an existing placeholder.
 
@@ -22,11 +22,11 @@ keyword onto an existing placeholder.
 
 Keywords chain: each keyword's output becomes the input to the next keyword in the chain, so
 `<value.uppercase.trim>` runs `uppercase` then `trim` on the result. Arguments use the same
-`{key=value;key2=value2}` syntax as mechanic/condition config — **not** positional dots
+`{key=value;key2=value2}` syntax as mechanic/condition config, **not** positional dots
 (`<value.substring.2.5>` is NOT valid; it's `<value.substring{from=2;to=5}>`).
 
 Which keywords are available depends on the **declared type** of the placeholder being chained
-from — a String-typed placeholder only accepts String keywords, a List-typed one only accepts
+from: a String-typed placeholder only accepts String keywords, a List-typed one only accepts
 List keywords, and so on. This is a real constraint, not just a naming convention: MythicMobs
 looks up keywords in a registry keyed by the placeholder's declared output type, not by
 inspecting the actual runtime value. See [Placeholders](Skills-Placeholders) for which of StarScript's own
@@ -45,7 +45,7 @@ Input: any String-typed placeholder (e.g. `<script.storage.KEY>`, `<caster.name>
 | `size` | none | String length (returns a number) |
 | `substring` | `from=`, `to=` | Substring from index `from` to `to` |
 | `shift` | `amount=` | Drops the first `amount` characters |
-| `split` | `regex=`, `with=` (default `,`) | Splits on `regex` then rejoins with `with` — a re-delimit, still returns a String, not a list |
+| `split` | `regex=`, `with=` (default `,`) | Splits on `regex` then rejoins with `with`: a re-delimit, still returns a String, not a list |
 | `replace` | `from=`, `to=` | Literal (non-regex) replace |
 | `remove` | `value=` | Removes all literal occurrences of `value` |
 | `insert` | `index=`, `value=` | Inserts `value` at character `index` |
@@ -58,12 +58,12 @@ Input: any String-typed placeholder (e.g. `<script.storage.KEY>`, `<caster.name>
 | `lastIndexOf` | `value=` | Index of last occurrence (number) |
 | `regex` | `regex=` | Returns `true`/`false` if the regex finds a match anywhere in the string |
 
-There is no String `.reverse` keyword — only List has one.
+There is no String `.reverse` keyword; only List has one.
 
 
 ## List keywords
 Input: any List-typed placeholder (e.g. `<script.storagelist.KEY>`). **Lists are comma-separated
-strings** — `<script.storagelist.KEY>` splits the underlying stored value on `,`, matching
+strings**: `<script.storagelist.KEY>` splits the underlying stored value on `,`, matching
 MythicMobs' own native list serialization convention exactly (so a value written via
 [setstorage](Skills-Mechanics-setstorage) as `a,b,c` already round-trips correctly here with no extra escaping needed).
 
@@ -88,11 +88,11 @@ MythicMobs' own native list serialization convention exactly (so a value written
 | `insert` | `index=`, `value=` | Inserts `value` at position `index` |
 | `append` | `value=` | Adds `value` to the end |
 | `prepend` | `value=` | Adds `value` to the start |
-| `remove` | `index=` | Removes the element **at this index** — not value-based removal |
+| `remove` | `index=` | Removes the element **at this index**, not value-based removal |
 | `minNumber` | none | Minimum element, parsed as a number |
 | `maxNumber` | none | Maximum element, parsed as a number |
 
-With no chained keyword at all, a List-typed placeholder still displays correctly — it's
+With no chained keyword at all, a List-typed placeholder still displays correctly: it's
 automatically formatted as a `", "`-joined string (e.g. `<script.storagelist.fruits>` shows
 `apple, banana, cherry`), not a raw Java object.
 
@@ -109,11 +109,11 @@ placeholders alike, with type-appropriate arithmetic:
 | `mul` | `amount=` | Multiplies by `amount` |
 | `div` | `amount=` | Divides by `amount` |
 | `precision` | `amount=` | Rounds to `amount` decimal places (Double/Float only) |
-| `round` | none | Rounds to a whole number (Double/Float only — note: rounding a Double returns a Long, rounding a Float returns an Integer, which affects what you can chain next) |
+| `round` | none | Rounds to a whole number (Double/Float only; note: rounding a Double returns a Long, rounding a Float returns an Integer, which affects what you can chain next) |
 | `pow` | `amount=` (default `1`) | Raises the value to the power of `amount` (Double only) |
 | `sqrt` | none | Square root of the value (Double only) |
 
-Example: `<caster.hp.add{amount=10}.mul{amount=2}>` — add 10 to the caster's health, then double
+Example: `<caster.hp.add{amount=10}.mul{amount=2}>` adds 10 to the caster's health, then doubles
 the result.
 
 
@@ -140,7 +140,7 @@ Input: any Location-typed placeholder.
 | `x` / `y` / `z` | none | Individual coordinate (number) |
 | `yaw` / `pitch` | none | Individual rotation component (number) |
 | `world` | none | World name (String) |
-| `coords` | none | `x,y,z` as a List — chain further List keywords onto it, e.g. `.coords.get{index=1}` for Y |
+| `coords` | none | `x,y,z` as a List; chain further List keywords onto it, e.g. `.coords.get{index=1}` for Y |
 
 
 ## Boolean keywords
@@ -157,6 +157,6 @@ Input: any Boolean-typed placeholder.
 
 
 ## See Also
-- [Placeholders](Skills-Placeholders) — StarScript's own placeholders, including which are String-typed
+- [Placeholders](Skills-Placeholders): StarScript's own placeholders, including which are String-typed
   (`script.storage.KEY`) vs. List-typed (`script.storagelist.KEY`).
-- [setstorage](Skills-Mechanics-setstorage) / [getstorage](Skills-Mechanics-getstorage) — write/read the values these keywords operate on.
+- [setstorage](Skills-Mechanics-setstorage) / [getstorage](Skills-Mechanics-getstorage): write/read the values these keywords operate on.

@@ -1,6 +1,6 @@
 ## Description
 Makes the target **Axolotl** play dead, or stop. MythicMobs only has the `isplayingdead`
-condition — this is the matching setter. Non-axolotl targets fail with `INVALID_TARGET`.
+condition; this is the matching setter. Non-axolotl targets fail with `INVALID_TARGET`.
 
 
 ## Attributes

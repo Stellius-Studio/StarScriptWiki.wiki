@@ -2,10 +2,10 @@
 Copy / move / rename / delete / mkdir / zip / unzip / write / read / list a real file or
 directory on disk.
 
-**Off by default.** Requires `FileOps.Enabled: true` in `config.yml` — only enable it if you
+**Off by default.** Requires `FileOps.Enabled: true` in `config.yml`; only enable it if you
 trust every script that can run on the server. Even then, every path is **sandboxed**: the
 furthest a script can reach is **one directory above the server directory**. Any path that
-resolves outside that — via `../`, an absolute path, a drive letter, or a symlink — fails with
+resolves outside that, via `../`, an absolute path, a drive letter, or a symlink, fails with
 `CONDITION_FAILED` and nothing happens.
 
 **Where relative paths start:** a plain `from=data/out.txt` resolves against **the calling
@@ -23,7 +23,7 @@ boundary above is always enforced regardless of where a path starts.
 | `content` | `text`, `data` | The text to write (`action=write`). | `""` |
 | `append`  |         | `true` appends instead of overwriting (`action=write`). | `false` |
 | `overwrite` | `replace` | `false` makes `copy` / `move` / `unzip` refuse to clobber an existing target. | `true` |
-| `var`     | `variable` | Skill variable to store the result in — see below. | (none) |
+| `var`     | `variable` | Skill variable to store the result in, see below. | (none) |
 
 All path fields resolve placeholders fresh per cast, so `<skill.var.x>` works everywhere.
 
@@ -66,14 +66,14 @@ CleanUp:
   write outside it (zip-slip guard).
 - `delete` on a directory removes it recursively. It will never delete the sandbox root itself.
 - On failure the mechanic returns `CONDITION_FAILED` (sandbox violation, missing source, refused
-  overwrite) or `ERROR` (an underlying I/O failure) — chain a `?fileexists` check or use the
+  overwrite) or `ERROR` (an underlying I/O failure); chain a `?fileexists` check or use the
   `var=` result if a follow-up step depends on success.
 
 
 ## See Also
-- [`fileexists`](Skills-Conditions) — the matching condition.
+- [`fileexists`](Skills-Conditions): the matching condition.
 - [`readyaml`](Skills-Mechanics-readyaml) / [`writeyaml`](Skills-Mechanics-writeyaml) /
-  [`readjson`](Skills-Mechanics-readjson) / [`writejson`](Skills-Mechanics-writejson) —
+  [`readjson`](Skills-Mechanics-readjson) / [`writejson`](Skills-Mechanics-writejson):
   structured read/write of a single YAML/JSON file (no sandbox; those are for config-style data,
   `fileop` is for whole-file / directory / archive operations).
 

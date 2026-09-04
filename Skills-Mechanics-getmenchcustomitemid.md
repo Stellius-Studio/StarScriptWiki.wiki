@@ -7,7 +7,7 @@ recognized custom item.
 ## Attributes
 | Attribute | Aliases | Description                                                                     | Default |
 |-----------|---------|------------------------------------------------------------------------------------|---------|
-| slot      |         | Which equipment slot's item to read — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to read: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 | var       |         | The skill variable name to store the id into                                       | customitemid |
 
 

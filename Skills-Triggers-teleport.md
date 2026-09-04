@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [portal](Skills-Triggers-portal) — the portal-specific equivalent.
+- [portal](Skills-Triggers-portal): the portal-specific equivalent.

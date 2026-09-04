@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [vehicleExit](Skills-Triggers-vehicleExit) — the counterpart trigger.
+- [vehicleExit](Skills-Triggers-vehicleExit): the counterpart trigger.

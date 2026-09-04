@@ -30,7 +30,7 @@ scripts/mob configs), and every trigger it's bound to.
 
 
 ## /starscript test \<script> [player]
-Runs a script immediately, as if its trigger had fired — useful for testing without waiting for
+Runs a script immediately, as if its trigger had fired. Useful for testing without waiting for
 the real trigger condition. Defaults to the command sender if no player is given (and the sender
 is a player); otherwise runs with a spawn-anchored non-entity context.
 
@@ -41,7 +41,7 @@ is a player); otherwise runs with a spawn-anchored non-entity context.
 
 ## /starscript debug
 Toggles verbose `[debug]`-prefixed dispatch logging (which trigger fired, which script it ran,
-delays, skips) — the same flag as `config.yml`'s `Debug:` setting, toggleable live without a
+delays, skips): the same flag as `config.yml`'s `Debug:` setting, toggleable live without a
 restart.
 
 ```
@@ -50,7 +50,7 @@ restart.
 
 
 ## /starscript rollbackbiomes
-Reverts EVERY tracked [changebiome](Skills-Mechanics-changebiome) application — permanent ones
+Reverts EVERY tracked [changebiome](Skills-Mechanics-changebiome) application, permanent ones
 included, not just active temporary ones (temporary changes already auto-roll-back on their own;
 this is specifically for undoing permanent changes, which nothing else ever reverts
 automatically). Intended as a "run this before you remove StarScript" safety net, so no world is
@@ -64,4 +64,4 @@ Reports how many changes were reverted.
 
 
 ## See Also
-- [changebiome](Skills-Mechanics-changebiome) — the mechanic `rollbackbiomes` reverts.
+- [changebiome](Skills-Mechanics-changebiome): the mechanic `rollbackbiomes` reverts.

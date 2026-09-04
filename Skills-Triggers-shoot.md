@@ -23,5 +23,5 @@ Skills:
 
 
 ## See Also
-- [shootBow](Skills-Triggers-shootBow) — fires specifically for bow/crossbow shots, with draw force.
-- [projectileHit](Skills-Triggers-projectileHit) — fires when the projectile lands.
+- [shootBow](Skills-Triggers-shootBow): fires specifically for bow/crossbow shots, with draw force.
+- [projectileHit](Skills-Triggers-projectileHit): fires when the projectile lands.

@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [silent](Skills-Mechanics-silent) — mechanic to toggle this.
+- [silent](Skills-Mechanics-silent): mechanic to toggle this.

@@ -1,6 +1,6 @@
 ## Description
-Every online player whose game mode matches `mode=`/`modes=` — a server-wide filter with no
-radius scoping, a shortcut for gamemode-conditional skill lines without a separate condition
+Every online player whose game mode matches `mode=`/`modes=`. This is a server-wide filter with
+no radius scoping, a shortcut for gamemode-conditional skill lines without a separate condition
 check.
 
 
@@ -23,4 +23,4 @@ None.
 
 
 ## See Also
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

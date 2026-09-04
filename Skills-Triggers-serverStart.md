@@ -1,6 +1,6 @@
 ## Description
 Fires once, shortly after the server starts up and all scripts finish their initial load. This
-is not a Bukkit event — it's driven by StarScript's own scheduler — and it has no real player
+is not a Bukkit event: it's driven by StarScript's own scheduler, and it has no real player
 caster; it uses a virtual caster anchored at the first world's spawn location.
 
 
@@ -17,10 +17,10 @@ None.
 ## Examples
 ```yaml
 Skills:
-- log{m="StarScript is ready — initializing global state."} @onlineplayers ~onServerStart{delay=20}
+- log{m="StarScript is ready, initializing global state."} @onlineplayers ~onServerStart{delay=20}
 ```
 
 
 ## See Also
-- [disable](Skills-Triggers-disable) — the shutdown counterpart; pair the two for cleanup that must survive a crash.
-- [timer](Skills-Triggers-timer) — the other scheduled (non-Bukkit-event) trigger, for repeating fires.
+- [disable](Skills-Triggers-disable): the shutdown counterpart; pair the two for cleanup that must survive a crash.
+- [timer](Skills-Triggers-timer): the other scheduled (non-Bukkit-event) trigger, for repeating fires.

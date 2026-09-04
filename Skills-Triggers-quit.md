@@ -20,4 +20,4 @@ Skills:
 
 
 ## See Also
-- [join](Skills-Triggers-join) — the login equivalent.
+- [join](Skills-Triggers-join): the login equivalent.

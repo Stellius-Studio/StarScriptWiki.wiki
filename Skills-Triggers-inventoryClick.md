@@ -18,7 +18,7 @@ target at that block, reachable via `@targetedLocation`.
 |----------------------------|-----------------------------------------------------------------------------|
 | `event-slot`                 | The clicked slot index                                                        |
 | `event-raw-slot`             | The raw/combined slot index spanning both inventories (Bukkit's `getRawSlot()`) |
-| `event-clicked-top`          | Boolean — whether the click landed in the TOP inventory of the view (e.g. an anvil's own slots) rather than the player's own inventory |
+| `event-clicked-top`          | Boolean, whether the click landed in the TOP inventory of the view (e.g. an anvil's own slots) rather than the player's own inventory |
 | `event-click`                | The click type name                                                            |
 | `event-item`                 | The clicked slot's item material name (`AIR` if empty)                          |
 | `event-item-object`          | The clicked slot's item, as a real item object (absent if the slot is empty)     |
@@ -31,7 +31,7 @@ Skills:
 - message{m="<aqua>Clicked slot <skill.var.event-slot>"} @self ~onInventoryClick
 ```
 
-`event-clicked-top` is a Java boolean, not a string — compare it with `CompareValues` using
+`event-clicked-top` is a Java boolean, not a string, so compare it with `CompareValues` using
 `type=STRING`:
 
 ```yaml

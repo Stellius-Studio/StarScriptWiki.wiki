@@ -7,7 +7,7 @@ True if the caster's item matches a single prefixed custom-item ref, e.g. `nexo:
 | Attribute | Aliases | Description                                                                | Default |
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | ref       |         | The prefixed custom-item ref to match                                        | none (required) |
-| slot      |         | Which equipment slot's item to check — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to check: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

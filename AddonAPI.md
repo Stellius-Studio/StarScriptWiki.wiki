@@ -2,31 +2,31 @@
 
 `StarScriptAddonAPI` is a free, unrestricted, developer-facing API for registering custom
 mechanics, conditions, targeters, triggers, and placeholders into StarScript from **another
-plugin** — distinct from [Extension Scripting](Skills-extensions) (a Premium, end-user
+plugin**, distinct from [Extension Scripting](Skills-extensions) (a Premium, end-user
 scripting feature for `.java`/`.js` files dropped into a script pack). If you're writing a
 Bukkit/Paper plugin and want it to add its own StarScript mechanics/conditions/etc., this page
 is for you. If you're writing a StarScript *script* and want to add a custom mechanic inline,
 see [Extension Scripting](Skills-extensions) instead.
 
 Everything registered through this API behaves exactly like a built-in StarScript mechanic or a
-built-in MythicMobs one — usable from any skill line, mob config, or script, by anyone on the
+built-in MythicMobs one: usable from any skill line, mob config, or script, by anyone on the
 server, with no awareness that it came from a third-party addon.
 
 There are two ways to use it:
 
-- **As an ordinary Bukkit plugin** — your own jar in `plugins/`, your own `plugin.yml` with
+- **As an ordinary Bukkit plugin**: your own jar in `plugins/`, your own `plugin.yml` with
   `softdepend: [StarScript]`, calling `StarScriptAddonAPI.get()` from your own `onEnable()`.
-- **As a StarScript-managed addon** — a smaller jar (no `plugin.yml`, no classloader/lifecycle
+- **As a StarScript-managed addon**: a smaller jar (no `plugin.yml`, no classloader/lifecycle
   of its own) dropped into `plugins/StarScript/addons/`, which StarScript scans and loads itself.
 
-Both paths register into the exact same registries — pick whichever fits your project. The
+Both paths register into the exact same registries, so pick whichever fits your project. The
 Bukkit-plugin path is the better default if you're already shipping a plugin; the
 StarScript-managed path is a lighter option for something that only exists to add StarScript
 mechanics and nothing else.
 
 ## Compiling against it
 
-Add the thin addon-API jar as a `compileOnly` dependency — it contains only interfaces, no
+Add the thin addon-API jar as a `compileOnly` dependency. It contains only interfaces, no
 implementation, and is small (a few KB):
 
 ```kotlin
@@ -37,7 +37,7 @@ dependencies {
 
 If you plan to register a custom [trigger](#triggers), you additionally need StarScript's full
 plugin jar on your compile classpath (not just the api jar) for `TriggerDefinition`/
-`EventContext`, plus MythicMobs' own API jar (`io.lumine:Mythic-Dist`) for `MythicLineConfig` —
+`EventContext`, plus MythicMobs' own API jar (`io.lumine:Mythic-Dist`) for `MythicLineConfig`;
 see [Triggers](#triggers) below.
 
 ## As a Bukkit plugin
@@ -66,13 +66,13 @@ public final class MyAddon extends JavaPlugin {
 }
 ```
 
-`StarScriptAddonAPI.get()` throws `IllegalStateException` if StarScript isn't installed/enabled
-— always guard with `isPluginEnabled("StarScript")` first, exactly like any other soft
+`StarScriptAddonAPI.get()` throws `IllegalStateException` if StarScript isn't installed/enabled,
+so always guard with `isPluginEnabled("StarScript")` first, exactly like any other soft
 dependency.
 
 ## As a StarScript-managed addon
 
-No `plugin.yml`, no `JavaPlugin` subclass — instead, extend `StarScriptAddon` and provide an
+No `plugin.yml`, no `JavaPlugin` subclass. Instead, extend `StarScriptAddon` and provide an
 `addon.yml` at your jar's root:
 
 ```yaml
@@ -100,7 +100,7 @@ public final class MyAddon extends StarScriptAddon {
 
 Drop the built jar into `plugins/StarScript/addons/` (created automatically on first run) and
 restart the server. `getContext()` (or the `getApi()`/`getName()`/`getVersion()` shorthands) is
-only valid once `onLoad()`/`onEnable()` has been called — StarScript injects it right before.
+only valid once `onLoad()`/`onEnable()` has been called, since StarScript injects it right before.
 
 `getContext()` also exposes `plugin()` (StarScript's own `JavaPlugin`, for scheduling/logging),
 `logger()` (prefixed with your addon's name), `dataFolder()`
@@ -108,7 +108,7 @@ only valid once `onLoad()`/`onEnable()` has been called — StarScript injects i
 
 **Caveat**: each addon gets its own child classloader (parent = StarScript's), independent of
 Bukkit's normal plugin classloader graph. If your addon needs classes from another plugin (e.g.
-Vault), that plugin must already be on the classpath your child classloader can see — a missing
+Vault), that plugin must already be on the classpath your child classloader can see. A missing
 dependency logs a clear warning (`missing dependency: ...`) instead of crashing the server, but
 the addon simply won't load. If you need tight integration with another plugin's API, the
 Bukkit-plugin path above is usually simpler.
@@ -154,7 +154,7 @@ Usable as `@mycooltargeter{key=value}`.
 ## Triggers
 
 Trigger registration reuses StarScript's real `TriggerDefinition`/`EventContext` types directly
-rather than a separate addon-facing abstraction — both are already public and safe to build
+rather than a separate addon-facing abstraction, since both are already public and safe to build
 against. This means you need StarScript's **full** plugin jar (not just the api jar) plus
 MythicMobs' own API jar on your compile classpath:
 
@@ -195,15 +195,15 @@ placeholder without colliding.
 ## Unregistering
 
 Every registry has an `unregister(name)` (placeholders: `unregister(owner, name)`). This only
-stops **future** matches — MythicMobs has no mechanism to hot-unbind a skill line that already
+stops **future** matches: MythicMobs has no mechanism to hot-unbind a skill line that already
 resolved to your mechanic/condition/targeter instance, so lines already loaded keep behaving per
 their already-bound instance. Call `unregister` from your `onDisable()` mainly to avoid stale
 matches if your plugin/addon reloads, not as a live on/off switch.
 
 ## See Also
 
-- [Extension Scripting](Skills-extensions) — the Premium, script-file-based equivalent for
+- [Extension Scripting](Skills-extensions): the Premium, script-file-based equivalent for
   script authors (not plugin developers).
 - [Mechanics](Skills-Mechanics) / [Conditions](Skills-Conditions) /
-  [Targeters](Skills-Targeters) / [Triggers](Skills-Triggers) — StarScript's own built-in
+  [Targeters](Skills-Targeters) / [Triggers](Skills-Triggers): StarScript's own built-in
   additions, registered the same way internally.

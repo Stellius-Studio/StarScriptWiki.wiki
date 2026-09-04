@@ -7,7 +7,7 @@ True if the caster's item carries the given enchantment at or above the given le
 |-----------|---------|------------------------------------------------------------------------------|---------|
 | enchant   |         | The enchantment's namespaced id                                              | none (required) |
 | level     |         | The minimum level required                                                   | 1 |
-| slot      |         | Which equipment slot's item to check — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot      |         | Which equipment slot's item to check: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

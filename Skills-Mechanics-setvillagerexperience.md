@@ -18,4 +18,4 @@ GrantExperience:
 
 
 ## See Also
-- [setvillagerlevel](Skills-Mechanics-setvillagerlevel) — sets the trade level directly, independent of experience.
+- [setvillagerlevel](Skills-Mechanics-setvillagerlevel): sets the trade level directly, independent of experience.

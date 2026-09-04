@@ -1,5 +1,5 @@
 ## Description
-Pushes updated recipe data and the recipe book to every connected client — useful right after
+Pushes updated recipe data and the recipe book to every connected client. Useful right after
 registering/removing recipes at runtime so already-online players see the change.
 
 

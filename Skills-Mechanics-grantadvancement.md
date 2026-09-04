@@ -1,10 +1,10 @@
 ## Description
-Grants (or revokes) an **entire advancement** for a player — every remaining criterion at once,
+Grants (or revokes) an **entire advancement** for a player, every remaining criterion at once,
 firing the normal toast. The whole-tree companion to `awardcriteria`, which only touches one
 criterion.
 
 Targets the caster if it's a player, otherwise the skill's entity target. Drives Bukkit's own
-advancement API, so MythicEnchants advancement compat is inherited automatically — this is
+advancement API, so MythicEnchants advancement compat is inherited automatically: this is
 exactly what a vanilla completion does.
 
 

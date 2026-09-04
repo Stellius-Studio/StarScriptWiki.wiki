@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [isbellresonating](Skills-Conditions-isbellresonating) — the resonating state.
+- [isbellresonating](Skills-Conditions-isbellresonating): the resonating state.

@@ -1,6 +1,6 @@
 ## Introduction
 StarScript registers its own placeholders under the `script.` prefix, usable anywhere MythicMobs
-placeholders are usable (skill lines, `Conditions:`, other plugin configs) — e.g. `<script.count>`.
+placeholders are usable (skill lines, `Conditions:`, other plugin configs), e.g. `<script.count>`.
 The same values are also exposed to PlaceholderAPI as `%starscript_<key>%`, for use in other
 plugins that only support PAPI placeholders (scoreboards, chat formatting plugins, etc).
 
@@ -20,7 +20,7 @@ MyScript:
 ```
 
 Every key here is also reachable as a PlaceholderAPI **relational** placeholder,
-`%rel_starscript_KEY%` — the same template string, resolved with the FIRST compared player as
+`%rel_starscript_KEY%`: the same template string, resolved with the FIRST compared player as
 `<caster.*>` and the SECOND as `<trigger.*>`:
 
 ```yaml
@@ -57,7 +57,7 @@ stored timestamp.
 
 
 ## `script.ping` / `script.viewdistance` / `script.clienttype` / `script.clientversion`
-Live per-viewer client info, resolved fresh on every call — empty string if the viewer isn't a
+Live per-viewer client info, resolved fresh on every call; empty string if the viewer isn't a
 real connected player. `script.clientversion` additionally requires
 [PacketEvents](https://www.spigotmc.org/resources/packetevents.80279/) installed (empty
 otherwise).
@@ -74,7 +74,7 @@ for the condition equivalents.
 
 
 ## `script.itemexists.NAME`
-True/false — whether `NAME` is a registered MythicMobs item's internal name (the same lookup
+True/false: whether `NAME` is a registered MythicMobs item's internal name (the same lookup
 `giveitem`/`generateitem` use).
 
 ```
@@ -83,7 +83,7 @@ True/false — whether `NAME` is a registered MythicMobs item's internal name (t
 
 
 ## `script.storage.KEY`
-Reads a live value from persistent key-value storage (see [setstorage](Skills-Mechanics-setstorage)/[getstorage](Skills-Mechanics-getstorage)) —
+Reads a live value from persistent key-value storage (see [setstorage](Skills-Mechanics-setstorage)/[getstorage](Skills-Mechanics-getstorage)),
 resolved fresh every time the placeholder is read, unlike `script.<key>` which is a fixed
 per-script template.
 
@@ -94,7 +94,7 @@ that player's personal storage; otherwise it falls back to global/shared storage
 <script.storage.coins>
 ```
 
-This placeholder is **String-typed** — chaining a [MetaKeyword](Skills-MetaKeywords) onto it only
+This placeholder is **String-typed**: chaining a [MetaKeyword](Skills-MetaKeywords) onto it only
 gives you String keywords (`.uppercase`, `.substring{from=;to=}`, `.contains{value=}`, etc.), even
 if the stored value happens to look like a comma-separated list. For list operations, use
 `script.storagelist.KEY` instead.
@@ -102,7 +102,7 @@ if the stored value happens to look like a comma-separated list. For list operat
 
 ## `script.ext.NAME` (Premium)
 A live value from a user-defined [Extension Scripting](Skills-extensions) placeholder (written
-in Java or JavaScript) — resolved by calling that extension's handler fresh every time, just like
+in Java or JavaScript), resolved by calling that extension's handler fresh every time, just like
 `script.storage.KEY`.
 
 ```yaml
@@ -119,7 +119,7 @@ On Free builds this always resolves to MythicMobs' undefined-value sentinel, sin
 
 
 ## `script.storagelist.KEY`
-Same live storage read as `script.storage.KEY`, but declared as a **List** — splitting the stored
+Same live storage read as `script.storage.KEY`, but declared as a **List**, splitting the stored
 value on `,` (matching MythicMobs' own native list format exactly, so anything already written
 via [setstorage](Skills-Mechanics-setstorage) as `a,b,c` works here with no extra escaping).
 This makes MythicMobs' List [MetaKeywords](Skills-MetaKeywords) (`.sort`, `.get{index=}`, `.join`,
@@ -132,8 +132,8 @@ This makes MythicMobs' List [MetaKeywords](Skills-MetaKeywords) (`.sort`, `.get{
 ```
 
 
-## `server.<key>` — server-wide info
-Player-independent server info, resolved fresh on every call — the same regardless of who's
+## `server.<key>`: server-wide info
+Player-independent server info, resolved fresh on every call, the same regardless of who's
 viewing.
 
 ```
@@ -146,9 +146,9 @@ viewing.
 <server.simdist>       → 10                     (simulation distance, from the viewer's world if any, else the main world)
 ```
 
-### `server.knownplayers` — every player who has ever joined
+### `server.knownplayers`: every player who has ever joined
 `Bukkit.getOfflinePlayers()`, as a **List**. Bare form yields UUID strings; add `.names` for
-names. Large on an established server — filter/slice with the usual list sub-args.
+names. Large on an established server, so filter/slice with the usual list sub-args.
 
 ```
 <server.knownplayers>         → 0c1e...,7f3a...,...   (UUID strings)
@@ -157,14 +157,14 @@ names. Large on an established server — filter/slice with the usual list sub-a
 ```
 
 
-## `data.<kind>` — numeric limits & Minecraft constants
+## `data.<kind>`: numeric limits & Minecraft constants
 Constant limits, resolved fresh. Two families:
 
-**Type ranges** — `data.max.TYPE` / `data.min.TYPE` for `byte`, `short`, `int`, `long`, `float`,
+**Type ranges**: `data.max.TYPE` / `data.min.TYPE` for `byte`, `short`, `int`, `long`, `float`,
 `double` (the Java `MIN_VALUE`/`MAX_VALUE` pair; `float`/`double` min is `-MAX_VALUE`, the most
 negative finite value). Handy for clamps and "set to max" idioms.
 
-**Server limits** — `data.limit.KIND`:
+**Server limits**: `data.limit.KIND`:
 
 ```
 <data.max.int>              → 2147483647
@@ -180,7 +180,7 @@ negative finite value). Handy for clamps and "set to max" idioms.
 ```
 
 
-## `<script.loc.death>` / `.respawn` / `.lastseen` — stored locations
+## `<script.loc.death>` / `.respawn` / `.lastseen`: stored locations
 Location read-backs that survive relog (read from playerdata when the player is offline).
 Resolves the current entity by default; add a `player=NAME` segment to target someone else,
 online or offline.
@@ -196,7 +196,7 @@ Format is `world,blockX,y,blockZ`. Available identically as an MInst (MythicEnch
 since both resolve through MythicMobs' placeholder manager.
 
 
-## `<script.stuckarrows>` — arrows in the body
+## `<script.stuckarrows>`: arrows in the body
 The current entity's `LivingEntity#getArrowsInBody()` (`"0"` if not a living entity). Set it with
 [`setstuckarrows`](Skills-Mechanics-setstuckarrows).
 
@@ -206,7 +206,7 @@ The current entity's `LivingEntity#getArrowsInBody()` (`"0"` if not a living ent
 
 
 ## `offlineplayer.UUID_OR_NAME.name` / `.uuid` / `.var.KEY`
-Looks up a player by UUID or name whether or not they're currently online. Read-only — see
+Looks up a player by UUID or name whether or not they're currently online. Read-only; see
 [offlineplayer](Skills-Placeholders-offlineplayer) for full details, syntax, and why this isn't a
 targeter.
 
@@ -220,7 +220,7 @@ For actually affecting an offline player, see [queueskill](Skills-Mechanics-queu
 
 ## `lpprefix` / `lpsuffix` / `lpprimarygroup` / `lpmeta.KEY` (LuckPerms)
 Registered per entity-scope, the same way MythicMobs registers its own built-ins like
-`<caster.health>` — so `<caster.lpprefix>`, `<target.lpprefix>`, `<trigger.lpprefix>`,
+`<caster.health>`, so `<caster.lpprefix>`, `<target.lpprefix>`, `<trigger.lpprefix>`,
 `<parent.lpprefix>`, and `<owner.lpprefix>` all resolve directly, no `script.` prefix needed.
 Empty string if the scoped entity isn't a real online player, or has no value set.
 
@@ -233,15 +233,15 @@ Empty string if the scoped entity isn't a real online player, or has no value se
 
 ### Requirements
 Needs the [LuckPerms](https://luckperms.net/) plugin installed alongside StarScript (soft
-dependency) — empty string for all of these otherwise.
+dependency); empty string for all of these otherwise.
 
 
 ## `papi.PLACEHOLDER` / `papi.PLACEHOLDER.player=UUID_OR_NAME`
 Resolves one [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
-placeholder mid-expression — either playerless (server-scoped, e.g. `server_tps`) or scoped to a
+placeholder mid-expression, either playerless (server-scoped, e.g. `server_tps`) or scoped to a
 specific player. Written **without** the surrounding `%` signs (StarScript adds them
 internally, to avoid collision between PAPI's `%` delimiting and MythicMobs' own `<>`
-tokenizer). Requires PlaceholderAPI installed — resolves to an empty/unchanged value otherwise
+tokenizer). Requires PlaceholderAPI installed; resolves to an empty/unchanged value otherwise
 (same soft-dependency behavior as everywhere else StarScript touches PAPI).
 
 ```
@@ -251,21 +251,21 @@ tokenizer). Requires PlaceholderAPI installed — resolves to an empty/unchanged
 ```
 
 Without `player=`, resolution uses whatever player the placeholder is being evaluated in context
-of — which is exactly the caster/target inside a `forEach`, so a bare `<papi.vault_balance>`
+of, which is exactly the caster/target inside a `forEach`, so a bare `<papi.vault_balance>`
 already yields a different value per loop iteration without needing `player=` at all.
 
-`player=` only accepts a **literal** UUID or name in this version — nested placeholders as the
+`player=` only accepts a **literal** UUID or name in this version; nested placeholders as the
 player value (e.g. `player=<target.uuid>`) aren't supported yet.
 
 
 ## `papirel.PLACEHOLDER.player1=UUID_OR_NAME.player2=UUID_OR_NAME`
-Resolves a PlaceholderAPI **relational** placeholder — PAPI's `%rel_expansion_params%` form,
+Resolves a PlaceholderAPI **relational** placeholder: PAPI's `%rel_expansion_params%` form,
 used by plugins whose value depends on a comparison between two players (a friends list, a
 relationship-scoped RP nickname, etc), rather than one. Genuinely different from `papi.*` above:
 `papi.*` can never invoke a relational expansion, since PAPI keys relational values off a pair of
 players, not a single one.
 
-Written the same way as `papi.*` — no surrounding `%`, and no `rel_` prefix (added internally).
+Written the same way as `papi.*`: no surrounding `%`, and no `rel_` prefix (added internally).
 Both players must resolve to a real **online** player; PAPI's relational API has no
 offline-player form at all.
 
@@ -275,7 +275,7 @@ offline-player form at all.
 ```
 
 `player1=` defaults to whatever player the placeholder is being evaluated in context of (same
-fallback `papi.*` uses for its own `player=`) — so the second form above reads as "this
+fallback `papi.*` uses for its own `player=`), so the second form above reads as "this
 relational value between the caster and Alex." `player2=` has no such fallback and must always
 be given explicitly; a relational placeholder is meaningless without a second party.
 
@@ -298,7 +298,7 @@ convention):
 | `<script.viewdistance>`         | `%starscript_viewdistance%`           |
 | `<script.clienttype>`           | `%starscript_clienttype%`             |
 | `<script.clientversion>`        | `%starscript_clientversion%` (requires PacketEvents) |
-| `<script.KEY>` (relational)     | `%rel_starscript_KEY%` — see `script.<key>` above     |
+| `<script.KEY>` (relational)     | `%rel_starscript_KEY%`, see `script.<key>` above     |
 
 ```
 /papi parse <player> %starscript_storage_coins%
@@ -307,11 +307,11 @@ convention):
 
 
 ## See Also
-- [setstorage](Skills-Mechanics-setstorage) / [getstorage](Skills-Mechanics-getstorage) — write/read the values `script.storage.*`/`script.storagelist.*` expose.
-- [offlineplayer](Skills-Placeholders-offlineplayer) — `offlineplayer.*`'s full syntax and behavior.
-- [queueskill](Skills-Mechanics-queueskill) — the way to actually affect an offline player (offlineplayer.* is read-only).
-- [MetaKeywords](Skills-MetaKeywords) — the chained value-transform system (`.uppercase`, `.sort`, `.add{amount=}`, etc.) usable on these placeholders.
-- [Scripts](Skills-Scripts) — the `Placeholders:` YAML section that backs `script.<key>`.
-- [Extension Scripting](Skills-extensions) — write your own placeholder in Java/JS, backing `script.ext.NAME` (Premium).
-- [islpgroup](Skills-Conditions-islpgroup) / [haslpmeta](Skills-Conditions-haslpmeta) — condition equivalents for the LuckPerms placeholders above.
-- [setlpgroup](Skills-Mechanics-setlpgroup) / [addlpgroup](Skills-Mechanics-addlpgroup) / [addlppermission](Skills-Mechanics-addlppermission) — mutate the LuckPerms state these placeholders read.
+- [setstorage](Skills-Mechanics-setstorage) / [getstorage](Skills-Mechanics-getstorage): write/read the values `script.storage.*`/`script.storagelist.*` expose.
+- [offlineplayer](Skills-Placeholders-offlineplayer): `offlineplayer.*`'s full syntax and behavior.
+- [queueskill](Skills-Mechanics-queueskill): the way to actually affect an offline player (offlineplayer.* is read-only).
+- [MetaKeywords](Skills-MetaKeywords): the chained value-transform system (`.uppercase`, `.sort`, `.add{amount=}`, etc.) usable on these placeholders.
+- [Scripts](Skills-Scripts): the `Placeholders:` YAML section that backs `script.<key>`.
+- [Extension Scripting](Skills-extensions): write your own placeholder in Java/JS, backing `script.ext.NAME` (Premium).
+- [islpgroup](Skills-Conditions-islpgroup) / [haslpmeta](Skills-Conditions-haslpmeta): condition equivalents for the LuckPerms placeholders above.
+- [setlpgroup](Skills-Mechanics-setlpgroup) / [addlpgroup](Skills-Mechanics-addlpgroup) / [addlppermission](Skills-Mechanics-addlppermission): mutate the LuckPerms state these placeholders read.

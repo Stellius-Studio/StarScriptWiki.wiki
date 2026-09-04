@@ -28,4 +28,4 @@ None.
 
 
 ## See Also
-- [listany](Skills-Conditions-listany) — requires at least one element to match.
+- [listany](Skills-Conditions-listany): requires at least one element to match.

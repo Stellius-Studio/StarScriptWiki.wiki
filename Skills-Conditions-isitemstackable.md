@@ -1,6 +1,6 @@
 ## Description
 True if the caster's main-hand item's max stack size matches `max=` (default `>1`, so the
-un-configured case reads as "is it stackable at all" — the same as before this condition
+un-configured case reads as "is it stackable at all", the same as before this condition
 supported a range).
 
 

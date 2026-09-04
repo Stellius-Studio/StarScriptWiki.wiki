@@ -18,5 +18,5 @@ None.
 
 
 ## See Also
-- [persistent](Skills-Mechanics-persistent) — mechanic to toggle this.
-- [ispersistent](Skills-Conditions-ispersistent) — the persistence-state condition.
+- [persistent](Skills-Mechanics-persistent): mechanic to toggle this.
+- [ispersistent](Skills-Conditions-ispersistent): the persistence-state condition.

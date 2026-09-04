@@ -1,7 +1,7 @@
 ## Description
 For each inherited targeted location, scans vertically for the topmost fluid surface within
 `maxup=`/`maxdown=` blocks. `types=` filters which fluid materials count. Locations with no
-matching fluid found in range contribute nothing — output count can be less than input count.
+matching fluid found in range contribute nothing, so output count can be less than input count.
 
 
 ## Attributes
@@ -26,4 +26,4 @@ None.
 
 
 ## See Also
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

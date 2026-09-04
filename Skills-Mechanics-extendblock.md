@@ -1,8 +1,8 @@
 ## Description
 Walks from the target location in a given direction through a run of "pass-through" block types,
 placing a block at the first air/cave-air/water block it finds (waterlogging it if the stopping
-block was water). Useful for extending a run of blocks — ladders, vines, scaffolding, torches on
-a wall — without a loop construct.
+block was water). Useful for extending a run of blocks (ladders, vines, scaffolding, torches on
+a wall) without a loop construct.
 
 
 ## Attributes

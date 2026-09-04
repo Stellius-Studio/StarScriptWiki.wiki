@@ -2,7 +2,7 @@
 Manipulates a Warden's anger toward a target, or points it at a sensed disturbance location.
 
 `anger=`/`increase=`/`clear=` all act on the anger the Warden holds toward the skill's resolved
-target entity — they require a target to resolve. `disturb=true` calls the Warden's disturbance-
+target entity, and require a target to resolve. `disturb=true` calls the Warden's disturbance-
 sensing behavior against the skill's target location (or the caster's own location, when no
 location target is given).
 

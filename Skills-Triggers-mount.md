@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [dismount](Skills-Triggers-dismount) — the counterpart trigger.
+- [dismount](Skills-Triggers-dismount): the counterpart trigger.

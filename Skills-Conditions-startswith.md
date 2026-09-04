@@ -24,5 +24,5 @@ None.
 
 
 ## See Also
-- [endswith](Skills-Conditions-endswith) — suffix matching.
-- [stringcontains](Skills-Conditions-stringcontains) — substring matching.
+- [endswith](Skills-Conditions-endswith): suffix matching.
+- [stringcontains](Skills-Conditions-stringcontains): substring matching.

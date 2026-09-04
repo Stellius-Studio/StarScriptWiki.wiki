@@ -1,5 +1,5 @@
 ## Description
-Opens the target player's real enderchest to the caster — cast with no target, opens the
+Opens the target player's real enderchest to the caster. Cast with no target to open the
 caster's own enderchest to themself. This is the real, live enderchest object (not a copy), so
 edits made in `edit=true` mode apply directly and instantly. Useful as a moderation tool
 (view/edit a player's enderchest remotely).

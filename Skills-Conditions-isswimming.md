@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [isentitywet](Skills-Conditions-isentitywet) — a broader "in water/rain/bubble column" check.
+- [isentitywet](Skills-Conditions-isentitywet): a broader "in water/rain/bubble column" check.

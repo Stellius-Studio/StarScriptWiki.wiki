@@ -1,6 +1,6 @@
 ## Description
 Sets how many hearts a player's client renders their health bar as, independent of their real
-(possibly much larger) max health — via the real vanilla/Bukkit `Player#setHealthScaled`/
+(possibly much larger) max health, via the real vanilla/Bukkit `Player#setHealthScaled`/
 `Player#setHealthScale` API. This is a genuine, documented Minecraft protocol feature, not a
 packet illusion or client spoof: once set, the client automatically renders
 
@@ -8,11 +8,11 @@ packet illusion or client spoof: once set, the client automatically renders
 getHealth() / getMaxHealth() * getHealthScale()
 ```
 
-hearts on every health change — no per-damage recompute needed, and no PacketEvents dependency.
+hearts on every health change, with no per-damage recompute needed and no PacketEvents dependency.
 This is the same technique MythicLib (the shared library behind MMOItems/MMOCore) uses for its
 own big-number health-bar scaling.
 
-Works both as `@self` and via a targeter (`@target`, `@PIR`, `@trigger`, etc.) — set it for the
+Works both as `@self` and via a targeter (`@target`, `@PIR`, `@trigger`, etc.), setting it for the
 caster, or for any targeted player.
 
 
@@ -57,6 +57,6 @@ percentage of real health remaining, not an absolute HP count.
 
 
 ## See Also
-- MythicMobs' own `setmaxhealth`/`setHealth` mechanics — set the real health values this mechanic's display scale sits on top of.
-- [`~onPlayerReady`](Skills-Triggers-playerReady) — the recommended trigger for applying this once per session; avoids the `~onJoin` client-loading race entirely (needs PacketEvents).
-- [`~onJoin`](Skills-Triggers-join) — fallback if PacketEvents isn't installed; use `delay=20` to avoid the same race.
+- MythicMobs' own `setmaxhealth`/`setHealth` mechanics: set the real health values this mechanic's display scale sits on top of.
+- [`~onPlayerReady`](Skills-Triggers-playerReady): the recommended trigger for applying this once per session; avoids the `~onJoin` client-loading race entirely (needs PacketEvents).
+- [`~onJoin`](Skills-Triggers-join): fallback if PacketEvents isn't installed; use `delay=20` to avoid the same race.

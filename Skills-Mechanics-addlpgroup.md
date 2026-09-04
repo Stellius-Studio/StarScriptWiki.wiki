@@ -27,6 +27,6 @@ None.
 
 
 ## See Also
-- [removelpgroup](Skills-Mechanics-removelpgroup) — the reverse.
-- [setlpgroup](Skills-Mechanics-setlpgroup) — primary group instead of secondary membership.
-- [islpgroup](Skills-Conditions-islpgroup) — check membership before/after.
+- [removelpgroup](Skills-Mechanics-removelpgroup): the reverse.
+- [setlpgroup](Skills-Mechanics-setlpgroup): primary group instead of secondary membership.
+- [islpgroup](Skills-Conditions-islpgroup): check membership before/after.

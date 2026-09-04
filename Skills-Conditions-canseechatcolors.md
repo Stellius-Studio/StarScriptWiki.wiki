@@ -18,5 +18,5 @@ None.
 
 
 ## See Also
-- [canseemessages](Skills-Conditions-canseemessages) — chat visibility (not colors specifically).
-- [haschatfiltering](Skills-Conditions-haschatfiltering) — chat text-filtering client option.
+- [canseemessages](Skills-Conditions-canseemessages): chat visibility (not colors specifically).
+- [haschatfiltering](Skills-Conditions-haschatfiltering): chat text-filtering client option.

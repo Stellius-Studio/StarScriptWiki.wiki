@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [customnamevisible](Skills-Mechanics-customnamevisible) — mechanic to toggle this.
+- [customnamevisible](Skills-Mechanics-customnamevisible): mechanic to toggle this.

@@ -1,6 +1,6 @@
 ## Description
 Classifies the caster's client mod-loader, read from the client's own `minecraft:brand`
-handshake. This is the client's own self-reported brand string, not a cryptographic guarantee —
+handshake. This is the client's own self-reported brand string, not a cryptographic guarantee:
 a modded client can still claim to be vanilla.
 
 
@@ -30,4 +30,4 @@ None.
 
 
 ## See Also
-- [viewdistance](Skills-Conditions-viewdistance) / [ping](Skills-Conditions-ping) / [clientversion](Skills-Conditions-clientversion) — other client-facing checks.
+- [viewdistance](Skills-Conditions-viewdistance) / [ping](Skills-Conditions-ping) / [clientversion](Skills-Conditions-clientversion): other client-facing checks.

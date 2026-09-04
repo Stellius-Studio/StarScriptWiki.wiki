@@ -25,4 +25,4 @@ Skills:
 
 
 ## See Also
-- [stringcontains](Skills-Conditions-stringcontains) — plain substring matching.
+- [stringcontains](Skills-Conditions-stringcontains): plain substring matching.

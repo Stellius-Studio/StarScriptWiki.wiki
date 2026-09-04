@@ -1,5 +1,5 @@
 ## Description
-Toggles MythicEnchants' own debug logging at runtime. Not persisted to `config.yml` — resets to
+Toggles MythicEnchants' own debug logging at runtime. Not persisted to `config.yml`; resets to
 the configured value on next reload/restart.
 
 

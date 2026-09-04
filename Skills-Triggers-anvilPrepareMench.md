@@ -2,7 +2,7 @@
 Fires when the vanilla anvil recomputes its result item for a MythicEnchants-tracked combine
 (`MenchAnvilPrepareEvent`). Not cancellable. A skill bound to this trigger can call
 [setanvilresult](Skills-Mechanics-setanvilresult) to override the computed result item while the
-event is still in-flight — same "mutate before commit" shape as the `prepareEnchant` trigger.
+event is still in-flight, the same "mutate before commit" shape as the `prepareEnchant` trigger.
 
 
 ## Config

@@ -4,21 +4,21 @@ container and/or advancement progress into a single portable string, written to 
 variable (`<skill.var.NAME>`).
 
 Meant to be chained straight into [setstorage](Skills-Mechanics-setstorage)/[setsql](Skills-Mechanics-setsql)/[setmongo](Skills-Mechanics-setmongo)/[setredis](Skills-Mechanics-setredis)'s
-`value=` so the result survives a player switching servers — capture on quit/logout, then
+`value=` so the result survives a player switching servers: capture on quit/logout, then
 [deserializeplayerdata](Skills-Mechanics-deserializeplayerdata) on the next server's join after
 reading the same shared storage backend back with `getstorage`/`getsql`/etc.
 
 Item stacks are encoded via real vanilla NBT (every component/enchant/custom-NBT tag survives),
 not Java serialization.
 
-**Every section defaults to off** — nothing is captured unless explicitly requested, either via
+**Every section defaults to off**: nothing is captured unless explicitly requested, either via
 `sections=` or a standalone `key=true` flag (the two are combinable; the result is their union).
 
 
 ## Attributes
 | Attribute     | Aliases | Description                                                                  | Default |
 |---------------|---------|--------------------------------------------------------------------------------------|---------|
-| sections      |         | Semicolon-separated list of sections to capture, or `all` for every section — see below | none |
+| sections      |         | Semicolon-separated list of sections to capture, or `all` for every section (see below) | none |
 | inventory     |         | `true` to capture main inventory + armor + offhand + held slot                          | false |
 | enderchest    |         | `true` to capture the ender chest                                                       | false |
 | stats         |         | `true` to capture health/food/xp/level/gamemode/respawn location/discovered recipes/fly-walk speed/locale | false |

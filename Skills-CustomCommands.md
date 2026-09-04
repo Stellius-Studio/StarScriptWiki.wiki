@@ -1,6 +1,6 @@
 ## Introduction
 Any script can register its own real Bukkit `/command` via a `Commands:` list (or a single
-`Command:` map for just one) — explicit invocation runs the script's full `Skills:` list, the
+`Command:` map for just one). Explicit invocation runs the script's full `Skills:` list, the
 same as `skill{s=Name}` or `/starscript test`.
 
 ```yaml
@@ -31,7 +31,7 @@ A script can register more than one command by listing multiple entries under `C
 | cooldown | Seconds between uses, per sender (player UUID, or a shared console cooldown). `0` = no cooldown. | `0` |
 | console | Whether console can run this command. `false` restricts it to players only. | `true` |
 | tabcomplete | Map of argument position (1-based) → suggestion. Either `@players` (online player names) or a `\|`-separated literal list (e.g. `"gold\|diamond\|emerald"`). | (none) |
-| usage | The usage string shown for this command (e.g. by `/help`, and readable in-script as `<skill.var.usage>`). StarScript itself never enforces argument count or auto-shows this on bad syntax — the script decides what "bad syntax" means and can message the sender with `<skill.var.usage>` itself (see example below). | `/<name>` |
+| usage | The usage string shown for this command (e.g. by `/help`, and readable in-script as `<skill.var.usage>`). StarScript itself never enforces argument count or auto-shows this on bad syntax: the script decides what "bad syntax" means and can message the sender with `<skill.var.usage>` itself (see example below). | `/<name>` |
 
 
 ## Skill variables
@@ -67,14 +67,14 @@ yourself (MythicMobs' generic `CompareValues` condition works well here) and mes
 
 ## Notes
 - A command name that collides with another plugin's command is handled by Bukkit's normal
-  command-registration precedence (last-registered/fallback-prefixed) — same as any two plugins
+  command-registration precedence (last-registered/fallback-prefixed), same as any two plugins
   both defining `/vip`. Pick distinctive names to avoid this.
 - Cooldown is enforced per-sender: each player (by UUID) has an independent cooldown; all console
   invocations share one cooldown slot.
-- Tab completion only offers suggestions for argument positions listed in `tabcomplete:` — any
+- Tab completion only offers suggestions for argument positions listed in `tabcomplete:`; any
   other position returns no suggestions.
 
 
 ## See Also
-- [Scripts](Skills-Scripts) — the full script file format `Commands:` is one part of.
-- [`/starscript test`](Skills-Commands#starscript-test-script-player) — runs a script directly without needing its own registered command.
+- [Scripts](Skills-Scripts): the full script file format `Commands:` is one part of.
+- [`/starscript test`](Skills-Commands#starscript-test-script-player): runs a script directly without needing its own registered command.

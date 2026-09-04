@@ -2,7 +2,7 @@
 Fires when a message is broadcast to the server (`BroadcastMessageEvent`).
 
 Note: this event does not fire when no players are online (Bukkit skips it if the recipient set
-would be empty) — it cannot be observed on a headless/empty server.
+would be empty), so it cannot be observed on a headless/empty server.
 
 
 ## Config

@@ -1,9 +1,9 @@
 ## Description
 Grants (or explicitly negates, with `value=false`) a raw permission node on the target player
-directly through LuckPerms, independent of any group. MythicMobs has no built-in equivalent —
+directly through LuckPerms, independent of any group. MythicMobs has no built-in equivalent:
 its own `permission` condition is read-only; this is genuinely new mutation surface.
 
-Optionally temporary via `seconds=` — LuckPerms expires the node on its own after that many
+Optionally temporary via `seconds=`: LuckPerms expires the node on its own after that many
 seconds, no separate cleanup mechanic needed.
 
 ### Requirements
@@ -40,5 +40,5 @@ ExplicitlyDenyBuild:
 
 
 ## See Also
-- [removelppermission](Skills-Mechanics-removelppermission) — the reverse.
-- [haslpmeta](Skills-Conditions-haslpmeta) / [islpgroup](Skills-Conditions-islpgroup) — check state instead of mutating it.
+- [removelppermission](Skills-Mechanics-removelppermission): the reverse.
+- [haslpmeta](Skills-Conditions-haslpmeta) / [islpgroup](Skills-Conditions-islpgroup): check state instead of mutating it.

@@ -5,14 +5,14 @@ placeholders, and hook into other plugins, without waiting for those to be added
 itself. There are four ways to do this, all controlled by the same feature gate:
 
 1. **Java source files**, compiled on the server at load time.
-2. **Precompiled `.class`/`.jar` drops** - already-built Java, no compiler needed on the server.
+2. **Precompiled `.class`/`.jar` drops**: already-built Java, no compiler needed on the server.
 3. **JavaScript files**, run by an embedded GraalJS engine.
 4. **Reflection one-liners** directly inside ordinary YAML scripts (`javainvoke`, `javanew`,
    `javafield`, `javacheck`, `jseval`).
 
 This is a **Premium** feature. On Free builds, extension bundles are still scanned (so the log
 can tell you how many were found) but nothing is registered, and the reflection mechanics/
-condition all no-op — each prints its own one-time upgrade banner pointing at the upgrade page
+condition all no-op, each printing its own one-time upgrade banner pointing at the upgrade page
 (the bundle-scan banner at load, the reflection one on first use). It can also be turned off
 independently of edition with `Extensions.Enabled: false` in `config.yml` (this only affects
 extension bundles, not the always-registered reflection mechanics).
@@ -34,7 +34,7 @@ automatically as its own bundle with no dependencies. Files starting with `-` ar
 convention as the rest of `scripts/`).
 
 The same `extensions/` folder is also searched inside every MythicMobs pack's `Scripts/`
-subfolder — `plugins/MythicMobs/packs/<name>/Scripts/extensions/` — so an addon pack can ship its
+subfolder (`plugins/MythicMobs/packs/<name>/Scripts/extensions/`), so an addon pack can ship its
 own extension bundle alongside its `Mobs:`/`Skills:` content. See [Pack Scripts](Skills-PackScripts).
 
 ## Manifests
@@ -184,7 +184,7 @@ registerPlaceholder("isstorming2", function(ctx) {
 For quick one-off Java calls that don't justify a whole extension bundle, four mechanics
 ([javanew](Skills-Mechanics-javanew), [javainvoke](Skills-Mechanics-javainvoke),
 [javafield](Skills-Mechanics-javafield), [jseval](Skills-Mechanics-jseval)) and one condition
-([javacheck](Skills-Conditions-javacheck)) are available in **any** script — same **Premium**
+([javacheck](Skills-Conditions-javacheck)) are available in **any** script, under the same **Premium**
 gate as the rest of this page; on Free builds they log a one-time upgrade banner on first use and
 no-op:
 
@@ -236,9 +236,9 @@ log message instead of running old code. Extension placeholders are re-registere
 
 
 ## See Also
-- [Mechanics](Skills-Mechanics) — including [javanew](Skills-Mechanics-javanew)/[javainvoke](Skills-Mechanics-javainvoke)/[javafield](Skills-Mechanics-javafield)/[jseval](Skills-Mechanics-jseval).
-- [Conditions](Skills-Conditions) — including [javacheck](Skills-Conditions-javacheck).
-- [Placeholders](Skills-Placeholders) — `<script.ext.NAME>` and `%starscript_ext_NAME%`, backed by this page's `PlaceholderHandler`.
-- [Scripts](Skills-Scripts) — how `Skills:`/`Conditions:` lines and `Placeholders:` fit into a script file.
-- [Pack Scripts](Skills-PackScripts) — extension bundles are also discovered from
+- [Mechanics](Skills-Mechanics): including [javanew](Skills-Mechanics-javanew)/[javainvoke](Skills-Mechanics-javainvoke)/[javafield](Skills-Mechanics-javafield)/[jseval](Skills-Mechanics-jseval).
+- [Conditions](Skills-Conditions): including [javacheck](Skills-Conditions-javacheck).
+- [Placeholders](Skills-Placeholders): `<script.ext.NAME>` and `%starscript_ext_NAME%`, backed by this page's `PlaceholderHandler`.
+- [Scripts](Skills-Scripts): how `Skills:`/`Conditions:` lines and `Placeholders:` fit into a script file.
+- [Pack Scripts](Skills-PackScripts): extension bundles are also discovered from
   `Scripts/extensions/` inside any MythicMobs pack, not just StarScript's own data folder.

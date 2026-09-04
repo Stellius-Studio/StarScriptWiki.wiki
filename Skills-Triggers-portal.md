@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [teleport](Skills-Triggers-teleport) — fires for any teleport, with origin/target locations.
+- [teleport](Skills-Triggers-teleport): fires for any teleport, with origin/target locations.

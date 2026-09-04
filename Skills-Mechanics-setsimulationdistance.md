@@ -5,7 +5,7 @@ Display-only, same caveat as [setviewdistance](Skills-Mechanics-setviewdistance)
 change what the server actually simulates around the player, just the number/behavior the client
 is told to use.
 
-Requires the PacketEvents plugin installed alongside StarScript (soft dependency) — see
+Requires the PacketEvents plugin installed alongside StarScript (soft dependency); see
 [Requirements](Skills-Triggers-resourcePackResponse#requirements).
 
 
@@ -24,4 +24,4 @@ SetPlayerSimulationDistance:
 
 
 ## See Also
-- [setviewdistance](Skills-Mechanics-setviewdistance) — the equivalent for view distance.
+- [setviewdistance](Skills-Mechanics-setviewdistance): the equivalent for view distance.

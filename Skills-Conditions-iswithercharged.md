@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [iswitherskullcharged](Skills-Conditions-iswitherskullcharged) — the charged Wither Skull projectile equivalent.
+- [iswitherskullcharged](Skills-Conditions-iswitherskullcharged): the charged Wither Skull projectile equivalent.

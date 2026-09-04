@@ -4,7 +4,7 @@ client mod/anti-cheat that reads it), via the `minecraft:brand` plugin channel. 
 servers send `"vanilla"`/`"Paper"` down this exact channel once at join; resending it later
 overwrites what the client displays for the rest of that session.
 
-Requires the PacketEvents plugin installed alongside StarScript (soft dependency) — see
+Requires the PacketEvents plugin installed alongside StarScript (soft dependency); see
 [Requirements](Skills-Triggers-resourcePackResponse#requirements).
 
 
@@ -23,4 +23,4 @@ RebrandServer:
 
 
 ## See Also
-- [setplayerdifficulty](Skills-Mechanics-setplayerdifficulty) — another F3-display-only override.
+- [setplayerdifficulty](Skills-Mechanics-setplayerdifficulty): another F3-display-only override.

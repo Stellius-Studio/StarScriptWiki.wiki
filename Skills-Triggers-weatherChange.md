@@ -1,6 +1,6 @@
 ## Description
 Fires when a world's weather changes (`WeatherChangeEvent`). This is a WORLD-level event with no
-real player caster — it uses a virtual caster anchored at the world's spawn location, so
+real player caster; it uses a virtual caster anchored at the world's spawn location, so
 `<trigger.name>` and other player-specific placeholders won't have a real player behind them
 here.
 
@@ -26,4 +26,4 @@ Skills:
 
 
 ## See Also
-- [worldLoad](Skills-Triggers-worldLoad) — another world-level trigger with no real player caster.
+- [worldLoad](Skills-Triggers-worldLoad): another world-level trigger with no real player caster.

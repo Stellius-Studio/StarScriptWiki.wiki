@@ -7,7 +7,7 @@ it's a player, otherwise the skill's entity target (if a player).
 | Attribute  | Aliases | Description                                                                                   | Default |
 |------------|---------|-------------------------------------------------------------------------------------------------|---------|
 | stat       |         | The `Statistic` enum name (e.g. `MINE_BLOCK`, `PLAYER_KILLS`, `JUMP`)                           | none (required) |
-| qualifier  |         | Material or entity type name — required for block/item/entity-typed statistics, ignored otherwise | none |
+| qualifier  |         | Material or entity type name, required for block/item/entity-typed statistics, ignored otherwise | none |
 | value      |         | The value to set/add/remove                                                                     | 0       |
 | mode       |         | `set`, `add`, `remove`, or `reset`                                                               | set     |
 

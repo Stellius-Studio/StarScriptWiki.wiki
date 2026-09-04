@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [isbellringing](Skills-Conditions-isbellringing) — the shaking/ringing state.
+- [isbellringing](Skills-Conditions-isbellringing): the shaking/ringing state.

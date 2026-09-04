@@ -3,7 +3,7 @@ Living entities within `radius=` carrying the real vanilla `CanJoinRaid` NBT tag
 `RaidID=`/`id=` set, additionally requires the `RaidId` NBT tag to match exactly; without it,
 matches any entity with `CanJoinRaid=true` regardless of which raid.
 
-Both tags exist only in NBT — there is no Bukkit API exposing them — so this reads real mob NBT
+Both tags exist only in NBT, with no Bukkit API exposing them, so this reads real mob NBT
 directly, the same way any other MythicMobs-specific mechanic in this plugin does.
 
 
@@ -27,4 +27,4 @@ None.
 
 
 ## See Also
-- [Targeters](Skills-Targeters) — how built-in and custom targeters work together.
+- [Targeters](Skills-Targeters): how built-in and custom targeters work together.

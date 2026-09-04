@@ -1,5 +1,5 @@
 ## Description
-Registers a real vanilla shaped or shapeless crafting recipe — it shows up in the actual
+Registers a real vanilla shaped or shapeless crafting recipe, and it shows up in the actual
 crafting table/recipe book, not just StarScript's own `Workbench:` GUI regions (which already
 fall back to real vanilla recipes automatically). Item fields accept the same token vocabulary
 as the GUI-recipe system: a bare/namespaced vanilla material (`IRON_INGOT`,

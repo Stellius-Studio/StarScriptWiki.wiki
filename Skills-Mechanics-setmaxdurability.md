@@ -1,7 +1,7 @@
 ## Description
 Overrides an item's max durability, independent of the vanilla per-material default. Read the
 result back via MythicMobs' own `<item.maxDurability>` MetaKeyword (e.g.
-`<caster.held.item.maxDurability>`) — there is no separate getter mechanic.
+`<caster.held.item.maxDurability>`); there is no separate getter mechanic.
 
 
 ## Attributes

@@ -1,6 +1,6 @@
 ## Description
 Fires on every natural-spawn attempt, before the entity actually exists
-(`com.destroystokyo.paper.event.entity.PreCreatureSpawnEvent`) — the entity has no UUID/state
+(`com.destroystokyo.paper.event.entity.PreCreatureSpawnEvent`); the entity has no UUID/state
 yet, only a location, type, and spawn reason. Fires very frequently (every attempt, not just
 successful spawns), so keep scripts on this trigger lightweight. `cancel=true` may not
 reliably prevent the spawn, since this event uses its own `shouldAbort()` rather than the

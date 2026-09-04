@@ -3,7 +3,7 @@ Writes a typed value to the Redis-backed variable store, scoped globally (shared
 the default), per-player, or per-skill-caster (any entity, not just players). Stored as a Redis
 hash (`type`/`value` fields) under key `starscript:var:<owner>:<name>`.
 
-Requires `Storage.Redis.Enabled: true` in config.yml (disabled by default — needs a running
+Requires `Storage.Redis.Enabled: true` in config.yml (disabled by default; needs a running
 `redis-server`). If Redis isn't enabled or failed to connect, this returns `INVALID_CONFIG`.
 
 `val`/`value` supports MythicMobs placeholders (e.g. `<caster.name>`, `<skill.var.x>`), resolved
@@ -17,10 +17,10 @@ calling skill.
 | Attribute | Aliases | Description                                                       | Default |
 |-----------|---------|-------------------------------------------------------------------------|---------|
 | var       |         | The variable name                                                        | none (required) |
-| val       | value   | The value to store — placeholders resolved                              | (empty) |
-| type      |         | `STRING`, `INT`, `FLOAT`, or `BOOL` — governs how `addredis` parses it later | STRING  |
-| scope     |         | `global` (shared server-wide), `player` (per-caster, players only), `skill` (per-caster, any entity), or `custom` (an arbitrary shared group — see `group=` below) | global  |
-| group     |         | Group name for `scope=custom` (e.g. a quest party ID) — supports placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
+| val       | value   | The value to store, with placeholders resolved                          | (empty) |
+| type      |         | `STRING`, `INT`, `FLOAT`, or `BOOL`: governs how `addredis` parses it later | STRING  |
+| scope     |         | `global` (shared server-wide), `player` (per-caster, players only), `skill` (per-caster, any entity), or `custom` (an arbitrary shared group; see `group=` below) | global  |
+| group     |         | Group name for `scope=custom` (e.g. a quest party ID), supporting placeholders like `<skill.var.x>`, so every caster that resolves to the SAME group name shares the same value. Required when `scope=custom`. | (none) |
 
 
 ## Examples
@@ -43,7 +43,7 @@ None.
 
 
 ## See Also
-- [getredis](Skills-Mechanics-getredis) — read a variable into a skill variable.
-- [unsetredis](Skills-Mechanics-unsetredis) — delete a variable.
-- [addredis](Skills-Mechanics-addredis) — add to/subtract from a numeric variable.
-- [setsql](Skills-Mechanics-setsql) / [setmongo](Skills-Mechanics-setmongo) — same shape, SQL/MongoDB-backed.
+- [getredis](Skills-Mechanics-getredis): read a variable into a skill variable.
+- [unsetredis](Skills-Mechanics-unsetredis): delete a variable.
+- [addredis](Skills-Mechanics-addredis): add to/subtract from a numeric variable.
+- [setsql](Skills-Mechanics-setsql) / [setmongo](Skills-Mechanics-setmongo): same shape, SQL/MongoDB-backed.

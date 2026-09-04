@@ -9,7 +9,7 @@ item.
 | enchant     |         | The enchantment's namespaced id                                                  | none (required) |
 | level       |         | The enchantment level to apply                                                   | 1 |
 | firetrigger |         | Whether to fire MythicEnchants' `ENCHANT_APPLY` trigger for the affected player  | false |
-| slot        |         | Which equipment slot's item to modify — `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
+| slot        |         | Which equipment slot's item to modify: `hand`, `offhand`, `head`, `chest`, `legs`, `feet` | hand |
 
 
 ## Examples

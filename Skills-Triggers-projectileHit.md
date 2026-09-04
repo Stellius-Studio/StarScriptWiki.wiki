@@ -13,10 +13,10 @@ entity (if any) or the hit block's location (if any).
 | Variable            | Description                                                              |
 |-----------------------|-----------------------------------------------------------------------------|
 | `event-projectile`      | The projectile's entity type name                                             |
-| `event-hitface`         | The hit block's face name (e.g. `NORTH`) — only set when a block was hit         |
-| `event-hitface-x`       | The hit face's unit-vector X delta — only set when a block was hit               |
-| `event-hitface-y`       | The hit face's unit-vector Y delta — only set when a block was hit               |
-| `event-hitface-z`       | The hit face's unit-vector Z delta — only set when a block was hit               |
+| `event-hitface`         | The hit block's face name (e.g. `NORTH`), only set when a block was hit         |
+| `event-hitface-x`       | The hit face's unit-vector X delta, only set when a block was hit               |
+| `event-hitface-y`       | The hit face's unit-vector Y delta, only set when a block was hit               |
+| `event-hitface-z`       | The hit face's unit-vector Z delta, only set when a block was hit               |
 
 
 ## Examples
@@ -35,4 +35,4 @@ Skills:
 
 
 ## See Also
-- [shoot](Skills-Triggers-shoot) — fires when the projectile is launched.
+- [shoot](Skills-Triggers-shoot): fires when the projectile is launched.

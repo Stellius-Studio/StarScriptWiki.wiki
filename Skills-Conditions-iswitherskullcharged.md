@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [iswithercharged](Skills-Conditions-iswithercharged) — the charged Wither entity equivalent.
+- [iswithercharged](Skills-Conditions-iswithercharged): the charged Wither entity equivalent.

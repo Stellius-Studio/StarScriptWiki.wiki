@@ -24,5 +24,5 @@ None.
 
 
 ## See Also
-- [startswith](Skills-Conditions-startswith) — prefix matching.
-- [stringcontains](Skills-Conditions-stringcontains) — substring matching.
+- [startswith](Skills-Conditions-startswith): prefix matching.
+- [stringcontains](Skills-Conditions-stringcontains): substring matching.

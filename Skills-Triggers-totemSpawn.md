@@ -1,10 +1,10 @@
 ## Description
 Fires when a MythicMobs mob is spawned specifically via its `Totem` spawner option
-(`MythicMobSpawnEvent`, filtered to `SpawnReason.TOTEM`) — as opposed to any other spawn method
+(`MythicMobSpawnEvent`, filtered to `SpawnReason.TOTEM`), as opposed to any other spawn method
 (command, natural, summon, dispenser, etc). The target is the spawned entity.
 
 Distinct from [entitySpawn](Skills-Triggers-entitySpawn), which fires for every spawn regardless
-of reason — use this one when a mob needs different behavior specifically for totem-triggered
+of reason. Use this one when a mob needs different behavior specifically for totem-triggered
 spawns.
 
 
@@ -28,5 +28,5 @@ Skills:
 
 
 ## See Also
-- [entitySpawn](Skills-Triggers-entitySpawn) — fires for every spawn, any reason.
-- [breedSpawn](Skills-Triggers-breedSpawn) — the breeding-specific equivalent.
+- [entitySpawn](Skills-Triggers-entitySpawn): fires for every spawn, any reason.
+- [breedSpawn](Skills-Triggers-breedSpawn): the breeding-specific equivalent.

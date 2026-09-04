@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [op](Skills-Mechanics-op) — mechanic to grant/revoke operator status.
+- [op](Skills-Mechanics-op): mechanic to grant/revoke operator status.

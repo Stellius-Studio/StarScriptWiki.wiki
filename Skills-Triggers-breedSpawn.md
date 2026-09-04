@@ -4,7 +4,7 @@ Fires when an entity spawns specifically because of vanilla breeding
 offspring.
 
 This is the offspring's-side equivalent of [breed](Skills-Triggers-breed), which fires from the
-*parents'* perspective via `EntityBreedEvent` — use `breedSpawn` when a mob needs different
+*parents'* perspective via `EntityBreedEvent`. Use `breedSpawn` when a mob needs different
 behavior on being born from breeding versus spawning normally, rather than reacting to the
 breeding action itself. In practice this mostly fires for vanilla (non-Mythic) offspring, since
 bred mobs only inherit Mythic typing in narrow cases.
@@ -32,5 +32,5 @@ Skills:
 
 
 ## See Also
-- [breed](Skills-Triggers-breed) — fires from the parents' perspective when breeding occurs.
-- [totemSpawn](Skills-Triggers-totemSpawn) — the totem-spawn-specific equivalent.
+- [breed](Skills-Triggers-breed): fires from the parents' perspective when breeding occurs.
+- [totemSpawn](Skills-Triggers-totemSpawn): the totem-spawn-specific equivalent.

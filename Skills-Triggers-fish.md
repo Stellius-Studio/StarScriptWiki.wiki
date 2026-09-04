@@ -1,5 +1,5 @@
 ## Description
-Fires on fishing rod events (`PlayerFishEvent`) — casting, catching, or failing.
+Fires on fishing rod events (`PlayerFishEvent`): casting, catching, or failing.
 
 
 ## Config

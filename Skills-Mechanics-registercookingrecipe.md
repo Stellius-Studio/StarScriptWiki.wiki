@@ -1,5 +1,5 @@
 ## Description
-Registers a real vanilla furnace/blast furnace/smoker/campfire recipe — shows up in the real
+Registers a real vanilla furnace/blast furnace/smoker/campfire recipe, which shows up in the real
 furnace UI and StarScript's own `Furnace:` GUI regions (which already fall back to real vanilla
 cooking recipes automatically).
 

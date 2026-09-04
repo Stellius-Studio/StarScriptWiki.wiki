@@ -1,5 +1,5 @@
 ## Description
-Reverses a previously-registered [`hidecommand`](Skills-Mechanics-hidecommand) rule — e.g. to
+Reverses a previously-registered [`hidecommand`](Skills-Mechanics-hidecommand) rule, e.g. to
 reveal a command in tab-complete after a rank-up elsewhere in a script. `path=` and `global=` must
 match the original `hidecommand` call exactly (same tokens, same global/per-player scope) for the
 rule to be found and removed.

@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [inventoryOpen](Skills-Triggers-inventoryOpen) — the counterpart trigger.
+- [inventoryOpen](Skills-Triggers-inventoryOpen): the counterpart trigger.

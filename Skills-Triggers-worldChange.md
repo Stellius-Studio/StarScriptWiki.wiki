@@ -23,4 +23,4 @@ Skills:
 
 
 ## See Also
-- [portal](Skills-Triggers-portal) — fires specifically for portal-caused world travel, with the teleport cause.
+- [portal](Skills-Triggers-portal): fires specifically for portal-caused world travel, with the teleport cause.

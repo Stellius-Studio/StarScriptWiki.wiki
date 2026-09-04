@@ -12,7 +12,7 @@ Reads one NBT tag from the caster's/target's item into a skill variable
 | var       |         | The skill-variable name to write the result into                                            | the `key` value (or `nbt` when `all=true`) |
 | custom    |         | `true` reads from StarScript's own custom NBT sub-compound instead of the item's real vanilla components | false |
 | all       |         | Ignore `key=`/`type=` and dump every top-level tag instead, comma-joined into `var=`          | false |
-| slot      |         | Which item to read from — see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
+| slot      |         | Which item to read from: see [`@triggereditem`](Skills-Targeters-triggereditem#how-every-item-mechanics-slot-field-works) for the full list of accepted values (named equipment slots, numeric inventory slots, `trigger`, and the automatic default) | context-sensitive: the triggering item if one is available, else `hand` |
 
 
 ## Examples
@@ -30,7 +30,7 @@ Skills:
 ```
 `custom=true` combines with `all=true` to dump StarScript's own custom sub-compound instead. A
 compound-typed tag's value in the dump is its own nested NBT-Json rendering (not flattened); a
-list-typed tag's value is reported as `[list:TYPE]` rather than its contents — read a specific
+list-typed tag's value is reported as `[list:TYPE]` rather than its contents; read a specific
 list with `key=`/`type=` instead.
 
 
@@ -39,4 +39,4 @@ None.
 
 
 ## See Also
-- [`@triggereditem`](Skills-Targeters-triggereditem) — the full `slot=` reference, and how to target the item that triggered a script.
+- [`@triggereditem`](Skills-Targeters-triggereditem): the full `slot=` reference, and how to target the item that triggered a script.

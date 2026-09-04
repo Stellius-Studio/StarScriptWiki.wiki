@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [ban](Skills-Mechanics-ban) / [pardon](Skills-Mechanics-pardon) — ban and unban mechanics.
+- [ban](Skills-Mechanics-ban) / [pardon](Skills-Mechanics-pardon): ban and unban mechanics.

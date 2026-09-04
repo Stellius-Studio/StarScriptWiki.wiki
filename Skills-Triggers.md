@@ -1,8 +1,8 @@
 ## Introduction
-Scripts react to events via `~onX{config}` tokens on a `Skills:` line — StarScript's own
+Scripts react to events via `~onX{config}` tokens on a `Skills:` line: StarScript's own
 trigger catalog (below) covers gaps in Skript-style event coverage; on top of that, scripts can
 ALSO react to any MythicMobs-native trigger directly by using MM's own trigger name as the token
-(e.g. `~onDamaged`, `~onEnterCombat`, or any addon-registered trigger) — there is no need to wrap
+(e.g. `~onDamaged`, `~onEnterCombat`, or any addon-registered trigger), so there is no need to wrap
 or duplicate MM's own triggers.
 
 Multiple `Skills:` lines sharing the same trigger token fire together on that event. A line with
@@ -13,7 +13,7 @@ no trigger token runs on every event this script is bound to.
 | Trigger | Description |
 |---------|-------------|
 | [`join`](Skills-Triggers-join) | fires when a player joins the server. |
-| [`playerReady`](Skills-Triggers-playerReady) | fires once the player's client has actually finished loading in (needs PacketEvents) — a real replacement for guessing an `~onJoin` delay=. |
+| [`playerReady`](Skills-Triggers-playerReady) | fires once the player's client has actually finished loading in (needs PacketEvents): a real replacement for guessing an `~onJoin` delay=. |
 | [`quit`](Skills-Triggers-quit) | fires when a player leaves the server. |
 | [`respawn`](Skills-Triggers-respawn) | fires when a player respawns. |
 | [`worldChange`](Skills-Triggers-worldChange) | fires when a player changes worlds. |
@@ -72,7 +72,7 @@ no trigger token runs on every event this script is bound to.
 | [`fish`](Skills-Triggers-fish) | fires on fishing state changes and catches. |
 | [`bucketFill`](Skills-Triggers-bucketFill) | fires when a bucket is filled. |
 | [`bucketEmpty`](Skills-Triggers-bucketEmpty) | fires when a bucket is emptied. |
-| [`acquisition`](Skills-Triggers-acquisition) | fires on every way a player can get a new item — pickup, craft, trade, fish, and more, all in one token. |
+| [`acquisition`](Skills-Triggers-acquisition) | fires on every way a player can get a new item: pickup, craft, trade, fish, and more, all in one token. |
 
 
 ## Entity & combat
@@ -173,7 +173,7 @@ no trigger token runs on every event this script is bound to.
 
 
 ## Scheduled
-These aren't Bukkit events — they're driven by StarScript's own scheduler.
+These aren't Bukkit events; they're driven by StarScript's own scheduler.
 
 | Trigger | Description |
 |---------|-------------|
@@ -188,7 +188,7 @@ These aren't Bukkit events — they're driven by StarScript's own scheduler.
 | [`promote`](Skills-Triggers-promote) | fires when a player is promoted up a LuckPerms Track (needs LuckPerms). |
 | [`demote`](Skills-Triggers-demote) | fires when a player is demoted down a LuckPerms Track (needs LuckPerms). |
 | [`menuIconClick`](Skills-Triggers-menuIconClick) | fires when a player clicks an `Icons:`-defined button in any StarScript-opened `Menu:`. |
-| [`consoleMessage`](Skills-Triggers-consoleMessage) | fires on every console/log line server-wide. Disabled by default — see the page for the config flag. |
+| [`consoleMessage`](Skills-Triggers-consoleMessage) | fires on every console/log line server-wide. Disabled by default; see the page for the config flag. |
 
 
 ## Persisted regions
@@ -208,7 +208,7 @@ These aren't Bukkit events — they're driven by StarScript's own scheduler.
 ## MythicEnchants
 | Trigger | Description |
 |---------|-------------|
-| [`enchantApply`](Skills-Triggers-enchantApply) | MythicEnchants applies enchantments to a player's item — table, anvil, command, or (with `source=GENERATED`) an item born already-enchanted. |
+| [`enchantApply`](Skills-Triggers-enchantApply) | MythicEnchants applies enchantments to a player's item: table, anvil, command, or (with `source=GENERATED`) an item born already-enchanted. |
 | [`anvilPrepareMench`](Skills-Triggers-anvilPrepareMench) | the vanilla anvil recomputes its result item for a MythicEnchants-tracked combine, and supports [`setanvilresult`](Skills-Mechanics-setanvilresult) to override the result. |
 | [`menchReload`](Skills-Triggers-menchReload) | MythicEnchants reloads its datapack, skills, and config. |
 | [`menchTriggerFire`](Skills-Triggers-menchTriggerFire) | a MythicEnchants enchantment's internal named trigger fires, and requires a `trigger=` filter. |

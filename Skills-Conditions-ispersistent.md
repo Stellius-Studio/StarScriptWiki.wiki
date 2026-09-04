@@ -18,5 +18,5 @@ None.
 
 
 ## See Also
-- [persistent](Skills-Mechanics-persistent) — mechanic to toggle this.
-- [candespawn](Skills-Conditions-candespawn) — the inverse "will despawn" check.
+- [persistent](Skills-Mechanics-persistent): mechanic to toggle this.
+- [candespawn](Skills-Conditions-candespawn): the inverse "will despawn" check.

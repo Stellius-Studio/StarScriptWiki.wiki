@@ -1,13 +1,13 @@
 ## Description
 Calls a Java method via reflection, optionally storing the return value in a skill variable. Part
-of StarScript's [Extension Scripting](Skills-extensions) reflection layer — **Premium only**.
+of StarScript's [Extension Scripting](Skills-extensions) reflection layer. **Premium only**.
 
 
 ## Attributes
 | Attribute | Aliases | Description                                                                    | Default    |
 |-----------|---------|---------------------------------------------------------------------------------|------------|
-| class     |         | Fully-qualified (or `Imports:`-aliased) class name — calls a **static** method   | none       |
-| target    |         | `caster`, `target`, `origin`, or `var.NAME` — calls an **instance** method on it | none       |
+| class     |         | Fully-qualified (or `Imports:`-aliased) class name: calls a **static** method   | none       |
+| target    |         | `caster`, `target`, `origin`, or `var.NAME`: calls an **instance** method on it | none       |
 | method    |         | Method name to call                                                              | *required* |
 | args      |         | Comma-separated method arguments (same syntax as [javanew](Skills-Mechanics-javanew)) | none |
 | var       |         | Skill variable to store the return value in                                     | none       |

@@ -7,7 +7,7 @@ fertilized block.
 ## Config
 | Attribute | Description                                      | Default |
 |-----------|------------------------------------------------------|---------|
-| block     | Only fire if the fertilized block matches this material name | any     |
+| block     | [Block matcher](Skills-Scripts#block-matcher-filters) on the fertilized block | any     |
 
 
 ## Skill Variables

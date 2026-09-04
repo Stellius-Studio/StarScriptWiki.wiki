@@ -22,4 +22,4 @@ Skills:
 
 
 ## See Also
-- [worldsave](Skills-Mechanics-worldsave) — the mechanic supports `unload=true` to trigger this directly.
+- [worldsave](Skills-Mechanics-worldsave): the mechanic supports `unload=true` to trigger this directly.

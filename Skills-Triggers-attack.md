@@ -1,12 +1,12 @@
 ## Description
 Fires on the attacking player when they damage another entity (`EntityDamageByEntityEvent`,
 resolved to the attacking player). This works even if the player attacked indirectly via a shot
-projectile such as an arrow. This fires on the ATTACKER — contrast with
+projectile such as an arrow. This fires on the ATTACKER; contrast with
 [damageByEntity](Skills-Triggers-damageByEntity), which fires on the victim. The target is the
 entity that got hit.
 
 If MythicCrucible is installed, note it registers its own damage triggers at a higher event
-priority and can cancel this event first — see [Universal trigger token
+priority and can cancel this event first. See [Universal trigger token
 options](Skills-Scripts#universal-trigger-token-options) if this trigger needs to run
 regardless of what else is listening.
 
@@ -31,4 +31,4 @@ Skills:
 
 
 ## See Also
-- [damageByEntity](Skills-Triggers-damageByEntity) — the victim's-perspective equivalent.
+- [damageByEntity](Skills-Triggers-damageByEntity): the victim's-perspective equivalent.

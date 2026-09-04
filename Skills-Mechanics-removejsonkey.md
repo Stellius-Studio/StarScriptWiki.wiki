@@ -22,5 +22,5 @@ None.
 
 
 ## See Also
-- [writejson](Skills-Mechanics-writejson) — write a JSON file.
-- [removeyamlkey](Skills-Mechanics-removeyamlkey) — the YAML equivalent.
+- [writejson](Skills-Mechanics-writejson): write a JSON file.
+- [removeyamlkey](Skills-Mechanics-removeyamlkey): the YAML equivalent.

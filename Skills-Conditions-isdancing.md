@@ -1,5 +1,5 @@
 ## Description
-True if the target is a dancing Allay, Parrot, or Piglin — the three entity types with a vanilla
+True if the target is a dancing Allay, Parrot, or Piglin, the three entity types with a vanilla
 dancing animation state.
 
 

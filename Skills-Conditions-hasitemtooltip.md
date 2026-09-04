@@ -18,4 +18,4 @@ None.
 
 
 ## See Also
-- [itemtooltip](Skills-Mechanics-itemtooltip) — mechanic to hide/show the tooltip.
+- [itemtooltip](Skills-Mechanics-itemtooltip): mechanic to hide/show the tooltip.

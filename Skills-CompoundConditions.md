@@ -1,5 +1,5 @@
 ## Introduction
-Boolean-expression conditions with `caster()`/`target()`/`trigger()` scope-switching — combine
+Boolean-expression conditions with `caster()`/`target()`/`trigger()` scope-switching. Combine
 several real MythicMobs conditions (core, MythicCrucible, MythicEnchants, MythicRPG, or any other
 addon's) into one expression, with each part optionally evaluated against a different subject.
 
@@ -16,7 +16,7 @@ Skills:
 - message{m="<red>You're in trouble!"} @trigger ?compound{(caster(healthpercent{p=<50} && incombat) && target(isplayer) && trigger(damageCause{cause=ENTITY_ATTACK}))}
 ```
 
-Works exactly like any other inline `?condition{...}` — on a skill line, or inside a
+Works exactly like any other inline `?condition{...}`: on a skill line, or inside a
 `Conditions:`/`TargetConditions:`/`TriggerConditions:` block. Usable from ANY MythicMobs config
 (mob files, other addons' skill lines), not just StarScript scripts.
 
@@ -33,23 +33,23 @@ leaf        := any real MythicMobs condition line, e.g. healthpercent{p=<50}, is
 ```
 
 - `&&` (AND) and `||` (OR) are MythicMobs' own native composite-condition symbols. `!` (NOT) and
-  parens for grouping are standard. `^^` (XOR — true iff an odd number of its operands are true)
+  parens for grouping are standard. `^^` (XOR, true iff an odd number of its operands are true)
   is a **compound-condition-only extension** with no equivalent in MM's own native
-  composite-condition syntax — but it works everywhere `?compound{...}`/named compound conditions
+  composite-condition syntax, but it works everywhere `?compound{...}`/named compound conditions
   work (any MM config, any addon), not just inside StarScript scripts, since resolving these
   conditions is a global MythicMobs event, not something scoped to StarScript's own script
   execution.
 - Precedence, tightest to loosest: `!`, then `&&`, then `^^`, then `||`.
-- A leaf is any real condition — resolved through MythicMobs' own condition system, so it can be
+- A leaf is any real condition, resolved through MythicMobs' own condition system, so it can be
   a core MythicMobs condition, or one from MythicCrucible/MythicEnchants/MythicRPG/any other
   addon. Nothing about leaf syntax is StarScript-specific.
 - `caster(...)` / `target(...)` / `trigger(...)` set the evaluated subject for everything inside
-  their parens (including nested groups) — `caster(a && (b || c))` evaluates `a`, `b`, AND `c` all
+  their parens (including nested groups). `caster(a && (b || c))` evaluates `a`, `b`, AND `c` all
   against the caster, not just `a`.
-- A leaf/group with no enclosing scope call defaults to **caster** — matching MythicMobs' own
+- A leaf/group with no enclosing scope call defaults to **caster**, matching MythicMobs' own
   default for a plain `Conditions:` entry.
 - `target(...)` only has a real subject when the skill line actually has a resolved target (from
-  its own targeter) — same rule as any other MythicMobs condition attached to a per-target skill
+  its own targeter), the same rule as any other MythicMobs condition attached to a per-target skill
   line.
 
 
@@ -70,10 +70,10 @@ Skills:
 - Each top-level key in a `scripts/conditions/*.yml` file is a condition name; its value is
   EITHER a flat string (the raw expression, same grammar as the inline form) OR a block/section
   using the shorthand below.
-- `<arg1>`, `<arg2>`, ... `<argN>` — any number of placeholder tokens, substituted from the
+- `<arg1>`, `<arg2>`, ... `<argN>`: any number of placeholder tokens, substituted from the
   invocation's own `{arg1=...;arg2=...}` config. Only the placeholders actually present in the
   expression need matching arguments.
-- Once defined, `?name{...}` resolves as a real MythicMobs condition anywhere — any mob config,
+- Once defined, `?name{...}` resolves as a real MythicMobs condition anywhere: any mob config,
   any addon's skill lines, not just StarScript scripts, exactly like the inline form.
 - Reload picks up changes: `/starscript reload`.
 
@@ -95,7 +95,7 @@ is equivalent to the flat form
 
 - Any of `caster:`, `target:`, `trigger:` may be omitted; at least one must be present. Each
   key's value is a plain (unscoped) expression, evaluated in that scope.
-- `operation:` combines every key present — `"&&"` (default if omitted), `"||"`, or the
+- `operation:` combines every key present: `"&&"` (default if omitted), `"||"`, or the
   compound-condition-only `"^^"` (XOR). It applies uniformly across every key in the block; for
   anything needing per-pair operators or nested scope calls, use the flat expression-string form
   instead.
@@ -133,5 +133,5 @@ IsLowHealthInCombat:
 
 
 ## See Also
-- [Compound Triggers](Skills-CompoundTriggers) — the equivalent system for combining triggers (ANY/ALL/ORDERED/SIMULTANEOUS), a different concept from combining conditions.
-- [Conditions](Skills-Conditions) — StarScript's other condition additions.
+- [Compound Triggers](Skills-CompoundTriggers): the equivalent system for combining triggers (ANY/ALL/ORDERED/SIMULTANEOUS), a different concept from combining conditions.
+- [Conditions](Skills-Conditions): StarScript's other condition additions.

@@ -3,7 +3,7 @@ Reads a JSON file into a skill variable. With `path=` (a dotted key path, e.g.
 `options.Settings.example`), reads just that one value; without it, reads the entire file as
 compact JSON text.
 
-Files may be located at any path the script provides — there is no sandboxing to the plugin's
+Files may be located at any path the script provides; there is no sandboxing to the plugin's
 data folder. Reads are served from an in-memory cache after the first access.
 
 
@@ -36,6 +36,6 @@ None.
 
 
 ## See Also
-- [writejson](Skills-Mechanics-writejson) — write a JSON file.
-- [removejsonkey](Skills-Mechanics-removejsonkey) — delete a key from a JSON file.
-- [readyaml](Skills-Mechanics-readyaml) — the YAML equivalent.
+- [writejson](Skills-Mechanics-writejson): write a JSON file.
+- [removejsonkey](Skills-Mechanics-removejsonkey): delete a key from a JSON file.
+- [readyaml](Skills-Mechanics-readyaml): the YAML equivalent.

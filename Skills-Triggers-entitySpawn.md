@@ -1,5 +1,5 @@
 ## Description
-Fires when any entity spawns (`EntitySpawnEvent`) — not restricted to player-caused spawns. The
+Fires when any entity spawns (`EntitySpawnEvent`), not restricted to player-caused spawns. The
 target is the spawned entity.
 
 

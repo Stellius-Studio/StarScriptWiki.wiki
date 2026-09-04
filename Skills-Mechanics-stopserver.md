@@ -1,7 +1,7 @@
 ## Description
 Shuts down the server, optionally broadcasting a message first.
 
-This is irreversible and affects the whole server — it also always logs a warning to the console
+This is irreversible and affects the whole server. It also always logs a warning to the console
 on invocation so an accidental trigger is never silent.
 
 

@@ -253,6 +253,12 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 | `openfurnace` / `openanvil` / `openworkbench` / `openstonecutter` / `opengrindstone` / `openbrewing` / `openloom` / `opencartography` / `opensmithing` / `openenchanting` | interchangeable aliases of `openstarmenu`; the distinct names document which archetype the target script declares. Each also takes `vanilla=true` (aliases `native` / `real` / `digital`) to open the **real native station window** for that type instead of a scripted menu, including a fully-functional, persistent digital furnace/brewing stand (`fuel=` / `cookspeed=` / `brewtime=` tunable). See [Functional Archetypes](Skills-Menus-Archetypes). |
 
 
+## Inventory drops
+| Mechanic | Description |
+|----------|-------------|
+| [`dropslot`](Skills-Mechanics-dropslot) | drops selected slots from the target's main inventory, ender chest, or currently open top inventory. |
+
+
 ## Remote inventory viewing
 | Mechanic | Description |
 |----------|-------------|

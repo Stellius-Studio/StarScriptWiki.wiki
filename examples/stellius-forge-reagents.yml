@@ -1,0 +1,22 @@
+# Install in plugins/MythicEnchants/reagents/stellius-forge.yml.
+# A registry matcher is intentional: plain lapis fallback otherwise takes
+# precedence over Crucible identity when an item has no custom model data.
+sf_tempering_dust:
+  matches:
+    mythiccrucible: SF_Focus
+  pool:
+    entries: ['stelliusforge:tempered']
+    mode: replace
+    include-all-reagent: false
+    allow-enchant-override: false
+  table-power:
+    mode: override
+    equations:
+      slot1: '5'
+      slot2: '15'
+      slot3: '30'
+    slot-caps:
+      slot1: 5
+      slot2: 15
+      slot3: 30
+    max-base-level: 30

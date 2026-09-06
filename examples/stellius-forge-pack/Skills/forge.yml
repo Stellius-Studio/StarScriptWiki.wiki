@@ -1,0 +1,56 @@
+# These are ordinary MythicMobs metaskills, called from StarScript and Crucible.
+SF_FirstVisit:
+  Conditions:
+  - hasstorage{key=sf_forge_visits} false
+  Skills:
+  - message{m="<gold>Welcome to the forge! Refine ore, repair your blade, then enchant it."} @self
+
+SF_BladeRing:
+  Cooldown: 2
+  Skills:
+  - sound{s=block.anvil.use;v=0.3;p=1.6} @self
+
+SF_RepairComplete:
+  Skills:
+  - incrementstorage{key=sf_forge_repairs;amount=1}
+  - incrementstorage{key=sf_forge_credits;amount=5}
+  - 'message{m="<green>Repair complete. +5 forge credits. Paid <skill.var.recipe-paid-levels> level(s)."} @self'
+  - skill{s=SF_FirstRepairReward} @self
+
+SF_FirstRepairReward:
+  Conditions:
+  - hasdeferredwork{id=forge-first-repair;state=ANY} false
+  Skills:
+  - queuedelivery{id=forge-first-repair;items=Crucible:SF_Focus*2;seconds=30;ondeliver=SF_RewardArrived} @self
+
+SF_RewardArrived:
+  Skills:
+  - message{m="<light_purple>Your first-repair reward arrived. Two Tempering Dust!"} @self
+
+SF_TemperComplete:
+  Skills:
+  - incrementstorage{key=sf_forge_enchants;amount=1}
+  - message{m="<light_purple>Tempering recorded. Your enchant came from MythicEnchants."} @self
+  - skill{s=SF_ScheduleReminder} @self
+
+SF_ScheduleReminder:
+  Conditions:
+  - hasdeferredwork{id=forge-tempering-tip;state=ANY} false
+  Skills:
+  - schedulejob{id=forge-tempering-tip;seconds=60;skill=SF_TemperingTip} @self
+
+SF_TemperingTip:
+  Skills:
+  - message{m="<gold>Forge tip - check your blade's enchant tooltip and use the record book to see your completed work."} @self
+
+SF_RecipeFailed:
+  Skills:
+  - 'message{m="<red>Recipe could not complete: <skill.var.recipe-reason>"} @self'
+
+SF_OrderComplete:
+  Skills:
+  - message{m="<green>Commission complete. Your quality 5 ingot is in your inventory."} @self
+
+SF_OrderFailed:
+  Skills:
+  - 'message{m="<red>Commission failed: <skill.var.transaction>. No costs were charged."} @self'

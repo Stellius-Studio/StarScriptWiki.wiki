@@ -291,3 +291,12 @@ which equipment slot's item to check.
 | [`Mechanics`](Skills-Mechanics) | StarScript's custom mechanics. |
 | [`Targeters`](Skills-Targeters) | StarScript's custom targeters, including one that filters targets by a condition list. |
 | [`Extension Scripting`](Skills-extensions) | write your own conditions in Java or JS. |
+
+## Inventory queries and deferred work
+
+| Condition | Description |
+|-----------|-------------|
+| [`itemsmatch`](Skills-Conditions-itemsmatch) | Counts items with the shared provider/meta/PDC matcher. |
+| [`hasdeferredwork`](Skills-Conditions-hasdeferredwork) | Checks persistent delivery or job receipts. |
+| [`hasdelivery`](Skills-Conditions-hasdeferredwork) | Checks item-delivery receipts. |
+| [`hasjob`](Skills-Conditions-hasdeferredwork) | Checks delayed-job receipts. |

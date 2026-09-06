@@ -167,3 +167,9 @@ real item-handling behavior, which always takes priority for the slot's actual c
 - [`openstarmenu`](Skills-Mechanics-openstarmenu): opens a script's `Menu:` to a player.
 - [`~onMenuIconClick`](Skills-Triggers-menuIconClick): the independent click trigger, with its own filter config.
 - [`openplayerinventory`](Skills-Mechanics-openplayerinventory) / [`openenderchest`](Skills-Mechanics-openenderchest): a REAL player's own inventory/ender chest, not a `Menu:` at all.
+
+## Recipe conditions and callbacks
+
+Functional recipes share live `Conditions`, `OnPreview`, `OnSuccess` and `OnFailure`.
+See [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks) for configuration
+and item snapshot variables.

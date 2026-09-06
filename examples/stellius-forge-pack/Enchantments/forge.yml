@@ -1,0 +1,21 @@
+stelliusforge:tempered:
+  Display: 'Tempered'
+  Description: 'Adds 1.5 damage per level to your melee hit.'
+  Rarity: COMMON
+  MinLevel: 1
+  MaxLevel: 3
+  ValidSlots: [MAINHAND]
+  SupportedItems: 'minecraft:diamond_sword'
+  AnvilCost: 1
+  Options:
+    Enabled: true
+    Treasure: false
+  Enchanting:
+    Weight: 10
+    MinCost: {Base: 1, PerLevel: 10}
+    MaxCost: {Base: 100, PerLevel: 0}
+    MaxTableLevel: 3
+    Promised: true
+    Reagent: [sf_tempering_dust]
+  Skills:
+  - bonusdamage{a=<math:enchant_level*1.5>} @trigger ~onAttack

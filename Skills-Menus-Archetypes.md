@@ -110,11 +110,11 @@ Furnace:
 **Recipe fields:** `Input` (item to match, required), `Vanilla` (`true` = look up the real
 vanilla smelting result instead of a custom `Output:`), `Output` (custom result item, ignored
 when `Vanilla: true`), `Time` (ticks to complete, default `200`), `Experience` (XP awarded,
-default `0`), `Conditions` (skill condition lines, evaluated once when the GUI opens, not
-re-checked live per placement, so a recipe that fails its conditions is simply excluded from that
-session's available recipes rather than blocked per-attempt).
+default `0`), `Conditions` (live skill conditions checked when selecting a recipe and again before completion).
+Visible offers refresh every second. A failed condition can become true without reopening the menu.
+See [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks).
 
-Keeps progressing in the background even after every viewer closes the menu (persisted per
+Recipes without player conditions keep progressing after every viewer closes the menu (persisted per
 `Storage:` key), same as a real vanilla furnace continues smelting unattended.
 
 
@@ -276,7 +276,7 @@ Station:
 | `Skills` | Recipe-level skill lines run once on completion; see below. |
 | `OverCookTime` | Ticks the finished result may sit uncollected in the output slot before it overcooks (`0` = never). |
 | `OverCookOutput` | Token or list the result becomes when it overcooks. Empty ⇒ no overcook even with `OverCookTime > 0`. |
-| `Conditions` | Skill condition lines, evaluated once when the GUI opens (a failing recipe is excluded from that session), same as `Furnace:`. |
+| `Conditions` | Live skill conditions checked for recipe selection and again before completion, same as `Furnace:`. |
 
 **Per-component `Return:`** (vanilla's bucket/bottle handoff, made explicit and per-recipe):
 

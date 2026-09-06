@@ -1,0 +1,12 @@
+SF_CinderGuard:
+  Type: HUSK
+  Display: '&6Cinder Guard'
+  Health: 30
+  Damage: 3
+  Options:
+    PreventOtherDrops: true
+  Drops:
+  - SF_RawOre 2-4 1
+  - SF_Focus 1 1
+  Skills:
+  - sound{s=block.anvil.land;v=0.4;p=1.5} @self ~onSpawn

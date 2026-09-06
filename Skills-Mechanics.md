@@ -529,3 +529,14 @@ mechanics/conditions/targeters in Java or JS.
 | [`Conditions`](Skills-Conditions) | StarScript's custom conditions. |
 | [`Targeters`](Skills-Targeters) | StarScript's custom targeters. |
 | [`Extension Scripting`](Skills-extensions) | write your own mechanics in Java or JS. |
+
+## Item queries, payments and deliveries
+
+| Mechanic | Description |
+|----------|-------------|
+| [`queryitems`](Skills-Mechanics-queryitems) | Queries inventory items with recipe metadata/PDC rules and item snapshots. |
+| [`itemtransaction`](Skills-Mechanics-itemtransaction) | Validates item, XP and storage currency costs together with item rewards. |
+| [`queuedelivery`](Skills-Mechanics-queuedelivery) | Queues persistent item deliveries, including offline recipients and manual claims. |
+| [`schedulejob`](Skills-Mechanics-queuedelivery) | Schedules a persistent named metaskill for a player. |
+| [`deferredwork`](Skills-Mechanics-queuedelivery) | Queries, cancels or retries delivery and job receipts. |
+| [`claimdelivery`](Skills-Mechanics-queuedelivery) | Claims a ready item delivery. |

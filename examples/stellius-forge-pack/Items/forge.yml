@@ -1,0 +1,39 @@
+# MythicMobs item definitions, also recognized by the Crucible item provider.
+# Vanilla materials keep this example usable without a resource pack.
+SF_Blade:
+  Id: DIAMOND_SWORD
+  Display: '&6Forge Blade'
+  Lore:
+  - '&7Repair and enchant this blade at /stelliusforge.'
+  - '&7Right-click to hear the forge ring.'
+  Skills:
+  - skill{s=SF_BladeRing} @self ~onUse
+
+SF_Hammer:
+  Id: IRON_PICKAXE
+  Display: '&eReusable Forge Hammer'
+  Lore:
+  - '&7Repairs a Forge Blade by 150-200 durability.'
+  - '&7Kept after use; pays 10 durability per step.'
+
+SF_RawOre:
+  Id: RAW_IRON
+  Display: '&6Unrefined Forge Ore'
+  Lore:
+  - '&7Right-click a lit campfire to refine this ore.'
+
+SF_Ingot:
+  Id: IRON_INGOT
+  Display: '&eGraded Forge Ingot'
+  Lore:
+  - '&7Campfire refining assigns quality 1-5 in PDC.'
+  - '&7Quality 4-5 repairs 300-400 durability.'
+  - '&7Quality 1-3 repairs 150-200 durability.'
+  - '&7Ungraded copies cannot repair items.'
+
+SF_Focus:
+  Id: LAPIS_LAZULI
+  Display: '&dTempering Dust'
+  Lore:
+  - '&7A MythicEnchants reagent for the Forge Blade.'
+  - '&7Consumed once when an enchant succeeds.'

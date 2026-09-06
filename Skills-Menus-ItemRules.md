@@ -208,3 +208,13 @@ Anvil:
 - [Artisan Workshop](Skills-Menus-ArtisanWorkshop): downloadable enchanting and anvil example, not bundled with the plugin.
 - [Functional Archetypes](Skills-Menus-Archetypes): region layouts and recipe fields.
 - [Menus](Skills-Menus): menu schema and icon mappings.
+
+## Live conditions and completion callbacks
+
+Item predicates work alongside a recipe's existing `Conditions` field, which is checked
+live and again before completion. `OnPreview`, `OnSuccess` and `OnFailure` call named
+metaskills with item snapshots and completion cost variables. Enchanting supports these
+fields on the group and continues to use MythicEnchants' offer API.
+
+See [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks) and the complete
+[Stellius Forge example](Examples-StelliusForge).

@@ -6,6 +6,11 @@
 - [Pack Scripts](Skills-PackScripts)
 - [Commands](Skills-Commands)
 
+**Examples**
+- [Stellius Forge](Examples-StelliusForge)
+- [Artisan Workshop](Skills-Menus-ArtisanWorkshop)
+- [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks)
+
 **Triggers**
 - [Triggers](Skills-Triggers)
 - [Compound Triggers](Skills-CompoundTriggers)

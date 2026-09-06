@@ -1,0 +1,169 @@
+# Standalone content pack. Nothing in this file is bundled with StarScript.
+SF_Forge:
+  Commands:
+  - name: stelliusforge
+    permission: starscript.example.stelliusforge
+  Skills:
+  - skill{s=SF_FirstVisit} @self
+  - incrementstorage{key=sf_forge_visits;amount=1;var=visits}
+  - openstarmenu{name=SF_Forge} @self
+  Menu:
+    Display: '<gold>Stellius Forge'
+    Schema:
+    - 'X EH X BUY X X X ST X'
+    - 'X EI ER X E1 E2 E3 X X'
+    - 'X X X X X X X X X'
+    - 'X AH X X X X X X X'
+    - 'X AI AC X AR X RH X X'
+    - 'X X X X X X X X X'
+    Icons:
+      Border: {Mapping: X, Material: BLACK_STAINED_GLASS_PANE, Display: ' '}
+      EnchantingHelp:
+        Mapping: EH
+        Material: ENCHANTING_TABLE
+        Display: '<light_purple>Tempering'
+        Lore:
+        - '<gray>Add one unenchanted Forge Blade and Tempering Dust.'
+        - '<gray>Choose a MythicEnchants offer and pay its XP cost.'
+        - '<gray>One dust is consumed on success.'
+        - '<gray>The blade receives a PDC stamp after enchanting.'
+      BuyIngot:
+        Mapping: BUY
+        Material: GOLD_INGOT
+        Display: '<gold>Commission a quality 5 ingot'
+        Lore:
+        - '<gray>Costs 2 raw ore, 1 XP level and 5 forge credits.'
+        - '<gray>Earn 5 credits for every completed repair.'
+        Skills:
+        - itemtransaction{cost=Crucible:SF_RawOre*2;give=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=5};levels=1;currency=sf_forge_credits;amount=5;onsuccess=SF_OrderComplete;onfailure=SF_OrderFailed} @self
+      Status:
+        Mapping: ST
+        Material: BOOK
+        Display: '<gold>Forge record'
+        Lore:
+        - '<gray>Click for completed work, credits and quality ingots.'
+        Skills:
+        - getstorage{key=sf_forge_visits;var=visits;default=0}
+        - getstorage{key=sf_forge_repairs;var=repairs;default=0}
+        - getstorage{key=sf_forge_enchants;var=enchants;default=0}
+        - getstorage{key=sf_forge_credits;var=credits;default=0}
+        - queryitems{item=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=4-5};var=ingots;property=pdc.int.stelliusforge:quality} @self
+        - 'message{m="<gold>Completed repairs: <skill.var.repairs>, enchants: <skill.var.enchants>, credits: <skill.var.credits>"} @self'
+        - 'message{m="<gray>Quality 4-5 ingots: <skill.var.ingots>; first quality: <skill.var.ingots_value>; slots: <skill.var.ingots_slots>"} @self'
+        - 'message{m="<gray>First-repair delivery: <script.work.forge-first-repair.status>"} @self' 
+        - 'message{m="<gold>Forge visits: <skill.var.visits>"} @self'
+        - queryitems{item=Crucible:SF_Blade;var=blade;property=pdc.string.stelliusforge:finish} @self
+        - 'message{m="<gray>First Forge Blade finish: <skill.var.blade_value>"} @self'
+      EnchantItem: {Mapping: EI, Material: DIAMOND_SWORD, Display: '<aqua>Forge Blade'}
+      EnchantReagent: {Mapping: ER, Material: LAPIS_LAZULI, Display: '<light_purple>Tempering Dust'}
+      FirstOffer: {Mapping: E1, Material: BOOK, Display: '<light_purple>First offer'}
+      SecondOffer: {Mapping: E2, Material: BOOK, Display: '<light_purple>Second offer'}
+      ThirdOffer: {Mapping: E3, Material: BOOK, Display: '<light_purple>Third offer'}
+      AnvilHelp:
+        Mapping: AH
+        Material: ANVIL
+        Display: '<gold>Blade repairs'
+        Lore:
+        - '<gray>Add a damaged Forge Blade below.'
+        - '<gray>Combine it with a graded ingot or a Forge Hammer.'
+        - '<gray>Click the result to repair; each step costs 1 level.'
+        - '<gray>Shift-click repeats until full or costs run out.'
+        - '<gray>Take the repaired blade from its INPUT slot.'
+      RepairInput: {Mapping: AI, Material: DIAMOND_SWORD, Display: '<aqua>Damaged Forge Blade'}
+      RepairReagent: {Mapping: AC, Material: IRON_INGOT, Display: '<yellow>Graded ingot or Forge Hammer'}
+      RepairResult: {Mapping: AR, Material: ANVIL, Display: '<green>Repair preview'}
+      RepairHelp:
+        Mapping: RH
+        Material: IRON_PICKAXE
+        Display: '<yellow>Repair costs'
+        Lore:
+        - '<gray>At 0-10 blade durability, quality 4-5 adds 450-500.'
+        - '<gray>Quality 4-5 ingot: adds 300-400 durability.'
+        - '<gray>Quality 1-3 ingot: adds 150-200 durability.'
+        - '<gray>Hammer: adds 150-200; loses 10 durability.'
+        - '<gray>Full blades pay no repair costs.'
+  Enchanting:
+    Groups:
+    - Item: EI
+      Reagent: ER
+      Offers: [E1, E2, E3]
+      Charge: true
+      Id: forge-tempering
+      Conditions:
+      - permission{p=starscript.example.stelliusforge} true
+      OnSuccess: SF_TemperComplete
+      OnFailure: SF_RecipeFailed
+      # No fixed StarScript Power: MythicEnchants owns the power calculation.
+      ItemRule: 'Crucible:SF_Blade{use.pdc.string.stelliusforge:finish=tempered}'
+      ReagentRule: 'Crucible:SF_Focus'
+  Anvil:
+    Groups:
+    - Input: AI
+      Combine: AC
+      Result: AR
+      Vanilla: false
+      Recipes:
+      # Recipe predicates are ANDed with the Crucible item identity.
+      # The narrow metadata + PDC case must precede the general quality rule.
+      - Id: forge-repair-1
+        Conditions:
+        - permission{p=starscript.example.stelliusforge} true
+        OnSuccess: SF_RepairComplete
+        OnFailure: SF_RecipeFailed
+        Input: 'Crucible:SF_Blade{meta.durability=0-10}'
+        Combine: 'Crucible:SF_Ingot{pdc.int.stelliusforge:quality=4-5}'
+        Repair: 450-500
+        Cost: 1
+        ItemCost: 1
+      - Id: forge-repair-2
+        Conditions:
+        - permission{p=starscript.example.stelliusforge} true
+        OnSuccess: SF_RepairComplete
+        OnFailure: SF_RecipeFailed
+        Input: 'Crucible:SF_Blade'
+        Combine: 'Crucible:SF_Ingot{pdc.int.stelliusforge:quality=4-5}'
+        Repair: 300-400
+        Cost: 1
+        ItemCost: 1
+      - Id: forge-repair-3
+        Conditions:
+        - permission{p=starscript.example.stelliusforge} true
+        OnSuccess: SF_RepairComplete
+        OnFailure: SF_RecipeFailed
+        Input: 'Crucible:SF_Blade'
+        Combine: 'Crucible:SF_Ingot{pdc.int.stelliusforge:quality=1-3}'
+        Repair: 150-200
+        Cost: 1
+        ItemCost: 1
+      - Id: forge-repair-4
+        Conditions:
+        - permission{p=starscript.example.stelliusforge} true
+        OnSuccess: SF_RepairComplete
+        OnFailure: SF_RecipeFailed
+        Input: 'Crucible:SF_Blade'
+        Combine: 'Crucible:SF_Hammer{meta.durability=10-250;consume=false;meta=durability{SUB=10}}'
+        Repair: 150-200
+        Cost: 1
+        ItemCost: 1
+
+# Only the included raw ore configures a clicked campfire.
+# The permission gates initial configuration, not later use of that block recipe.
+SF_RefineOre:
+  Conditions:
+  - haspermission{p=starscript.example.stelliusforge} true
+  - wearing{slot=HAND;item=SF_RawOre} true
+  Skills:
+  - 'campfirecook{input=Crucible:SF_RawOre;output=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=1-5};total=100} @TargetedLocation ~onInteract{action=RIGHT_CLICK_BLOCK;block=CAMPFIRE,SOUL_CAMPFIRE;hand=HAND;ignorecancelled=true}'
+
+# Repeatable admin supplies for the walkthrough, not a survival reward command.
+SF_DemoKit:
+  Commands:
+  - name: stelliusforgekit
+    permission: starscript.example.stelliusforge.admin
+  Conditions:
+  - hasinventoryspace{amount=>5} true
+  Skills:
+  - 'generateitem{item=SF_Blade;var=blade;meta=durability{SET=5}}'
+  - giveitem{variable=blade} @self
+  - giveitem{items=SF_Hammer 1,SF_RawOre 8,SF_Focus 3} @self
+  - message{m="<gold>Kit supplied. Refine ore at a lit campfire, then use /stelliusforge."} @self

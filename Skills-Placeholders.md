@@ -315,3 +315,9 @@ convention):
 - [Extension Scripting](Skills-extensions): write your own placeholder in Java/JS, backing `script.ext.NAME` (Premium).
 - [islpgroup](Skills-Conditions-islpgroup) / [haslpmeta](Skills-Conditions-haslpmeta): condition equivalents for the LuckPerms placeholders above.
 - [setlpgroup](Skills-Mechanics-setlpgroup) / [addlpgroup](Skills-Mechanics-addlpgroup) / [addlppermission](Skills-Mechanics-addlppermission): mutate the LuckPerms state these placeholders read.
+
+## Delivery and job receipts
+
+[`<script.work.ID.status>`](Skills-Placeholders-work) and related fields expose per-player
+receipt status, due time, remaining seconds and attempt count. `<script.work.count>`
+counts pending and ready work.

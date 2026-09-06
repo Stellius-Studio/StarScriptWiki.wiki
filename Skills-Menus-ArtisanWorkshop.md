@@ -43,6 +43,7 @@ For custom targets and reagents, replace the recipe tokens with your existing `C
 `Nexo:`, or `ItemsAdder:` IDs. There are no placeholder custom IDs in the runnable file.
 
 ## See Also
+- [Stellius Forge](Examples-StelliusForge): complete custom-item, mob-loot, campfire, repair, and enchanting pack.
 - [Item Rules](Skills-Menus-ItemRules)
 - [Functional Archetypes](Skills-Menus-Archetypes)
 - [Menus](Skills-Menus)

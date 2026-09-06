@@ -93,7 +93,7 @@ Real implemented targeters (not YAML compositions of existing ones) StarScript a
 
 | Targeter | Description |
 |----------|-------------|
-| [`droppedItems`](Skills-Targeters-droppeditems) (`@droppeditem`) | dropped item entities from a `dropslot` on-drop callback. |
+| [`droppedItems`](Skills-Targeters-droppeditems) (`@droppeditem`) | item entities from inventory drops, death loot, or a `dropslot` on-drop callback. |
 | [`displaysInRadius`](Skills-Targeters-displaysinradius) (`@DIR`) | text/item/block displays and interaction entities in radius. |
 | [`projectiles`](Skills-Targeters-projectiles) | in-flight projectile entities in radius. |
 | [`fluidSurface`](Skills-Targeters-fluidsurface) | topmost fluid surface below each inherited location. |

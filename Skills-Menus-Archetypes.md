@@ -119,6 +119,11 @@ Keeps progressing in the background even after every viewer closes the menu (per
 
 
 ## `Anvil:`
+Recipes support [item metadata/PDC rules and reusable reagents](Skills-Menus-ItemRules).
+Use `Repair: 150-200` instead of `Output` to add remaining durability in place, capped at
+the item's maximum. The result slot is the repair button; the item stays in the input slot.
+Full items pay no further costs. See [anvil repair amounts](Skills-Menus-ItemRules#anvil-repair-amounts).
+
 ```yaml
 Anvil:
   Groups:
@@ -142,6 +147,11 @@ cost/output are fully script-driven for a matched `Recipes:` entry.
 item), `Cost` (levels charged), `ItemCost` (how many of the combine item consumed), `MaxCost`
 (a level cap above which the recipe is blocked, vanilla-anvil style), `Conditions` (evaluated
 once at GUI open, same as Furnace).
+
+`Time` delays anvil operations. Costs are charged only when the completed operation is taken,
+and input changes reset the wait. Normal output recipes deliver to the player's inventory;
+repair recipes update the input item in place. Anvil previews retain their rolled metadata
+values while the input stacks remain unchanged.
 
 ### Real vanilla (and MythicEnchants) fallback
 ```yaml

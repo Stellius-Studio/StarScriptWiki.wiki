@@ -1,0 +1,24 @@
+# Command names and permission belong only to this standalone example.
+# @trigger opens/closes only the invoking player's tablist. Every viewer has a separate session.
+OpenPackTimeTab:
+  Commands:
+  - name: packtab
+    permission: starscript.example.packtab
+  Placeholders:
+    packtab_status_icon: status
+  Skills:
+  - opentablist{name=PackTimeTab} @trigger
+
+ClosePackTimeTab:
+  Commands:
+  - name: packtaboff
+    permission: starscript.example.packtab
+  Skills:
+  - closetablist @trigger
+
+ExportPackTimeTab:
+  Commands:
+  - name: packtabpack
+    permission: starscript.example.packtab
+  Skills:
+  - exporttablistpack{name=PackTimeTab}

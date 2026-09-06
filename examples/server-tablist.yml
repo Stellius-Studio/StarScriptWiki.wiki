@@ -1,0 +1,78 @@
+# Standalone example, not bundled with StarScript.
+# Needs PacketEvents and a Java 1.21.4+ client; generated pack metadata targets 1.21.11.
+ServerTab:
+  Commands:
+  - name: servertab
+    permission: starscript.example.servertab
+  Skills:
+  - opentablist{name=ServerTab} @trigger
+  Placeholders:
+    tablist_status_icon: status
+  Tablist:
+    Header: '<gold>Stellius In-Dev'
+    Footer: '<gray>Finder is Incredible'
+    Update: 20
+    Width: 140
+    RequirePack: true
+    # 22 entries -> two native columns of 11 rows.
+    Schema:
+    - 'H H'
+    - 'S S'
+    - 'W W'
+    - 'W W'
+    - 'W W'
+    - 'H H'
+    - 'N N'
+    - 'N N'
+    - 'N N'
+    - 'T P'
+    - 'H H'
+    Icons:
+      # This named mapping demonstrates icon selection through a script placeholder.
+      # Replace it with File: icons/status.png to use your own PNG after supplying the file.
+      status:
+        Font: minecraft:default
+        Glyph: '+'
+        Width: 6
+    Slots:
+      H:
+        Text: '<blue>----------------'
+        Align: CENTER
+        Icon: blue
+      S:
+        Text: '<blue><bold>Stellius'
+        Align: CENTER
+        Icon: '<script.tablist_status_icon>'
+      W:
+        Players: '@PIR{r=64}'
+        Sort: [DISTANCE, GROUP, ALPHA]
+        Text: '<displayname>'
+        Overflow: '<gray>... and <count> nearby.'
+        Icon: player
+      N:
+        Players: '@onlineplayers'
+        ExcludeSections: [W]
+        Sort: [GROUP, ALPHA]
+        Text: '<gray><nickname>'
+        Overflow: '<gray>... and <count> elsewhere.'
+        Icon: player
+      T:
+        Text: '<gray>Time: <script.time>'
+        Icon: '<script.tablist_status_icon>'
+      P:
+        Text: '<gray>Ping: <script.ping>ms'
+        Icon: green
+
+ServerTabOff:
+  Commands:
+  - name: servertaboff
+    permission: starscript.example.servertab
+  Skills:
+  - closetablist @trigger
+
+ServerTabPack:
+  Commands:
+  - name: servertabpack
+    permission: starscript.example.servertab
+  Skills:
+  - exporttablistpack{name=ServerTab}

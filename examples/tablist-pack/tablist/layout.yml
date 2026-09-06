@@ -1,0 +1,26 @@
+# Standalone example. Copy tablist/, tabslot/, and Scripts/ into one loaded Mythic pack.
+# PacketEvents is required. Three columns, five configured rows.
+# StarScript pads each column to 14 rows to preserve the requested native column count.
+PackTimeTab:
+  Header: '<gold>Stellius In-Dev'
+  Footer: '<gray>Finder is Incredible'
+  Update: 20
+  Width: 150
+  RequirePack: true
+  Schema:
+  - [h, h, h]
+  - [S, T, P]
+  - [W, W, W]
+  - [W, W, W]
+  - [h, h, h]
+  Icons:
+    status:
+      Font: minecraft:default
+      Glyph: '+'
+      Width: 6
+  Slots:
+  - h: header_slot
+  - S: title_slot
+  - T: time_slot
+  - P: ping_slot
+  - W: online_slot

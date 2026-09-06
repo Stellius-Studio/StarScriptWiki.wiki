@@ -1,0 +1,58 @@
+# Standalone example; not bundled with StarScript.
+# Requires PlaceholderAPI, PacketEvents, and a Java 1.21.4+ client.
+# StarScript provides all %starscript_*% values here; no extra PAPI expansions are needed.
+# Generated resource-pack metadata targets Java 1.21.11.
+PlaceholderTab:
+  Commands:
+  - name: placeholdertab
+    permission: starscript.example.placeholdertab
+  Placeholders:
+    tablayout: PlaceholderTab
+    tabicon: status
+    tabpair: '<caster.name> -> <trigger.name>'
+  Skills:
+  - opentablist{name=%starscript_tablayout%} @trigger
+  Tablist:
+    Header: '<gold>Viewer: <caster.name> <gray>| %starscript_ping%ms'
+    Footer: '<gray>Mythic clock: <script.time> | PAPI clock: %starscript_time%'
+    Update: 20
+    Width: 180
+    RequirePack: true
+    # Two columns; blank rows are added below to keep the native column count.
+    Schema:
+    - [S, P]
+    - [W, W]
+    - [W, W]
+    Icons:
+      status:
+        Font: minecraft:default
+        Glyph: '+'
+        Width: 6
+    Slots:
+      S:
+        Display: '<yellow>Live: <script.time>'
+        Icon: '%starscript_tabicon%'
+      P:
+        Display: '&aPAPI: %starscript_ping%ms &7| Mythic: <script.ping>ms'
+        Icon: green
+      W:
+        Players: '@onlineplayers'
+        Sort: [DISTANCE, ALPHA]
+        # The relational template receives viewer as caster and row player as trigger.
+        Display: '<gray>%rel_starscript_tabpair% | <target.name>: %starscript_ping%ms'
+        Overflow: '<gray>... and <count> more | Your ping: %starscript_ping%ms'
+        Icon: player
+
+PlaceholderTabOff:
+  Commands:
+  - name: placeholdertaboff
+    permission: starscript.example.placeholdertab
+  Skills:
+  - closetablist @trigger
+
+PlaceholderTabPack:
+  Commands:
+  - name: placeholdertabpack
+    permission: starscript.example.placeholdertab
+  Skills:
+  - exporttablistpack{name=%starscript_tablayout%}

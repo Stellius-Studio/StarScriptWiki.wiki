@@ -1,4 +1,7 @@
 ## Introduction
+A separate [Tablist](Skills-Tablists) section uses schema tokens for the player's tab overlay,
+with live player sections and resource-pack icon mappings.
+
 A `Menu:` section turns a script into a GUI, MythicMobs/MythicRPG custom-menu styled
 (`Display:`/`Schema:`/`Icons:`), opened for a player with [`openstarmenu`](Skills-Mechanics-openstarmenu).
 
@@ -158,6 +161,7 @@ real item-handling behavior, which always takes priority for the slot's actual c
 
 
 ## See Also
+- [Item Rules & Repairs](Skills-Menus-ItemRules): exact/ranged metadata and PDC checks, reusable ingredients, and anvil repair ranges.
 - [Functional Archetypes](Skills-Menus-Archetypes): Furnace/Anvil/Workbench/Station/Stonecutter/Grindstone/Brewing sections.
 - [Augments & Storage](Skills-Menus-Augments): dynamic archetype-swapping slots, and persisted free storage.
 - [`openstarmenu`](Skills-Mechanics-openstarmenu): opens a script's `Menu:` to a player.

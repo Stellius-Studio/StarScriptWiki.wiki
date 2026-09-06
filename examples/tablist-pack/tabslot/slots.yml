@@ -1,0 +1,42 @@
+# All named slots can be reused by other layouts in this pack.
+# Replace color icons with time_day/time_dusk/etc. after adding their PNGs under tablist/.
+header_slot:
+  Display: '<blue>----------------------'
+  Align: CENTER
+  Icon: blue
+
+title_slot:
+  Display: '<blue><bold>Stellius'
+  Align: CENTER
+  Icon: '<script.packtab_status_icon>'
+
+time_slot:
+  Conditions:
+  - dusk slot time_dusk
+  - night slot time_night
+  - dawn slot time_dawn
+  Icon: yellow
+  Display: '<yellow>Day: <world.time>'
+
+time_dusk:
+  Icon: '#FFD700'
+  Display: '<#FFD700>Dusk: <world.time>'
+
+time_night:
+  Icon: '#000080'
+  Display: '<#000080>Night: <world.time>'
+
+time_dawn:
+  Icon: '#FFB6C1'
+  Display: '<#FFB6C1>Dawn: <world.time>'
+
+ping_slot:
+  Icon: green
+  Display: '<gray>Ping: <script.ping>ms'
+
+online_slot:
+  Players: '@onlineplayers'
+  Sort: [DISTANCE, GROUP, ALPHA]
+  Display: '<displayname>'
+  Overflow: '<gray>... and <count> more.'
+  Icon: player

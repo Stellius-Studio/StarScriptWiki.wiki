@@ -1,6 +1,11 @@
 ## Description
 Fires when a player drops an item (`PlayerDropItemEvent`).
 
+Covers hotbar Q/Ctrl-Q, drops from inventory slots, dropping the cursor stack outside the
+inventory window, and other inventory actions that fire this event. Use
+[`@droppeditems`](Skills-Targeters-droppeditems) to target the dropped ground-item entity.
+For effects requiring an item already spawned into the world, use `~onItemDrop{delay=1}`.
+
 
 ## Config
 | Attribute | Description                                                    | Default |
@@ -12,6 +17,7 @@ Fires when a player drops an item (`PlayerDropItemEvent`).
 | Variable      | Description                    |
 |-----------------|--------------------------------------|
 | `event-item`     | The dropped item's material name      |
+| `event-item-object` | The dropped item stack, available to triggering-item mechanics |
 
 
 ## Examples
@@ -22,4 +28,5 @@ Skills:
 
 
 ## See Also
+- [droppeditems](Skills-Targeters-droppeditems): the dropped item entity and death loot.
 - [itemPickup](Skills-Triggers-itemPickup): the pickup equivalent.

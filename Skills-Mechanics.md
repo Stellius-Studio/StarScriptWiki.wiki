@@ -64,6 +64,11 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 |----------|-------------|
 | [`itemcolor`](Skills-Mechanics-itemcolor) | recolors leather armor, potions, or maps. |
 | [`itemglint`](Skills-Mechanics-itemglint) | forces or clears an item's enchant glint. |
+| [`itemdata`](Skills-Mechanics-itemdata) | applies metadata/PDC action blocks to an item. |
+| [`setslot`](Skills-Mechanics-setslot) | edits existing items or GUI icons in selected inventory slots. |
+| [`opentablist`](Skills-Tablists#opening-and-closing) | opens a named tablist layout; aliases `showtablist`, `settablist`. |
+| [`closetablist`](Skills-Tablists#opening-and-closing) | stops a layout and restores the previous list; alias `hidetablist`. |
+| [`exporttablistpack`](Skills-Tablists#resource-pack-icons) | exports local tablist PNGs and font mappings as a resource-pack ZIP. |
 | [`itemtooltip`](Skills-Mechanics-itemtooltip) | hides or shows an item's tooltip. |
 | [`setcustommodeldata`](Skills-Mechanics-setcustommodeldata) | sets the caster's main-hand item's legacy single-int custom model data. |
 

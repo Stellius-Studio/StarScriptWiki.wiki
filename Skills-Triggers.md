@@ -105,6 +105,7 @@ no trigger token runs on every event this script is bound to.
 | [`explode`](Skills-Triggers-explode) | fires on an entity or block explosion event. |
 | [`lightning`](Skills-Triggers-lightning) | fires on a lightning strike event. |
 | [`entityKnockback`](Skills-Triggers-entityKnockback) | fires when an entity receives knockback. |
+| [`entityDropItem`](Skills-Triggers-entityDropItem) | fires when a non-player entity drops an item. |
 | [`preSpawn`](Skills-Triggers-preSpawn) | fires before spawn finalization at the cancellation point. |
 | [`spawnerSpawn`](Skills-Triggers-spawnerSpawn) | fires when a mob spawner spawns an entity. |
 | [`damageByBlock`](Skills-Triggers-damageByBlock) | fires when the damage source is a block or environmental block cause. |

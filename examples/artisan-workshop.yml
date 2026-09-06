@@ -1,0 +1,85 @@
+# Standalone example. Copy into plugins/StarScript/scripts/ and reload StarScript.
+# Open as a player with /artisanworkshop (permission: starscript.example.artisanworkshop).
+# Not bundled with the plugin. Requires a build with GUI item rules and Repair support.
+ArtisanWorkshop:
+  Commands:
+  - name: artisanworkshop
+    permission: starscript.example.artisanworkshop
+  Skills:
+  - openstarmenu{name=ArtisanWorkshop} @trigger
+  Menu:
+    Display: '<gold>Artisan Workshop'
+    Schema:
+    - 'X EH X X X X X X X'
+    - 'X EI ER X E1 E2 E3 X X'
+    - 'X X X X X X X X X'
+    - 'X AH X X X X X X X'
+    - 'X AI AC X AR X H X X'
+    - 'X X X X X X X X X'
+    Icons:
+      Border: {Mapping: X, Material: BLACK_STAINED_GLASS_PANE, Display: ' '}
+      EnchantingHelp:
+        Mapping: EH
+        Material: ENCHANTING_TABLE
+        Display: '<light_purple>Enchanting'
+        Lore:
+        - '<gray>Place one unenchanted item and lapis below.'
+        - '<gray>Choose an offer to enchant it.'
+        - '<gray>Costs XP and one lapis per success.'
+        - '<gray>MythicEnchants supplies offers when enabled.'
+        - '<gray>Successful items receive a workshop PDC stamp.'
+      EnchantItem: {Mapping: EI, Material: DIAMOND_PICKAXE, Display: '<aqua>Item to enchant'}
+      EnchantReagent: {Mapping: ER, Material: LAPIS_LAZULI, Display: '<blue>Lapis reagent'}
+      FirstOffer: {Mapping: E1, Material: BOOK, Display: '<light_purple>First offer'}
+      SecondOffer: {Mapping: E2, Material: BOOK, Display: '<light_purple>Second offer'}
+      ThirdOffer: {Mapping: E3, Material: BOOK, Display: '<light_purple>Third offer'}
+      AnvilHelp:
+        Mapping: AH
+        Material: ANVIL
+        Display: '<gold>Repair station'
+        Lore:
+        - '<gray>Place a damaged diamond pickaxe below.'
+        - '<gray>Add iron ingots or one iron pickaxe.'
+        - '<gray>Click the result preview to repair in place.'
+        - '<gray>Each step adds 150-200 durability for 1 level.'
+        - '<gray>Shift-click repeats until full or costs run out.'
+        - '<gray>Take the repaired item from its input slot.'
+      RepairInput: {Mapping: AI, Material: DIAMOND_PICKAXE, Display: '<aqua>Damaged diamond pickaxe'}
+      RepairReagent: {Mapping: AC, Material: IRON_INGOT, Display: '<yellow>Iron ingot or iron pickaxe'}
+      RepairResult: {Mapping: AR, Material: ANVIL, Display: '<green>Repair preview'}
+      ReagentHelp:
+        Mapping: H
+        Material: IRON_PICKAXE
+        Display: '<yellow>Reagent choices'
+        Lore:
+        - '<gray>Iron ingot: consumes one per repair step.'
+        - '<gray>Iron pickaxe: kept, loses 10 durability per step.'
+        - '<gray>The pickaxe must have at least 10 durability.'
+        - '<gray>No repair costs are charged at full durability.'
+  Enchanting:
+    Groups:
+    - Item: EI
+      Reagent: ER
+      Offers: [E1, E2, E3]
+      Charge: true
+      # Power omitted: use MythicEnchants' location-based power scan when enabled.
+      # The provider sees the original item and reagent; this stamp is applied afterward.
+      ItemRule: '*{use.pdc.string.starscript:workshop=enchanted}'
+      ReagentRule: LAPIS_LAZULI
+  Anvil:
+    Groups:
+    - Input: AI
+      Combine: AC
+      Result: AR
+      Vanilla: false
+      Recipes:
+      - Input: DIAMOND_PICKAXE
+        Combine: IRON_INGOT
+        Repair: 150-200
+        Cost: 1
+        ItemCost: 1
+      - Input: DIAMOND_PICKAXE
+        Combine: 'IRON_PICKAXE{meta.durability=10-250;consume=false;use.meta.durability=-10}'
+        Repair: 150-200
+        Cost: 1
+        ItemCost: 1

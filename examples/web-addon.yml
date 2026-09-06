@@ -1,0 +1,68 @@
+# Standalone example for the StarScriptWeb managed addon.
+# Copy into plugins/StarScript/scripts/ (or a MythicMobs pack's script folder).
+# Enable Server.Enabled in plugins/StarScript/addons/StarScriptWeb/config.yml.
+# Set Server.PublicUrl to a client-reachable URL before sending resource packs.
+# Put a valid resource pack named tab-icons.zip inside the addon's files/ directory.
+
+WebExampleRoutes:
+  Skills:
+  - webroute{path=/health;body=ready;auth=false} ~onServerStart
+  - webroute{path=/hooks/echo;method=POST;dynamic=true} ~onServerStart
+
+# POST to /hooks/echo with Authorization: Bearer <Server.Token>.
+# Each concurrent request carries its own webrequestid.
+WebExampleEcho:
+  Skills:
+  - webrespond{request=<skill.var.webrequestid>;body=<skill.var.webbody>;type=application/json} ~onWebRequest{path=/hooks/echo;method=POST}
+
+WebExampleCheck:
+  Commands:
+  - name: webcheck
+    permission: starscript.web.example
+    cooldown: 2
+    console: false
+  Skills:
+  - httprequest{id=health;url=http://127.0.0.1:8765/health} @self
+
+WebExampleCheckResult:
+  Skills:
+  - 'message{m="<green>HTTP <skill.var.webstatus>: <skill.var.webbody>"} @self ~onWebResponse{id=health} ?httpsuccess{id=health}'
+  - 'message{m="<red>Request failed: <skill.var.weberror>"} @self ~onWebResponse{id=health;state=ERROR,TIMEOUT,CANCELLED}'
+  - message{m="<yellow>HTTP returned <skill.var.webstatus>"} @self ~onWebResponse{id=health;status=300-599}
+
+WebExamplePublish:
+  Skills:
+  - webhost{id=tabicons;file=tab-icons.zip;resourcepack=true} ~onServerStart
+
+# Also send after publication so players already online can receive the pack.
+WebExamplePublished:
+  Skills:
+  - websendpack{id=tabicons;prompt="Install the server's tab icons?"} @onlineplayers ~onWebFileHosted{id=tabicons;state=HOSTED}
+  - 'consolemessage{message="Tab icon publication failed: <skill.var.weberror>"} ~onWebFileHosted{id=tabicons;state=ERROR}'
+
+WebExampleJoin:
+  Skills:
+  - websendpack{id=tabicons;prompt="Install the server's tab icons?"} @self ~onJoin{delay=20} ?webfileexists{id=tabicons}
+
+WebExamplePackStatus:
+  Skills:
+  - message{m="<green>Tab icons are ready."} @self ~onWebPackStatus{id=tabicons;status=SUCCESSFULLY_LOADED}
+  - 'message{m="<yellow>Tab icons were not loaded: <skill.var.webstatus>"} @self ~onWebPackStatus{id=tabicons;status=DECLINED,FAILED_DOWNLOAD,INVALID_URL,FAILED_RELOAD}'
+
+# Example payload builder. Call this metaskill after changing the URL to your own
+# HTTP service or Discord webhook. It is not automatically run on join or startup.
+WebExamplePost:
+  Skills:
+  - webjson{id=notice;action=parse;value="{}"} @self
+  - webjson{id=notice;action=set;path=/content;value="Hello from <caster.name>"} @self
+  - httprequest{id=notice;url=https://example.com/webhook;method=POST;json=notice} @self
+
+# WebSocket client example. Set this URL to your own WS/WSS endpoint before calling it.
+WebExampleConnect:
+  Skills:
+  - websocketopen{id=feed;url=ws://127.0.0.1:8766/feed} @self
+
+WebExampleSocket:
+  Skills:
+  - websocketsend{id=feed;message="Hello from <caster.name>"} @self ~onWebSocket{id=feed;event=open}
+  - 'message{m="<gray>Feed: <skill.var.webbody>"} @self ~onWebSocket{id=feed;event=text}'

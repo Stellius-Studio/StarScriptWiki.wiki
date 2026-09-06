@@ -22,3 +22,7 @@ SendToLobby:
 
 ## Aliases
 - [x] transfer
+
+## See Also
+
+- [`transferplayer`](Skills-Mechanics-transferplayer): native client transfers using a host and port.

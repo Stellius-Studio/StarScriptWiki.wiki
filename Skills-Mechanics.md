@@ -13,6 +13,7 @@ StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in
 | [`pvp`](Skills-Mechanics-pvp) | toggles PvP for a world. |
 | [`whitelist`](Skills-Mechanics-whitelist) | toggles the server whitelist. |
 | [`connect`](Skills-Mechanics-connect) | sends a player to another backend server, such as BungeeCord or Velocity. |
+| [`transferplayer`](Skills-Mechanics-transferplayer) | sends a player a native client transfer request for a destination host and port. |
 | [`sendpluginmessage`](Skills-Mechanics-sendpluginmessage) | relays a custom multi-field payload to another backend server or a named player, over the same proxy channel family as `connect`. |
 | [`stopserver`](Skills-Mechanics-stopserver) | shuts down the server. |
 
@@ -289,6 +290,11 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 |----------|-------------|
 | [`brushableitem`](Skills-Mechanics-brushableitem) | places a suspicious sand/gravel block that drops a custom item (+ weighted extras) when brushed. |
 | [`bannerlayer`](Skills-Mechanics-bannerlayer) | adds, sets, removes or clears a pattern layer on a banner block or held banner item. |
+| [`containerlock`](Skills-Mechanics-containerlock) | sets, clears or reads a native container lock using a named or custom item key. |
+| [`containerlid`](Skills-Mechanics-containerlid) | opens, closes, toggles or reads a container's forced lid state. |
+| [`lecternpage`](Skills-Mechanics-lecternpage) | sets, advances or reads the displayed page of a lectern book. |
+| [`campfirecook`](Skills-Mechanics-campfirecook) | adjusts campfire cooking and defines block-local recipes using vanilla or custom item matchers. |
+| [`crafterslots`](Skills-Mechanics-crafterslots) | enables, disables, toggles or reads slots in a vanilla crafter. |
 
 
 ## Screens & effects

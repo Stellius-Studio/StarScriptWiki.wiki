@@ -1,0 +1,7 @@
+# Save as plugins/StarScript/scripts/campfire-targetedlocation.yml.
+# Run /starscript reload, then right-click a lit campfire with raw iron in your main hand.
+# Each inserted raw iron becomes an iron ingot after 200 cooking ticks.
+# The clicked campfire supplies the location; no world name or coordinates are needed.
+TargetedIronCampfire:
+  Skills:
+  - campfirecook{input=RAW_IRON;output=IRON_INGOT;total=200} @TargetedLocation ~onInteract{action=RIGHT_CLICK_BLOCK;block=CAMPFIRE,SOUL_CAMPFIRE;hand=HAND;ignorecancelled=true}

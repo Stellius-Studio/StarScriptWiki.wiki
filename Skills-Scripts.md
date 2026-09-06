@@ -80,6 +80,13 @@ A command's caster and trigger are the same player object, so `@trigger` silentl
 to zero targets and the command runs with no visible effect at all, no error anywhere.
 
 
+## `Parameters:` and `Returns:`
+
+Scripts can declare typed inputs, and optional return types for synchronous function calls.
+See [Functions](Skills-Functions) for definitions and `callfunction`/`returnvalue` examples.
+[Collection operations](Skills-Mechanics-collection) work on lists and maps in existing
+skill variables. [Validation and tracing](Skills-Commands) help inspect configurations and casts.
+
 ## `Placeholders:`: script-defined placeholders
 ```yaml
 MyScript:

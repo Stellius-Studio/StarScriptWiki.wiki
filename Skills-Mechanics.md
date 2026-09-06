@@ -3,6 +3,14 @@ StarScript scripts get every MythicMobs mechanic for free. The mechanics below a
 StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in equivalent for.
 
 
+## Values and functions
+
+| Mechanic | Description |
+|----------|-------------|
+| [collection](Skills-Mechanics-collection) | Creates, edits, sorts, filters and reduces lists/maps in skill variables. |
+| [callfunction](Skills-Mechanics-callfunction) | Calls a typed metaskill and captures its return value. |
+| [returnvalue](Skills-Mechanics-returnvalue) | Returns a typed value and ends the current function call. |
+
 ## Admin / Moderation
 | Mechanic | Description |
 |----------|-------------|
@@ -408,7 +416,7 @@ players).
 | Mechanic | Description |
 |----------|-------------|
 | [`savestructure`](Skills-Mechanics-savestructure) | captures a two-corner region into a structure template. |
-| [`placestructure`](Skills-Mechanics-placestructure) | places a saved structure template. |
+| [`placestarstructure`](Skills-Mechanics-placestarstructure) | places a saved structure template. |
 | [`deletestructure`](Skills-Mechanics-deletestructure) | deletes a saved structure template. |
 
 

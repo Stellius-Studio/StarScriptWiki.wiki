@@ -11,7 +11,7 @@ True if a structure template with the given id has been saved.
 ## Examples
 ```yaml
 Skills:
-- placestructure{id=myplugin:arena1} @Ring{radius=0} ?structureexists{id=myplugin:arena1}
+- placestarstructure{id=myplugin:arena1} @Ring{radius=0} ?structureexists{id=myplugin:arena1}
 ```
 
 

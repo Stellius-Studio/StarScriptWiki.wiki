@@ -2,6 +2,9 @@
 Places a previously-saved structure template at the target location. No WorldEdit/FAWE
 dependency, unlike MythicMobs' own `WEPasteSchematic`.
 
+Previously named `placestructure`. Update existing StarScript skill lines to
+`placestarstructure`; the old name is not registered as an alias, to avoid addon conflicts.
+
 
 ## Attributes
 | Attribute       | Aliases | Description                                                              | Default |
@@ -17,7 +20,7 @@ dependency, unlike MythicMobs' own `WEPasteSchematic`.
 ## Examples
 ```yaml
 Skills:
-- placestructure{id=myplugin:arena1} @Ring{radius=0}
+- placestarstructure{id=myplugin:arena1} @Ring{radius=0}
 ```
 
 

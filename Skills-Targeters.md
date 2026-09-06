@@ -3,6 +3,11 @@ StarScript scripts get every MythicMobs targeter for free. On top of that, StarS
 you define your **own** named targeters in YAML, each one wrapping one or more base targeters and
 unioning their entities together.
 
+## Targeting stored values
+
+[`@Value{var=name}`](Skills-Targeters-Value) resolves a player/entity value, UUID or list
+from a skill variable. This works with typed command arguments and function results.
+
 ## Defining Your Own Targeter
 Files in the `plugins/StarScript/scripts/targeters/`
 Drop one or more `.yml` files in `plugins/StarScript/scripts/targeters/`. Each top-level key

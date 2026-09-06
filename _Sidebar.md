@@ -7,6 +7,7 @@
 - [Commands](Skills-Commands)
 
 **Examples**
+- [Commands and Functions](Examples-CommandFunctions)
 - [Stellius Forge](Examples-StelliusForge)
 - [Artisan Workshop](Skills-Menus-ArtisanWorkshop)
 - [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks)
@@ -23,6 +24,8 @@
 - [Custom Commands](Skills-CustomCommands)
 
 **Values**
+- [Functions](Skills-Functions)
+- [Collection Operations](Skills-Mechanics-collection)
 - [Placeholders](Skills-Placeholders)
 - [MetaKeywords](Skills-MetaKeywords)
 

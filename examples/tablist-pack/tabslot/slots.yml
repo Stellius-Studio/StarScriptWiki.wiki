@@ -1,7 +1,7 @@
 # All named slots can be reused by other layouts in this pack.
 # Replace color icons with time_day/time_dusk/etc. after adding their PNGs under tablist/.
 header_slot:
-  Display: '<blue>----------------------'
+  Display: '<blue>----------------'
   Align: CENTER
   Icon: blue
 
@@ -24,7 +24,7 @@ time_dusk:
 
 time_night:
   Icon: '#000080'
-  Display: '<#000080>Night: <world.time>'
+  Display: '<#7F9FFF>Night: <world.time>'
 
 time_dawn:
   Icon: '#FFB6C1'

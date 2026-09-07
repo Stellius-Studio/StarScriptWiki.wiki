@@ -5,7 +5,7 @@ PackTimeTab:
   Header: '<gold>Stellius In-Dev'
   Footer: '<gray>Finder is Incredible'
   Update: 20
-  Width: 150
+  Width: 100
   RequirePack: true
   Schema:
   - [h, h, h]

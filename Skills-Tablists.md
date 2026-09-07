@@ -205,8 +205,16 @@ capacity or change overflow counts.
 For example, the four-row, three-column schema above renders with ten additional blank rows
 under each column. Schemas already at or above the minimum keep their configured height.
 The rendered layout never exceeds 80 entries or 20 rows. Padding remains part of the native
-tablist, so its background, default heads, or ping indicators may still be visible. A
-nine-column schema cannot be displayed literally; arrange its content within four columns.
+tablist, so its background and row spacing remain visible. With the generated resource pack
+loaded, unused heads are covered by a dark square and decorative rows have no ping indicator.
+Real player rows retain their ping indicator, including when they use a custom icon. Minecraft
+has no per-row head visibility flag, so the head cover is an opaque mask rather than transparent
+space. Without the pack, default heads and the unknown-ping symbol remain visible.
+
+The generated pack makes `minecraft:icon/ping_unknown` transparent. This also affects other
+tablist entries using that sprite while the pack is loaded; the five normal ping sprites are
+unchanged. Export and send the updated pack after upgrading an existing layout.
+A nine-column schema cannot be displayed literally; arrange its content within four columns.
 
 ## Slot fields
 | Field | Meaning | Default |

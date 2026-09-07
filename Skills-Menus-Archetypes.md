@@ -337,6 +337,8 @@ Stonecutter:
       Output: STONE_BRICKS
     - Input: STONE
       Output: STONE_STAIRS
+    - Input: STONE
+      Output: STONE_SLAB*2
 ```
 A plain chest-style GUI, **not** a real `InventoryType.STONECUTTER`. No fuel/cost/combine, since a
 real stonecutter has neither.
@@ -355,6 +357,21 @@ Script-declared `Recipes:` matches are shown first, followed by every real serve
 [`registerstonecuttingrecipe`](Skills-Mechanics-registerstonecuttingrecipe)) whose input choice
 also accepts the current item: a Stonecutter section gives you every real vanilla stonecutting
 option for free, with custom recipes appearing first in the list.
+When a matching script recipe already produces the same plain vanilla item and quantity,
+the equivalent server recipe is omitted from the result grid to avoid duplicate choices.
+
+The bundled `scripts/functional-guis.yml` example explicitly lists all 254 vanilla Java 1.21.11
+stonecutting recipes across 58 input materials, including every copper oxidation and waxed
+variant. The list uses the quantities from that version's game data. Existing server copies
+of the example are preserved on plugin updates; copy the updated `CustomStonecutter` section
+into your script to use the complete explicit list.
+
+Each successful result click consumes one input and awards the displayed output count.
+Server-registered recipes retain their per-craft quantity, such as two slabs from one stone.
+For script-declared recipes, append `*N` to `Output` to set the count explicitly, for example
+`Output: minecraft:stone_slab*2`. Without a suffix, the resolved item's original stack size is
+used (one for a plain vanilla material). If the player's inventory cannot fit the entire
+output, the craft awards nothing and consumes no input.
 
 
 ## `Grindstone:`

@@ -1,4 +1,8 @@
 ## Description
+Use `sendstarresourcepack` to select StarScript's implementation. `sendresourcepack`
+remains an alias for versions without a built-in mechanic of that name. MythicMobs 5.12.1
+has its own `sendresourcepack`, which takes precedence and uses different hash handling.
+
 Sends a resource pack to a player by URL/hash, via [PacketEvents](https://github.com/retrooper/packetevents)
 directly rather than Bukkit's own `Player#setResourcePack`. `id=` gives the pack its own identity
 so it can later be removed independently of any other pack sent to the same player, without
@@ -29,14 +33,14 @@ accepted/declined/loaded it.
 ```yaml
 SendCosmeticsPack:
   Skills:
-  - sendresourcepack{url=https://example.com/cosmetics.zip;hash=3a1b...;id=cosmetics;message="<yellow>Optional cosmetics pack"} @trigger
+  - sendstarresourcepack{url=https://example.com/cosmetics.zip;id=cosmetics;message="<yellow>Optional cosmetics pack"} @self
 ```
 
 ```yaml
 # required=true - declining kicks the player, so make the message clear about that.
 SendRequiredPack:
   Skills:
-  - sendresourcepack{url=https://example.com/required.zip;hash=9f2e...;id=core;required=true;message="<red>This pack is required to play."} @trigger
+  - sendstarresourcepack{url=https://example.com/required.zip;id=core;required=true;message="<red>This pack is required to play."} @self
 ```
 
 

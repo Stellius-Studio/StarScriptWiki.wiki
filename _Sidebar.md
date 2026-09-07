@@ -24,8 +24,8 @@
 - [Custom Commands](Skills-CustomCommands)
 
 **Values**
-- [Functions](Skills-Functions)
-- [Collection Operations](Skills-Mechanics-collection)
+- [Skills That Give Back a Result](Skills-Functions)
+- [Lists and Named Values](Skills-Mechanics-collection)
 - [Placeholders](Skills-Placeholders)
 - [MetaKeywords](Skills-MetaKeywords)
 

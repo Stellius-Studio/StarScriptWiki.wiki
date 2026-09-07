@@ -1,13 +1,15 @@
 ## Introduction
 
-This standalone example combines typed commands, shared subcommands, list/map operations,
-typed function returns, a per-entry callback, and a player argument targeter. It calculates
-a workshop quote and sends the result to a selected online player. It does not charge items
-or currency. The example is not bundled into the base plugin.
+This worked example asks a skill for a list of prices and their total, then displays each
+price and sends the workshop quote to an online player chosen in the command. It does not
+charge items or currency. The example is not bundled into the base plugin.
 
 Save the YAML below as `plugins/StarScript/scripts/workshop-quotes.yml`, then run
 `/ss reload`. Grant `workshop.quote` to users of the quote command. The label command is
 unrestricted. No custom item packs or third-party item providers are required.
+
+Start with [Skills That Give Back a Result](Skills-Functions) for a smaller example.
+This example uses the new `skillresult` and `sendresult` names and needs an updated plugin build.
 
 ## Configuration
 
@@ -28,7 +30,7 @@ WorkshopQuoteCommand:
       min: 1
       max: 5
   Skills:
-  - callfunction{skill=WorkshopPrices;arg.multiplier=$arg-multiplier;var=quote}
+  - skillresult{skill=WorkshopPrices;arg.multiplier=$arg-multiplier;into=quote}
   - collection{op=get;var=quote;key=prices;into=prices}
   - collection{op=get;var=quote;key=total;into=total}
   - collection{op=foreach;var=prices;skill=WorkshopShowPrice}
@@ -44,7 +46,7 @@ WorkshopPrices:
   - 'collection{op=transform;var=prices;expression="<skill.var.entry>*<skill.var.param-multiplier>";type=int}'
   - collection{op=reduce;var=prices;reduce=sum;type=int;into=total}
   - 'collection{op=map;var=quote;value={"prices":"$prices","total":"$total"}}'
-  - returnvalue{value=$quote}
+  - sendresult{value=$quote}
 
 WorkshopShowPrice:
   Parameters:
@@ -94,6 +96,6 @@ It does not run the command a second time.
 ## See Also
 
 - [Custom Commands](Skills-CustomCommands)
-- [Functions](Skills-Functions)
-- [Collection operations](Skills-Mechanics-collection)
+- [Skills That Give Back a Result](Skills-Functions)
+- [Lists and named values](Skills-Mechanics-collection)
 - [Value targeter](Skills-Targeters-Value)

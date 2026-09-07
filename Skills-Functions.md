@@ -1,74 +1,107 @@
 ## Introduction
 
-StarScript metaskills can declare typed `Parameters:` and a `Returns:` type. They still
-execute through Mythic's skill engine, with its mechanics, conditions and targeters.
+Use `skillresult` when one skill needs an answer from another skill, such as a repair
+amount or a price. The other skill uses `sendresult` to send that answer back.
+The docs sometimes call this a **function**: it is a skill that gives back a result.
+
+For ordinary actions such as sending a message or playing an effect, keep using
+`skill{s=...}`. You only need this pair when you want to save and use an answer.
+
+## First example: calculate a repair amount
+
+Save both definitions in a StarScript script file, such as
+`plugins/StarScript/scripts/repair.yml`:
 
 ```yaml
 RepairAmount:
   Parameters:
     base: {type: int, min: 1, max: 100}
-    multiplier: {type: decimal, default: 2}
+    multiplier: {type: int, default: 2}
   Returns: int
   Skills:
-  - 'returnvalue{expression="<skill.var.param-base>*<skill.var.param-multiplier>"}'
+  - 'sendresult{expression="<skill.var.param-base>*<skill.var.param-multiplier>"}'
+
+ShowRepairAmount:
+  Skills:
+  - skillresult{skill=RepairAmount;arg.base=20;into=repair}
+  - 'message{m="Repair amount: <skill.var.repair>"} @self'
 ```
+
+When `ShowRepairAmount` runs, it asks `RepairAmount` to calculate with a base of `20`.
+The multiplier defaults to `2`, so the answer is `40`. That answer is saved as `repair`
+and the next line displays it.
+
+| Part | What it means |
+|------|---------------|
+| `Parameters:` | Inputs the skill accepts. Here, `base` and `multiplier`. |
+| `type: int` | A whole number. Use `decimal` for fractional numbers, `text` for words, or `boolean` for true/false. |
+| `default: 2` | Use 2 when the caller leaves this input out. |
+| `Returns: int` | This skill must give back a whole number. |
+| `arg.base=20` | Pass 20 as the `base` input. |
+| `<skill.var.param-base>` | Read that input inside the called skill. |
+| `into=repair` | Save the answer in the skill variable `repair`. |
+| `sendresult` | Send the answer back and stop the called skill. The calling skill continues. |
+
+The older names `callfunction` (also `functioncall`) and `returnvalue` still work as
+aliases for `skillresult` and `sendresult`. Existing scripts do not need changing.
+The new names require a plugin build that includes these aliases.
+
+## Passing existing values
+
+Use `$variable` to pass a saved value to another skill:
 
 ```yaml
 Skills:
-- callfunction{skill=RepairAmount;arg.base=20;var=repair}
-- 'message{m="Repair amount: <skill.var.repair>"} @self'
+- skillresult{skill=RepairAmount;arg.base=$requested;into=repair}
 ```
 
-## Parameters
+In StarScript value fields, `$requested` passes the value itself, including a whole list,
+item or player. `<skill.var.requested>` also preserves the value when it fills the entire
+field. Putting it inside a sentence produces text instead.
 
-`Parameters:` accepts a map as above, or a list of named definitions. Types, defaults,
-`optional`, `min`, `max` and `choices` follow [typed command arguments](Skills-CustomCommands#typed-arguments).
-Use lowercase names consistently. Converted inputs are available in `param-<name>` skill
-variables and the native `parameters` map, plus Mythic's text parameter system.
+Input names should be lowercase. Inside the called skill, inputs are available as
+`param-<name>` skill variables, in the `parameters` map, and through Mythic's text parameters.
+`Parameters:` accepts the named entries shown above or a list of named definitions.
+For optional inputs, limits and allowed choices, see [typed command arguments](Skills-CustomCommands#typed-arguments).
 
-`$param-base` or an exact `<skill.var.param-base>` in StarScript value fields preserves
-the underlying datatype. Interpolation into a larger string produces text.
+Define these skills in StarScript script files or a pack's `Scripts/` folder.
+Adding `Parameters:` and `Returns:` to an ordinary Mythic `Skills/` definition is not enough.
+A StarScript skill may also declare inputs without `Returns:` and be used through
+`skill{s=NotifyRepair;amount=20}`. That validates the inputs before running the skill and
+its conditions, using ordinary Mythic variable sharing and timing.
 
-A script can declare `Parameters:` without `Returns:`. Mythic callers can invoke it with
-`skill{s=NotifyRepair;amount=20}`. Inputs are validated before the body, and conditions
-see converted parameters. These native calls keep Mythic's variable sharing and timing;
-they do not capture return values.
+## If the skill cannot give an answer
 
-Declare contracts in StarScript script files, including pack `Scripts/` folders.
-Adding these fields to an ordinary Mythic `Skills/` definition does not turn it into a
-StarScript function.
-
-## Returning values
-
-`callfunction` requires `Returns:`. It retains caster, trigger and targets, copies the
-caller's skill variables, binds inputs, and executes synchronously. `returnvalue` converts
-the result and ends that call. The caller continues; later function lines do not execute.
-
-Local variable and collection changes stay inside the call. The returned value is copied
-back. World, inventory and persistent-storage changes are real side effects, not rolled back.
-`Returns: void` can finish normally or use `returnvalue` without a value.
-
-Returning functions cannot wait or schedule their return. Timing checks reject `delay`,
-wait mechanics, nonzero delay/repeat/target intervals, and asynchronous bodies. Named nested
-calls must resolve statically for timing checks. Third-party mechanics' internal scheduled
-work cannot provide a later return. Use ordinary skills and callbacks for work that waits.
-Function nesting is limited to 32 calls.
-
-## Failure handling
-
-`callfunction` sets `function_success` and `function_error`. Invalid inputs, blocked execution,
-an incorrect return type or a missing synchronous return fail the call. The destination is
-cleared on failure or a void return. The caller continues; gate dependent actions when needed.
+After `skillresult`, `function_success` tells you whether it worked, and `function_error`
+explains a failure. These variable names stay the same for both the new and old mechanics.
+An invalid input, failed condition, cooldown, wrong result type or missing result can fail
+the call. The answer variable is cleared on failure. The next caller line still runs,
+so check success before using the answer:
 
 ```yaml
 Skills:
-- callfunction{skill=RepairAmount;arg.base=$requested;var=repair}
+- skillresult{skill=RepairAmount;arg.base=$requested;into=repair}
 - 'message{m="Calculated <skill.var.repair>."} @self ?CompareValues{val1=<skill.var.function_success>;val2=true;op=EQUALS}'
 ```
 
+## Advanced behavior and limits
+
+- The answer must be ready immediately. Returning skills cannot use delays, wait mechanics,
+  nonzero delay/repeat/target intervals, or asynchronous execution. Use ordinary skills and
+  callbacks for work that waits. A third-party mechanic cannot send an answer back later.
+- The called skill keeps the caster, trigger and targets. It gets a copy of the caller's
+  skill variables. Changes to those variables, including lists, stay inside the call;
+  only the returned value is copied back.
+- Changes to the world, inventories or persistent storage still take effect, even if the
+  call later fails.
+- `sendresult` ends the called skill. Lines after it do not run.
+- `Returns: void` means no answer. The skill may finish normally or use `sendresult` without
+  a value. The caller's answer variable is cleared.
+- Nested skill names must be known when timing checks run. Nesting is limited to 32 calls.
+
 ## See Also
 
-- [callfunction](Skills-Mechanics-callfunction)
-- [returnvalue](Skills-Mechanics-returnvalue)
-- [Collection operations](Skills-Mechanics-collection)
-- [Complete example](Examples-CommandFunctions)
+- [skillresult](Skills-Mechanics-callfunction)
+- [sendresult](Skills-Mechanics-returnvalue)
+- [Lists and named values](Skills-Mechanics-collection)
+- [Workshop quote example](Examples-CommandFunctions)

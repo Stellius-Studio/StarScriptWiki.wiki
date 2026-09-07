@@ -1,29 +1,37 @@
 ## Description
 
-Returns a value from an active [callfunction](Skills-Mechanics-callfunction) call and ends
-that function. The caller continues. This requires a function call; it is not a general
-return from a native `skill{s=...}` cast.
+`sendresult` sends an answer back to [skillresult](Skills-Mechanics-callfunction) and stops
+the called skill. The calling skill then continues with that answer.
+
+Alias: `returnvalue`. Existing scripts still work. The new name requires an updated plugin
+build. This mechanic is for skills run through `skillresult` or its aliases; it is not a
+general stop command for ordinary `skill{s=...}` calls.
+
+## Example
+
+```yaml
+RepairAmount:
+  Parameters:
+    base: int
+  Returns: int
+  Skills:
+  - 'sendresult{expression="<skill.var.param-base>*2"}'
+```
+
+Calling this with `skillresult{skill=RepairAmount;arg.base=20;into=repair}` saves `40`
+as `repair`. Any lines after `sendresult` in `RepairAmount` are skipped.
+
+To send back an existing value, including a list, use `sendresult{value=$filtered_items}`.
+For the complete caller example, see [Skills That Give Back a Result](Skills-Functions).
 
 ## Attributes
 
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
-| value | v | Literal, JSON, placeholder or native `$variable` to return. | No value |
-| expression | | Mythic numeric expression; takes precedence over `value`. | None |
+| value | v | Answer to send back: a value, JSON, placeholder or `$variable`. | No value |
+| expression | | Numeric calculation to send back. Used instead of `value` when both are set. | None |
 
-The result must convert to `Returns:`. A conversion failure ends the function and reports
-an error to its caller. Use no value with `Returns: void`.
-
-## Examples
-
-```yaml
-Skills:
-- 'returnvalue{expression="<skill.var.param-amount>*2"}'
-```
-
-```yaml
-Skills:
-- returnvalue{value=$filtered_items}
-```
-
-See [Functions](Skills-Functions) for parameter definitions and timing rules.
+The answer must match the skill's `Returns:` type, or be convertible to it. A conversion
+failure stops the called skill and reports an error to the caller. With `Returns: void`,
+use `sendresult` without a value. Answers must be ready immediately; see the
+[timing rules](Skills-Functions#advanced-behavior-and-limits).

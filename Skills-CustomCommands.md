@@ -171,8 +171,8 @@ literal subcommands. Named arguments also feed matching [Parameters](Skills-Func
 
 ## See Also
 
-- [Functions](Skills-Functions)
-- [Collection operations](Skills-Mechanics-collection)
+- [Skills That Give Back a Result](Skills-Functions)
+- [Lists and named values](Skills-Mechanics-collection)
 - [Complete command and function example](Examples-CommandFunctions)
 - [Scripts](Skills-Scripts): the full script file format `Commands:` is one part of.
 - [`/starscript test`](Skills-Commands#starscript-test-script-player): runs a script directly without needing its own registered command.

@@ -3,13 +3,13 @@ StarScript scripts get every MythicMobs mechanic for free. The mechanics below a
 StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in equivalent for.
 
 
-## Values and functions
+## Lists and skill results
 
 | Mechanic | Description |
 |----------|-------------|
-| [collection](Skills-Mechanics-collection) | Creates, edits, sorts, filters and reduces lists/maps in skill variables. |
-| [callfunction](Skills-Mechanics-callfunction) | Calls a typed metaskill and captures its return value. |
-| [returnvalue](Skills-Mechanics-returnvalue) | Returns a typed value and ends the current function call. |
+| [collection](Skills-Mechanics-collection) | Keeps several values in a list or under names; reads and updates them. |
+| [skillresult](Skills-Mechanics-callfunction) | Runs another skill and saves its answer. Aliases: `callfunction`, `functioncall`. |
+| [sendresult](Skills-Mechanics-returnvalue) | Sends the answer back and stops the called skill. Alias: `returnvalue`. |
 
 ## Admin / Moderation
 | Mechanic | Description |

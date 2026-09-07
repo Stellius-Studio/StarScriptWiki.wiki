@@ -1,29 +1,44 @@
 ## Description
 
-Calls a [typed StarScript metaskill](Skills-Functions) with `Returns:` and stores its result.
-Alias: `functioncall`. Available in StarScript and other Mythic skill lists.
+`skillresult` runs another skill and saves its answer in a skill variable. Use it for
+reusable calculations, such as asking a pricing skill for the cost of a repair.
 
-## Attributes
-
-| Attribute | Aliases | Description | Default |
-|-----------|---------|-------------|---------|
-| skill | s | Function name; accepts placeholders. | Required |
-| arg.NAME | | Named input, such as `arg.amount=5`; accepts literals, JSON, `$variable` and placeholders. | Declared function default |
-| var | into | Destination skill variable name. | `result` |
-
-An exact `$variable` or `<skill.var.variable>` retains its item, player, list or map type.
-Unknown arguments are rejected. Inputs resolve before replacing the destination, so
-`arg.amount=$result;var=result` is allowed.
-
-The mechanic sets `function_success` to `true` or `false`, and `function_error` to an
-explanation on failure. Calls are synchronous and use isolated skill variables. See
-[Functions](Skills-Functions) for timing and side-effect behavior.
+Aliases: `callfunction`, `functioncall`. Existing scripts still work. The new name requires
+an updated plugin build. Available in StarScript and other Mythic skill lists; the skill
+being called must be a StarScript definition with `Returns:`.
 
 ## Example
 
 ```yaml
 Skills:
-- callfunction{skill=RepairAmount;arg.base=20;arg.multiplier=2;var=repair}
+- skillresult{skill=RepairAmount;arg.base=20;arg.multiplier=2;into=repair}
+- 'message{m="Repair amount: <skill.var.repair>"} @self'
 ```
 
-The complete `RepairAmount` definition is on [Functions](Skills-Functions).
+This passes `base=20` and `multiplier=2` to `RepairAmount`, saves its answer as `repair`,
+and displays it. See [Skills That Give Back a Result](Skills-Functions) for the complete
+`RepairAmount` definition and a walkthrough.
+
+## Attributes
+
+| Attribute | Aliases | Description | Default |
+|-----------|---------|-------------|---------|
+| skill | s | Name of the skill to ask for an answer. Accepts placeholders. | Required |
+| arg.NAME | | Input to pass, such as `arg.base=20`. The name must appear in the skill's `Parameters:`. | The input's declared default, if any |
+| into | var | Skill variable in which to save the answer. | `result` |
+
+To pass a saved value, use `arg.base=$requested`. Lists, items and players are kept as
+values when passed with `$variable` or an exact `<skill.var.variable>` placeholder.
+Inputs also accept literals and JSON. Unknown inputs are rejected. Inputs are read before
+the answer variable is replaced, so `arg.base=$result;into=result` works.
+
+## Results and failures
+
+The called skill sends its answer back with [sendresult](Skills-Mechanics-returnvalue).
+It must finish immediately and cannot wait or delay its answer. Its local variable changes
+stay inside the call.
+
+`function_success` is `true` or `false`; `function_error` explains failures. These names
+are unchanged. On failure or a `void` result, the answer variable is cleared. The calling
+skill continues, so check success before using an answer that might be missing.
+See [failure handling and limits](Skills-Functions#if-the-skill-cannot-give-an-answer).

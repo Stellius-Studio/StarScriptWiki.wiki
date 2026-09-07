@@ -26,5 +26,5 @@ a function parameter, or a result variable such as `winner` for a returned playe
 ## See Also
 
 - [Custom Commands](Skills-CustomCommands)
-- [Functions](Skills-Functions)
-- [Collection operations](Skills-Mechanics-collection)
+- [Skills That Give Back a Result](Skills-Functions)
+- [Lists and named values](Skills-Mechanics-collection)

@@ -82,9 +82,10 @@ to zero targets and the command runs with no visible effect at all, no error any
 
 ## `Parameters:` and `Returns:`
 
-Scripts can declare typed inputs, and optional return types for synchronous function calls.
-See [Functions](Skills-Functions) for definitions and `callfunction`/`returnvalue` examples.
-[Collection operations](Skills-Mechanics-collection) work on lists and maps in existing
+Scripts can accept inputs through `Parameters:` and give back an answer with `Returns:`.
+Use these when you want to reuse a calculation or ask another skill for a value.
+See [Skills That Give Back a Result](Skills-Functions) for definitions and `skillresult`/`sendresult` examples.
+[Lists and named values](Skills-Mechanics-collection) work on lists and maps in existing
 skill variables. [Validation and tracing](Skills-Commands) help inspect configurations and casts.
 
 ## `Placeholders:`: script-defined placeholders

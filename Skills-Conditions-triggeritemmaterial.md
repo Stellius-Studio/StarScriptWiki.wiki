@@ -4,6 +4,11 @@ as `getnbt`/`setnbt`, so it reliably checks whatever item a trigger actually exp
 `~onInventoryClick`'s clicked item), unlike MythicMobs' own `triggerItemType`/`itemType`
 conditions which read a different data source.
 
+For `~onInteract`, omitting `slot=` checks the material captured from the event's own hand.
+It still matches after an earlier mechanic consumes the last held item. An empty offhand
+does not fall back to the main hand. Use `slot=hand` or `slot=offhand` to inspect the current
+contents of that equipment slot instead.
+
 
 ## Attributes
 | Attribute | Aliases   | Description                                                              | Default |

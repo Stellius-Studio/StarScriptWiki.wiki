@@ -21,7 +21,7 @@ client's command list is recalculated); subcommand-depth rules are enforced live
 structure. This is why a single mechanic accepts both shapes of `path=` rather than being
 root-only.
 
-By default the rule is scoped to the cast target (`@self` for the usual `~onConnect` case, or any
+By default the rule is scoped to the cast target (`@self` for the usual `~onJoin{delay=1}` case, or any
 other single-player target). Pass `global=true` to hide the command for every player instead,
 which is useful for a command you never want anyone tab-completing, regardless of permission.
 
@@ -44,7 +44,7 @@ Reversed by [`showcommand`](Skills-Mechanics-showcommand), which removes a rule 
 ```yaml
 HideFaweFromNonStaff:
   Skills:
-  - 'hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onConnect'
+  - 'hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onJoin{delay=1}'
 ```
 > Hides every WorldEdit `//` subcommand from tab-complete for players who lack `fawe.tab`.
 > They can still run the commands if they otherwise have permission, they just won't see them

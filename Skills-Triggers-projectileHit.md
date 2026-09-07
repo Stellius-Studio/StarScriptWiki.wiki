@@ -2,6 +2,8 @@
 Fires when a player's projectile hits something (`ProjectileHitEvent`). The target is the hit
 entity (if any) or the hit block's location (if any).
 
+Use `@targeted` for the hit entity. The shooter is the caster and can be addressed with `@self`; it is not included among the hit targets.
+
 
 ## Config
 | Attribute  | Description                                                       | Default |
@@ -29,8 +31,15 @@ The hitface vector, combined with `@targetedLocation{x=;y=;z=}`, reaches the blo
 the hit block (e.g. to remove fire the snowball put itself next to rather than the block it hit):
 
 ```yaml
-Skills:
-- setblock{material=AIR} @targetedLocation{x=<skill.var.event-hitface-x>;y=<skill.var.event-hitface-y>;z=<skill.var.event-hitface-z>} ~onProjectileHit{projectile=SNOWBALL} ?blockType{types=FIRE,SOUL_FIRE}
+ExtinguishImpact:
+  Skills:
+  - skill{s=ExtinguishAdjacentFire} @origin{x=<skill.var.event-hitface-x>;y=<skill.var.event-hitface-y>;z=<skill.var.event-hitface-z>} ~onProjectileHit{projectile=SNOWBALL} ?variableisset{var=skill.event-hitface}
+
+ExtinguishAdjacentFire:
+  TargetConditions:
+  - blockType{types=FIRE,SOUL_FIRE} true
+  Skills:
+  - setblock{material=AIR} @targetedLocation
 ```
 
 

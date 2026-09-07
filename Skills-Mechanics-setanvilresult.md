@@ -4,6 +4,10 @@ Overrides the result item of an in-progress vanilla anvil combine while a
 meaningful inside a skill bound to that trigger; outside its execution window (e.g. called from
 an unrelated skill) this mechanic no-ops and fails.
 
+The `item` token accepts an optional `*N` count, such as `item=IRON_INGOT*4`.
+The anvil result preview uses that count. Without a suffix, the resolved item's stack size
+is retained.
+
 
 ## Attributes
 | Attribute | Aliases | Description                                                                    | Default |

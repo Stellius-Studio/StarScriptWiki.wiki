@@ -5,6 +5,9 @@ that campfire, using StarScript's shared item matcher and item resolver.
 
 The target is a campfire block in an already loaded chunk. All times are in ticks.
 
+The custom recipe `output` accepts `*N` to set the items produced per cooked input,
+for example `output=COOKED_BEEF*2`. The cooking event and resulting drop retain that count.
+
 ## Attributes
 
 | Attribute | Aliases | Description | Default |

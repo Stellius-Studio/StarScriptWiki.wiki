@@ -73,6 +73,26 @@ their real math isn't exposed as queryable data anywhere, so they're entirely
 script/recipe-driven.
 
 
+## Output quantities
+
+Recipe `Output` tokens accept a `*N` suffix to set the number of items produced per craft,
+for example `Output: minecraft:iron_ingot*4`. This applies to Workbench, Furnace, Anvil,
+Grindstone, Stonecutter, Loom, Cartography, Smithing, Brewing, and Station recipes, including
+each Station `Output` and `OverCookOutput` list entry. It also works with custom item providers
+and item rules, such as `MythicItem:reward*3` or `input{meta.display-name=Refined}*2`.
+
+The suffix sets the output count; it does not multiply ingredient costs. Without a suffix,
+the item provider's stack size is retained (one for a plain material or `input`). Result-slot
+previews and recipe preview callbacks use the same count as the output that will be produced.
+
+Station recipes split large outputs across their output slots. Furnace and Brewing recipes
+require the entire result to fit in their single output or bottle slot; otherwise they retain
+the input instead of discarding extra items. Brewing applies the output count to each item in
+a matching bottle slot, previews that total, and consumes the shared reagent once when at
+least one slot completes. For example, two input items and `Output: IRON_INGOT*4` produce
+eight ingots, provided all eight fit in that bottle slot.
+Station overcook replacements also wait until all replacement items fit.
+
 ## `Furnace:`
 ```yaml
 Skills:
@@ -308,8 +328,10 @@ The region itself stamps nothing and knows nothing about skills: the lines do th
 pattern: the recipe `Skills:` seeds an NBT tag, each component appends its own id to it, and a
 separate `~onItemConsume` script reads that tag back (`getnbt`) and dispatches
 (`forEachValue` → `variableskill{s=<skill.value>}`), so a crafted item's effect is composed from
-what went into it. If nobody is viewing the menu when a background cook finishes, the hook is
-skipped and the item is placed unstamped.
+what went into it. Closing the menu does not skip the hook: the player who started the cook
+remains its caster. If that player is offline, a cook that needs player skills or conditions
+waits at completion with its ingredients intact. The player identity and progress persist
+across restarts, so completion can run when the player returns and the station is loaded.
 
 ### Overcook
 

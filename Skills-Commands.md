@@ -54,6 +54,25 @@ mechanic/condition/targeter resolution, static skill references, collection conf
 statically supplied function arguments, and item-rule syntax in item fields. Custom Mythic
 registrations are checked after their deferred load pass.
 
+Validation also checks whether conditions, mechanics and targeters support the context where they are
+used. It checks caster, trigger, entity-target and location-target conditions, menu icon
+conditions, inline targeter filters, and mechanics paired with explicit targeters. For example,
+`damage{a=1} @origin` is reported because `damage` needs an entity and `@origin` selects a
+location. The error includes the configuration path and the supported contexts.
+
+Targeter checks include addon targeters, fallback targeters and each selector's own inline
+conditions. Unknown names are reported even inside fallbacks. Running `/ss validate` without
+a script name also reads YAML targeter definitions under `scripts/targeters/` and the matching
+Mythic pack folders. It checks their base selectors, duplicate names and per-entity conditions.
+These definitions combine entities, so a location-only base such as `Origin` is an error.
+Their separate `conditions:` lists must support evaluation on an entity without skill metadata.
+
+Mythic's supported conversions remain valid: a location condition can check an entity's
+location, and a location mechanic can run at entity targets. Mechanics that require no target
+are also accepted. Inherited targets, mixed target types and mechanics with custom dispatch
+may require a runtime-only check instead of an error. Applicability checks inspect registered
+interfaces without evaluating conditions, resolving live targets or executing mechanics.
+
 Errors identify a configuration path such as `forge.yml:RepairAmount.Skills[2]`; list indices
 are one-based, not physical file line numbers. Dynamic values are checked during execution.
 Provider availability, live conditions, targets and third-party behavior still depend on

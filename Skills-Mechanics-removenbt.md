@@ -13,7 +13,7 @@ Removes one NBT tag from the caster's/target's main-hand item.
 ## Examples
 ```yaml
 Skills:
-- removenbt{key=owner} @trigger
+- removenbt{custom=true;key=owner} @self
 ```
 
 

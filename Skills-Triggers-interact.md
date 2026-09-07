@@ -20,6 +20,8 @@ or regardless of what else is listening.
 | Variable        | Description                                                                    |
 |-------------------|-------------------------------------------------------------------------------------|
 | `event-action`     | The `Action` enum name                                                              |
+| `event-hand`       | The event's hand, `HAND` or `OFF_HAND`; empty when no hand applies |
+| `event-item`       | Material used for the interaction, or `AIR` for an empty hand |
 | `event-block`      | Only set if a block was clicked: the block's material name; the target is also set to the clicked block's location in that case |
 
 

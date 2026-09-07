@@ -4,6 +4,10 @@ furnace UI and StarScript's own `Furnace:` GUI regions (which already fall back 
 cooking recipes automatically).
 
 
+`result` accepts an optional `*N` output count, for example `result=IRON_INGOT*4`.
+Without a suffix, the resolved item's original stack size is retained. The registered recipe
+result carries this count into recipe previews and crafting.
+
 ## Attributes
 | Attribute   | Aliases | Description                                                | Default |
 |-------------|---------|------------------------------------------------------------------|---------|

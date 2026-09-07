@@ -18,20 +18,19 @@ Reads one NBT tag from the caster's/target's item into a skill variable
 ## Examples
 ```yaml
 Skills:
-- getnbt{key=owner;type=string;var=itemOwner} @trigger
-- message{m="Owner: <skill.var.itemOwner>"} @trigger
+- getnbt{custom=true;key=owner;type=string;var=itemOwner} @self
+- 'message{m="Owner: <skill.var.itemOwner>"} @self
 ```
 
 ```yaml
-# Dumps every top-level tag on the item's real vanilla NBT.
+# Dumps every top-level vanilla component on the item.
 Skills:
-- getnbt{all=true;var=dump} @trigger
-- message{m="<skill.var.dump>"} @trigger
+- getnbt{all=true;var=dump} @self
+- message{m="<skill.var.dump>"} @self
 ```
 `custom=true` combines with `all=true` to dump StarScript's own custom sub-compound instead. A
 compound-typed tag's value in the dump is its own nested NBT-Json rendering (not flattened); a
-list-typed tag's value is reported as `[list:TYPE]` rather than its contents; read a specific
-list with `key=`/`type=` instead.
+list-typed tag's value is reported as `[list:TYPE]` rather than its contents.
 
 
 ## Aliases

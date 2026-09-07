@@ -7,6 +7,10 @@ as the GUI-recipe system: a bare/namespaced vanilla material (`IRON_INGOT`,
 `Nexo:some_id`, `ItemsAdder:some_id`).
 
 
+`result` accepts an optional `*N` output count, for example `result=IRON_INGOT*4`.
+Without a suffix, the resolved item's original stack size is retained. The registered recipe
+result carries this count into recipe previews and crafting.
+
 ## Attributes
 | Attribute    | Aliases | Description                                                                      | Default |
 |--------------|---------|-------------------------------------------------------------------------------------|---------|

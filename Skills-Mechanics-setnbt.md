@@ -1,6 +1,10 @@
 ## Description
 Writes one NBT tag on the caster's/target's item.
 
+Use `custom=true` for your own tags, such as `owner` or `charge`. They are stored
+under `starscript-custom` inside `minecraft:custom_data`. The default mode writes
+registered vanilla components, such as `minecraft:rarity`.
+
 
 ## Attributes
 | Attribute | Aliases | Description                                                                        | Default |
@@ -15,12 +19,12 @@ Writes one NBT tag on the caster's/target's item.
 ## Examples
 ```yaml
 Skills:
-- setnbt{key=owner;value="<trigger.name>";type=string} @trigger
+- setnbt{custom=true;key=owner;value="<caster.name>";type=string} @self
 ```
 
 ```yaml
 Skills:
-- setnbt{key=charge;value=5;type=int;custom=true} @trigger
+- setnbt{key=charge;value=5;type=int;custom=true} @self
 ```
 
 

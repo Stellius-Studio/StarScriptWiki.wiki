@@ -1,6 +1,6 @@
 ## Description
 Merges a full raw NBT compound string (SNBT syntax, e.g.
-`{CustomModelData:5,display:{Name:"foo"}}`) into the caster's/target's main-hand item. Use
+`{flag:1b,count:7}` with `custom=true`) into the resolved item. Use
 this instead of `setnbt` when you need to write more than one tag, or nested/list values, in
 a single mechanic call.
 
@@ -16,7 +16,7 @@ a single mechanic call.
 ## Examples
 ```yaml
 Skills:
-- mergenbt{compound="{CustomModelData:5,display:{Name:'\"Special Sword\"'}}"} @trigger
+- mergenbt{custom=true;compound="{flag:1b,count:7}"} @self
 ```
 
 

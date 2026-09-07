@@ -3,6 +3,10 @@ Registers a real vanilla transmute recipe that changes an input item's material 
 its other data (used by vanilla for dyeing shulker boxes). Only `result=`'s material is used;
 its other data is discarded in favor of the input item's own data.
 
+Transmute recipes cannot configure an output quantity because the server API accepts only a
+result material. A result stack with a count other than one returns `INVALID_CONFIG` instead
+of silently discarding the requested count.
+
 
 ## Attributes
 | Attribute  | Aliases | Description                                              | Default |

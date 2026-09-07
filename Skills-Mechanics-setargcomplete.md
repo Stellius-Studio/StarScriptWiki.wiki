@@ -34,7 +34,7 @@ the previous `values=` for that path.
 ```yaml
 WarpArgSuggestions:
   Skills:
-  - 'setargcomplete{path="warp";values="spawn|mine|shop"} @self ~onConnect'
+  - 'setargcomplete{path="warp";values="spawn|mine|shop"} @self ~onJoin{delay=1}'
 ```
 > Typing `/warp <tab>` suggests `spawn`, `mine`, `shop`, even if `/warp` belongs to another
 > plugin entirely.

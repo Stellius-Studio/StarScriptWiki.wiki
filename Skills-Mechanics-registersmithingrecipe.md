@@ -3,6 +3,10 @@ Registers a real vanilla smithing-table transform recipe (template + base + addi
 same shape as netherite upgrades).
 
 
+`result` accepts an optional `*N` output count, for example `result=IRON_INGOT*4`.
+Without a suffix, the resolved item's original stack size is retained. The registered recipe
+result carries this count into recipe previews and crafting.
+
 ## Attributes
 | Attribute  | Aliases | Description                                                          | Default |
 |------------|---------|---------------------------------------------------------------------------|---------|

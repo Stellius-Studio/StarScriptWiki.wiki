@@ -48,9 +48,26 @@ leaf        := any real MythicMobs condition line, e.g. healthpercent{p=<50}, is
   against the caster, not just `a`.
 - A leaf/group with no enclosing scope call defaults to **caster**, matching MythicMobs' own
   default for a plain `Conditions:` entry.
-- `target(...)` only has a real subject when the skill line actually has a resolved target (from
-  its own targeter), the same rule as any other MythicMobs condition attached to a per-target skill
-  line.
+- Use `TargetConditions:` when `target(...)` must inspect the selected entity or block location.
+  A plain inline `?condition` runs as a caster condition before that line's targeter is applied.
+  Entity-only conditions do not match a block location.
+
+For example, this checks the block above the clicked decorated pot:
+
+```yaml
+CheckPotLid:
+  Skills:
+  - skill{s=SolidPotLid} @origin{y=1} ~onInteract{action=RIGHT_CLICK_BLOCK;block=DECORATED_POT}
+
+SolidPotLid:
+  TargetConditions:
+  - compound{target(isblocksolid && !blockType{types=COBWEB})} true
+  Skills:
+  - cancelEvent @self
+```
+
+Compound leaves are prepared during loading so the first interaction does not have to load
+its custom conditions. Reloading also refreshes the resolved condition cache.
 
 
 ## Named: `scripts/conditions/*.yml`

@@ -6,6 +6,10 @@ match against), so declare the same recipe in the script's own `Recipes:` list u
 `Brewing:` section if you also want it usable in a custom brewing GUI.
 
 
+`result` accepts an optional `*N` output count, for example `result=IRON_INGOT*4`.
+Without a suffix, the resolved item's original stack size is retained. The registered recipe
+result carries this count into recipe previews and crafting.
+
 ## Attributes
 | Attribute   | Aliases | Description                                    | Default |
 |-------------|---------|------------------------------------------------------|---------|

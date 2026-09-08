@@ -1,12 +1,17 @@
 ## Description
-Forces the chunks around a player to unload and immediately reload server-side, so any change the
-client wouldn't otherwise notice (biome-color-affecting datapack/WorldEdit edits, block changes
-made while the player wasn't nearby, etc.) gets naturally resent through the server's normal
-chunk-tracking pipeline.
+Attempts to unload and reload server chunks in a square around the targeted player. It saves
+each chunk while requesting the unload, then requests the chunk again. This uses Bukkit and
+does not require PacketEvents. It operates on shared world chunks, so it is not a per-player
+packet refresh.
 
-Pure Bukkit under the hood, not PacketEvents, so no dependency required. Synchronous: forces an
-actual chunk unload+reload-from-disk rather than an in-memory resend, so a large `radius=` on a
-busy server can be noticeably heavier than a single-chunk call.
+The server can refuse to unload a chunk. The mechanic does not check the unload result, so a
+successful skill result does not guarantee the client received fresh chunk data. Work runs
+synchronously; use small radii to limit chunk loading and disk activity.
+
+This does not refresh the client's biome registry. After changing fog or colors in
+`biome-effects.yml`, run `/ss reload` and use
+[refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles) for the player, or reconnect.
+See [Biome Visual Profiles](Examples-BiomeProfiles) for an online editing example.
 
 
 ## Attributes

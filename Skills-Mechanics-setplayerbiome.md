@@ -1,38 +1,107 @@
 ## Description
-Repaints the chunks around a player with a different biome, visible ONLY to that player: a
-client-side illusion via PacketEvents. The server's real biome data, and every other player's
-view of the same chunks, is untouched. Use [changebiome](Skills-Mechanics-changebiome) instead if
-you want a REAL, server-truth biome change everyone sees.
+Changes the appearance of already-sent chunks for one player using PacketEvents. Choose a
+registered biome with `biome=`, or a custom visual profile with `profile=`. The world biome
+and other players remain unchanged. Use [changebiome](Skills-Mechanics-changebiome) for a real
+world change.
 
-`biome=` names one of vanilla's ~60 registered biomes (e.g. `plains`, `desert`, `the_end`).
-
-Paints the player's full loaded Y column at each targeted chunk X/Z. Biome data is stored per
-4×4×4 section, but the packet this uses always replaces every section in a chunk column at once,
-so there's no partial-height option.
-
-Reverts automatically once the player leaves render distance and the chunk naturally reloads
-with the server's real biome. There's no separate "clear" call; repaint with the real biome name
-to undo immediately, or use [reloadchunks](Skills-Mechanics-reloadchunks) to force an unload/reload.
-
-Requires the PacketEvents plugin installed alongside StarScript (soft dependency); see
-[Requirements](Skills-Triggers-resourcePackResponse#requirements).
-
-
-## Attributes
-| Attribute | Aliases | Description                                    | Default |
-|-----------|---------|---------------------------------------------------|---------|
-| biome     |         | Vanilla biome name (e.g. `plains`, `desert`, `the_end`). Required. | none (required) |
-| radius    | r       | How many chunks out from the player's current chunk to paint, in a square. `0` paints only the player's own chunk. | `0` |
-
-
-## Examples
 ```yaml
-IllusionOfWinter:
+EnchantedVision:
   Skills:
-  - setplayerbiome{biome=snowy_plains;radius=3} @trigger
+  - setplayerbiome{profile=enchanted;radius=3} @trigger
 ```
 
+Profiles can control fog, sky, water, underwater fog, grass, foliage and dry foliage colors.
+They also support fog distances on Minecraft 1.21.11 and the supported 26.x releases, including
+26.1, 26.1.1, 26.1.2 and 26.2. Install PacketEvents 2.13.0 or a compatible newer release.
+Custom profiles require the client and server to use the same protocol version; translated
+connections do not receive custom profiles.
+
+## Attributes
+
+| Attribute | Aliases | Description | Default |
+|-----------|---------|-------------|---------|
+| biome | | Registry key such as `minecraft:plains`, `desert`, or a datapack biome sent to this client. Required unless `profile` is supplied. | none |
+| profile | | Name under `Profiles` in `biome-effects.yml`, such as `enchanted`. Also accepts `starscript:enchanted`. Takes precedence over `biome`. Supports placeholders. | none |
+| radius | r | Square radius in chunks around the player. `0` paints only the current chunk. Only chunks already sent to the player are included. | `0` |
+
+The full height of each selected chunk is painted. The effect is a one-time packet update:
+new chunks are not automatically painted, and a server resend or chunk reload replaces the
+illusion. Repeat the mechanic if your script needs to maintain the effect.
+
+## Visual profiles
+
+Edit `plugins/StarScript/biome-effects.yml`. A starter `enchanted` profile is created when
+PacketEvents is installed. Colors accept quoted `'#RRGGBB'`, quoted `'0xRRGGBB'`, or decimal
+RGB integers from 0 to 16777215. Quote hex colors so YAML does not treat `#` as a comment.
+
+```yaml
+Profiles:
+  enchanted:
+    base: minecraft:plains
+    fog-color: '#8866AA'
+    sky-color: '#9988DD'
+    water-color: '#4477CC'
+    water-fog-color: '#223366'
+    grass-color: '#55AA88'
+    foliage-color: '#66BB99'
+    dry-foliage-color: '#AA9977'
+    grass-color-modifier: none
+    fog-start-distance: 0
+    fog-end-distance: 96
+```
+
+Omitted settings come from `base`. Bases can be vanilla or server datapack biomes; profiles
+cannot inherit from other profiles. Profile names use lowercase letters, digits, `_`, `-`
+and `/`. Selecting `profile=enchanted` is equivalent to `biome=starscript:enchanted`.
+
+| Setting | Meaning |
+|---------|---------|
+| `fog-color` | Atmospheric fog tint |
+| `sky-color` | Sky tint |
+| `water-color` | Water surface tint |
+| `water-fog-color` | Underwater fog tint |
+| `grass-color` | Grass tint |
+| `foliage-color` | Biome-tinted foliage color; some blocks have fixed colors |
+| `dry-foliage-color` | Dry foliage tint |
+| `grass-color-modifier` | `none`, `swamp`, or `dark_forest`; supplying `grass-color` defaults this to `none` |
+| `fog-start-distance`, `fog-end-distance` | Atmospheric fog distances in blocks |
+| `sky-fog-end-distance`, `cloud-fog-end-distance` | Sky and cloud fog end distances |
+| `water-fog-start-distance`, `water-fog-end-distance` | Underwater fog distances |
+
+Client biome blending, weather, dimension settings, resource packs and graphics settings can
+influence the final appearance. These profiles change biome visuals; they do not change real
+weather, terrain, spawning or server-side biome conditions.
+
+Run `/ss reload` after editing, then use [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles)
+for the player, or reconnect, to receive new or changed definitions. The refresh briefly reloads
+the world view. Players retain their previous definitions until refreshed. Switching between
+profiles already sent to a player is immediate and needs no refresh or resource pack.
+Invalid configuration keeps the last successfully loaded profiles and reports the error.
+
+Custom definitions share the client biome registry's existing palette capacity. With vanilla
+1.21.11/26.1 registries there is room for 63 profiles; 26.2 has room for 62. Datapack biomes
+use some of that capacity. Profiles that do not fit are logged and unavailable on that
+connection, rather than changing how existing chunk palettes are encoded.
+
+## Restore the normal view
+
+A successful registry refresh reloads the world view with its actual biome layout, including
+mixed biomes and vertical differences:
+
+```yaml
+RestoreNormalView:
+  Skills:
+  - refreshbiomeprofiles @trigger
+```
+
+Repainting with `biome=plains` paints the entire selected area as plains; it does not restore
+a mixed original layout.
 
 ## See Also
-- [changebiome](Skills-Mechanics-changebiome): a REAL, permanent-or-temporary biome change, visible to everyone, with rollback.
-- [reloadchunks](Skills-Mechanics-reloadchunks): force-refresh a player's chunks (e.g. to revert an illusion early).
+
+- [Biome Visual Profiles: setup and online edits](Examples-BiomeProfiles)
+- [changebiome](Skills-Mechanics-changebiome)
+- [reloadchunks](Skills-Mechanics-reloadchunks)
+
+A chunk reload only refreshes the biome IDs in chunk data. It cannot update the custom
+color and fog definitions stored in the client registry.

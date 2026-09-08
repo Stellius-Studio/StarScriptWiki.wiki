@@ -9,6 +9,11 @@ count; see [Universal trigger token options](Skills-Scripts#universal-trigger-to
 `event-message` variable, just a dedicated trigger name so a first-time-welcome script doesn't
 need the config flag at all.
 
+Paper reconfiguration, including [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles),
+can cause a new join event without the player disconnecting. Do not start a registry refresh
+unconditionally from a join script. For initial connection work using identity variables only,
+use [~onConnect](Skills-Triggers-connect).
+
 
 ## Config
 | Attribute | Description                                              | Default |

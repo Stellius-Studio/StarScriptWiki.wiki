@@ -1,7 +1,11 @@
 ## Description
-Fires exactly once per player, right after their client finishes loading terrain and is actually
+Fires when the player's client reports that it has finished loading terrain and is
 ready to be shown things, driven by the real vanilla serverbound `minecraft:player_loaded`
 packet (added in Minecraft 1.21.4), via PacketEvents.
+
+This can fire again after [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles)
+returns the player to the world. Use it to reapply a biome visual after loading. Do not start
+a registry refresh unconditionally here, because each refresh can cause another ready event.
 
 Unlike [`~onJoin`](Skills-Triggers-join) (`PlayerJoinEvent`), which fires while the client is
 still on the loading/downloading-terrain screen, this is a genuine "ready" signal straight from

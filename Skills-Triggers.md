@@ -23,7 +23,7 @@ no trigger token runs on every event this script is bound to.
 ## Player
 | Trigger | Description |
 |---------|-------------|
-| [`connect`](Skills-Triggers-connect) | fires when a player logs in before they spawn into the world. |
+| [`connect`](Skills-Triggers-connect) | fires during initial pre-join configuration, with connection identity variables. |
 | [`kick`](Skills-Triggers-kick) | fires when a player is kicked. |
 | [`localeChange`](Skills-Triggers-localeChange) | fires when a player's locale or language changes. |
 | [`bedEnter`](Skills-Triggers-bedEnter) | fires when a player enters a bed. |

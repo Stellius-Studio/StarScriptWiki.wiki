@@ -287,7 +287,8 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 | [`worldload`](Skills-Mechanics-worldload) | loads or generates a world. |
 | [`worldsave`](Skills-Mechanics-worldsave) | saves or unloads a world. |
 | [`changebiome`](Skills-Mechanics-changebiome) | makes a real, persisted biome change across a radius, permanent or temporary. |
-| [`setplayerbiome`](Skills-Mechanics-setplayerbiome) | a client-only biome illusion visible to one player. |
+| [`setplayerbiome`](Skills-Mechanics-setplayerbiome) | a per-player biome illusion with custom fog, water, grass and foliage profiles. |
+| [`refreshbiomeprofiles`](Skills-Mechanics-refreshbiomeprofiles) | refreshes client biome profiles through Paper reconfiguration without disconnecting. |
 | [`reloadchunks`](Skills-Mechanics-reloadchunks) | forces chunks around a player to unload and reload. |
 | [`countplayers`](Skills-Mechanics-countplayers) | counts online players in the target world, optionally filtered by a real condition string. |
 | [`extendblock`](Skills-Mechanics-extendblock) | extends a run of matching blocks in a direction, placing one at the first opening found. |

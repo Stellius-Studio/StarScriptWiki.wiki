@@ -7,6 +7,11 @@ StarScript's admin command, `/starscript` (aliases `/ss`, `/sscript`), permissio
 Reloads every script, targeter, and compound trigger definition from disk. Reports how many
 scripts loaded and lists any parse/binding errors encountered.
 
+With PacketEvents installed, also reads `biome-effects.yml` and reports invalid profile
+settings. Invalid configuration keeps the last successfully loaded profiles. Connected players
+receive changed definitions after [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles)
+or reconnecting; see [Biome Visual Profiles](Examples-BiomeProfiles) for the full workflow.
+
 ```
 /starscript reload
 ```

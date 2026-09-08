@@ -7,6 +7,7 @@
 - [Commands](Skills-Commands)
 
 **Examples**
+- [Biome Visual Profiles](Examples-BiomeProfiles)
 - [Commands and Functions](Examples-CommandFunctions)
 - [Stellius Forge](Examples-StelliusForge)
 - [Artisan Workshop](Skills-Menus-ArtisanWorkshop)

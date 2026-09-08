@@ -13,6 +13,9 @@ Run `/ss reload` first to read edits to `biome-effects.yml`. This mechanic sends
 loaded profiles. It does not read the file itself. Switching between profiles already sent
 to the player only needs [setplayerbiome](Skills-Mechanics-setplayerbiome).
 
+This updates the separate client visual profiles. Changes to real profile biomes used by
+[setbiome](Skills-Mechanics-setbiome) require a server restart before worlds load.
+
 ## Requirements and behavior
 
 - PacketEvents 2.13.0 or a compatible newer version, on supported Paper 1.21.11 and 26.x servers.

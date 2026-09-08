@@ -6,8 +6,8 @@ It uses PacketEvents and a client running the same protocol version as the serve
 
 ### 1. Define the appearance
 
-Edit `plugins/StarScript/biome-effects.yml`. StarScript creates this file when PacketEvents
-is installed. Keep any other profiles you already use.
+Edit `plugins/StarScript/biome-effects.yml`. StarScript creates this file at startup.
+Keep any other profiles you already use.
 
 ```yaml
 Profiles:
@@ -68,6 +68,26 @@ If a refresh is rejected, check the server log. Other plugins' legacy `PlayerLog
 listeners can block Paper reconfiguration; the log names them. A missing registry snapshot
 or a connection that already used the legacy login path requires a reconnect after the
 underlying issue is resolved. See [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles).
+
+## Change the real world with the same profile
+
+The `enchanted` profile with `base: minecraft:plains` also registers a real biome named
+`enchanted:plains`. Restart the server after creating or editing its world definition, then use:
+
+```yaml
+EnchantTheWorld:
+  Skills:
+  - setbiome{biome=enchanted:plains;radius=32} @selfLocation
+```
+
+This changes the saved world biome for everyone. It needs neither a datapack nor PacketEvents.
+Here `radius` is in blocks; `setplayerbiome` uses chunks. The change persists across restarts.
+Add `duration=6000` for a temporary change lasting five minutes.
+
+`/ss reload` and player registry refreshes still update the separate client visual profile;
+the real world definition waits for a restart. Keep `data/world-biome-profiles.json` with
+your backups so removed or renamed profiles remain available to saved chunks. See
+[setbiome](Skills-Mechanics-setbiome) for the complete world-biome workflow.
 
 ### Chunk reloads and normal biomes
 

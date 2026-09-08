@@ -7,10 +7,14 @@ StarScript's admin command, `/starscript` (aliases `/ss`, `/sscript`), permissio
 Reloads every script, targeter, and compound trigger definition from disk. Reports how many
 scripts loaded and lists any parse/binding errors encountered.
 
-With PacketEvents installed, also reads `biome-effects.yml` and reports invalid profile
+Also checks `biome-effects.yml` and reports world biome definitions that need a server restart.
+With PacketEvents installed, reloads the separate client visual profiles and reports invalid
 settings. Invalid configuration keeps the last successfully loaded profiles. Connected players
 receive changed definitions after [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles)
 or reconnecting; see [Biome Visual Profiles](Examples-BiomeProfiles) for the full workflow.
+
+The real biomes used by [setbiome](Skills-Mechanics-setbiome), such as `enchanted:plains`,
+are registered before worlds load. Player refreshes do not update those world definitions.
 
 ```
 /starscript reload
@@ -77,6 +81,10 @@ location, and a location mechanic can run at entity targets. Mechanics that requ
 are also accepted. Inherited targets, mixed target types and mechanics with custom dispatch
 may require a runtime-only check instead of an error. Applicability checks inspect registered
 interfaces without evaluating conditions, resolving live targets or executing mechanics.
+
+Mythic 5.13 metadata-only conditions are accepted for trigger and target checks as well as
+caster checks. Conditions that only accept a skill caster can also be used in entity-only
+filters on Mythic 5.13.1 or newer; 5.13.0 does not dispatch those filters that way.
 
 Errors identify a configuration path such as `forge.yml:RepairAmount.Skills[2]`; list indices
 are one-based, not physical file line numbers. Dynamic values are checked during execution.

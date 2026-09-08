@@ -10,7 +10,7 @@ when unset.
 | Attribute | Aliases | Description | Default |
 |-----------|---------|--------------|---------|
 | radius | r | Search radius around the caster | 16 |
-| blocktypes | | CSV of block materials to match | any solid non-air block |
+| blocktypes | | [Block matcher](Skills-Scripts#block-matcher-filters): materials, tags, wildcards, partial states, Mythic custom blocks and generic checks such as `[age=7]` or `[waterlogged]`. Air is always excluded. | any solid non-air block |
 | preferredyaw | | Tiebreak yaw for equidistant candidates | random tiebreak |
 
 
@@ -18,7 +18,19 @@ when unset.
 ```yaml
 FindNearestChest:
   Skills:
-  - message{m="Chest is over there"} @nearestblock{radius=20;blocktypes=CHEST} @self
+  - effect:particles{p=flame;a=5} @nearestblock{radius=20;blocktypes=CHEST}
+```
+
+```yaml
+FindTopStairs:
+  Skills:
+  - effect:particles{p=flame;a=5} @nearestblock{radius=12;blocktypes=oak_stairs[facing=north,half=top]}
+```
+
+```yaml
+FindAnyAgeSevenBlock:
+  Skills:
+  - effect:particles{p=flame;a=5} @nearestblock{radius=12;blocktypes=[age=7]}
 ```
 
 

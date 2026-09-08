@@ -287,6 +287,7 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 | [`worldload`](Skills-Mechanics-worldload) | loads or generates a world. |
 | [`worldsave`](Skills-Mechanics-worldsave) | saves or unloads a world. |
 | [`changebiome`](Skills-Mechanics-changebiome) | makes a real, persisted biome change across a radius, permanent or temporary. |
+| [`setbiome`](Skills-Mechanics-setbiome) | alias of changebiome; supports registered profile biomes such as enchanted:plains. |
 | [`setplayerbiome`](Skills-Mechanics-setplayerbiome) | a per-player biome illusion with custom fog, water, grass and foliage profiles. |
 | [`refreshbiomeprofiles`](Skills-Mechanics-refreshbiomeprofiles) | refreshes client biome profiles through Paper reconfiguration without disconnecting. |
 | [`reloadchunks`](Skills-Mechanics-reloadchunks) | forces chunks around a player to unload and reload. |

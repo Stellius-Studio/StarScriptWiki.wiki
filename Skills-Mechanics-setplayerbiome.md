@@ -31,7 +31,7 @@ illusion. Repeat the mechanic if your script needs to maintain the effect.
 ## Visual profiles
 
 Edit `plugins/StarScript/biome-effects.yml`. A starter `enchanted` profile is created when
-PacketEvents is installed. Colors accept quoted `'#RRGGBB'`, quoted `'0xRRGGBB'`, or decimal
+StarScript first starts. Colors accept quoted `'#RRGGBB'`, quoted `'0xRRGGBB'`, or decimal
 RGB integers from 0 to 16777215. Quote hex colors so YAML does not treat `#` as a comment.
 
 ```yaml
@@ -53,6 +53,11 @@ Profiles:
 Omitted settings come from `base`. Bases can be vanilla or server datapack biomes; profiles
 cannot inherit from other profiles. Profile names use lowercase letters, digits, `_`, `-`
 and `/`. Selecting `profile=enchanted` is equivalent to `biome=starscript:enchanted`.
+
+At server startup, this same profile also registers the real biome `enchanted:plains` for
+[setbiome](Skills-Mechanics-setbiome). `starscript:enchanted` remains the separate client
+profile key, allowing online visual edits without changing the registered world definition.
+Real world definition changes take effect after a server restart.
 
 | Setting | Meaning |
 |---------|---------|
@@ -78,9 +83,9 @@ the world view. Players retain their previous definitions until refreshed. Switc
 profiles already sent to a player is immediate and needs no refresh or resource pack.
 Invalid configuration keeps the last successfully loaded profiles and reports the error.
 
-Custom definitions share the client biome registry's existing palette capacity. With vanilla
-1.21.11/26.1 registries there is room for 63 profiles; 26.2 has room for 62. Datapack biomes
-use some of that capacity. Profiles that do not fit are logged and unavailable on that
+Custom client definitions share the server biome registry's existing palette capacity.
+The available space depends on the number of registered biomes, including real profile
+biomes and datapack biomes. Profiles that do not fit are logged and unavailable on that
 connection, rather than changing how existing chunk palettes are encoded.
 
 ## Restore the normal view

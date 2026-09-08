@@ -8,6 +8,8 @@ MythicMobs (and any installed MythicMobs addon) provides. StarScript only adds n
 mechanics/conditions/triggers for genuine gaps versus what Skript scripts can do that MythicMobs
 alone couldn't.
 
+StarScript requires **MythicMobs 5.13.0 or newer**. See [Quickstart](Quickstart) for installation.
+
 As a brief summary, StarScript allows you to:
 
 -   **Event-driven scripts**:

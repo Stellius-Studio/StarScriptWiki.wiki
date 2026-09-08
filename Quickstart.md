@@ -1,6 +1,7 @@
 ## 1. Install
-Requires [MythicMobs](https://www.mythiccraft.io/) (hard dependency: StarScript won't enable
-without it). Drop `StarScript-<version>.jar` into `plugins/`, restart the server.
+Requires [MythicMobs](https://www.mythiccraft.io/) **5.13.0 or newer**. StarScript will not enable
+with an older or unrecognized MythicMobs version. Drop `StarScript-<version>.jar` into `plugins/`,
+then restart the server.
 
 On first start, StarScript creates:
 ```

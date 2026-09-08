@@ -183,9 +183,14 @@ for the full `ready=` config entry.
 Every trigger with a real target block (`~onBlockBreak`, `~onBlockPlace`, `~onBlockDamage`,
 `~onBlockFertilize`, `~onBlockDropItem`, `~onBucketFill`, `~onBucketEmpty`, `~onDamageByBlock`,
 `~onHarvestBlock`, `~onInteract`) accepts the same block-matching syntax on its `block=`
-(aliases vary per trigger, see each page). This deliberately mirrors real MythicMobs' own block
-matcher (the `types=` field on its `blockType`/`onBlock`/`triggerBlockType` conditions) token for
-token, so a filter list written for one behaves identically in the other.
+(aliases vary per trigger, see each page). StarScript uses MythicMobs' block parser and adds
+the corrected partial-state comparison from its updated source, including when running
+MythicMobs 5.13.0. This accepts the same filter forms as the `types=` field on Mythic's
+`blockType`/`onBlock`/`triggerBlockType` conditions.
+
+StarScript also accepts generic state checks alongside those native forms. Existing Mythic
+filters keep their syntax; the generic entries below are an additional option in StarScript's
+trigger block filters and [@nearestblock](Skills-Targeters-nearestblock).
 
 `block=` is one comma-separated list; any one entry matching is enough (OR, not AND). Each entry
 is classified by its own syntax:
@@ -193,12 +198,30 @@ is classified by its own syntax:
 | Entry syntax | Meaning | Example |
 |--------------|---------|---------|
 | `NAME` | Exact material name | `STONE` |
+| custom block name | A custom block resolved by Mythic and its installed integrations | Your registered block name |
 | `#tagname` | Vanilla block tag (namespace optional, defaults to `minecraft:`) | `#logs`, `#minecraft:logs` |
 | entry containing `*` | Wildcard, expanded to every material name matching before/after the `*` | `*_log`, `oak_*` |
 | `material[state=value,...]` | Full BlockData string, material plus bracketed states, matched by **partial** state comparison (only the states written in the brackets are checked; every other state on the real block is ignored) | `wheat[age=7]` |
+| `[state=value,...]` | StarScript addition: checks state values on any block type; every named state must exist and match | `[age=7]`, `[facing=north,waterlogged=true]` |
+| `[state]` | StarScript addition: checks whether a block has a state, regardless of its value; can be combined with value checks | `[waterlogged]`, `[facing,waterlogged=true]` |
 
-A bracket with no material name in front (`[age=7]` alone) is not valid Bukkit BlockData and
-simply fails to parse: always write the material too.
+For example, `wheat[age=7]` matches wheat specifically, while `[age=7]` matches any block
+whose `age` state is `7`. A block without `age` does not match. `[waterlogged]` matches blocks
+that expose that state even when its value is `false`; `[waterlogged=true]` requires `true`.
+Generic state names and values are case-insensitive. Empty checks, missing values and repeated
+state names are invalid and that entry is skipped. Invalid parsed entries produce a warning.
+An unclosed bracket can invalidate the entire inline filter; it will not match every block.
+
+Base Mythic's `blocktype{types=wheat[age=7]}` already supports ordinary state values such as
+`age`. The material-free forms are StarScript additions; this does not change Mythic's native
+`blocktype` condition. The existing [hasblockstate](Skills-Conditions-hasblockstate) and
+[blockstatevaluematches](Skills-Conditions-blockstatevaluematches) conditions also remain available.
+
+Commas inside state brackets stay within that entry. For example,
+`oak_stairs[facing=north,half=top],STONE` matches either top-half north-facing oak stairs or
+stone. The stairs' shape and waterlogged state are ignored. Commas between entries mean OR;
+properties inside one bracket must all match. Invalid entries are logged by Mythic while
+other valid entries remain usable. Reload scripts after changing custom block definitions.
 
 **`#tag` entries and YAML comments.** An unquoted `#` preceded by whitespace starts a YAML
 comment, so `block=#logs` (no space before the `#`) is fine, but `block=#logs, #stone` would drop
@@ -213,6 +236,9 @@ Skills:
 - message{m="<green>You chopped a log!"} @self ~onBlockBreak{block=#logs}
 - message{m="<green>You chopped a log!"} @self ~onBlockBreak{block=*_log}
 - message{m="<gold>Wheat harvested!"} @self ~onHarvestBlock{block=wheat[age=7]}
+- message{m="<gold>Matching stairs placed!"} @self ~onBlockPlace{block=oak_stairs[facing=north,half=top]}
+- message{m="<gold>A block with age 7 was broken!"} @self ~onBlockBreak{block=[age=7]}
+- message{m="<aqua>A log or waterlogged north-facing block was placed!"} @self ~onBlockPlace{block=#logs,[facing=north,waterlogged=true]}
 ```
 
 

@@ -1,8 +1,53 @@
 ## Description
 Actually changes the REAL biome data across a radius. Unlike
 [setplayerbiome](Skills-Mechanics-setplayerbiome)'s client-only illusion, this is visible to
-every player, persisted to disk, and survives a normal server restart. Pure Bukkit under the
-hood, with no PacketEvents dependency.
+every player, persisted to disk, and survives a normal server restart. Also available as
+`setbiome`. Neither mechanic requires PacketEvents.
+
+### Profile biomes without datapacks
+
+StarScript registers real biomes from `plugins/StarScript/biome-effects.yml` during server
+startup, before worlds load. The profile name becomes the namespace and the base biome's
+path becomes the name:
+
+```yaml
+Profiles:
+  enchanted:
+    base: minecraft:plains
+    fog-color: '#8866AA'
+    water-color: '#4477CC'
+    grass-color: '#55AA88'
+```
+
+This registers `enchanted:plains`. After restarting the server, apply it with:
+
+```yaml
+EnchantTheWorld:
+  Skills:
+  - setbiome{biome=enchanted:plains;radius=32} @selfLocation
+```
+
+Registration uses Minecraft's internal registry on the supported Paper versions; no datapack
+or resource pack is needed. The biome inherits its base's climate, features and spawn settings,
+with the configured visual overrides. Painting a biome does not regenerate terrain. Biome tags
+are separate registry memberships and are not automatically inherited from the base.
+
+New or edited **world** biome definitions require a full server restart. `/ss reload` reports
+pending changes; `reloadchunks` and `refreshbiomeprofiles` cannot register these changes in
+the running server. Once registered, applying the biome needs no restart or reconnect.
+Client-only `setplayerbiome{profile=enchanted}` still supports online profile edits and refresh.
+
+World profile namespaces use lowercase letters, digits, `_` and `-`, excluding `minecraft`
+and `starscript`. Legacy profile names containing `/` or using those reserved namespaces
+remain available for client visuals only.
+
+StarScript keeps definitions in `plugins/StarScript/data/world-biome-profiles.json` so saved
+chunks still load after a profile is removed or renamed. Keep this file with your world backups.
+Removing a profile from YAML does not unregister a biome already used by the world. Before
+uninstalling StarScript, use `rollbackbiomes` and replace any profile biomes placed by other
+tools. Deleting the retained definitions while chunks still use their keys can lose biome data.
+
+### Targets and area
 
 Targets a **location**, not an entity. Use `@selfLocation` (alias `@casterLocation`) to center
 it on the caster, or `@location{...}`/`@origin`/`@target` for anywhere else. **Don't use `@self`
@@ -14,6 +59,9 @@ directly.
 The radius is in **blocks**, measured from the target location's exact position (not rounded to
 a chunk boundary): `radius=20` covers a real 20-block square around that point, internally
 painted in whichever chunks it touches.
+
+Minecraft stores biomes in 4x4x4 cells. The mechanic paints each cell touched by the requested
+area for the world's full height, so even `radius=0` changes the target's whole biome column.
 
 Fires [~onBiomeSwapped](Skills-Triggers-biomeSwapped) once applied.
 
@@ -42,7 +90,7 @@ deleted once nothing's left.
 ## Attributes
 | Attribute | Aliases | Description                                    | Default |
 |-----------|---------|---------------------------------------------------|---------|
-| biome     |         | Vanilla biome name (e.g. `plains`, `desert`, `the_end`). Required. | none (required) |
+| biome     |         | Registered biome key, such as `plains`, `minecraft:desert`, or `enchanted:plains`. Required. | none (required) |
 | radius    | r       | Block radius around the target location, in a square. `0` = just that column. | `0` |
 | duration  | expiry  | Ticks until auto-rollback. `0`/negative = permanent (never auto-rolled-back). | `0` (permanent) |
 

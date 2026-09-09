@@ -109,6 +109,12 @@ Real implemented targeters (not YAML compositions of existing ones) StarScript a
 | [`lightLevel`](Skills-Targeters-lightlevel) | open-air locations matching a light-level range. |
 | [`raider`](Skills-Targeters-raider) | mobs currently part of (or eligible for) a raid. |
 | [`jobsite`](Skills-Targeters-jobsite) | a villager's real claimed (or pending) workstation location. |
+| [`lastSleptLocation` / `lastBedSlept`](Skills-Targeters-lastsleptlocation) | the player's last actual sleeping location, separate from respawn. |
+| [`lastDeath`](Skills-Targeters-lastdeath) | the player's saved last death location. |
+| [`respawnAnchor`](Skills-Targeters-respawnanchor) | the player's independently recorded respawn anchor, optionally per world. |
+| [`respawnLocation`](Skills-Targeters-respawnlocation) | validated active respawn destination, falling back to server spawn. |
+| [`portalEntrance`](Skills-Targeters-portalentrance) / [`portalExit`](Skills-Targeters-portalexit) | persistent source and destination of vanilla or local CelestialPortals travel. |
+| [`compassDestination`](Skills-Targeters-compassdestination) | the online player's general compass target. |
 | [`triggeredItem`](Skills-Targeters-triggereditem) (`@triggereditem`) | the item that triggered this script, letting item mechanics edit it directly, no `slot=` needed. |
 
 ## See Also

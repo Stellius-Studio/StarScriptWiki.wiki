@@ -199,7 +199,7 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 
 | Mechanic | Description |
 |----------|-------------|
-| [`addlootitem`](Skills-Mechanics-addlootitem) | adds an item to the pending loot/drop list. |
+| [`addlootitem`](Skills-Mechanics-addlootitem) / [`addloot`](Skills-Mechanics-addloot) | adds items or Mythic drop-table rewards to pending loot or a container, with random slot placement. |
 | [`removelootitem`](Skills-Mechanics-removelootitem) | removes matching items from the pending loot/drop list. |
 | [`clearlootitems`](Skills-Mechanics-clearlootitems) | clears the entire pending loot/drop list. |
 | [`getlootitems`](Skills-Mechanics-getlootitems) | reads the pending loot/drop list into skill variables. |

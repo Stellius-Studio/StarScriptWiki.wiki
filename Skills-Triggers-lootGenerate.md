@@ -15,9 +15,16 @@ to actually edit what generates.
 
 
 ## Config
+
+Also available as [~onLootTableGenerate](Skills-Triggers-lootTableGenerate). Both names support
+`override=true` to replace the original generated items once per event, before the first
+matching usable override binding executes. Later override bindings keep earlier additions.
+Keep loot edits synchronous with no delay, and do not combine replacement with `cancel=true`.
+
 | Attribute | Description                                                    | Default |
 |-----------|-----------------------------------------------------------------------|---------|
 | source    | Only fire for this loot table's namespaced key (e.g. `minecraft:chests/simple_dungeon`) | (any) |
+| override | Clear the generated loot once before the first matching usable override binding. Does not modify the table definition or already-generated chests. | `false` |
 
 
 ## Skill Variables

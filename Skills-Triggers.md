@@ -170,6 +170,7 @@ no trigger token runs on every event this script is bound to.
 | [`weatherChange`](Skills-Triggers-weatherChange) | fires when weather changes. |
 | [`worldLoad`](Skills-Triggers-worldLoad) | fires when a world loads. |
 | [`lootGenerate`](Skills-Triggers-lootGenerate) | fires when a block/container loot table generates loot, with a live editable loot list. |
+| [`lootTableGenerate`](Skills-Triggers-lootTableGenerate) | the same loot event, including source filtering and full replacement with override=true. |
 | [`entityLootGenerate`](Skills-Triggers-entityLootGenerate) | fires when a non-MythicMobs entity dies, with a live editable drop list. |
 
 

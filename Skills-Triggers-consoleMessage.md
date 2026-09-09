@@ -10,7 +10,9 @@ any other, since it affects every plugin's log output, not just StarScript's own
 Universal `cancel=true` suppresses the log line itself (it never reaches the console/log file at
 all), decided synchronously, purely from `contains=`/`regex=`, before any script actually runs.
 A script's `Conditions:`/`Skills:` always run afterward on the main thread; nothing a script does
-can retroactively un-suppress a line once `cancel=` has already dropped it.
+can retroactively suppress or restore that line. Use `cancel=true` on the trigger, rather than
+`cancelevent` inside its skills. The filter decides on the thread that logs the message, which
+can be the main thread or a worker thread; the skill actions still run on the main thread.
 
 A single shared filter checks every bound `~onConsoleMessage` script once per log line, not one
 filter per script.
@@ -37,8 +39,9 @@ filter can silently swallow console output you still needed to see.
 ```yaml
 # Silences a specific noisy warning from another plugin, without touching StarScript's own config.
 SilenceNoisyWarning:
-  Skills:
-  - consolemessage{contains="[SomePlugin] Deprecated API usage"} cancel=true
+  Events:
+  - '~onConsoleMessage{contains="[SomePlugin] Deprecated API usage";cancel=true}'
+  Skills: []
 ```
 
 ```yaml

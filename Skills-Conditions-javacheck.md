@@ -27,3 +27,10 @@ SkipOnHardcore:
 
 ## Aliases
 None.
+
+## Dynamic arguments
+
+`args` uses the [shared argument syntax](Skills-Mechanics-javanew#argument-syntax), including
+`var:NAME` objects, `enum:CONSTANT` and placeholders. `expect` also accepts placeholders.
+Only static members are accepted. Argument types are resolved on each check, so changing
+a variable's type does not reuse an incompatible method. Invalid arguments return false.

@@ -55,3 +55,4 @@ Getting Started
 -   [MetaKeywords](Skills-MetaKeywords): chain `.uppercase`/`.sort`/`.add{amount=}`-style transforms onto any placeholder.
 -   [Addon API](AddonAPI): for plugin developers: register your own mechanics/conditions/targeters/triggers/placeholders into StarScript from another plugin.
 -   [GeoRouter](Addons-GeoRouter): official addon: GeoIP-based player routing at the proxy, exposed to scripts as placeholders/conditions/mechanics.
+-   [Geyser](Addons-Geyser): Bedrock player conditions, native forms, response triggers, emotes and client effects through Geyser and Floodgate.

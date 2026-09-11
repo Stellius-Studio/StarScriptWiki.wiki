@@ -46,3 +46,7 @@ Skills:
 
 ## Aliases
 None.
+
+The output is a native string variable, so `<skill.var.playerdata>` can be passed directly
+to storage or `deserializeplayerdata` without an abstract-object wrapper. The optional
+[offline inventory service](Skills-OfflineInventories) reuses this same snapshot format.

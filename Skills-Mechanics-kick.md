@@ -18,3 +18,7 @@ KickAfk:
 
 ## Aliases
 None.
+
+`reason` accepts placeholders resolved for each selected player, for example
+`kick{reason=<skill.var.arg-reason>} @Value{var=arg-player}`. Omitting it retains the server
+default kick message.

@@ -276,7 +276,7 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 ## Remote inventory viewing
 | Mechanic | Description |
 |----------|-------------|
-| [`openplayerinventory`](Skills-Mechanics-openplayerinventory) | opens another player's real inventory for viewing or editing. |
+| [`openplayerinventory`](Skills-Mechanics-openplayerinventory) | opens a live player inventory or an optional [offline snapshot](Skills-OfflineInventories). |
 | [`openenderchest`](Skills-Mechanics-openenderchest) | opens another player's real ender chest for viewing or editing. |
 
 
@@ -330,9 +330,18 @@ entity at a target **location**, not an item.
 | [`removeblocknbt`](Skills-Mechanics-removeblocknbt) | removes one NBT tag from a tile entity. |
 
 
+## Safe teleporting
+
+| Mechanic | Description |
+| --- | --- |
+| [starteleport / starteleportto](Skills-Mechanics-starteleport) | Bounded safe destination search and teleport completion results; also available as safeteleport=true on StarScript teleport lines. |
+
 ## Persistent storage
 | Mechanic | Description |
 |----------|-------------|
+| [storagetransaction](Skills-Mechanics-storagetransaction) | Commits conditional multi-key updates together. |
+| [mathstorage](Skills-Mechanics-mathstorage) | Durably adjusts or sets bounded decimal values. |
+| [transferstorage](Skills-Mechanics-transferstorage) | Debits and credits two owners together. |
 | [`setstorage`](Skills-Mechanics-setstorage) | writes a key-value storage entry. |
 | [`getstorage`](Skills-Mechanics-getstorage) | reads a key-value storage entry into a skill variable. |
 | [`removestorage`](Skills-Mechanics-removestorage) | deletes a key-value storage entry. |

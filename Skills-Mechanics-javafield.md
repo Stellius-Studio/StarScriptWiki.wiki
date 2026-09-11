@@ -26,3 +26,10 @@ ReadMaxInt:
 
 ## Aliases
 None.
+
+## Typed writes
+
+`value=var:NAME` assigns an existing object or scalar variable. `value=enum:CONSTANT`
+selects a constant of the field's enum type. Missing variables and incompatible values
+fail without changing the field. Reads preserve Java `long` values as 64-bit variables.
+See [argument syntax](Skills-Mechanics-javanew#argument-syntax).

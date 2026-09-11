@@ -14,6 +14,12 @@ of StarScript's [Extension Scripting](Skills-extensions) reflection layer. **Pre
 
 Exactly one of `class=`/`target=` should be given.
 
+Arguments support `var:NAME` for actual skill-variable objects and `enum:CONSTANT` for
+explicit enum parameters. See [argument syntax](Skills-Mechanics-javanew#argument-syntax).
+A reflected Java `long` is stored as a native 64-bit Mythic variable, preserving timestamps
+and values through `Long.MAX_VALUE`. Pass it onwards with `args=var:NAME` or an explicit
+`long:` token. Converting it to `double` or using floating-point math can still lose precision.
+
 
 ## Examples
 ```yaml

@@ -20,3 +20,13 @@ Skills:
 
 ## Aliases
 None.
+
+## Player references and offline snapshots
+
+`player=var:arg-player` accepts a typed offlineplayer variable, cached name or UUID.
+`offline=true` enables the optional logout-snapshot path when that player is offline;
+`var=inventory` records the open result. Online references still use a live view.
+
+See [offline inventory setup and controls](Skills-OfflineInventories) before enabling edits.
+Offline edits use copy/replace controls and restore only the edited inventory sections on
+join. They require `OfflineInventories.Enabled: true` and a recorded clean logout.

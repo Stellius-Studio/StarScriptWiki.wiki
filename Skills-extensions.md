@@ -216,10 +216,13 @@ MyScript:
 - `javanew{class=...;args=...;var=...}` constructs an object and stores it.
 - `javafield{...;var=...}` reads a field; `javafield{...;value=...}` writes one.
 - `javacheck{class=...;method=...|field=...;expect=...}` is a condition comparing a static
-  method's return value (or a static field) against a literal (default `"true"`).
+  method's return value (or a static field) against a placeholder-aware expected value (default `"true"`).
 - `args=` is a comma-separated list (`\,` to escape a literal comma), each entry optionally
   prefixed `str:`/`int:`/`long:`/`double:`/`float:`/`bool:`, or `null` for a real null argument;
   unprefixed values are guessed as int, then double, then boolean, then left as a string.
+- `var:NAME` passes an actual skill-variable object; `enum:CONSTANT` selects a constant of
+  the receiving enum type. See [argument syntax](Skills-Mechanics-javanew#argument-syntax).
+- Reflected Java `long` results retain all 64 bits.
 - Overload resolution picks the most specific matching method (exact type match beats numeric
   widening beats boxing beats a lenient string/number conversion) - if a call is ambiguous or
   doesn't match anything, the log names every candidate signature it considered and suggests a

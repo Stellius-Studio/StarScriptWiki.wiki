@@ -37,3 +37,4 @@
 **Official Addons**
 - [GeoRouter](Addons-GeoRouter)
 - [Web](Addons-Web)
+- [Geyser](Addons-Geyser)

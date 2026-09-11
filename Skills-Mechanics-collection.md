@@ -1,3 +1,5 @@
+[Advanced Mechanics](Advanced-Mechanics) / Collections
+
 ## Description
 
 `collection` keeps several values together in one skill variable. Use it for a list of
@@ -13,20 +15,49 @@ There are two shapes:
 You can start with `list`, `add`, `get` and `size`. The more advanced operations below
 are optional.
 
+For complete callback skills and a worked shopping-list pipeline, continue to
+[Collection callbacks and worked examples](Advanced-Collections). Collections do
+not require the Premium Java reflection feature.
+
 ## First example: keep a list of prices
 
 ```yaml
-Skills:
-- collection{op=list;var=prices;value=[3,1,2]}
-- collection{op=add;var=prices;value=5}
-- collection{op=get;var=prices;key=0;into=first_price}
-- collection{op=size;var=prices;into=count}
-- 'message{m="First price: <skill.var.first_price>. Number of prices: <skill.var.count>."} @self'
+ListPrices:
+  Skills:
+  - collection{op=list;var=prices;value=[3,1,2]}
+  - collection{op=add;var=prices;value=5}
+  - collection{op=get;var=prices;key=0;into=first_price}
+  - collection{op=size;var=prices;into=count}
+  - 'message{m="First price: <skill.var.first_price>. Number of prices: <skill.var.count>."} @self'
 ```
 
 The list becomes `[3,1,2,5]`. The message shows a first price of `3` and a count of `4`.
 `op` chooses what to do, `var` names the list, and `into` names where to save an answer.
 Editing operations update `var` unless you supply a different `into`.
+
+## Source and destination: what changes
+
+`var` selects the source. `into` selects the destination, so it determines whether
+you replace that source or keep it for later. Collection edits work on copied
+values, then save the result only after the operation succeeds.
+
+```yaml
+KeepOriginalPrices:
+  Skills:
+  - collection{op=list;var=prices;value=[3,1,2];type=int}
+  - collection{op=sort;var=prices;into=sorted_prices}
+  - collection{op=add;var=sorted_prices;value=8;type=int}
+  - collection{op=encode;var=prices;into=original_json}
+  - collection{op=encode;var=sorted_prices;into=sorted_json}
+  - 'message{m="Original: <skill.var.original_json>. Sorted copy: <skill.var.sorted_json>."} @self'
+```
+
+The original is `[3,1,2]`. The second list is `[1,2,3,8]`. Leaving `into` out of
+the sort would replace `prices` instead. Leaving `into` out of `size` saves to
+`prices_result`, because queries use a different default from edits.
+
+`copy` also defaults to the source variable. Supply a different `into` to keep a
+separate copy: `collection{op=copy;var=prices;into=backup}`.
 
 ## Named values: recipe details
 
@@ -41,6 +72,47 @@ Skills:
 This changes the recipe's `cost` to `9`, reads it into `price`, and displays it.
 Use `$recipe` when passing the whole group to another StarScript value field. Use
 `<skill.var.price>` when including the selected value in a message.
+
+## Keys, indices and nested values
+
+Map keys are exact names and are case-sensitive. List indices start at `0` and
+must be within the list. `set` replaces an existing list position; `add` appends
+one value and does not insert at an index. Removing an entry shifts later indices.
+
+```yaml
+EditListPositions:
+  Skills:
+  - 'collection{op=list;var=names;value=["apple","bread","carrot"]}'
+  - collection{op=set;var=names;key=1;value=melon;type=text}
+  - collection{op=remove;var=names;key=0}
+  - collection{op=get;var=names;key=0;into=first}
+  - 'message{m="New first entry: <skill.var.first>"} @self'
+```
+
+After replacement the list is `["apple","melon","carrot"]`. After removal it
+is `["melon","carrot"]`, so the new index `0` contains `melon`.
+`remove;value=melon` without a list key removes all equal entries. Equality uses
+the stored values, so the number `3` and the text `"3"` are different.
+
+Use `key` to select one entry, then `path` to read inside it:
+
+```yaml
+ReadNestedRecipe:
+  Skills:
+  - 'collection{op=map;var=recipe;value={"details":{"enabled":true,"ingredients":["apple","bread"]}}}'
+  - collection{op=get;var=recipe;key=details;path=ingredients.1;into=ingredient}
+  - 'message{m="Second ingredient: <skill.var.ingredient>"} @self'
+```
+
+The result is `bread`. A path can walk through map keys and list indices using
+dots. It is a read/selection path, not a nested-write instruction. To change a
+nested map, `get` it into another variable, edit that variable, and `set` it back
+with `value=$variable`. `path` is not used by `set`, `add` or `remove`.
+
+An absent map key or unresolved nested path gives null and clears the destination
+variable while reporting success. A direct out-of-range list `key` fails instead.
+Use `contains;key=...` to check whether a key exists; this distinguishes an absent
+key from a present map key whose value is null.
 
 ## Attributes
 
@@ -66,6 +138,24 @@ Use `$recipe` when passing the whole group to another StarScript value field. Us
 or native variable references. Bare numbers and booleans become native values; use `type=text`
 when text is required.
 
+### What `type` applies to
+
+`type` is a conversion rule for this operation, not a permanent schema attached
+to the variable. With `op=list`, `type=int` converts every entry to a whole number.
+With `op=map`, it converts every map value while keys remain text. A later `add`
+needs its own `type=int` if you want to keep enforcing that rule.
+
+For `set` and `add`, the rule applies to the value being inserted. For `transform`
+it applies to each returned value, and for `reduce` to the final answer. Reads,
+sorting, filtering and `decode` do not enforce `type`. To validate decoded data,
+follow `decode` with `op=list` or `op=map` and the appropriate `type`.
+
+Common types are `any`, `text`, `int`, `decimal`, `boolean`, `list` and `map`.
+Nested types such as `map<int>` work when each entry is itself a map of whole
+numbers. An `int` conversion requires an exact 32-bit integer: `2.5` fails rather
+than silently rounding. A heterogeneous record such as a name plus a price usually
+needs `any`, or `type=map` when making a list of such records.
+
 ## Operation reference
 
 | Operation | Behavior |
@@ -86,7 +176,8 @@ when text is required.
 | `reduce` | Combine the entries into one answer, for example a total with `reduce=sum` or a sentence with `reduce=join`. Can also use a skill that returns an answer. |
 | `encode`, `decode` | Convert to JSON text, or parse JSON from `value` (otherwise the source). |
 
-Nonempty min/max reductions start with the first entry. Empty joins produce empty text.
+Nonempty min/max reductions start with the first entry. Empty joins return `initial`,
+which defaults to empty text.
 An empty fallback incompatible with `type` fails conversion.
 
 ## Advanced: run a skill for each entry
@@ -109,7 +200,8 @@ Lists and maps belong to the current skill execution; they are not automatically
 for a later cast or server restart. Values are copied when read, written or passed to a
 skill through `skillresult`. Encode/decode can carry JSON-compatible data through existing
 text storage, but entities become UUID strings and items become provider IDs. JSON is not
-a lossless inventory backup. Limits: 10,000 value nodes, depth 32, and 1 MB JSON input.
+a lossless inventory backup. Limits: 10,000 value nodes, depth 32, and 1,000,000
+characters of JSON input.
 
 ## Advanced examples: sort, filter and total
 
@@ -136,6 +228,8 @@ Skills:
 
 ## See Also
 
+- [Collection callbacks and worked examples](Advanced-Collections)
+- [Advanced Mechanics](Advanced-Mechanics)
 - [Skills That Give Back a Result](Skills-Functions)
 - [Typed commands](Skills-CustomCommands)
 - [Complete example](Examples-CommandFunctions)

@@ -181,54 +181,30 @@ registerPlaceholder("isstorming2", function(ctx) {
 
 ## Reflection one-liners
 
-For quick one-off Java calls that don't justify a whole extension bundle, four mechanics
-([javanew](Skills-Mechanics-javanew), [javainvoke](Skills-Mechanics-javainvoke),
-[javafield](Skills-Mechanics-javafield), [jseval](Skills-Mechanics-jseval)) and one condition
-([javacheck](Skills-Conditions-javacheck)) are available in **any** script, under the same **Premium**
-gate as the rest of this page; on Free builds they log a one-time upgrade banner on first use and
-no-op:
+For Java calls directly inside YAML, start with the [Advanced Mechanics](Advanced-Mechanics)
+section. These tools require **Premium**, just like extension bundles, but do not
+need their own Java or JavaScript source files.
+
+| Guide | What it covers |
+|-------|----------------|
+| [Java basics and arguments](Advanced-Java) | Classes, receivers, imports, argument types, returned objects and troubleshooting. |
+| [javainvoke](Skills-Mechanics-javainvoke) | Static calls, instance methods and reusing returned objects. |
+| [javanew](Skills-Mechanics-javanew) | Constructors, object arguments and copying a Java list. |
+| [javafield](Skills-Mechanics-javafield) | Static constants and instance field reads/writes. |
+| [javacheck](Skills-Conditions-javacheck) | Conditions that compare static Java results. |
+| [jseval](Skills-Mechanics-jseval) | Inline JavaScript, context variables and outcomes. |
 
 ```yaml
-MyScript:
-  Imports:
-  - org.bukkit.Bukkit
-  - java.util.UUID as UID
-
+ReadWorldName:
   Skills:
-  - javanew{class=java.util.Random;var=rng} ~onJoin
-  - javainvoke{target=var.rng;method=nextInt;args=int:100;var=roll} ~onJoin
-  - javainvoke{class=Bukkit;method=getPlayer;args=str:<trigger.name>;var=p} ~onJoin
-  - javafield{class=java.lang.Integer;field=MAX_VALUE;var=max} ~onJoin
-  - jseval{js="ctx.caster().setFireTicks(40)"} ~onDamaged
-
-  Conditions:
-  - javacheck{class=Bukkit;method=isHardcore;expect=false}
+  - javainvoke{target=caster;method=getWorld;var=world}
+  - javainvoke{target=var.world;method=getName;var=world_name}
+  - 'message{m="Current world: <skill.var.world_name>"} @self'
 ```
 
-- `Imports:` lets you use a class's simple name (`Random`) instead of writing it out fully
-  (`java.util.Random`) elsewhere in the file; fully-qualified names always work everywhere,
-  imported or not. Imports are global across all scripts (not scoped per-file) since these
-  mechanics only see the raw config line, not which script it came from - so pick distinctive
-  aliases if two different classes would otherwise share a simple name.
-- `javainvoke{class=...}` calls a **static** method; `javainvoke{target=caster|target|origin|var.NAME}`
-  calls an **instance** method on the caster, the cast target, the cast origin, or a value
-  previously stored in a skill variable via `var=`.
-- `javanew{class=...;args=...;var=...}` constructs an object and stores it.
-- `javafield{...;var=...}` reads a field; `javafield{...;value=...}` writes one.
-- `javacheck{class=...;method=...|field=...;expect=...}` is a condition comparing a static
-  method's return value (or a static field) against a placeholder-aware expected value (default `"true"`).
-- `args=` is a comma-separated list (`\,` to escape a literal comma), each entry optionally
-  prefixed `str:`/`int:`/`long:`/`double:`/`float:`/`bool:`, or `null` for a real null argument;
-  unprefixed values are guessed as int, then double, then boolean, then left as a string.
-- `var:NAME` passes an actual skill-variable object; `enum:CONSTANT` selects a constant of
-  the receiving enum type. See [argument syntax](Skills-Mechanics-javanew#argument-syntax).
-- Reflected Java `long` results retain all 64 bits.
-- Overload resolution picks the most specific matching method (exact type match beats numeric
-  widening beats boxing beats a lenient string/number conversion) - if a call is ambiguous or
-  doesn't match anything, the log names every candidate signature it considered and suggests a
-  fix.
-- These mechanics never reach into MythicMobs' own internals or JDK-module-private code; if a
-  member genuinely isn't accessible, the log says so rather than silently failing.
+The first call saves the caster's world object. The second asks that object for
+its name. See the linked guides for the difference between `target=var.world`,
+`args=var:world` and using a placeholder in a message.
 
 ## Reload behavior
 
@@ -239,7 +215,7 @@ log message instead of running old code. Extension placeholders are re-registere
 
 
 ## See Also
-- [Mechanics](Skills-Mechanics): including [javanew](Skills-Mechanics-javanew)/[javainvoke](Skills-Mechanics-javainvoke)/[javafield](Skills-Mechanics-javafield)/[jseval](Skills-Mechanics-jseval).
+- [Advanced Mechanics](Advanced-Mechanics): detailed collections and Java/JavaScript guides.
 - [Conditions](Skills-Conditions): including [javacheck](Skills-Conditions-javacheck).
 - [Placeholders](Skills-Placeholders): `<script.ext.NAME>` and `%starscript_ext_NAME%`, backed by this page's `PlaceholderHandler`.
 - [Scripts](Skills-Scripts): how `Skills:`/`Conditions:` lines and `Placeholders:` fit into a script file.

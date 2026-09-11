@@ -47,6 +47,7 @@ Getting Started
 -   [Triggers](Skills-Triggers): the full trigger catalog (`~onX` tokens).
 -   [Compound Triggers](Skills-CompoundTriggers): combine triggers into one named `~onName`, OR/AND-any-order.
 -   [Mechanics](Skills-Mechanics): StarScript's custom mechanics.
+-   [Advanced Mechanics](Advanced-Mechanics): detailed collections, Java method calls, object creation, fields, Java conditions and inline JavaScript guides with worked examples.
 -   [Conditions](Skills-Conditions): StarScript's custom conditions.
 -   [Targeters](Skills-Targeters): StarScript's custom targeters.
 -   [Menus](Skills-Menus): GUI scripts: the `Menu:` schema, functional archetypes (furnace/anvil/workbench/...), and augments.

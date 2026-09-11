@@ -26,9 +26,19 @@
 
 **Values**
 - [Skills That Give Back a Result](Skills-Functions)
-- [Lists and Named Values](Skills-Mechanics-collection)
 - [Placeholders](Skills-Placeholders)
 - [MetaKeywords](Skills-MetaKeywords)
+
+**[Advanced Mechanics](Advanced-Mechanics)**
+- [Overview](Advanced-Mechanics)
+- [Collections: Lists and Named Values](Skills-Mechanics-collection)
+- [Collection Callbacks and Examples](Advanced-Collections)
+- [Java Basics and Arguments](Advanced-Java)
+- [javainvoke: Call Java Methods](Skills-Mechanics-javainvoke)
+- [javanew: Create Java Objects](Skills-Mechanics-javanew)
+- [javafield: Read and Write Fields](Skills-Mechanics-javafield)
+- [javacheck: Test Java Results](Skills-Conditions-javacheck)
+- [jseval: Inline JavaScript](Skills-Mechanics-jseval)
 
 **Extending StarScript**
 - [Extension Scripting](Skills-extensions)

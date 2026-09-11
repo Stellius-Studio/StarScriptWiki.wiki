@@ -3,11 +3,13 @@ StarScript scripts get every MythicMobs mechanic for free. The mechanics below a
 StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in equivalent for.
 
 
-## Lists and skill results
+Collections and Java/JavaScript tools have their own [Advanced Mechanics](Advanced-Mechanics)
+section, with detailed guides and complete examples.
+
+## Skill results
 
 | Mechanic | Description |
 |----------|-------------|
-| [collection](Skills-Mechanics-collection) | Keeps several values in a list or under names; reads and updates them. |
 | [skillresult](Skills-Mechanics-callfunction) | Runs another skill and saves its answer. Aliases: `callfunction`, `functioncall`. |
 | [sendresult](Skills-Mechanics-returnvalue) | Sends the answer back and stops the called skill. Alias: `returnvalue`. |
 
@@ -528,25 +530,13 @@ selecting which equipment slot's item to act on.
 | [`invalidatemenchtableoffers`](Skills-Mechanics-invalidatemenchtableoffers) | drops a player's cached enchanting-table offers. |
 
 
-## Java/JS reflection (Premium)
-Call Java directly from any script, or run an inline JavaScript snippet, no extension bundle
-needed. See [`Extension Scripting`](Skills-extensions) for the full guide, including writing whole
-mechanics/conditions/targeters in Java or JS.
-
-| Mechanic | Description |
-|----------|-------------|
-| [`javanew`](Skills-Mechanics-javanew) | constructs a Java object via reflection. |
-| [`javainvoke`](Skills-Mechanics-javainvoke) | calls a Java method via reflection. |
-| [`javafield`](Skills-Mechanics-javafield) | reads or writes a Java field via reflection. |
-| [`jseval`](Skills-Mechanics-jseval) | evaluates an inline JavaScript snippet in GraalJS. |
-
-
 ## See Also
 | Page | Description |
 |------|-------------|
 | [`Scripts`](Skills-Scripts) | how mechanics fit into a script's `Skills:` list. |
 | [`Conditions`](Skills-Conditions) | StarScript's custom conditions. |
 | [`Targeters`](Skills-Targeters) | StarScript's custom targeters. |
+| [Advanced Mechanics](Advanced-Mechanics) | Collections, Java reflection and inline JavaScript, with worked examples. |
 | [`Extension Scripting`](Skills-extensions) | write your own mechanics in Java or JS. |
 
 ## Item queries, payments and deliveries

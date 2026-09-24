@@ -12,7 +12,8 @@ EnchantedVision:
 
 Profiles can control fog, sky, water, underwater fog, grass, foliage and dry foliage colors.
 They also support fog distances on Minecraft 1.21.11 and the supported 26.x releases, including
-26.1, 26.1.1, 26.1.2 and 26.2. Install PacketEvents 2.13.0 or a compatible newer release.
+26.1, 26.1.1, 26.1.2, 26.2 and 26.3. Use PacketEvents 2.14.0 for 26.3; older supported
+servers can use PacketEvents 2.13.0 or a compatible newer release.
 Custom profiles require the client and server to use the same protocol version; translated
 connections do not receive custom profiles.
 

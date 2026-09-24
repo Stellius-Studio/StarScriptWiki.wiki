@@ -4,7 +4,7 @@ Actually changes the REAL biome data across a radius. Unlike
 every player, persisted to disk, and survives a normal server restart. Also available as
 `setbiome`. Neither mechanic requires PacketEvents.
 
-### Profile biomes without datapacks
+### Profile biomes
 
 StarScript registers real biomes from `plugins/StarScript/biome-effects.yml` during server
 startup, before worlds load. The profile name becomes the namespace and the base biome's
@@ -31,6 +31,10 @@ Registration uses Minecraft's internal registry on the supported Paper versions;
 or resource pack is needed. The biome inherits its base's climate, features and spawn settings,
 with the configured visual overrides. Painting a biome does not regenerate terrain. Biome tags
 are separate registry memberships and are not automatically inherited from the base.
+
+An [optional generated datapack](Biomes-Datapack) can export these profiles with version
+overlays for server upgrades. Enable it with `Datapack.Enabled` in `biome-effects.yml`;
+startup registration remains active. Export is disabled by default.
 
 New or edited **world** biome definitions require a full server restart. `/ss reload` reports
 pending changes; `reloadchunks` and `refreshbiomeprofiles` cannot register these changes in

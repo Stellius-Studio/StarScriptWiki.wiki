@@ -84,6 +84,9 @@ This changes the saved world biome for everyone. It needs neither a datapack nor
 Here `radius` is in blocks; `setplayerbiome` uses chunks. The change persists across restarts.
 Add `duration=6000` for a temporary change lasting five minutes.
 
+For an export that supports server upgrades, enable the [optional biome datapack](Biomes-Datapack).
+Its configurable version overlays work alongside the existing startup registration.
+
 `/ss reload` and player registry refreshes still update the separate client visual profile;
 the real world definition waits for a restart. Keep `data/world-biome-profiles.json` with
 your backups so removed or renamed profiles remain available to saved chunks. See

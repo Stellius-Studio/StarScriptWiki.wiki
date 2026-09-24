@@ -207,6 +207,18 @@ These aren't Bukkit events; they're driven by StarScript's own scheduler.
 | [`crafterCraft`](Skills-Triggers-crafterCraft) | fires when a crafter block crafts a recipe output. |
 
 
+## MythicCrucible
+
+Requires MythicCrucible. See [MythicCrucible integration](Integrations-MythicCrucible) for filters,
+event variables, item tokens, and API compatibility.
+
+| Trigger | Description |
+| --- | --- |
+| [`crucibleCraft`](Integrations-MythicCrucible#crafting) | Runs before a craft completes and can cancel it. This is not a completed-craft notification. |
+| [`furniturePlace`](Integrations-MythicCrucible#furniture) | A player places furniture. |
+| [`furnitureRemove`](Integrations-MythicCrucible#furniture) | Furniture is removed, with player context or the furniture's location when no player is available. |
+| [`furnitureRotate`](Integrations-MythicCrucible#furniture) | A player rotates furniture. |
+
 ## MythicEnchants
 | Trigger | Description |
 |---------|-------------|

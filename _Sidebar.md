@@ -8,6 +8,7 @@
 
 **Examples**
 - [Biome Visual Profiles](Examples-BiomeProfiles)
+- [Optional Biome Datapack](Biomes-Datapack)
 - [Commands and Functions](Examples-CommandFunctions)
 - [Stellius Forge](Examples-StelliusForge)
 - [Artisan Workshop](Skills-Menus-ArtisanWorkshop)
@@ -19,6 +20,7 @@
 
 **Additions**
 - [Mechanics](Skills-Mechanics)
+- [Per-player Fake Blocks and Entities](Skills-FakeVisuals)
 - [Conditions](Skills-Conditions)
 - [Compound Conditions](Skills-CompoundConditions)
 - [Targeters](Skills-Targeters)
@@ -44,7 +46,12 @@
 - [Extension Scripting](Skills-extensions)
 - [Addon API](AddonAPI)
 
+**Plugin Integrations**
+- [MythicCrucible](Integrations-MythicCrucible)
+
 **Official Addons**
+- [StarSync (Optional)](Addons-StarSync)
+- [StarSync Script Mechanics](Addons-StarSync-Mechanics)
 - [GeoRouter](Addons-GeoRouter)
 - [Web](Addons-Web)
 - [Geyser](Addons-Geyser)

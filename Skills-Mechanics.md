@@ -61,6 +61,9 @@ section, with detailed guides and complete examples.
 
 
 ## Player data
+
+Native player-data saves and restores work without StarSync. The [item-storage guide](Skills-PlayerData-ItemCatalog) covers native mode and the shared item catalog provided by the entirely optional [StarSync addon](Addons-StarSync).
+
 | Mechanic | Description |
 |----------|-------------|
 | [`queueskill`](Skills-Mechanics-queueskill) | persists a skill to auto-cast the next time a (possibly offline) player joins. |
@@ -128,7 +131,10 @@ real thing underneath.
 | [`itemfakematerial`](Skills-Mechanics-itemfakematerial) | makes an item appear as a different material to a chosen audience. |
 | [`itemrestoremodel`](Skills-Mechanics-itemrestoremodel) | ends a fake item model/material illusion. |
 | [`itemrestorematerial`](Skills-Mechanics-itemrestorematerial) | ends a fake item material/model illusion (symmetric alias of `itemrestoremodel`). |
-| [`setfakeblock`](Skills-Mechanics-setfakeblock) | shows a player a different block than what's really there. |
+| [`setfakeblock` / `fakeblock`](Skills-Mechanics-setfakeblock) | shows tracked per-player block previews with IDs, groups and expiry. |
+| [`restorefakeblocks`](Skills-Mechanics-restorefakeblocks) | removes previews and restores current real blocks for a viewer. |
+| [`fakeentity`](Skills-Mechanics-fakeentity) | shows private living mob models with coloured glow and right-click callbacks. |
+| [`removefakeentities`](Skills-Mechanics-removefakeentities) | removes a viewer's fake entities and private colour teams. |
 | [`setserverbrand`](Skills-Mechanics-setserverbrand) | overrides the F3 server-brand string a player's client shows. |
 | [`setserverlinks`](Skills-Mechanics-setserverlinks) | sends a player a custom server-links (pause menu) list. |
 | [`setsimulationdistance`](Skills-Mechanics-setsimulationdistance) | overrides the simulation-distance value a player's client shows. |

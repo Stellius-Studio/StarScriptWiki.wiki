@@ -1,42 +1,36 @@
 ## Description
-Shows a player a different block than what's really there, via PacketEvents. Purely client-side:
-the server's real block at that position never changes, so server-side interaction (breaking,
-placement collision, redstone, physics) still uses the REAL block underneath, and only the client's
-rendering diverges.
 
-Naturally reverts once the player's client reloads that chunk (leaves render distance and comes
-back, or a manual [reloadchunks](Skills-Mechanics-reloadchunks) call). There's no automatic
-"un-fake" call; send a real (matching) block string to revert immediately instead.
+Shows a different block to one player at the targeted location without changing the real world. `fakeblock` is an alias. The existing `setfakeblock{block=stone}` syntax remains valid.
 
-Targets a location: use `@self`/`@trigger`'s own location, or any other location targeter. The
-skill line's caster is who SEES the illusion (must be an online player).
+The casting player is the default viewer. Use `viewer` to select another online player in the same world. Entries are tracked by viewer, group and ID. Recasting an entry replaces it; at a shared block position, the latest entry replaces the previous owner.
 
-Requires the PacketEvents plugin installed alongside StarScript (soft dependency); see
-[Requirements](Skills-Triggers-resourcePackResponse#requirements).
-
+Requires PacketEvents. See [Per-player fake blocks and entities](Skills-FakeVisuals) for requirements, limits, chunk replay and lifecycle details. Block overlays refresh once per second and after chunk reloads. Real block updates can briefly appear between refreshes. Client collision prediction follows the fake block, while server physics and interactions use the real block.
 
 ## Attributes
-| Attribute | Aliases | Description                                    | Default |
-|-----------|---------|---------------------------------------------------|---------|
-| block     |         | A Minecraft block id string (e.g. `minecraft:gold_block`, `stone`; the `minecraft:` namespace is optional). Required. | none (required) |
 
+| Attribute | Aliases | Description | Default |
+| --- | --- | --- | --- |
+| block | material | Bukkit block data, such as `gold_block` or `oak_stairs[facing=north]`. Required. | none |
+| id | | Entry ID within its group. Omitted IDs use the world and block coordinates. | location-derived |
+| group | | Group used for replacement and cleanup. | `default` |
+| viewer | player | `caster`, `self`, `trigger`, an online player's UUID, or their exact name. | `caster` |
+| duration | ticks, d | Lifetime in server ticks. `0` lasts until removed; negative values are invalid. | `0` |
 
 ## Examples
-```yaml
-FakeSecretDoor:
-  Skills:
-  - setfakeblock{block=air} @trigger @location{...}
-```
 
 ```yaml
-# Reveal a "hidden" treasure block only to the finder.
-RevealTreasure:
+ShowSelection:
   Skills:
-  - setfakeblock{block=gold_block} @trigger @location{...}
-```
+  - fakeblock{id=selected;group=board-preview;block=gold_block;duration=100} @Location{world=world;x=10;y=64;z=10}
 
+ClearSelection:
+  Skills:
+  - restorefakeblocks{id=selected;group=board-preview} @self
+```
 
 ## See Also
-- [reloadchunks](Skills-Mechanics-reloadchunks): force-refresh a player's chunks (reverts a fake block early).
-- [setplayerbiome](Skills-Mechanics-setplayerbiome): the biome equivalent of a client-only illusion.
-- [itemfakemodel](Skills-Mechanics-itemfakemodel) / [itemfakematerial](Skills-Mechanics-itemfakematerial): the item equivalent of a client-only illusion, with a persistent tracked audience instead of a one-shot packet.
+
+- [restorefakeblocks](Skills-Mechanics-restorefakeblocks): remove overlays and restore current real blocks.
+- [fakeentity](Skills-Mechanics-fakeentity): private mob models and glowing move markers.
+- [Per-player fake blocks and entities](Skills-FakeVisuals): viewer ownership, expiry, cleanup and examples.
+- [setplayerbiome](Skills-Mechanics-setplayerbiome): per-player biome appearance.

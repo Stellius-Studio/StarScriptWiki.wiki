@@ -9,6 +9,8 @@ the same storage backend.
 requested here to be applied, even if it's present in `value=`. A requested section that's
 simply absent from `value=` (e.g. it wasn't captured) is safely skipped.
 
+**[StarSync](Addons-StarSync) is an entirely optional addon.** Native snapshots restore synchronously without it. Catalog references are detected automatically and require the corresponding StarSync catalog records. Those restores finish asynchronously; use `oncomplete` for dependent work. Missing or corrupt records stop restoration before player data is applied. See [player-data item storage](Skills-PlayerData-ItemCatalog).
+
 
 ## Attributes
 | Attribute     | Aliases | Description                                                       | Default |
@@ -21,6 +23,9 @@ simply absent from `value=` (e.g. it wasn't captured) is safely skipped.
 | effects       |         | `true` to restore active potion effects (replaces the player's current effects) | false |
 | pdc           |         | `true` to restore the player's whole PersistentDataContainer            | false |
 | advancements  |         | `true` to restore earned advancement criteria                          | false |
+| var | | Prefix for asynchronous catalog-restore status and error variables. | `playerdata_restore` |
+| oncomplete | | Skill called after a successful asynchronous catalog restore. | none |
+| onerror | | Skill called after an asynchronous catalog-restore failure. | none |
 
 
 ## Examples

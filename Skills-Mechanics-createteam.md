@@ -2,6 +2,10 @@
 Registers a new scoreboard team, or reconfigures it if the id already exists. Every field
 except `id=` is optional, and only fields you provide are changed.
 
+Spigot converts the team's display name, prefix and suffix to legacy text. Colors are retained,
+but arbitrary fonts and other rich component data are not guaranteed. Paper uses native
+components. See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
+
 
 ## Attributes
 | Attribute               | Aliases | Description                                                                 | Default |

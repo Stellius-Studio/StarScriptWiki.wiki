@@ -1,6 +1,10 @@
 ## Description
 Resizes and/or repositions a world border (defaults to the caster's world).
 
+`duration=` and `warningtime=` are in **ticks**. Paper accepts warning time in ticks; Spigot's
+API accepts whole seconds, so StarScript rounds up. For example, `warningtime=21` becomes a
+two-second warning on Spigot. See [Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
+
 
 ## Attributes
 | Attribute       | Aliases | Description                                                  | Default |
@@ -11,7 +15,7 @@ Resizes and/or repositions a world border (defaults to the caster's world).
 | centerx         |         | New border center X coordinate (requires `centerz=` too)     | unchanged |
 | centerz         |         | New border center Z coordinate (requires `centerx=` too)     | unchanged |
 | warningdistance |         | Distance (blocks) from the border at which the red warning overlay appears | unchanged |
-| warningtime     |         | Time (seconds) before border movement at which the warning appears | unchanged |
+| warningtime     |         | Ticks before border movement at which the warning appears; Spigot rounds up to whole seconds | unchanged |
 | damageamount    |         | Damage per second dealt to players outside the border         | unchanged |
 | damagebuffer    |         | Distance (blocks) outside the border before damage starts     | unchanged |
 

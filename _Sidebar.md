@@ -2,6 +2,7 @@
 
 **Getting Started**
 - [Quickstart](Quickstart)
+- [Paper and Spigot](Paper-and-Spigot)
 - [Scripts](Skills-Scripts)
 - [Pack Scripts](Skills-PackScripts)
 - [Commands](Skills-Commands)

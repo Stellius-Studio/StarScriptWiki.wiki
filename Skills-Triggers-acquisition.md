@@ -1,6 +1,7 @@
 ## Description
-Fires whenever a player gets a new item, covering every real acquisition path at once instead of
-just one: world pickup (`EntityPickupItemEvent`), pickup into a player inventory
+Combines the supported item-acquisition events into one trigger. These events can run before
+the transaction completes, so a callback is not always proof that the player received the item.
+The covered paths include world pickup (`EntityPickupItemEvent`), pickup into a player inventory
 (`InventoryPickupItemEvent`), crafting (`CraftItemEvent`), taking output from a furnace
 (`FurnaceExtractEvent`), enchanting (`EnchantItemEvent`), villager/wandering-trader trades
 (`PlayerTradeEvent`), trades with a standalone merchant GUI (`PlayerPurchaseEvent`), catching an
@@ -22,6 +23,22 @@ Every branch except `furnaceExtract` (see below) sets `event-item-object`, letti
 `furnaceExtract` has no `ItemStack` accessor available at all on the underlying Bukkit event
 (only a material type and amount), so that one branch sets `event-item`/`event-item-amount` only,
 with no `event-item-object` and nothing for `@triggereditem` to act on.
+
+## Paper and Spigot
+
+On Spigot, merchant acquisitions use a nonempty result-slot click rather than Paper's native
+trade/purchase events. One click is one notification even if shift-click buys several times;
+a failed or subsequently cancelled click can still have fired this trigger. `ignorecancelled=true`
+skips clicks already cancelled at your priority, but cannot predict a later cancellation.
+
+On Paper, the current registration includes both `PlayerTradeEvent` and its
+`PlayerPurchaseEvent` parent, so a villager purchase can dispatch `acquisition` twice at the
+same requested priority. Spigot registers the merchant click once. Do not award currency or
+count exact purchases solely from this trigger's callback count.
+
+Both platforms keep the furnace-extraction limitation above. Item component edits on Spigot
+commit to the triggering item or named item variable, but there must be an actual item object
+to edit. See [Paper and Spigot](Paper-and-Spigot#cancellation-priorities-and-completed-transactions).
 
 
 

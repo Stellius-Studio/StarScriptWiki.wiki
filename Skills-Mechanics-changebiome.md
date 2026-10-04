@@ -27,7 +27,7 @@ EnchantTheWorld:
   - setbiome{biome=enchanted:plains;radius=32} @selfLocation
 ```
 
-Registration uses Minecraft's internal registry on the supported Paper versions; no datapack
+Registration uses Minecraft's internal registry through Paper and Spigot adapters; no datapack
 or resource pack is needed. The biome inherits its base's climate, features and spawn settings,
 with the configured visual overrides. Painting a biome does not regenerate terrain. Biome tags
 are separate registry memberships and are not automatically inherited from the base.
@@ -39,7 +39,9 @@ startup registration remains active. Export is disabled by default.
 New or edited **world** biome definitions require a full server restart. `/ss reload` reports
 pending changes; `reloadchunks` and `refreshbiomeprofiles` cannot register these changes in
 the running server. Once registered, applying the biome needs no restart or reconnect.
-Client-only `setplayerbiome{profile=enchanted}` still supports online profile edits and refresh.
+Client-only `setplayerbiome{profile=enchanted}` supports profile edits separately. After a reload,
+Paper can refresh connected players; Spigot players must reconnect to receive changed definitions.
+See [Paper and Spigot](Paper-and-Spigot#biomes-and-packetevents).
 
 World profile namespaces use lowercase letters, digits, `_` and `-`, excluding `minecraft`
 and `starscript`. Legacy profile names containing `/` or using those reserved namespaces
@@ -69,7 +71,7 @@ area for the world's full height, so even `radius=0` changes the target's whole 
 
 Fires [~onBiomeSwapped](Skills-Triggers-biomeSwapped) once applied.
 
-Nearby online players get their affected chunks force-refreshed immediately (via Paper's
+Nearby online players get their affected chunks force-refreshed immediately (via Bukkit's
 `World.refreshChunk`) so the change is visible right away instead of only after they leave and
 re-enter render distance.
 

@@ -3,6 +3,10 @@ Layouts can live in pack `tablist/` files or a script's `Tablist:` section along
 list with header/footer text, a layout schema, static slots, and player sections. It uses
 PacketEvents synthetic entries and does not create entities or change the players' world visibility.
 
+Available on Paper and Spigot. Spigot controls listing through packets and preserves rich tab
+text through native components. This is separate from server-list ping visibility and its
+platform limits. See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
+
 Requires PacketEvents and Java clients on **1.21.4 or newer**. Exported icon packs target
 **Java 1.21.11, resource-pack format 75**. Adapt pack metadata for other client versions before
 distributing it. Tablist entries are not clickable inventory slots.

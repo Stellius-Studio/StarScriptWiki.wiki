@@ -42,6 +42,7 @@ Getting Started
 -----
 
 -   [Quickstart](Quickstart): install StarScript and write your first script in 5 minutes.
+-   [Paper and Spigot](Paper-and-Spigot): platform differences, trigger timing, recipe limits and common gotchas.
 -   [Optional Biome Datapack](Biomes-Datapack): export real biome profiles with configurable version overlays.
 -   [Scripts](Skills-Scripts): how a script file is structured.
 -   [Pack Scripts](Skills-PackScripts): ship scripts/targeters/triggers/extensions inside a MythicMobs pack instead of StarScript's own data folder.

@@ -3,6 +3,11 @@ Refreshes a player's biome visual profiles without disconnecting, using Paper's 
 reconfiguration API and PacketEvents. It briefly removes the player from the world view,
 resends their registry definitions, and returns them to the world.
 
+**Paper-only.** On Spigot the mechanic rejects the refresh with an explanation. Run `/ss reload`
+and have the player reconnect to receive new or edited visual profile definitions. Switching
+between profiles already sent to that player still works with `setplayerbiome`.
+See [Paper and Spigot](Paper-and-Spigot#biomes-and-packetevents).
+
 ```yaml
 RefreshVisualProfiles:
   Skills:
@@ -18,7 +23,8 @@ This updates the separate client visual profiles. Changes to real profile biomes
 
 ## Requirements and behavior
 
-- PacketEvents 2.13.0 or a compatible newer version, on supported Paper 1.21.11 and 26.x servers.
+- A compatible PacketEvents version: the recorded older-server checks used 2.13.0, while Paper
+  26.3 required 2.14.0 because 2.13.0 did not initialize there.
 - The client must use the same protocol version as the server.
 - The player must have connected with the biome service enabled so the original registries were captured.
 - Paper must allow the connection to reenter configuration. Legacy `PlayerLoginEvent` listeners

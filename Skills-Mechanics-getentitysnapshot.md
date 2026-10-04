@@ -1,5 +1,5 @@
 ## Description
-Captures the target entity's full NBT as a SNBT string into a skill variable, via Paper's
+Captures the target entity's full NBT as a SNBT string into a skill variable, via the server's
 `Entity#createSnapshot()` API. Strips tags that would make a raw snapshot unsafe to respawn
 elsewhere (`UUID`, world UUID tags, Paper origin tags, `Pos`, and any `generic.follow_range`
 attribute modifier). Intended for relocating an entity rather than duplicating it.

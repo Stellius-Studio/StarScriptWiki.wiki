@@ -8,6 +8,9 @@ MythicMobs didn't cover.
 Used exactly like a built-in MythicMobs condition, via the inline `?condition{...}` syntax on a
 skill line, or a `Conditions:`/`TargetConditions:`/`TriggerConditions:` block.
 
+See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data) for client-brand
+and resource-pack timing, native state checks and Minecraft-version limits on item components.
+
 
 ## Text & list
 | Condition | Description |

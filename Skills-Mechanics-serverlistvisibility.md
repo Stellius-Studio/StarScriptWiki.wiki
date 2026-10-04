@@ -1,6 +1,10 @@
 ## Description
-Globally hides the player count/hover list in the server-list ping (clients show `???` for the
-player count), or restores it.
+Globally hides the player count/hover list in the server-list ping, or restores it.
+
+On Paper, this uses the native hidden-player-count flag, producing the usual `???` display.
+On Spigot, it removes listed players and sets maximum players to zero through Bukkit's ping
+API. The client display can differ; `???` is not guaranteed. See
+[Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
 
 
 ## Attributes

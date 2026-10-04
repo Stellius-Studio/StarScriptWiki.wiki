@@ -48,6 +48,11 @@ call `setplayerbiome` from your own script with the desired player target instea
 
 ### 3. Send edits to an online player
 
+The online refresh below is for **Paper**. On **Spigot**, run `/ss reload`, then reconnect the
+player so the new definitions are sent during login. `EnchantedOnReady` can apply the profile
+after reconnecting. Spigot cannot perform `refreshbiomeprofiles` without a disconnect.
+See [Paper and Spigot](Paper-and-Spigot#biomes-and-packetevents).
+
 Change a color in `biome-effects.yml`, then run:
 
 ```text

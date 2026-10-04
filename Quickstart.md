@@ -1,5 +1,10 @@
 ## 1. Install
-Requires [MythicMobs](https://www.mythiccraft.io/) **5.13.0 or newer**. StarScript will not enable
+Use **Java 25** and the same StarScript JAR on Paper or Spigot. Read
+[Paper and Spigot](Paper-and-Spigot) for platform differences and the recorded MythicMobs
+startup limitations on Spigot before choosing your server/dependency combination.
+
+Requires [MythicMobs](https://www.mythiccraft.io/) **5.13.0 or newer**, successfully initialized
+on your server version. StarScript will not enable
 with an older or unrecognized MythicMobs version. Drop `StarScript-<version>.jar` into `plugins/`,
 then restart the server.
 

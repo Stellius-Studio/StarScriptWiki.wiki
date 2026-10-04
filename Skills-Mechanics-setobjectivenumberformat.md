@@ -1,6 +1,10 @@
 ## Description
 Sets how an objective's scores are displayed on the scoreboard.
 
+Available on Paper and Spigot. Spigot uses native blank, fixed and styled number formats;
+these are separate from the legacy-text limitation on its objective display names and team
+prefixes/suffixes. See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
+
 
 ## Attributes
 | Attribute  | Aliases | Description                                                                 | Default |

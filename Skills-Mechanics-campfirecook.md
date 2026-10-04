@@ -5,6 +5,12 @@ that campfire, using StarScript's shared item matcher and item resolver.
 
 The target is a campfire block in an already loaded chunk. All times are in ticks.
 
+Paper uses native per-slot cooking controls. Spigot stores paused slot progress on the campfire
+and restores it across chunk unload/restart. While paused, StarScript keeps a separate saved
+duration, so use this mechanic's reported values instead of another plugin's raw cooking-total
+read. The same `operation` and slot syntax works on both platforms.
+See [Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
+
 The custom recipe `output` accepts `*N` to set the items produced per cooked input,
 for example `output=COOKED_BEEF*2`. The cooking event and resulting drop retain that count.
 

@@ -446,13 +446,15 @@ transforms the bottles that are already there. Keeps progressing in the backgrou
 closes, same as Furnace.
 
 Script-declared `Recipes:` are checked first; a bottle/ingredient combination that matches none of
-them falls back to every real server-registered potion mix (vanilla defaults, or anything added
-via `Bukkit.getPotionBrewer().addPotionMix(...)`, including this plugin's own
-[`registerbrewingrecipe`](Skills-Mechanics-registerbrewingrecipe)): a Brewing section gives you a
-real, working brewing stand for free, with custom recipes layered on top. (Bukkit's public
-`PotionBrewer` API has no read path for registered mixes, so this fallback is implemented via a
-verified reflective lookup into Paper server internals rather than a plain public-API call, worth
-knowing if you're auditing what StarScript touches outside documented APIs.)
+them falls back to the running server's native brewing recipes and registered custom mixes,
+including [`registerbrewingrecipe`](Skills-Mechanics-registerbrewingrecipe). Paper reads its
+native brewing engine; Spigot checks StarScript's registered mixes before native recipes.
+There is no need to repeat a registered mix in this region's `Recipes:` list just to use it.
+
+On Minecraft 26.3 the fallback reads the brewing recipe manager, but virtual brewing retains
+a 400-tick base rather than physical-stand fuel-speed and start-event behavior. Virtual menus
+do not evaluate the new world-dependent brewing-fuel providers. Physical Spigot custom stands
+also have insertion and progress-bar limits; see [Paper and Spigot: brewing](Paper-and-Spigot#brewing).
 
 
 ## `Loom:` / `Cartography:` / `Smithing:`

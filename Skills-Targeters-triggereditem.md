@@ -15,6 +15,13 @@ Only meaningful on a script bound to a trigger that actually has an item to hand
 behaves like targeting the caster with no triggering item available, and item mechanics fall back
 to their normal `slot=hand` default.
 
+The same targeting and `slot=` syntax works on Paper and Spigot. Spigot component mechanics
+preserve the native item data and commit successful edits to the triggering stack or replace
+the named item variable. A trigger still needs to expose an item object: furnace extraction
+does not, and merchant event timing differs between platforms. See
+[acquisition](Skills-Triggers-acquisition#paper-and-spigot) and
+[Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data).
+
 
 ## How every item mechanic's `slot=` field works
 This is the single canonical explanation: every `set<Component>` mechanic, `setnbt`/`getnbt`/

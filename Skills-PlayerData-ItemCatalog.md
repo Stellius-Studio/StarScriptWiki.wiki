@@ -4,6 +4,11 @@
 
 By default, `serializeplayerdata` includes the full saved item data in its result. This native mode finishes synchronously and works without StarSync.
 
+Native item-array storage has Paper and Spigot paths using a compatible binary format. Spigot
+uses the server's data fixing to read older saved items; moving newer item data to an older
+Minecraft server is not guaranteed. This does not establish Spigot support for the separate
+StarSync addon. See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data).
+
 For large Crucible inventories, StarSync's optional catalog keeps shared item data in Redis and, when enabled, MySQL. Player-data strings then hold smaller references to that catalog.
 
 Reference strings are not standalone backups. Keep the catalog with your script storage, and make sure every server reading the strings uses the same StarSync network and database.

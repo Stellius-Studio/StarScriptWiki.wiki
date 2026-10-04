@@ -2,6 +2,11 @@
 Removes the given data component from an item. A generic escape hatch for any data component
 not covered by a dedicated mechanic.
 
+Works on Paper and Spigot, using the running Minecraft version's component registry. The same
+`component=` and `slot=` syntax applies; component names introduced by newer Minecraft versions
+are not automatically available on older servers.
+See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data).
+
 
 ## Attributes
 | Attribute | Aliases | Description                                                              | Default |

@@ -13,9 +13,10 @@ overrides the suggestions one level deeper, for `/warp set <here>`.
 is used as a case-insensitive prefix filter over `values=`, matching how StarScript's own
 `Commands:` `tabcomplete:` already behaves.
 
-Enforced entirely through `AsyncTabCompleteEvent`, since suggestion-position is only visible on
-the live buffer; this mechanic has no join-time/`PlayerCommandSendEvent` component, unlike
-`hidecommand`'s root-visibility half.
+Live suggestions use Paper's `AsyncTabCompleteEvent` or Spigot's synchronous `TabCompleteEvent`.
+This mechanic has no join-time/`PlayerCommandSendEvent` component, unlike `hidecommand`'s
+root-visibility half. The same `path=` and `values=` syntax works on either platform; rules
+change suggestions, not command permissions. See [Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
 
 Scoped to the cast target by default (`@self`); pass `global=true` to apply the same override to
 every player. Casting `setargcomplete` again with the same `path=` (regardless of scope) replaces

@@ -6,6 +6,11 @@ The Java mechanics call code that is already available to the server. This is ca
 **reflection**: StarScript looks up a class and member by name, converts the supplied
 arguments, and makes the call. These mechanics require **Premium**.
 
+Code called this way must exist on the running platform. A Paper-only class or method does not
+become available on Spigot because StarScript has its own Spigot adapters. Prefer shared Bukkit
+APIs for portable scripts, or provide your own platform-specific calls. See
+[Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
+
 ## Classes, objects, methods and fields
 
 | Term | Meaning | Example |

@@ -5,6 +5,10 @@ with live player sections and resource-pack icon mappings.
 A `Menu:` section turns a script into a GUI, MythicMobs/MythicRPG custom-menu styled
 (`Display:`/`Schema:`/`Icons:`), opened for a player with [`openstarmenu`](Skills-Mechanics-openstarmenu).
 
+Menus and utility station windows are available on Paper and Spigot. Brewing and smithing have
+platform-specific behavior; see [Paper and Spigot](Paper-and-Spigot#smithing-menus-and-villager-trades)
+before relying on identical recipe results or physical-stand timing.
+
 `Menu:` itself is **purely visual**: it never decides what's functionally IN the GUI. What makes
 a menu into a working furnace, anvil, crafting table, or persisted storage chest is entirely
 which *sibling sections* the same script also declares; see [Functional

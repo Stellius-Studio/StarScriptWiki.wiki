@@ -1,8 +1,13 @@
 ## Description
-Fires when an entity receives knockback (`EntityKnockbackEvent`). The caster and target are
-the entity being knocked back. If the knockback came from another entity's attack (`
-EntityPushedByEntityAttackEvent`), the trigger entity is set to the attacker and
-`event-attacker` is populated.
+Fires when an entity receives knockback. The caster and target are the entity being knocked
+back. Paper uses its `EntityKnockbackEvent` and exposes the attacker for
+`EntityPushedByEntityAttackEvent`. Spigot uses Bukkit's `EntityKnockbackEvent` and exposes the
+source for `EntityKnockbackByEntityEvent`.
+
+The two APIs have different cause enums: `event-cause` is the running platform's enum name,
+not a normalized StarScript value. Do not assume cause strings match between platforms.
+`@trigger` and `event-attacker` are only populated when that event exposes an attacking/source
+entity. See [Paper and Spigot](Paper-and-Spigot#trigger-differences).
 
 
 ## Config
@@ -14,7 +19,7 @@ EntityPushedByEntityAttackEvent`), the trigger entity is set to the attacker and
 ## Skill Variables
 | Variable         | Description                                                      |
 |------------------|----------------------------------------------------------------------|
-| `event-cause`      | The `EntityKnockbackEvent.Cause` name                               |
+| `event-cause`      | The platform's knockback-cause enum name; Paper and Spigot can differ. |
 | `event-attacker`   | The attacker's entity type name (only set for attack-caused knockback) |
 
 

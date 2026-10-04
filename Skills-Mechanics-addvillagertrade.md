@@ -55,6 +55,20 @@ to) vanilla's own `maxuses=` restock bookkeeping:
   `maxuses=`/restock cycle for that same trade keeps running normally alongside it.
 
 
+## Paper and Spigot
+
+On Spigot, a trade with `playerlimit=` or `totallimit=` must be bought with a normal left/right
+result click. Shift-click and other click modes are rejected with an explanatory message.
+StarScript reserves the purchase until the native recipe-use counter confirms ingredient
+consumption on the next tick. Failed or cancelled clicks release the reservation without
+spending a limit. Moving, dropping or returning the result immediately does not bypass the count.
+
+Trades without these custom limits retain vanilla click handling. Paper enforces limits through
+its native per-trade event and does not need the Spigot click-mode restriction.
+[`~onTrade`](Skills-Triggers-trade) and merchant [`~onAcquisition`](Skills-Triggers-acquisition)
+on Spigot are click-attempt notifications; use the built-in limit fields rather than counting
+those callbacks yourself. See [Paper and Spigot](Paper-and-Spigot#smithing-menus-and-villager-trades).
+
 ## Attributes
 | Attribute | Aliases | Description                                    | Default |
 |-----------|---------|---------------------------------------------------|---------|

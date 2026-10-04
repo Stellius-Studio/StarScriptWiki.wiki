@@ -9,6 +9,11 @@ Anchor history is saved with player data and survives reconnects, reloads and re
 StarScript can recover an existing active anchor when installed, but cannot reconstruct
 anchors that vanilla already replaced before tracking began.
 
+On Spigot, an active anchor matching `world=` is checked before saved history; Paper checks
+saved history first. When another plugin changes spawn points without the expected event,
+that lookup order can change which anchor is returned. Spigot reads offline history from the
+player's saved data. See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data).
+
 ## Attributes
 
 | Attribute | Description | Default |

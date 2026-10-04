@@ -1,6 +1,10 @@
 ## Description
 Kicks a player with an optional reason.
 
+On Spigot the reason is converted to legacy text. Colors are retained, but custom fonts,
+hover and click data are not guaranteed. Paper uses its native component reason.
+See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
+
 
 ## Attributes
 | Attribute | Aliases | Description                       | Default |

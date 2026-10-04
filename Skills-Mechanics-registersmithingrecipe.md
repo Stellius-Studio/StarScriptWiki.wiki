@@ -2,6 +2,14 @@
 Registers a real vanilla smithing-table transform recipe (template + base + addition → result,
 same shape as netherite upgrades).
 
+## Paper and Spigot
+
+On Spigot, `copynbt=false` replaces the prepared result with the configured result item, without
+merging the base item's data. Paper follows its native smithing recipe behavior; the recorded
+Paper 1.21.11 check retained base enchantments even with `copynbt=false`. Check the resulting
+item on your Paper version if stripping base data is essential.
+See [Paper and Spigot](Paper-and-Spigot#smithing-menus-and-villager-trades).
+
 
 `result` accepts an optional `*N` output count, for example `result=IRON_INGOT*4`.
 Without a suffix, the resolved item's original stack size is retained. The registered recipe

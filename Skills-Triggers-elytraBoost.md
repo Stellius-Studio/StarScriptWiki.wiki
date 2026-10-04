@@ -1,9 +1,12 @@
 ## Description
-Fires when a player boosts with an elytra and firework (`PlayerElytraBoostEvent`).
+On Paper, fires through `PlayerElytraBoostEvent`. On Spigot, detects a firework right-click
+while the player is gliding through `PlayerInteractEvent`; the click is a boost attempt.
 
-`consume=` overrides whether the firework is consumed by this boost. There is no standalone
-Bukkit API for this outside the event itself, so the override happens directly in this trigger's
-extractor before skill lines fire.
+On Paper, `consume=` directly overrides the event's firework-consumption setting before skill
+lines run. On Spigot, `consume=false` checks the original hand stack on the next tick and
+restores one rocket if vanilla consumed it. Changing that stack in the same tick can prevent
+the compensation. `event-consume` describes the requested behavior, not proof of a completed
+boost. See [Paper and Spigot](Paper-and-Spigot#trigger-differences).
 
 
 ## Config

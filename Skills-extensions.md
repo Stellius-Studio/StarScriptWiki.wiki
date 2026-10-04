@@ -17,6 +17,11 @@ condition all no-op, each printing its own one-time upgrade banner pointing at t
 independently of edition with `Extensions.Enabled: false` in `config.yml` (this only affects
 extension bundles, not the always-registered reflection mechanics).
 
+Extensions run against the installed server and plugin APIs. StarScript's Paper/Spigot support
+does not rewrite a Java import, reflection call or third-party plugin API inside your extension.
+Use APIs available on both platforms or provide a separate Spigot path for Paper-only calls.
+See [Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
+
 ## Where files go
 
 ```

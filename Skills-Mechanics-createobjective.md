@@ -2,6 +2,11 @@
 Registers a new scoreboard objective. If an objective with the given id already exists, it's
 returned unmodified (except for `slot=`, which is still applied).
 
+On Spigot, the display name uses legacy text: colors are retained, but arbitrary fonts and
+other rich component data are not guaranteed. Paper uses a native component. This restriction
+is separate from [score number formatting](Skills-Mechanics-setobjectivenumberformat).
+See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
+
 
 ## Attributes
 | Attribute    | Aliases | Description                                                       | Default |

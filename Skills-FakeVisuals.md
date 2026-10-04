@@ -4,6 +4,10 @@ These mechanics show a player client-only blocks and mobs. They never change the
 
 Mechanic references: [setfakeblock / fakeblock](Skills-Mechanics-setfakeblock), [fakeentity](Skills-Mechanics-fakeentity), [restorefakeblocks](Skills-Mechanics-restorefakeblocks), and [removefakeentities](Skills-Mechanics-removefakeentities).
 
+Paper and Spigot both have implementations. Spigot observes sent chunk packets and entity
+viewers instead of relying on Paper-only helpers. Use the same script syntax and keep the
+PacketEvents/server versions compatible; see [Paper and Spigot](Paper-and-Spigot#biomes-and-packetevents).
+
 ## Show a fake block
 
 ```yaml

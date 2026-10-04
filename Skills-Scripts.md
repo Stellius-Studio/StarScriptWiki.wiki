@@ -132,7 +132,7 @@ StarScript's event dispatch itself rather than the trigger:
 |-------------------|------------------------------------------------------------------------|---------|
 | `priority`         | Bukkit `EventPriority` to listen at: `LOWEST`, `LOW`, `NORMAL`, `HIGH`, `HIGHEST`, or `MONITOR` | `NORMAL` |
 | `ignorecancelled`   | If `true`, skip firing when the underlying event is already cancelled     | `false` |
-| `cancel`            | If `true`, cancel the underlying event once this line's condition passes  | `false` |
+| `cancel`            | If `true`, cancel a cancellable source event when the trigger's own filters match, before skill conditions run | `false` |
 | `delay`             | Ticks to wait before running the skill (20 ticks = 1 second)              | `0` (run immediately) |
 
 ```yaml
@@ -140,15 +140,16 @@ Skills:
 - damage{amount=0} @self ~onDamage{cause=FALL;cancel=true}
 ```
 
-**Why this matters for events other plugins also listen to.** For a Bukkit event several plugins
-react to (combat and interaction events are the common case), priority decides listening order,
-and a plugin at a higher priority can cancel the event before yours sees it. MythicCrucible, for
-example, registers its own damage/interact triggers at `HIGH`/`HIGHEST` and can cancel those
-events (shield blocks, its own `DAMAGED` trigger). A `~onDamage`/`~onAttack`/`~onInteract` script
-left at the default `NORMAL` priority with no `ignorecancelled=` set will simply not fire for
-whatever Crucible already cancelled, which is normal Bukkit behavior, not a bug, but easy to
-be surprised by if you don't set `priority=`/`ignorecancelled=` explicitly on a combat/interact
-trigger you expect to run unconditionally.
+**Other plugins and cancellation.** Listener priorities run from `LOWEST` through `MONITOR`.
+`ignorecancelled=true` skips an event already cancelled when StarScript receives it; the default
+`false` allows the script to observe cancelled events. A plugin that runs later can still cancel
+an event your script already saw. A trigger callback is not proof of a completed transaction.
+
+`cancel=true` is handled before the script's `Conditions:` and inline conditions. Put supported
+filters inside the trigger token when using this option; adding a skill condition does not make
+the token's cancellation conditional. Cancellation also requires a cancellable source event.
+On Spigot, observed armor/item-use/sleep/tracking changes cannot be undone with `cancel=true`,
+regardless of priority. See [Paper and Spigot](Paper-and-Spigot#trigger-differences).
 
 **`delay=`: for events that fire before the player is fully ready.** `~onJoin` in particular
 fires while the player's connection/session is still settling in; a `message{...}` line on it can

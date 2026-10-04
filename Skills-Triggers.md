@@ -8,6 +8,10 @@ or duplicate MM's own triggers.
 Multiple `Skills:` lines sharing the same trigger token fire together on that event. A line with
 no trigger token runs on every event this script is bound to.
 
+The same trigger names are available on Paper and Spigot, but timing, cancellation and some
+filters differ. See [Paper and Spigot: triggers](Paper-and-Spigot#trigger-differences), especially
+before using observed changes or merchant clicks to cancel actions or award rewards.
+
 
 ## Session
 | Trigger | Description |
@@ -23,7 +27,7 @@ no trigger token runs on every event this script is bound to.
 ## Player
 | Trigger | Description |
 |---------|-------------|
-| [`connect`](Skills-Triggers-connect) | fires during initial pre-join configuration, with connection identity variables. |
+| [`connect`](Skills-Triggers-connect) | initial configuration on Paper or login on Spigot; exposes connection identity variables. |
 | [`kick`](Skills-Triggers-kick) | fires when a player is kicked. |
 | [`localeChange`](Skills-Triggers-localeChange) | fires when a player's locale or language changes. |
 | [`bedEnter`](Skills-Triggers-bedEnter) | fires when a player enters a bed. |
@@ -43,9 +47,9 @@ no trigger token runs on every event this script is bound to.
 | [`harvestBlock`](Skills-Triggers-harvestBlock) | fires when a player harvests a crop-like block. |
 | [`armorChange`](Skills-Triggers-armorChange) | fires when a player's armor slot changes. |
 | [`stopUsingItem`](Skills-Triggers-stopUsingItem) | fires when a player stops using a charged or consumable item. |
-| [`readyArrow`](Skills-Triggers-readyArrow) | fires when an arrow is readied for a bow or crossbow. |
+| [`readyArrow`](Skills-Triggers-readyArrow) | native arrow selection on Paper; observes bow-use start on Spigot. |
 | [`pickupArrow`](Skills-Triggers-pickupArrow) | fires when a player picks up an arrow projectile. |
-| [`trade`](Skills-Triggers-trade) | fires when a player completes a villager trade. |
+| [`trade`](Skills-Triggers-trade) | native trade event on Paper; merchant result-click attempt on Spigot. |
 | [`resourcePack`](Skills-Triggers-resourcePack) | fires on the resource-pack status event. |
 | [`foodChange`](Skills-Triggers-foodChange) | fires when a player's food level changes. |
 | [`move`](Skills-Triggers-move) | fires when a player moves position. |

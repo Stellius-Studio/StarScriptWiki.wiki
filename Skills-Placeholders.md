@@ -72,6 +72,10 @@ otherwise).
 See [ping](Skills-Conditions-ping) / [viewdistance](Skills-Conditions-viewdistance) / [clienttype](Skills-Conditions-clienttype) / [clientversion](Skills-Conditions-clientversion)
 for the condition equivalents.
 
+On Spigot, the brand behind `script.clienttype` is recorded when the client sends it. An
+absent/blank brand is classified as `VANILLA` on either platform, so an early join-time value
+is not confirmation of a vanilla client. See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data).
+
 
 ## `script.itemexists.NAME`
 True/false: whether `NAME` is a registered MythicMobs item's internal name (the same lookup

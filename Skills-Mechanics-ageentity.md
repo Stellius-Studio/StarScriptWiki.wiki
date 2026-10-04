@@ -11,8 +11,13 @@ Two unrelated "age" concepts under one mechanic, branching on the target's real 
   `6000` gives it MORE time than a freshly-dropped item (delays despawn beyond the default).
 
 `lock=` applies to either target type, but means something different for each: on a `Breedable`
-it sets/clears the real age-lock (see [canage](Skills-Conditions-canage)); on an `Item` it maps to
-`setWillAge(false)`, so a locked item never despawns from time alone, regardless of `expire=`.
+it sets/clears the real age-lock (see [canage](Skills-Conditions-canage)); on an `Item` it pauses
+aging toward despawn, so a locked item never despawns from time alone, regardless of `expire=`.
+
+Paper uses its native `setWillAge` API, including its age-counter reset when unlocking.
+Spigot preserves the paused native age separately, so unlocking resumes that age, including
+an `expire=` value set while locked. If your script depends on the exact remaining lifetime,
+test that lock/unlock sequence on its target platform. See [Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
 
 Neither attribute applies to the wrong target type: `age=` on an `Item` or `expire=` on a
 `Breedable` is silently ignored, not an error.

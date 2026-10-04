@@ -1,5 +1,11 @@
 ## Description
-Fires when a player sends a chat message (`AsyncChatEvent`).
+Fires when a player sends a chat message: `AsyncChatEvent` on Paper or `AsyncPlayerChatEvent`
+on Spigot. Both paths expose the same plain-text `event-message` and text filters.
+
+For an asynchronous chat event, skills run on the main thread afterward. The trigger token's
+`cancel=true` is applied immediately when its own filters match, before skill conditions or
+delays. Delayed skill logic cannot cancel the finished chat event.
+See [Paper and Spigot](Paper-and-Spigot#cancellation-priorities-and-completed-transactions).
 
 
 ## Config

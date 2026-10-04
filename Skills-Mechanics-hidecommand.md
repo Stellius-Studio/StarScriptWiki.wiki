@@ -15,11 +15,11 @@ without the leading `/`:
 - `**` (as the last token) matches any remaining depth: `path="worldedit:/ **"` hides `/worldedit:/`
   and everything under it, at any depth.
 
-Root-level rules are enforced via Paper's `PlayerCommandSendEvent` (fired on join and whenever the
-client's command list is recalculated); subcommand-depth rules are enforced live via
-`AsyncTabCompleteEvent`, since Bukkit's command-list event has no visibility into subcommand
-structure. This is why a single mechanic accepts both shapes of `path=` rather than being
-root-only.
+Root-level rules use Bukkit's `PlayerCommandSendEvent` on both platforms, when the client's
+command list is recalculated. Live subcommand completions use Paper's `AsyncTabCompleteEvent`
+or Spigot's synchronous `TabCompleteEvent`; the command-list event has no subcommand structure.
+These rules hide suggestions, not permission to execute a command. See
+[Paper and Spigot](Paper-and-Spigot#other-mechanic-details).
 
 By default the rule is scoped to the cast target (`@self` for the usual `~onJoin{delay=1}` case, or any
 other single-player target). Pass `global=true` to hide the command for every player instead,

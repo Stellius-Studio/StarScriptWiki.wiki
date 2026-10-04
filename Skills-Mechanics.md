@@ -2,6 +2,10 @@
 StarScript scripts get every MythicMobs mechanic for free. The mechanics below are
 StarScript's own additions, for gaps MythicMobs (and its addons) had no built-in equivalent for.
 
+See [Paper and Spigot](Paper-and-Spigot) for brewing, smithing, trade limits, text formatting,
+biome refresh and other platform differences. Shared mechanic syntax does not always mean
+identical server behavior.
+
 
 Collections and Java/JavaScript tools have their own [Advanced Mechanics](Advanced-Mechanics)
 section, with detailed guides and complete examples.

@@ -4,6 +4,10 @@ mechanic class, dispatched by which name it's invoked under); see
 [setteamprefix](Skills-Mechanics-setteamprefix) for the prefix equivalent and full field
 reference.
 
+Spigot converts the suffix to legacy text, retaining colors but not guaranteeing custom fonts
+or other rich component data. Paper uses a native component. See
+[Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
+
 
 ## Attributes
 | Attribute | Aliases | Description                    | Default |

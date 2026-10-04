@@ -4,6 +4,11 @@ registered biome with `biome=`, or a custom visual profile with `profile=`. The 
 and other players remain unchanged. Use [changebiome](Skills-Mechanics-changebiome) for a real
 world change.
 
+Available on Paper and Spigot with a compatible PacketEvents plugin. After editing visual
+profile definitions and running `/ss reload`, Paper can use
+[refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles); Spigot players must reconnect.
+Changing to a profile already sent to the player needs neither. See [Paper and Spigot](Paper-and-Spigot#biomes-and-packetevents).
+
 ```yaml
 EnchantedVision:
   Skills:
@@ -78,10 +83,11 @@ Client biome blending, weather, dimension settings, resource packs and graphics 
 influence the final appearance. These profiles change biome visuals; they do not change real
 weather, terrain, spawning or server-side biome conditions.
 
-Run `/ss reload` after editing, then use [refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles)
-for the player, or reconnect, to receive new or changed definitions. The refresh briefly reloads
-the world view. Players retain their previous definitions until refreshed. Switching between
-profiles already sent to a player is immediate and needs no refresh or resource pack.
+Run `/ss reload` after editing. On Paper, use
+[refreshbiomeprofiles](Skills-Mechanics-refreshbiomeprofiles) for the player, or reconnect, to
+receive new or changed definitions. The refresh briefly reloads the world view. On Spigot,
+players must reconnect to receive those definitions. Switching between profiles already sent
+to a player is immediate and needs no refresh or resource pack on either platform.
 Invalid configuration keeps the last successfully loaded profiles and reports the error.
 
 Custom client definitions share the server biome registry's existing palette capacity.
@@ -91,14 +97,17 @@ connection, rather than changing how existing chunk palettes are encoded.
 
 ## Restore the normal view
 
-A successful registry refresh reloads the world view with its actual biome layout, including
-mixed biomes and vertical differences:
+On Paper, a successful registry refresh reloads the world view with its actual biome layout,
+including mixed biomes and vertical differences:
 
 ```yaml
 RestoreNormalView:
   Skills:
   - refreshbiomeprofiles @trigger
 ```
+
+On Spigot, reconnect or resend the affected chunks to restore their real biome layout. A
+reconnect is required to receive changed profile definitions.
 
 Repainting with `biome=plains` paints the entire selected area as plains; it does not restore
 a mixed original layout.

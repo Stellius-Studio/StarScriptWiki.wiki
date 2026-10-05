@@ -42,7 +42,10 @@ Getting Started
 -----
 
 -   [Quickstart](Quickstart): install StarScript and write your first script in 5 minutes.
--   [Free and Premium](Free-and-Premium): unlimited scripts in both editions, with compound triggers, custom YAML targeters and Java/JavaScript tools in Premium.
+-   [Free and Premium](Free-and-Premium): unlimited scripts in both editions, with compound triggers, custom YAML targeters, Java/JavaScript tools and automatic reloading in Premium.
+-   [Automatic Reloading](Auto-Reload): reload scripts and MythicMobs YAML files when you save changes (StarScript Premium).
+-   [Development Tools](Development-Tools): generate starter scripts, search loaded definitions, inspect direct skill calls and profile execution (StarScript Premium).
+-   [Skill Snapshots](Skill-Snapshots): log variables, observed conditions and effect state around a script or MythicMobs skill cast (StarScript Premium).
 -   [Paper and Spigot](Paper-and-Spigot): platform differences, trigger timing, recipe limits and common gotchas.
 -   [Optional Biome Datapack](Biomes-Datapack): export real biome profiles with configurable version overlays.
 -   [Scripts](Skills-Scripts): how a script file is structured.

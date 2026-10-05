@@ -7,6 +7,9 @@ StarScript's admin command, `/starscript` (aliases `/ss`, `/sscript`), permissio
 Reloads every script, targeter, and compound trigger definition from disk. Reports how many
 scripts loaded and lists any parse/binding errors encountered.
 
+Manual reloading is available in both editions. StarScript Premium can also
+[reload automatically after YAML files change](Auto-Reload).
+
 Also checks `biome-effects.yml` and reports world biome definitions that need a server restart.
 With PacketEvents installed, reloads the separate client visual profiles and reports invalid
 settings. Invalid configuration keeps the last successfully loaded profiles. Connected players
@@ -122,6 +125,27 @@ work do not expose individual trace steps.
 was affected. Native mechanics do not consistently expose their final `SkillResult` to this
 layer. Function and collection entries report their own outcomes. Trace records are bounded,
 in-memory diagnostics and disappear when the plugin stops.
+
+## Premium development commands
+
+| Command | Purpose |
+|---------|---------|
+| `/ss create <event\|command\|function> <ScriptName>` | Creates a starter YAML file without overwriting an existing file. |
+| `/ss find <text...>` | Searches loaded script names, YAML paths and values. |
+| `/ss refs <script> [page]` | Shows recognized direct skill calls and known callers. |
+| `/ss profile start [script\|*] [seconds]` | Starts a bounded dispatch profile, defaulting to all scripts for 60 seconds. |
+| `/ss profile show [page]` | Shows counts, errors and total/average/maximum dispatch times. |
+| `/ss profile stop` | Stops collection and shows the report. |
+| `/ss profile clear` | Stops collection and removes the report. |
+| `/ss snapshot next <script\|mythic:SkillName> [player\|uuid\|*] [ticks]` | Observes the next matching cast and writes a state log. |
+| `/ss snapshot run <script\|mythic:SkillName> [player] [ticks]` | Casts the real skill and records exposed state. |
+| `/ss snapshot status` | Shows the capture state or saved log path. |
+| `/ss snapshot stop` | Finishes the capture and saves a partial log. |
+
+These commands require **StarScript Premium**. See [Development Tools](Development-Tools)
+for examples, reference coverage and profiling limits, and [Skill Snapshots](Skill-Snapshots)
+for pre-trigger, trigger and next-tick state logs. The existing commands on this
+page remain available in both editions.
 
 ## /starscript debug
 Toggles verbose `[debug]`-prefixed dispatch logging (which trigger fired, which script it ran,

@@ -3,6 +3,9 @@
 **Getting Started**
 - [Quickstart](Quickstart)
 - [Free and Premium](Free-and-Premium)
+- [Automatic Reloading (Premium)](Auto-Reload)
+- [Development Tools (Premium)](Development-Tools)
+- [Skill Snapshots (Premium)](Skill-Snapshots)
 - [Paper and Spigot](Paper-and-Spigot)
 - [Scripts](Skills-Scripts)
 - [Pack Scripts](Skills-PackScripts)

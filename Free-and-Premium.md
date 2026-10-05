@@ -4,8 +4,10 @@
 as you need in StarScript's `scripts/` folder or in MythicMobs packs.
 
 Premium adds compound triggers, custom targeters defined in YAML, Java and JavaScript
-extensions, direct Java calls from YAML, and inline JavaScript. Both editions include the
-built-in triggers and targeters, commands, menus, storage, functions and collections.
+extensions, direct Java calls from YAML, inline JavaScript, and automatic reloading of
+scripts and MythicMobs files. It also adds script templates, source search, reference
+reports, profiling and skill snapshot logs. Both editions include the built-in triggers and targeters,
+commands, menus, storage, functions and collections.
 
 ## Feature comparison
 
@@ -28,6 +30,13 @@ built-in triggers and targeters, commands, menus, storage, functions and collect
 | Extension-defined mechanics, conditions, targeters and `<script.ext.NAME>` placeholders | Unavailable | Included |
 | Java reflection: `javainvoke`, `javanew`, `javafield`, `javacheck` | Unavailable | Included |
 | Inline JavaScript with `jseval` | Unavailable | Included |
+| [Automatic script and MythicMobs reloading](Auto-Reload) | Unavailable | Included |
+| [Starter-file generation](Development-Tools#create-a-starter-file) with `/ss create` | Unavailable | Included |
+| [Loaded script search](Development-Tools#find-a-definition) with `/ss find` | Unavailable | Included |
+| [Direct skill reference reports](Development-Tools#check-direct-skill-references) with `/ss refs` | Unavailable | Included |
+| [Script dispatch profiling](Development-Tools#profile-script-execution) with `/ss profile` | Unavailable | Included |
+| [Script and Mythic skill snapshots](Skill-Snapshots) with `/ss snapshot` | Unavailable | Included |
+| [Manual validation, tracing and testing](Skills-Commands) | Included | Included |
 
 Server version, platform, configuration and dependency requirements still apply in both
 editions. For example, a mechanic that requires PacketEvents still needs PacketEvents
@@ -49,6 +58,29 @@ They require Premium; built-in targeters such as `@Value` and aliases such as
 Both features also work from MythicMobs packs on Premium. Free skips these definition
 files and reports the Premium requirement at startup or reload. `Extensions.Enabled`
 does not control either feature.
+
+### Automatic reloading
+
+[Automatic reloading](Auto-Reload) watches YAML files and reloads after you save changes.
+The `scripts` target watches StarScript's script folder; the optional `mythic` target watches
+MythicMobs' folder and runs a full MythicMobs reload, which also reloads StarScript scripts.
+
+Both targets require **StarScript Premium**. The feature is off by default and is enabled
+through `DevAutoReload` in `config.yml`. Free logs a warning and does not start watching,
+even with `Enabled: true`. `Extensions.Enabled` does not control automatic reloading.
+Manual `/ss reload` and MythicMobs reloads remain available in both StarScript editions.
+
+### Development tools
+
+[Development tools](Development-Tools) add `/ss create` for starter YAML files,
+`/ss find` for searching loaded definitions, `/ss refs` for direct skill calls and
+known callers, and `/ss profile` for execution counts and dispatch timings.
+[Skill snapshots](Skill-Snapshots) add `/ss snapshot` to record variables, observed
+condition results, targets and exposed effect state for a StarScript or MythicMobs cast.
+
+These tools require StarScript Premium and `starscript.admin`. `Extensions.Enabled`
+does not control them. Existing validation, single-cast tracing and manual testing
+remain available on Free.
 
 ### Extension scripting
 
@@ -114,7 +146,8 @@ also keep their own edition requirements.
 
 Existing YAML scripts use the same syntax in both editions. When moving to Free, check
 your scripts and packs for compound triggers, custom YAML targeters, Premium extensions
-or Java/JavaScript calls first.
+or Java/JavaScript calls first. Automatic reloading also stops working on Free; use manual
+reload commands instead.
 
 Older Free builds may still have a script limit. If you see a script-limit warning,
 update the Free JAR to a build with unlimited scripts.

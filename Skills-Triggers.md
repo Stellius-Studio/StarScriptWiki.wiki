@@ -236,6 +236,6 @@ event variables, item tokens, and API compatibility.
 | Page | Description |
 |------|-------------|
 | [`Scripts`](Skills-Scripts) | how triggers fit into a script's `Skills:` list. |
-| [`Compound Triggers`](Skills-CompoundTriggers) | combines several triggers into one named `~onName` token, with OR and AND-any-order modes plus shared conditions. |
+| [`Compound Triggers`](Skills-CompoundTriggers) | combines triggers into one named `~onName` token, with any, all, ordered and simultaneous modes. Requires StarScript Premium. |
 | [`Mechanics`](Skills-Mechanics) | StarScript's other custom mechanics. |
 | [`Conditions`](Skills-Conditions) | StarScript's other custom conditions. |

@@ -1,0 +1,79 @@
+# Automatic Reloading
+
+**Requires StarScript Premium.** Automatically reload YAML scripts or MythicMobs files
+after saving changes. This is useful while developing scripts on a test server and is
+off by default. See [Free and Premium](Free-and-Premium) for the edition comparison.
+
+## Enable it
+
+In `plugins/StarScript/config.yml`, set:
+
+```yaml
+DevAutoReload:
+  Enabled: true
+  Targets: [scripts]
+  DebounceMillis: 1000
+```
+
+Restart the server after changing these settings. `/ss reload` reloads script definitions,
+but does not apply changes to `DevAutoReload`.
+
+Once the server has started, save a `.yml` or `.yaml` file in a watched folder. StarScript
+waits for changes to settle, then reloads and writes a message to the console. Changes
+close together, such as an editor's **Save All**, are grouped into one reload.
+
+## Choose what to watch
+
+| Target | Watched folder | What happens after a change |
+|--------|----------------|-----------------------------|
+| `scripts` | `plugins/StarScript/scripts/` and its existing subfolders | Reloads scripts, custom targeters, compound triggers and compound conditions. |
+| `mythic` | `plugins/MythicMobs/` and its existing subfolders | Runs `mythicmobs reload`. StarScript reloads its definitions and extension bundles after MythicMobs finishes. |
+
+To watch both folders:
+
+```yaml
+DevAutoReload:
+  Enabled: true
+  Targets: [scripts, mythic]
+  DebounceMillis: 1000
+```
+
+Use `Targets: [mythic]` if you only want to watch MythicMobs. The aliases `script` and
+`mythicmobs` are also accepted, and target names are case-insensitive. An empty target
+list falls back to `scripts`.
+
+Scripts stored in [MythicMobs packs](Skills-PackScripts) are under the `mythic` target.
+If a group of changes includes a MythicMobs file, it causes a full MythicMobs reload;
+that reload also refreshes StarScript's scripts.
+
+## Settings
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `Enabled` | `false` | Starts file watching on Premium. Set to `false` and restart to stop it. |
+| `Targets` | `[scripts]` | Chooses the folders to watch. |
+| `DebounceMillis` | `1000` | Milliseconds to wait after the last detected change. Values below `200` use `200`. |
+
+The watcher checks for changes every 10 server ticks, so reloading may start slightly
+later than the configured delay.
+
+## Things to know
+
+- Both targets require **StarScript Premium**, including `mythic`. MythicMobs Premium
+  does not unlock this StarScript feature. `Extensions.Enabled` does not control it.
+- On Free, `Enabled: true` produces a console warning and no watcher starts. You can
+  still use `/ss reload` and `/mm reload` manually.
+- Watching covers folders that exist when the watcher starts. After adding or replacing
+  a folder, restart to watch files inside it. YAML file creation, edits and deletion
+  inside an already watched folder are detected.
+- Only `.yml` and `.yaml` changes trigger a reload. Saving Java, JavaScript, class or JAR
+  extension files does not trigger one. The `scripts` target does not reload extension
+  bundles; use `/mm reload` to refresh those.
+- The `mythic` target watches the entire MythicMobs folder, including YAML files written
+  by plugins. Those writes can also trigger reloads. A full MythicMobs reload may cause
+  a noticeable pause, so enable this target when you need it for development.
+- An automatic reload is not a validation pass. Check the console for parsing errors
+  after saving; use [validation and tracing](Skills-Commands) to investigate scripts.
+
+Automatic script reloads refresh the definitions listed above. They do not reread
+StarScript's main `config.yml` or refresh `biome-effects.yml`.

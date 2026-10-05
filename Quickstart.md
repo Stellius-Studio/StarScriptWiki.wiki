@@ -35,6 +35,11 @@ WelcomeScript:
 
 Reload with `/ss reload` (or restart). Join the server, and you'll see the message.
 
+With StarScript Premium, you can also enable [automatic reloading](Auto-Reload) while
+developing scripts so saved YAML changes trigger a reload.
+Premium's [development tools](Development-Tools) can generate this kind of starter
+file with `/ss create event WelcomeMessage`, search loaded scripts and profile execution.
+
 **What each part means:**
 - `WelcomeScript`: the script's name. Also its registered MythicMobs skill name, so mobs/items
   can invoke it via `skill{s=WelcomeScript}`.

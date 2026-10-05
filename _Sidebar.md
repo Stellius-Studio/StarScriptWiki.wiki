@@ -2,6 +2,7 @@
 
 **Getting Started**
 - [Quickstart](Quickstart)
+- [Free and Premium](Free-and-Premium)
 - [Paper and Spigot](Paper-and-Spigot)
 - [Scripts](Skills-Scripts)
 - [Pack Scripts](Skills-PackScripts)
@@ -17,7 +18,7 @@
 
 **Triggers**
 - [Triggers](Skills-Triggers)
-- [Compound Triggers](Skills-CompoundTriggers)
+- [Compound Triggers (Premium)](Skills-CompoundTriggers)
 
 **Additions**
 - [Mechanics](Skills-Mechanics)

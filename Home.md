@@ -42,13 +42,14 @@ Getting Started
 -----
 
 -   [Quickstart](Quickstart): install StarScript and write your first script in 5 minutes.
+-   [Free and Premium](Free-and-Premium): unlimited scripts in both editions, with compound triggers, custom YAML targeters and Java/JavaScript tools in Premium.
 -   [Paper and Spigot](Paper-and-Spigot): platform differences, trigger timing, recipe limits and common gotchas.
 -   [Optional Biome Datapack](Biomes-Datapack): export real biome profiles with configurable version overlays.
 -   [Scripts](Skills-Scripts): how a script file is structured.
 -   [Pack Scripts](Skills-PackScripts): ship scripts/targeters/triggers/extensions inside a MythicMobs pack instead of StarScript's own data folder.
 -   [Triggers](Skills-Triggers): the full trigger catalog (`~onX` tokens).
 -   [MythicCrucible](Integrations-MythicCrucible): crafting and furniture triggers, item tokens, and compatibility with legacy and refactored APIs.
--   [Compound Triggers](Skills-CompoundTriggers): combine triggers into one named `~onName`, OR/AND-any-order.
+-   [Compound Triggers](Skills-CompoundTriggers): combine triggers into one named `~onName` (StarScript Premium).
 -   [Mechanics](Skills-Mechanics): StarScript's custom mechanics.
 -   [Advanced Mechanics](Advanced-Mechanics): detailed collections, Java method calls, object creation, fields, Java conditions and inline JavaScript guides with worked examples.
 -   [Conditions](Skills-Conditions): StarScript's custom conditions.

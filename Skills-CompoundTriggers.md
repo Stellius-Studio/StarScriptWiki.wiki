@@ -1,4 +1,9 @@
 ## Introduction
+**Requires StarScript Premium.** All compound trigger modes require the Premium JAR,
+including definitions shipped inside MythicMobs packs. Free skips these definition files
+and reports the requirement at startup or reload. Built-in triggers remain available in
+both editions. See [Free and Premium](Free-and-Premium).
+
 StarScript lets you define your **own** named triggers in YAML, built by combining several
 existing `~onX` triggers (StarScript's own catalog or any MythicMobs-native trigger name) into
 one reusable `~onName` token, usable anywhere a trigger token is used, exactly like a built-in

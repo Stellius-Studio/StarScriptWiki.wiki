@@ -5,8 +5,11 @@ startup limitations on Spigot before choosing your server/dependency combination
 
 Requires [MythicMobs](https://www.mythiccraft.io/) **5.13.0 or newer**, successfully initialized
 on your server version. StarScript will not enable
-with an older or unrecognized MythicMobs version. Drop `StarScript-<version>.jar` into `plugins/`,
+with an older or unrecognized MythicMobs version. Drop your chosen StarScript JAR into `plugins/`,
 then restart the server.
+
+Both Free and Premium support unlimited scripts. See [Free and Premium](Free-and-Premium)
+for the feature comparison and help choosing an edition.
 
 On first start, StarScript creates:
 ```

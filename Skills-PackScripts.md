@@ -7,6 +7,10 @@ its own scripts, targeters, compound triggers, and extensions alongside its `Mob
 `DropTables:`/etc. content, instead of requiring a separate drop into StarScript's own data
 folder.
 
+Both editions load unlimited ordinary scripts from packs. Custom YAML targeters, compound
+triggers and extension bundles require **StarScript Premium**, just as they do in
+StarScript's own folders. See [Free and Premium](Free-and-Premium).
+
 Uses MythicMobs' own pack API (`PackManager`/`Pack.getPackFolders`) to find each pack's `Scripts/`
 folder, the same mechanism MythicEnchants already uses to load enchantments from
 `packs/<name>/Enchantments/`.
@@ -23,9 +27,9 @@ plugins/MythicMobs/packs/MyAddon/
   Scripts/
     my_script.yml            <- plain script, same as scripts/my_script.yml
     targeters/
-      my_targeter.yml         <- see Targeters
+      my_targeter.yml         <- see Targeters (Premium)
     triggers/
-      my_compound_trigger.yml <- see Compound Triggers
+      my_compound_trigger.yml <- see Compound Triggers (Premium)
     extensions/
       smite.yml                <- see Extension Scripting (Premium)
       SmiteMechanic.java
@@ -58,6 +62,6 @@ startup (targeters → compound triggers → extensions → scripts). See
 
 ## See Also
 - [Scripts](Skills-Scripts): the basic script file format.
-- [Targeters](Skills-Targeters): `scripts/targeters/*.yml` / `Scripts/targeters/*.yml`.
-- [Compound Triggers](Skills-CompoundTriggers): `scripts/triggers/*.yml` / `Scripts/triggers/*.yml`.
+- [Targeters](Skills-Targeters): `scripts/targeters/*.yml` / `Scripts/targeters/*.yml` (Premium).
+- [Compound Triggers](Skills-CompoundTriggers): `scripts/triggers/*.yml` / `Scripts/triggers/*.yml` (Premium).
 - [Extension Scripting](Skills-extensions): `scripts/extensions/**` / `Scripts/extensions/**` (Premium).

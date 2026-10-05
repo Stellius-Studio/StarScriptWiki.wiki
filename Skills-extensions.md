@@ -1,5 +1,8 @@
 # Extension Scripting (Premium)
 
+See [Free and Premium](Free-and-Premium) for the full edition comparison. Both editions
+support unlimited YAML scripts; the extension features on this page require StarScript Premium.
+
 StarScript lets script authors define their **own** mechanics, conditions, targeters, and
 placeholders, and hook into other plugins, without waiting for those to be added to the plugin
 itself. There are four ways to do this, all controlled by the same feature gate:

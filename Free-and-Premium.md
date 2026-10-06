@@ -3,11 +3,12 @@
 **StarScript Free and Premium both support unlimited scripts.** You can put as many scripts
 as you need in StarScript's `scripts/` folder or in MythicMobs packs.
 
-Premium adds compound triggers, custom targeters defined in YAML, Java and JavaScript
-extensions, direct Java calls from YAML, inline JavaScript, and automatic reloading of
+Premium adds built-in Web and Geyser support, Java and JavaScript extensions,
+direct Java calls from YAML, inline JavaScript, and automatic reloading of
 scripts and MythicMobs files. It also adds script templates, source search, reference
-reports, profiling and skill snapshot logs. Both editions include the built-in triggers and targeters,
-commands, menus, storage, functions and collections.
+reports, profiling, live skill/variable debugging and skill snapshot logs. Both editions include compound triggers,
+custom YAML targeters, built-in triggers and targeters, commands, menus, storage,
+functions and collections.
 
 ## Feature comparison
 
@@ -15,15 +16,17 @@ commands, menus, storage, functions and collections.
 |---------|------|---------|
 | Number of loaded scripts | Unlimited | Unlimited |
 | [Built-in event triggers](Skills-Triggers) | Included | Included |
-| [Compound triggers](Skills-CompoundTriggers) defined in YAML | Unavailable | Included |
+| [Compound triggers](Skills-CompoundTriggers) defined in YAML | Included | Included |
 | [Script commands](Skills-CustomCommands) and [YAML placeholders](Skills-Placeholders) | Included | Included |
 | [Menus and custom recipes](Skills-Menus) | Included | Included |
 | [Persistent storage](Skills-Mechanics-setstorage) and built-in data tools | Included | Included |
 | [Functions and return values](Skills-Functions), [collections](Skills-Mechanics-collection) | Included | Included |
 | [Built-in targeters](Skills-Targeters#built-in-targeters) and aliases | Included | Included |
-| [Custom targeters defined in YAML](Skills-Targeters#defining-your-own-targeter) | Unavailable | Included |
+| [Custom targeters defined in YAML](Skills-Targeters#defining-your-own-targeter) | Included | Included |
 | [Scripts inside MythicMobs packs](Skills-PackScripts) | Included | Included |
 | [Addon API and managed addons](AddonAPI) | Included | Included |
+| [Web: HTTP, JSON, WebSockets and file hosting](Addons-Web) | Unavailable | Included |
+| [Geyser and Floodgate support](Addons-Geyser) | Unavailable | Included |
 | Java source extensions (`.java`) | Unavailable | Included |
 | Precompiled extensions (`.class` and `.jar` files in `scripts/extensions/`) | Unavailable | Included |
 | JavaScript extension files (`.js`) | Unavailable | Included |
@@ -34,7 +37,11 @@ commands, menus, storage, functions and collections.
 | [Starter-file generation](Development-Tools#create-a-starter-file) with `/ss create` | Unavailable | Included |
 | [Loaded script search](Development-Tools#find-a-definition) with `/ss find` | Unavailable | Included |
 | [Direct skill reference reports](Development-Tools#check-direct-skill-references) with `/ss refs` | Unavailable | Included |
-| [Script dispatch profiling](Development-Tools#profile-script-execution) with `/ss profile` | Unavailable | Included |
+| [Script and component profiling](Script-Profiler), in commands or through the API | Unavailable | Included |
+| [Editor API](Editor-API) for remote script reading, creation, editing, validation and reload | Included | Included |
+| [Built-in Studio panel](Web-Editor) | Unavailable | Included |
+| [One-use Studio login links](Web-Editor#commands-and-private-login-links) with `/ss editor` | Unavailable | Included |
+| [Live skill calls and resolved variable values](Live-Debug) | Unavailable | Included |
 | [Script and Mythic skill snapshots](Skill-Snapshots) with `/ss snapshot` | Unavailable | Included |
 | [Manual validation, tracing and testing](Skills-Commands) | Included | Included |
 
@@ -42,22 +49,34 @@ Server version, platform, configuration and dependency requirements still apply 
 editions. For example, a mechanic that requires PacketEvents still needs PacketEvents
 installed. See [Paper and Spigot](Paper-and-Spigot) for platform differences.
 
+## Compound triggers and custom targeters
+
+[Compound triggers](Skills-CompoundTriggers) in all four modes and
+[custom YAML targeters](Skills-Targeters#defining-your-own-targeter) are available in both
+editions, including definitions in MythicMobs packs. They use `scripts/triggers/` and
+`scripts/targeters/` and are independent of `Extensions.Enabled`.
+
+The underlying triggers, targeters and conditions still need their own dependencies.
+For example, combining Geyser triggers into a compound trigger still requires the
+Premium Geyser integration.
+
 ## What Premium adds
 
-### Compound triggers and custom targeters
+### Web and Geyser
 
-[Compound triggers](Skills-CompoundTriggers) combine existing triggers into a reusable
-named trigger. All four modes (`any`, `all`, `ordered` and `simultaneous`) require Premium.
-Definitions go in `scripts/triggers/`.
+[Web support](Addons-Web) includes HTTP requests, downloads, JSON tools, WebSocket clients,
+incoming routes and file/resource-pack hosting. [Geyser support](Addons-Geyser) adds Bedrock
+player data, conditions, forms, response triggers and client effects through Geyser/Floodgate.
+Both are built into the Premium JAR. No separate StarScript addon JAR is needed.
 
-[Custom YAML targeters](Skills-Targeters#defining-your-own-targeter) combine existing
-targeters and optionally filter their results. Definitions go in `scripts/targeters/`.
-They require Premium; built-in targeters such as `@Value` and aliases such as
-`@onlineplayers` remain available on Free.
+`Web.Enabled` and `Geyser.Enabled` in StarScript's `config.yml` can disable these integrations
+on Premium. They default to `true`; the incoming HTTP listener remains off by default.
+Restart after changing these switches. `Extensions.Enabled` does not control either feature.
+Free does not register or start either integration, even when their switches are enabled.
 
-Both features also work from MythicMobs packs on Premium. Free skips these definition
-files and reports the Premium requirement at startup or reload. `Extensions.Enabled`
-does not control either feature.
+See [Configuration and generated files](#configuration-and-generated-files) for the files
+created on startup, or [Upgrading from the Web or Geyser addon](#upgrading-from-the-web-or-geyser-addon)
+if you already use either addon.
 
 ### Automatic reloading
 
@@ -74,13 +93,32 @@ Manual `/ss reload` and MythicMobs reloads remain available in both StarScript e
 
 [Development tools](Development-Tools) add `/ss create` for starter YAML files,
 `/ss find` for searching loaded definitions, `/ss refs` for direct skill calls and
-known callers, and `/ss profile` for execution counts and dispatch timings.
+known callers, and `/ss profile` for aggregate/per-script timings and component hotspots.
+The [profiler panel](Script-Profiler) adds call trees, flame graphs and sampled Java stacks.
+[Live debugging](Live-Debug) follows skill calls and the values returned by supported
+placeholders and StarScript variable reads. It includes supported direct execution from
+installed MythicEnchants, Crucible and RPG providers as well as named Mythic skills.
 [Skill snapshots](Skill-Snapshots) add `/ss snapshot` to record variables, observed
 condition results, targets and exposed effect state for a StarScript or MythicMobs cast.
 
 These tools require StarScript Premium and `starscript.admin`. `Extensions.Enabled`
 does not control them. Existing validation, single-cast tracing and manual testing
 remain available on Free.
+
+### Web editor and external panels
+
+The [Studio panel](Web-Editor) is bundled with Premium and enabled through `LocalEditor`.
+It starts only when an administrator runs `/ss editor` or `/ss editor start`, then shuts
+down after inactivity. Premium's `LocalEditor` settings control idle shutdown, login-link
+expiry, session lifetime and session limits. One-use links open private sessions; unsaved
+edits have local browser recovery copies after a disconnect or expired session.
+Suggestions are filtered to installed, enabled providers and show component attributes,
+types and shared options. Live debugging requires Premium and `LiveDebug.Enabled`;
+value capture additionally requires `LiveDebug.AllowValues` and explicit opt-in per capture.
+The [Editor API](Editor-API) is available in both editions through `EditorAPI`; external
+panels can read, create, validate and save YAML scripts, then reload explicitly. Detailed
+profiling remains Premium regardless of which panel calls the API. Saving and reloading
+are separate actions. This API is independent of the Premium Web scripting integration.
 
 ### Extension scripting
 
@@ -118,7 +156,7 @@ StarScript features through it, and both editions can load managed addons from
 `plugins/StarScript/addons/`. Each addon may have its own dependencies or requirements.
 
 Files loaded from `scripts/extensions/` use the Premium extension system. A script pack
-may require Premium if it uses compound triggers, custom YAML targeters, extension bundles
+may require Premium if it uses Web or Geyser features, extension bundles
 or the Java/JavaScript tools above, even if the rest of the pack is YAML.
 
 ## StarScript Premium and MythicMobs Premium
@@ -130,11 +168,60 @@ StarScript features listed above. MythicMobs' own Premium requirements still app
   definitions in `scripts/conditions/`, require **MythicMobs Premium**.
 - A [custom targeter's base entry](Skills-Targeters) using MythicMobs' inline
   `conditions=` / `c=` / `targetconditions=` filter requires **MythicMobs Premium**.
-  The custom targeter's separate YAML `conditions:` list works with Free MythicMobs,
-  but the custom targeter itself still requires **StarScript Premium**.
+  The custom targeter's separate YAML `conditions:` list works with Free MythicMobs
+  and either StarScript edition.
 
 MythicMobs Premium does not unlock StarScript's Premium features. Other plugins and addons
 also keep their own edition requirements.
+
+## Configuration and generated files
+
+Each JAR ships one ordinary `config.yml` for its edition. Premium includes all settings;
+Free includes only settings for Free features. Shared settings have the same defaults.
+
+| File or setting | Free | Premium |
+|---|---|---|
+| Main `config.yml` | Shared settings, including `EditorAPI` | Shared settings plus `LocalEditor`, `LiveDebug`, `Profiler`, `Web`, `Geyser`, `Extensions`, `DevAutoReload` and `DevelopmentSnapshots` |
+| `web/config.yml` | Not bundled or created | Created when `Web.Enabled` is `true` |
+| `web/files/`, `web/downloads/`, `web/host-cache/` | Not created | Created when Web starts |
+| `geyser/forms.yml` | Not bundled or created | Created when `Geyser.Enabled` is `true` |
+| `examples/geyser-support.yml` inside the JAR | Not bundled | Bundled for you to copy into `scripts/`; not installed automatically |
+
+Paths in this table are relative to `plugins/StarScript/`, except the example inside the JAR.
+The old addon folders can be reused instead, as described below.
+
+Free does not create Web or Geyser folders, even if you add `Web.Enabled: true` and
+`Geyser.Enabled: true` to its config. This also applies after `/ss reload` or `/mm reload`.
+On Premium, setting an integration's switch to `false` prevents it from starting or
+creating its files. Restart after changing either switch. The incoming HTTP listener has
+its own `Server.Enabled` setting in the Web config and is off by default.
+
+Existing configs and data are kept when changing editions or disabling an integration.
+Free does not delete Web or Geyser folders left by an earlier Premium install. To generate
+your edition's current default main config, stop the server, back up and rename
+`plugins/StarScript/config.yml`, then start it again and reapply your settings.
+
+## Upgrading from the Web or Geyser addon
+
+1. Stop the server and install the StarScript Premium JAR.
+2. Remove the old Web and Geyser addon JARs from `plugins/StarScript/addons/`.
+   Keep their data folders. Leftover copies of these addon JARs are skipped in both editions.
+3. Start the server. Existing mechanic names, trigger names and placeholder names continue
+   to work, including the `addon.starscript` placeholder prefixes.
+
+| Integration | Existing addon data folder | Folder used for a fresh install |
+|---|---|---|
+| Web | `addons/StarScriptWeb/` | `web/` |
+| Geyser | `addons/StarScriptGeyser/` | `geyser/` |
+
+These paths are relative to `plugins/StarScript/`. For each integration, the new folder
+takes priority if it exists. Otherwise, StarScript reuses the existing addon folder in
+place, preserving the Web config, token, files and downloads, or the Geyser forms.
+It does not copy or merge the two folders. To switch to the new path, move the old data
+folder while the server is stopped; avoid keeping two competing copies.
+
+Geyser-Spigot and Floodgate remain separate server plugins. Keep the provider needed by
+your setup installed; only the StarScript addon JAR is replaced by built-in support.
 
 ## Changing editions
 
@@ -144,8 +231,12 @@ also keep their own edition requirements.
 3. Keep your `plugins/StarScript/` folder, scripts and saved data.
 4. Start the server again.
 
+Existing server configs are kept. See [Configuration and generated files](#configuration-and-generated-files)
+to generate a fresh default config. Extra Premium settings in an old config do not unlock
+those features on Free.
+
 Existing YAML scripts use the same syntax in both editions. When moving to Free, check
-your scripts and packs for compound triggers, custom YAML targeters, Premium extensions
+your scripts and packs for Web and Geyser features, Premium extensions
 or Java/JavaScript calls first. Automatic reloading also stops working on Free; use manual
 reload commands instead.
 

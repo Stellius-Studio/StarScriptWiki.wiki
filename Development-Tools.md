@@ -9,7 +9,9 @@ you need, check direct skill calls, and measure busy scripts. All commands use `
 | Starter files | `/ss create <template> <ScriptName>` | Writes a small, editable YAML example. |
 | Find definitions | `/ss find <text...>` | Searches names, YAML paths and values in loaded scripts. |
 | Skill references | `/ss refs <script> [page]` | Shows direct calls made by a script and known callers. |
-| Script profiler | `/ss profile start [script\|*] [seconds]` | Collects execution counts and dispatch timings. |
+| [Script profiler](Script-Profiler) | `/ss profile start [script\|*] [seconds]` | Collects aggregate/per-script execution and component timings. |
+| [Studio editor](Web-Editor) | `/ss editor` | Opens a private, one-use browser login for editing with suggestions and local draft recovery. |
+| [Live debugging](Live-Debug) | Studio's **Live debug** view | Follows observed skill calls and optionally captures resolved placeholder and variable values. |
 | [Skill snapshots](Skill-Snapshots) | `/ss snapshot <next\|run\|status\|stop>` | Saves variables, condition results and exposed effect state for a cast to a JSON log. |
 
 These tools use the StarScript Premium edition check. `Extensions.Enabled` does not
@@ -109,7 +111,7 @@ Or choose one script and a duration:
 /ss profile start * 120
 ```
 
-Durations are whole seconds from 1 to 600. Profiling observes normal execution; it
+Durations are whole seconds from 1 to `Profiler.MaxSeconds` (600 by default). Profiling observes normal execution; it
 does not run scripts for you. Trigger the event, use the script command, or use the
 existing `/ss test` command if you want to execute a script deliberately.
 
@@ -125,42 +127,37 @@ report, and `clear` stops collection and removes it. Starting a new profile afte
 the old one stops replaces the previous report. Only one profile runs at a time,
 shared by all administrators.
 
-Results are sorted by total time and show:
+Results are sorted by active time and show:
 
 | Column | Meaning |
 |--------|---------|
 | Registered skill | The name MythicMobs uses for the StarScript skill. Trigger groups contribute to the same script. |
-| Calls | Dispatch attempts that passed preliminary checks and finished while profiling was active. |
+| Calls | Completed measured dispatch attempts. |
 | Errors | Exceptions that escaped that execution. Errors handled or logged internally may not appear here. |
-| Total ms | Sum of measured dispatch time. |
-| Average ms | Total time divided by calls. |
+| Active ms | Time attributed to this script and its observed components, excluding nested scripts' own time. |
+| Dispatch average ms | Inclusive dispatch total divided by calls. |
 | Max ms | Longest measured call. |
+| p95 ms | Upper histogram bound for the 95th percentile of dispatch durations. |
 
-Timings cover the immediate call to the skill body, after typed input binding. They
-exclude trigger selection, caster setup and preliminary condition/cooldown checks.
-Calls rejected by those preliminary checks are not counted. Cancellation or failure
-later during MythicMobs dispatch can still produce a sample; a call count does not
-prove that its mechanics affected a target. StarScript events, commands and manual
-tests are covered, along with calls through MythicMobs' `executeIfUsable` path, such
-as `skill` and `skillresult`. Native MythicMobs skills do not receive their own rows.
-Unchecked calls directly to `Skill.execute`, including some native callbacks and
-third-party API calls, do not receive separate samples.
+The command also shows aggregate main/async execution and the five hottest measured
+components by self time. The [Studio panel](Web-Editor) adds script tables, component
+hotspots, expandable call trees, flame graphs and sampled Java stacks.
 
-Time is **inclusive**: a caller includes time spent in nested skills, while nested
-StarScript skills can also have their own rows. Do not add rows together as a measure
-of server CPU usage. Delays and work scheduled after the call returns are outside that
-sample. These measurements help find expensive dispatches; they do not measure the
-complete lifetime of a delayed skill.
+Aggregate active time counts observed nested work once. Dispatch totals remain inclusive,
+and neither is a server CPU percentage. Delayed wrapped mechanics still contribute to
+their owning script's active time; scheduled waiting is excluded. Native scheduling-sensitive
+mechanics keep their original types. Some callbacks and independently scheduled work may
+not be measured. Read [Script Profiler](Script-Profiler) for exact coverage, interpretation,
+configuration limits and export behavior.
 
-Profiling stops when its duration ends or scripts reload, including automatic and
-MythicMobs-triggered script reloads. The last report remains available until cleared,
-replaced or the plugin stops. Calls still running when collection stops are omitted.
-Reports retain at most 2,048 distinct script names and count omitted samples if that
-limit is reached.
+Captures stop on timeout or script reload. Unfinished scopes and samples beyond configured
+limits are omitted and reported. No capture starts automatically when the plugin enables.
 
 ## See also
 
 - [Commands](Skills-Commands): validation, tracing and manual execution.
+- [Web Editor](Web-Editor): create and edit YAML in a browser, then reload explicitly.
+- [Script Profiler](Script-Profiler): measurements, views and capture limits.
 - [Skill Snapshots](Skill-Snapshots): capture a StarScript or MythicMobs skill before and during execution.
 - [Automatic Reloading](Auto-Reload): watch YAML changes during development.
 - [Free and Premium](Free-and-Premium): edition requirements.

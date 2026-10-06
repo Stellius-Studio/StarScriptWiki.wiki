@@ -194,6 +194,7 @@ Limits can omit pre/post stages from a very busy capture, so always check that s
 
 ## See also
 
+- [Live Debugging](Live-Debug): follow skill calls and resolved values in Studio.
 - [Development Tools](Development-Tools)
 - [Commands and basic tracing](Skills-Commands)
 - [Automatic Reloading](Auto-Reload)

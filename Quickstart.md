@@ -8,8 +8,9 @@ on your server version. StarScript will not enable
 with an older or unrecognized MythicMobs version. Drop your chosen StarScript JAR into `plugins/`,
 then restart the server.
 
-Both Free and Premium support unlimited scripts. See [Free and Premium](Free-and-Premium)
-for the feature comparison and help choosing an edition.
+Both Free and Premium support unlimited scripts, compound triggers and custom YAML targeters.
+Web and Geyser support are built into Premium. See [Free and Premium](Free-and-Premium)
+for the full feature comparison.
 
 On first start, StarScript creates:
 ```
@@ -20,6 +21,14 @@ plugins/StarScript/
 ```
 `scripts/example.yml` is a real, working example file. Read it first: it doubles as inline
 documentation for the trigger/condition/YAML-quoting rules below.
+
+Each edition ships its own default `config.yml`. Free includes only settings for Free
+features; Premium includes all settings. With their default switches enabled, Premium
+also creates `web/config.yml` and `geyser/forms.yml` under `plugins/StarScript/`.
+The incoming Web listener is disabled by default. Free does not create either integration's
+files or folders. See [Configuration and generated files](Free-and-Premium#configuration-and-generated-files)
+for disable switches and [upgrading from the old addons](Free-and-Premium#upgrading-from-the-web-or-geyser-addon)
+to keep using your existing Web data or Geyser forms.
 
 
 ## 2. Your first script
@@ -39,6 +48,9 @@ With StarScript Premium, you can also enable [automatic reloading](Auto-Reload) 
 developing scripts so saved YAML changes trigger a reload.
 Premium's [development tools](Development-Tools) can generate this kind of starter
 file with `/ss create event WelcomeMessage`, search loaded scripts and profile execution.
+You can also enable [Studio](Web-Editor) and open it with `/ss editor` for browser editing,
+installed-plugin suggestions and recovery of unsaved drafts. Its [Live debug](Live-Debug)
+view helps follow skill calls and resolved variable values while testing.
 
 **What each part means:**
 - `WelcomeScript`: the script's name. Also its registered MythicMobs skill name, so mobs/items

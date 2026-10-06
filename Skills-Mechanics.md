@@ -540,6 +540,23 @@ selecting which equipment slot's item to act on.
 | [`invalidatemenchtableoffers`](Skills-Mechanics-invalidatemenchtableoffers) | drops a player's cached enchanting-table offers. |
 
 
+## Web and Geyser (Premium)
+
+These mechanics are built into StarScript Premium. Enable their `Web` or `Geyser` integration
+in `config.yml`; a separate StarScript addon JAR is not needed.
+
+| Mechanics | Description |
+|---|---|
+| [`httprequest`, `httpdownload`, `webresult`](Addons-Web#http-mechanics) | Send HTTP requests, download files and read stored responses. |
+| [`webjson`, `webencode`](Addons-Web#json-mechanics) | Work with JSON documents and encode text. |
+| [`webroute`, `webrespond`, `webserverstart`](Addons-Web#incoming-http-routes) | Serve incoming requests and respond from scripts. |
+| [`webhost`, `websendfile`, `websendpack`](Addons-Web#hosted-files-and-resource-packs) | Host files and deliver links or resource packs to players. |
+| [`websocketopen`, `websocketsend`, `websocketclose`](Addons-Web#websocket-clients) | Connect to WebSocket servers and exchange messages. |
+| [`geyserform`, `geyserdata`, `geysertransfer` and client effects](Addons-Geyser#mechanics) | Send Bedrock forms, read client data, transfer players or apply supported effects through Geyser/Floodgate. |
+
+See [Web](Addons-Web) and [Geyser](Addons-Geyser) for all mechanics, parameters and provider
+requirements, or [Free and Premium](Free-and-Premium) for edition differences.
+
 ## See Also
 | Page | Description |
 |------|-------------|

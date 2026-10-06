@@ -1,8 +1,9 @@
-# Standalone example for the StarScriptWeb managed addon.
+# Standalone example for StarScript Premium's built-in Web support.
 # Copy into plugins/StarScript/scripts/ (or a MythicMobs pack's script folder).
-# Enable Server.Enabled in plugins/StarScript/addons/StarScriptWeb/config.yml.
+# Enable Server.Enabled in plugins/StarScript/web/config.yml.
+# Upgrades reuse addons/StarScriptWeb/config.yml when web/ does not exist.
 # Set Server.PublicUrl to a client-reachable URL before sending resource packs.
-# Put a valid resource pack named tab-icons.zip inside the addon's files/ directory.
+# Put a valid resource pack named tab-icons.zip inside Web's files/ directory.
 
 WebExampleRoutes:
   Skills:

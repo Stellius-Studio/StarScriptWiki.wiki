@@ -232,10 +232,27 @@ event variables, item tokens, and API compatibility.
 | [`menchTriggerFire`](Skills-Triggers-menchTriggerFire) | a MythicEnchants enchantment's internal named trigger fires, and requires a `trigger=` filter. |
 
 
+## Web and Geyser (Premium)
+
+These triggers are built into StarScript Premium and register when the corresponding
+integration is enabled. The linked pages describe their filters and event variables.
+
+| Triggers | Description |
+|---|---|
+| [`onWebResponse`](Addons-Web#triggers-and-event-variables) | An outgoing HTTP request completes, fails or is cancelled. |
+| [`onWebRequest`](Addons-Web#triggers-and-event-variables) | An incoming request matches a registered route. |
+| [`onWebSocket`](Addons-Web#triggers-and-event-variables) | A WebSocket connection reports an event or message. |
+| [`onWebFileHosted`, `onWebPackStatus`](Addons-Web#triggers-and-event-variables) | File publication completes or a player's resource-pack status changes. |
+| [`onGeyserJoin`, `onGeyserQuit`, `onGeyserEmote`](Addons-Geyser#triggers-and-response-values) | A Bedrock player joins, leaves or sends a supported emote. |
+| [`onGeyserFormSubmit`, `onGeyserFormClose`, `onGeyserFormInvalid`](Addons-Geyser#triggers-and-response-values) | A form sent by StarScript receives a reply, closes, times out or reports an invalid response. |
+
+Use these names with `~`, for example `~onWebResponse` or `~onGeyserJoin`.
+Geyser events need the relevant provider; emotes require local Geyser.
+
 ## See Also
 | Page | Description |
 |------|-------------|
 | [`Scripts`](Skills-Scripts) | how triggers fit into a script's `Skills:` list. |
-| [`Compound Triggers`](Skills-CompoundTriggers) | combines triggers into one named `~onName` token, with any, all, ordered and simultaneous modes. Requires StarScript Premium. |
+| [`Compound Triggers`](Skills-CompoundTriggers) | combines triggers into one named `~onName` token, with any, all, ordered and simultaneous modes. Available in StarScript Free and Premium. |
 | [`Mechanics`](Skills-Mechanics) | StarScript's other custom mechanics. |
 | [`Conditions`](Skills-Conditions) | StarScript's other custom conditions. |

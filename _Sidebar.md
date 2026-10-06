@@ -5,6 +5,10 @@
 - [Free and Premium](Free-and-Premium)
 - [Automatic Reloading (Premium)](Auto-Reload)
 - [Development Tools (Premium)](Development-Tools)
+- [Web Editor](Web-Editor)
+- [Script Profiler (Premium)](Script-Profiler)
+- [Live Debugging (Premium)](Live-Debug)
+- [Editor API](Editor-API)
 - [Skill Snapshots (Premium)](Skill-Snapshots)
 - [Paper and Spigot](Paper-and-Spigot)
 - [Scripts](Skills-Scripts)
@@ -21,7 +25,7 @@
 
 **Triggers**
 - [Triggers](Skills-Triggers)
-- [Compound Triggers (Premium)](Skills-CompoundTriggers)
+- [Compound Triggers](Skills-CompoundTriggers)
 
 **Additions**
 - [Mechanics](Skills-Mechanics)
@@ -53,10 +57,10 @@
 
 **Plugin Integrations**
 - [MythicCrucible](Integrations-MythicCrucible)
+- [Web (Built-in Premium)](Addons-Web)
+- [Geyser (Built-in Premium)](Addons-Geyser)
 
 **Official Addons**
 - [StarSync (Optional)](Addons-StarSync)
 - [StarSync Script Mechanics](Addons-StarSync-Mechanics)
 - [GeoRouter](Addons-GeoRouter)
-- [Web](Addons-Web)
-- [Geyser](Addons-Geyser)

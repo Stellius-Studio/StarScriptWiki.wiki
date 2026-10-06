@@ -24,6 +24,11 @@ Bukkit-plugin path is the better default if you're already shipping a plugin; th
 StarScript-managed path is a lighter option for something that only exists to add StarScript
 mechanics and nothing else.
 
+[Web](Addons-Web) and [Geyser](Addons-Geyser) are now built-in Premium integrations.
+Their old managed addon JARs are skipped, even on Free. This does not change the availability
+of the addon API for other addons. See [upgrading from those addons](Free-and-Premium#upgrading-from-the-web-or-geyser-addon)
+for data-folder handling.
+
 ## Compiling against it
 
 Add the thin addon-API jar as a `compileOnly` dependency. It contains only interfaces, no

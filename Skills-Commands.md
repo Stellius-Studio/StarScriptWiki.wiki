@@ -126,6 +126,34 @@ was affected. Native mechanics do not consistently expose their final `SkillResu
 layer. Function and collection entries report their own outcomes. Trace records are bounded,
 in-memory diagnostics and disappear when the plugin stops.
 
+## /starscript editor
+
+Use [Studio](Web-Editor) to edit scripts in a browser and open its profiler or
+[Live debug](Live-Debug) view. The feature must be enabled in configuration and the
+server restarted first; enabling it does not start the webserver on boot.
+
+```text
+/ss editor
+/ss editor start
+/ss editor status
+/ss editor stop
+```
+
+In-game, `/ss editor` starts the listener if needed and sends a private one-use login
+link. From console it starts the listener without printing a login secret. Login links
+and the bundled panel require Premium. The `start`, `stop` and `status` server controls
+are available in either edition when editor access is enabled. All require `starscript.admin`.
+
+| Command | Purpose |
+|---------|---------|
+| `/ss editor read` | Issue a read-only link without editing, reload, profiling or live debugging. |
+| `/ss editor revoke` | Revoke your own pending links and browser sessions. |
+| `/ss editor revokeall` | Revoke all players' links and sessions; also works from console. |
+
+The listener shuts down after inactivity. An idle open tab or background readout does
+not keep it running. Start it again and obtain a new link to reconnect. Studio preserves
+local unsaved drafts for recovery; see [Web Editor](Web-Editor) for limits and settings.
+
 ## Premium development commands
 
 | Command | Purpose |
@@ -144,8 +172,8 @@ in-memory diagnostics and disappear when the plugin stops.
 
 These commands require **StarScript Premium**. See [Development Tools](Development-Tools)
 for examples, reference coverage and profiling limits, and [Skill Snapshots](Skill-Snapshots)
-for pre-trigger, trigger and next-tick state logs. The existing commands on this
-page remain available in both editions.
+for pre-trigger, trigger and next-tick state logs. Manual validation, tracing, testing,
+listing, information and reload commands remain available in both editions.
 
 ## /starscript debug
 Toggles verbose `[debug]`-prefixed dispatch logging (which trigger fired, which script it ran,

@@ -1,18 +1,19 @@
 ## Introduction
 
-**StarScriptWeb** adds HTTP requests, file downloads, incoming web routes, JSON documents,
-WebSocket clients, file hosting, and resource-pack delivery to StarScript. It is a separate
-[managed addon](AddonAPI#as-a-starscript-managed-addon), registered through the addon API.
+**StarScript Premium Web support** adds HTTP requests, file downloads, incoming web routes,
+JSON documents, WebSocket clients, file hosting, and resource-pack delivery to StarScript.
+It is built into the Premium JAR. Free does not load these features.
 Skript and SkHttp are not required. The feature set is inspired by SkHttp; its Skript syntax
 is not used here.
 
 ## Setup
 
-1. Build `StarScriptWebAddon` with `gradlew.bat build`. Its `libs/` directory needs the full
-   `StarScript-Premium-1.1.1.1.jar` for compilation. The addon targets Java 25, Paper 1.21.11,
-   StarScript 1.1.1.1 and MythicMobs 5.12.x.
-2. Put `StarScriptWeb-1.0.0.jar` in `plugins/StarScript/addons/`, then restart the server.
-   It creates `plugins/StarScript/addons/StarScriptWeb/config.yml` and its file directories.
+1. Install StarScript Premium. Leave `Web.Enabled: true` in StarScript's `config.yml`.
+2. Restart. A fresh install creates `plugins/StarScript/web/config.yml` and its file directories.
+   Remove any old Web addon JAR from `plugins/StarScript/addons/`; leftover copies are skipped.
+   Keep its data folder: if `web/` does not exist, StarScript reuses
+   `plugins/StarScript/addons/StarScriptWeb/`, including its config, token, files and downloads.
+   The paths below describe a fresh install; use the existing addon data folder on an upgrade.
 3. Outgoing HTTP and WebSocket connections work without enabling the HTTP listener. For
    incoming requests and hosted files, set `Server.Enabled: true` or call `webserverstart`.
 4. Set `Server.PublicUrl` to the URL players can reach. The default `127.0.0.1` URL is for local
@@ -23,6 +24,13 @@ The listener speaks HTTP. Outgoing connections support HTTP/HTTPS and WS/WSS wit
 normal TLS certificate validation. HTTPS hosting is supplied by a reverse proxy. If the public
 URL has a path prefix, the proxy must remove that prefix before forwarding to the listener.
 Config changes require a server restart; `webserverstart` does not reload config.
+
+The Web config and its `files/`, `downloads/` and `host-cache/` directories are created only
+when Web support starts on Premium. Free does not bundle the Web config or create these
+directories, even with `Web.Enabled: true`. Setting `Web.Enabled: false` on Premium also
+prevents their creation. Existing files are kept when disabling Web or changing editions.
+See [edition configs and generated files](Free-and-Premium#configuration-and-generated-files)
+and [addon upgrade instructions](Free-and-Premium#upgrading-from-the-web-or-geyser-addon).
 
 ## IDs, scope and asynchronous work
 
@@ -93,14 +101,14 @@ Alias: `webdownload`. Uses the `httprequest` attributes plus:
 
 | Attribute | Description | Default |
 |---|---|---|
-| file | Filename inside the addon's `downloads/` directory; no directories or traversal | `<id>.download` |
+| file | Filename inside Web support's `downloads/` directory; no directories or traversal | `<id>.download` |
 | overwrite | Replace an existing completed file | `false` |
 
 Only a complete 2xx response becomes the destination file. Timeouts, cancelled transfers,
 oversized responses and HTTP errors do not replace it. Failed HTTP responses still expose
 their status and bounded text body. Downloads stream to disk and have their own size limit.
 To publish a downloaded file, use its server-relative path in `webhost`, for example
-`plugins/StarScript/addons/StarScriptWeb/downloads/pack.zip`.
+`plugins/StarScript/web/downloads/pack.zip`.
 
 ### Other HTTP mechanics
 
@@ -172,7 +180,7 @@ GET routes also answer HEAD. Unknown routes return 404; no directories are expos
 | type | Response Content-Type | `text/plain; charset=utf-8` |
 | headers | JSON object of response headers | none |
 
-`Server.Token` is generated on first run and is only stored in the addon's config. Explicitly
+`Server.Token` is generated on first run and is only stored in Web support's config. Explicitly
 set `auth=false` for a public route. Authenticated requests fire `~onWebRequest` for both static
 and dynamic routes. For public routes, accepted unauthenticated requests also fire the event.
 Incoming requests use a virtual server caster; request data never chooses or impersonates a player.
@@ -187,7 +195,7 @@ own variable if you defer a reply. Static routes cannot be replied to a second t
 closes pending exchanges; `webserverstart` restarts it with the current in-memory routes.
 Routes are not saved to disk: register them in `~onServerStart` scripts after each restart.
 
-The addon does not parse form uploads or decompress incoming request bodies. Bodies are UTF-8
+Web support does not parse form uploads or decompress incoming request bodies. Bodies are UTF-8
 text; the query and headers are exposed as JSON. For browser integrations, configure CORS
 headers and an OPTIONS route explicitly if needed. Transport headers such as Content-Length
 and Transfer-Encoding are managed by the listener.
@@ -208,7 +216,7 @@ PackLoaded:
   - message{m="<green>Tab icons loaded."} @self ~onWebPackStatus{id=tabicons;status=SUCCESSFULLY_LOADED}
 ```
 
-Place `tab-icons.zip` in `plugins/StarScript/addons/StarScriptWeb/files/`. The addon serves
+Place `tab-icons.zip` in `plugins/StarScript/web/files/`. Web support serves
 files you explicitly publish, using separate snapshots. Changing the source cannot silently
 change the bytes behind an already advertised hash. `webhost` computes SHA-1 off the server
 thread and fires `~onWebFileHosted{state=HOSTED}` when its URL is ready. Failed publication
@@ -220,33 +228,33 @@ fires the same trigger with `state=ERROR`; a previous successful publication rem
 | `webunhost` | `id=default` | Remove a publication. Rejected while that ID is being published. |
 | `webfile` | `id`, `field=url`, `variable=webfile` | Read `id`, `url`, `hash`, `bytes`, `type`, `resourcepack`, `state` or `error`, and select that file for the viewer's placeholders. |
 | `websendpack` | `id`, `prompt`, `required=false` | Send a validated resource pack to the targeted player, falling back to the casting player. |
-| `webremovepack` | `id` | Remove this addon's resource pack with that ID from that player. |
+| `webremovepack` | `id` | Remove the hosted resource pack with that ID from that player. |
 | `websendfile` / `websendlink` | `id`, `text=<aqua>Download file` | Send the player a clickable download link. Text supports MiniMessage. |
 
 Ordinary ZIPs and other files can be hosted and linked with `websendfile`. Minecraft's
 resource-pack loader accepts resource-pack ZIPs: use `resourcepack=true` to validate a root
 `pack.mcmeta` before `websendpack`. This checks metadata structure, not every texture or the
 pack's compatibility with every client version. The client's final result is exposed separately.
-The addon does not extract ZIP contents or silently write arbitrary files onto a player's computer.
+Web support does not extract ZIP contents or silently write arbitrary files onto a player's computer.
 
-`websendpack` adds the pack with a stable UUID derived from its addon ID; it does not clear packs
+`websendpack` adds the pack with a stable UUID derived from its Web ID; it does not clear packs
 sent by other plugins. The hosted snapshot's SHA-1 is sent to the client. Sending the same ID
 again updates that pack. Statuses include `SENT`, `ACCEPTED`, `DOWNLOADED`,
 `SUCCESSFULLY_LOADED`, `DECLINED`, `FAILED_DOWNLOAD`, `INVALID_URL`, `FAILED_RELOAD`,
 `DISCARDED`, and the local `REMOVED` state. Cached status expires with the other state, but
 `webremovepack` still works after expiration. `required=true` uses Paper's required-pack flag.
 
-Bare import paths resolve inside this addon's `files/` directory. Paths beginning with
+Bare import paths resolve inside Web's `files/` directory. Paths beginning with
 `plugins/` or `/plugins/` resolve from the Minecraft server directory and must be inside
 `files/`, `downloads/`, or an explicitly configured `Files.ImportRoots` directory. OS drive
 paths, traversal and symlinks escaping an allowed directory are rejected. For generated
 StarScript packs, add their output directory to `Files.ImportRoots` and publish the resulting ZIP.
-This addon's import settings are independent of StarScript's `FileOps` configuration.
+Web's import settings are independent of StarScript's `FileOps` configuration.
 
 Hosted URLs are public GET/HEAD endpoints with Content-Length, ETag and content-hash URLs,
 so clients do not need a bearer token to fetch packs. Publication replaces the old URL for that
 ID; old URLs become unavailable when their content hash changes. Hosting registrations are
-in memory: republish on startup. `host-cache/` is reserved for disposable addon snapshots;
+in memory: republish on startup. `host-cache/` is reserved for disposable Web snapshots;
 keep original files in `files/` or your configured import directory.
 
 ## WebSocket clients
@@ -308,8 +316,8 @@ case-insensitively. `status` accepts HTTP ranges on `onWebResponse` and pack sta
 
 ## Placeholders
 
-Managed addons register placeholders under the owning StarScript plugin. This addon's prefix
-is **`<addon.starscript.web.`**. For PlaceholderAPI, replace dots with underscores and use
+Web keeps its existing placeholder prefix, **`<addon.starscript.web.`**, so scripts written
+for the former addon keep working. For PlaceholderAPI, replace dots with underscores and use
 the `starscript` expansion, for example **`%starscript_addon_starscript_web_status%`**.
 
 | Mythic placeholder | Value |
@@ -338,7 +346,7 @@ bodies, 64 MiB downloads, 64 published files and a 256 MiB hosting cache. The li
 8 workers, a bounded queue, a 256 KiB incoming body limit and a 5-second dynamic reply timeout.
 Hosted file transfers have a separate `Server.TransferTimeoutSeconds` limit, default 120 seconds.
 WebSockets default to 16 connections, 256 KiB messages and 32 queued sends per connection.
-These limits can be changed in the addon's config. Oversized bodies are rejected during transfer.
+These limits can be changed in Web support's config. Oversized bodies are rejected during transfer.
 Live events have a bounded queue too; overload can cause a rejected operation or a timed-out
 dynamic request rather than an unbounded backlog on the Minecraft server thread.
 

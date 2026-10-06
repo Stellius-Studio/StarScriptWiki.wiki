@@ -1,7 +1,7 @@
 ## Introduction
 StarScript scripts can use the targeters provided by your installed MythicMobs edition.
 StarScript's built-in targeters and aliases are available in both Free and Premium.
-**StarScript Premium** also lets you define your own named targeters in YAML, each one
+Both editions also let you define your own named targeters in YAML, each one
 wrapping one or more base targeters and combining their entities.
 
 See [Free and Premium](Free-and-Premium) for the edition comparison.
@@ -12,8 +12,7 @@ See [Free and Premium](Free-and-Premium) for the edition comparison.
 from a skill variable. This works with typed command arguments and function results.
 
 ## Defining Your Own Targeter
-**Requires StarScript Premium.** Free skips custom targeter definition files and reports
-the requirement at startup or reload. This also applies to definitions inside MythicMobs packs.
+**Available in StarScript Free and Premium**, including definitions inside MythicMobs packs.
 
 Drop one or more `.yml` files in `plugins/StarScript/scripts/targeters/`. Each top-level key
 in the file becomes a targeter name, usable as `@name` on any skill line, anywhere in any

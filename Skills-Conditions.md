@@ -281,6 +281,19 @@ which equipment slot's item to check.
 | [`ismenchtableenabled`](Skills-Conditions-ismenchtableenabled) | true if the custom enchanting table feature is enabled. |
 
 
+## Web and Geyser (Premium)
+
+These conditions are built into StarScript Premium and require the corresponding integration
+to be enabled. Geyser conditions also need Geyser/Floodgate to supply Bedrock player data.
+
+| Conditions | Description |
+|---|---|
+| [`httppending`, `httpcomplete`, `httpsuccess`, `httpstatus`](Addons-Web#conditions) | Check an HTTP request or its stored result. |
+| [`webjsonvalid`, `webjsonhas`, `webjsonequals`](Addons-Web#conditions) | Check JSON input or stored documents. |
+| [`webserverrunning`, `webrouteexists`, `webfileexists`, `websocketconnected`, `webpackstatus`](Addons-Web#conditions) | Check Web services, hosted files, connections and pack status. |
+| [`isgeyserplayer`, `isfloodgateplayer`, `isgeyserlinked`, `haslocalgeyser`](Addons-Geyser#conditions) | Identify Bedrock players and available provider information. |
+| [`geyserdevice`, `geyserinput`, `geyserui`, `geyserlanguage`, `geyserversion`, `hasgeyserform`](Addons-Geyser#conditions) | Check client details or a pending StarScript form. |
+
 ## Java reflection (Premium)
 | Condition | Description |
 |-----------|-------------|

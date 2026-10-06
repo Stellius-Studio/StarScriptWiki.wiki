@@ -42,9 +42,12 @@ Getting Started
 -----
 
 -   [Quickstart](Quickstart): install StarScript and write your first script in 5 minutes.
--   [Free and Premium](Free-and-Premium): unlimited scripts in both editions, with compound triggers, custom YAML targeters, Java/JavaScript tools and automatic reloading in Premium.
+-   [Free and Premium](Free-and-Premium): unlimited scripts in both editions, with Web, Geyser, Java/JavaScript tools and automatic reloading in Premium.
 -   [Automatic Reloading](Auto-Reload): reload scripts and MythicMobs YAML files when you save changes (StarScript Premium).
 -   [Development Tools](Development-Tools): generate starter scripts, search loaded definitions, inspect direct skill calls and profile execution (StarScript Premium).
+-   [Web Editor](Web-Editor): edit and create YAML scripts in the Premium panel, or connect an external panel through the [Editor API](Editor-API) on either edition.
+-   [Script Profiler](Script-Profiler): inspect aggregate and per-script timings, component hotspots, call trees, flame graphs and sampled Java stacks (Premium).
+-   [Live Debugging](Live-Debug): follow skill calls and resolved variable values in Studio, including supported MythicEnchants, Crucible and RPG execution (Premium).
 -   [Skill Snapshots](Skill-Snapshots): log variables, observed conditions and effect state around a script or MythicMobs skill cast (StarScript Premium).
 -   [Paper and Spigot](Paper-and-Spigot): platform differences, trigger timing, recipe limits and common gotchas.
 -   [Optional Biome Datapack](Biomes-Datapack): export real biome profiles with configurable version overlays.
@@ -52,7 +55,7 @@ Getting Started
 -   [Pack Scripts](Skills-PackScripts): ship scripts/targeters/triggers/extensions inside a MythicMobs pack instead of StarScript's own data folder.
 -   [Triggers](Skills-Triggers): the full trigger catalog (`~onX` tokens).
 -   [MythicCrucible](Integrations-MythicCrucible): crafting and furniture triggers, item tokens, and compatibility with legacy and refactored APIs.
--   [Compound Triggers](Skills-CompoundTriggers): combine triggers into one named `~onName` (StarScript Premium).
+-   [Compound Triggers](Skills-CompoundTriggers): combine triggers into one named `~onName` in either edition.
 -   [Mechanics](Skills-Mechanics): StarScript's custom mechanics.
 -   [Advanced Mechanics](Advanced-Mechanics): detailed collections, Java method calls, object creation, fields, Java conditions and inline JavaScript guides with worked examples.
 -   [Conditions](Skills-Conditions): StarScript's custom conditions.
@@ -65,4 +68,5 @@ Getting Started
 -   [StarSync](Addons-StarSync): an entirely optional addon for cross-server player synchronization and shared item storage. StarScript works without it.
 -   [Player-data item storage](Skills-PlayerData-ItemCatalog): native saves and optional StarSync catalog references, with completion callbacks.
 -   [GeoRouter](Addons-GeoRouter): official addon: GeoIP-based player routing at the proxy, exposed to scripts as placeholders/conditions/mechanics.
--   [Geyser](Addons-Geyser): Bedrock player conditions, native forms, response triggers, emotes and client effects through Geyser and Floodgate.
+-   [Web](Addons-Web): built-in HTTP requests, JSON, WebSockets and file hosting (StarScript Premium).
+-   [Geyser](Addons-Geyser): built-in Premium support for Bedrock player conditions, native forms, response triggers, emotes and client effects through Geyser and Floodgate.

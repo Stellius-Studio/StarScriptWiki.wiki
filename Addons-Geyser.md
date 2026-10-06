@@ -1,7 +1,8 @@
-# StarScriptGeyserAddon
+# Geyser and Floodgate
 
 Give Bedrock players native menus, check their controls and device, and react to their forms
-and emotes from StarScript. This is a managed StarScript addon.
+and emotes from StarScript. This integration is built into **StarScript Premium**.
+Free does not load it.
 
 ```yaml
 BedrockWelcome:
@@ -13,25 +14,28 @@ OpenBedrockSettings:
     - 'geyserform{id=settings} @self ~onGeyserFormSubmit{id=welcome;button-id=settings}'
 ```
 
-## Build and install
+## Setup
 
-Targets Java 25, Paper 1.21.11, StarScript 1.1.1.5, MythicMobs 5.13.0+, Geyser API 2.9.4
-and Floodgate API 2.2.5. Geyser and Floodgate are optional individually; at least one must be
-installed on the same Paper server to provide player data. Keep your Geyser installation
-compatible with the Minecraft versions you serve.
-
-```powershell
-# The Java compiler toolchain is 25; Gradle 8.14 can run under JDK 21.
-./gradlew.bat build
-# Override the default sibling checkout's full StarScript jar if needed:
-./gradlew.bat build -PstarScriptJar=C:/path/to/StarScript-Premium-1.1.1.5.jar
-```
-
-1. Put `build/libs/StarScriptGeyserAddon-1.0.0.jar` in `plugins/StarScript/addons/`.
+1. Install StarScript Premium and leave `Geyser.Enabled: true` in StarScript's `config.yml`.
 2. Install Geyser-Spigot and/or Floodgate in the server's regular `plugins/` directory.
-3. Restart. The addon creates `plugins/StarScript/addons/StarScriptGeyser/forms.yml`.
-4. Copy `src/main/resources/examples/geyser-support.yml` into `plugins/StarScript/scripts/`
-   and use `/ss reload`. The same example is packaged in the jar under `examples/`.
+   The integration uses Geyser API 2.9.4 and Floodgate API 2.2.5. At least one provider must
+   be installed on this backend to provide player data.
+3. Restart. A fresh install creates `plugins/StarScript/geyser/forms.yml`.
+   Remove the old Geyser addon JAR from `plugins/StarScript/addons/`; leftover copies are skipped.
+   Keep its data folder: if `geyser/` does not exist, StarScript reuses
+   `plugins/StarScript/addons/StarScriptGeyser/`, including its forms.
+4. Copy `examples/geyser-support.yml` from the StarScript Premium JAR into
+   `plugins/StarScript/scripts/` and use `/ss reload`. The example is not installed automatically.
+
+The paths below describe a fresh install. On an upgrade, edit the forms in the existing
+addon data folder unless you have moved that folder to `plugins/StarScript/geyser/` while
+the server is stopped. Restart after changing `Geyser.Enabled`.
+
+Free does not bundle the forms or example, or create a `geyser/` folder, even with
+`Geyser.Enabled: true`. On Premium, `Geyser.Enabled: false` prevents the integration from
+starting or creating its files. Existing forms are kept when disabling it or changing
+editions. See [edition configs and generated files](Free-and-Premium#configuration-and-generated-files)
+and [addon upgrade instructions](Free-and-Premium#upgrading-from-the-web-or-geyser-addon).
 
 For a proxy setup, install Floodgate on this backend, enable `send-floodgate-data` on the
 proxy's Floodgate, and use the same Floodgate key on the proxy and backend. See the
@@ -44,7 +48,7 @@ proxy's Floodgate, and use the same Floodgate key on the proxy and backend. See 
 | Emote trigger, close form, camera shake, fog, ping/protocol | Yes | Requires local Geyser |
 
 API libraries are compile-only. Each provider resolves its API and Cumulus classes through
-the plugin that owns them, so the addon does not require changes to StarScript's dependencies.
+the plugin that owns them, so both providers remain optional and neither API is bundled into StarScript.
 
 ## Mechanics
 
@@ -60,7 +64,7 @@ connected to the destination. Invalid configuration sets `<skill.var.geyser-erro
 | `geysersimpleform` | `id=simple`, `title=`, `content=`, `buttons=OK`; separate buttons with `\|`; `timeout=2400` |
 | `geysermodalform` | `id=confirm`, `title=`, `content=`, `button1=Yes`, `button2=No`, `timeout=2400`; result IDs are `yes` and `no` |
 | `geysercloseform` | Closes the local Geyser player's current form, including one opened by another plugin |
-| `geyserformresult` | `id=` (optional), `field=status`, `var=geyserresult`; copies a field from this player's last addon form reply into a skill variable |
+| `geyserformresult` | `id=` (optional), `field=status`, `var=geyserresult`; copies a field from this player's last StarScript form reply into a skill variable |
 | `geyserdata` | `field=device`, `var=geyserdata`; copies a client data field into a skill variable |
 | `geysertransfer` | Required `address=`, `port=19132`; destination must be a Bedrock/Geyser endpoint |
 | `geysercamerashake` | `intensity=0.5` (greater than 0, at most 4), `duration=1` seconds (greater than 0, at most 60), `type=positional` or `rotational`; local Geyser |
@@ -92,11 +96,11 @@ StarScript proxy connection mechanics are appropriate for moving between Java ba
 | `geyserui{value=pocket}` | Matches UI profile |
 | `geyserlanguage{value=en_us}` | Matches language code |
 | `geyserversion{value=1.21.130}` | Exact reported client version, not a version range |
-| `hasgeyserform{id=welcome}` | This player has a pending addon form; omit `id` to match any |
+| `hasgeyserform{id=welcome}` | This player has a pending StarScript form; omit `id` to match any |
 
 Value filters accept comma-separated alternatives and ignore case. All conditions fail for
 non-players, Java players, missing data or unavailable integrations. `hasgeyserform` tracks
-only this addon's pending request, not menus opened by other plugins.
+only this integration's pending request, not menus opened by other plugins.
 
 Device values use Geyser/Floodgate enum names such as `GOOGLE`, `IOS`, `UWP`, `WIN32`, `NX`,
 `PS4`, `XBOX`, `OSX`, `AMAZON`, `TVOS`, `GEARVR`, `HOLOLENS`, `WINDOWS_PHONE`, `DEDICATED`
@@ -122,9 +126,9 @@ TouchWelcome:
 | `~onGeyserJoin` | A Bedrock player joins this Paper server; supports `firstjoin=true` |
 | `~onGeyserQuit` | A Bedrock player leaves this Paper server; uses their cached client data |
 | `~onGeyserEmote{emote=...}` | Local Geyser receives an emote; optional exact emote ID filter |
-| `~onGeyserFormSubmit{id=settings}` | A valid reply to a form sent by this addon |
+| `~onGeyserFormSubmit{id=settings}` | A valid reply to a form sent by this integration |
 | `~onGeyserFormClose{id=settings}` | The form is closed, server-closed, or its response times out |
-| `~onGeyserFormInvalid{id=settings}` | Cumulus or the addon rejects the form response |
+| `~onGeyserFormInvalid{id=settings}` | Cumulus or the integration rejects the form response |
 
 All triggers accept filters for applicable fields: `id`, `type`, `status`, `button-id`,
 `emote`, `device`, `input`, `ui`, `language`. Missing fields cannot match a nonempty filter.
@@ -154,7 +158,7 @@ the `geyser-` prefix. Failed lookups leave the destination variable unchanged.
 
 ## Defining forms
 
-Edit `plugins/StarScript/addons/StarScriptGeyser/forms.yml` and call `geyserreloadforms` from
+Edit `plugins/StarScript/geyser/forms.yml` and call `geyserreloadforms` from
 a script, or restart. `/ss reload` reloads scripts only. Forms already sent keep the original
 definition and callback. Text placeholders resolve at send time; numeric defaults and IDs
 must be valid when the file loads. Quote YAML IDs such as `'yes'` and `'no'`.
@@ -183,22 +187,22 @@ Dropdown/step-slider components use `options: [...]` and an integer `default`.
 Sliders use `min`, `max`, `step`, `default`. See the shipped `forms.yml` for every component,
 simple forms with button images (`image-type: path` or `url`), and modal confirmations.
 
-Only one addon form is pending per player. A second send returns `CONDITION_FAILED` until
+Only one StarScript form is pending per player. A second send returns `CONDITION_FAILED` until
 the first replies, closes or expires. The default timeout is 2400 ticks, configurable from
 20 to 72000 ticks. A timeout forgets the callback and fires a close event with
 `status=timeout`; it does not close the client UI. Late replies are ignored. Form results
 are held in memory, replaced by the next successful send, and cleared on quit or disable.
-Logout/reconnect, timeout and addon shutdown invalidate earlier callbacks. No player,
+Logout/reconnect, timeout and plugin shutdown invalidate earlier callbacks. No player,
 inventory, world or script callback work is done on Geyser's network threads.
 
 IDs are limited to 1-64 letters, numbers, underscores or hyphens. Forms allow at most 128
 buttons/components/options per list and 8192 characters per text field. Replies with input
 strings longer than 4096 characters are rejected. Invalid replies never run submit triggers.
-Input fields remain untrusted player text; the addon never executes them as commands.
+Input fields remain untrusted player text; the integration never executes them as commands.
 
 ## Placeholders
 
-Managed addons register under their owner, StarScript:
+The integration keeps the former addon's placeholder names for compatibility:
 
 ```text
 <addon.starscript.geyser_device>
@@ -211,14 +215,6 @@ Available suffixes: `bedrock`, `floodgate`, `local`, `username`, `xuid`, `device
 `from_proxy` requires Floodgate; `ping` and `protocol` require local Geyser. The boolean
 flags `bedrock`, `floodgate`, `local`, `linked` return `false` for an unavailable player;
 other unavailable fields return empty text. PlaceholderAPI syntax requires PlaceholderAPI.
-
-## Verification
-
-The addon builds successfully. An external Java harness exercises actual Cumulus form
-serialization/replies and isolated provider classloaders. Paper boot, both provider hookups,
-example loading, `/ss validate`, script reload and shutdown were checked on an isolated server.
-Bedrock client display, actual form delivery, emotes, camera/fog effects, linked-player data
-and proxy transfers still require a connected Bedrock client. No live-client result is claimed.
 
 API references: [Geyser API](https://geysermc.org/wiki/geyser/api/),
 [Floodgate API](https://geysermc.org/wiki/floodgate/api/),

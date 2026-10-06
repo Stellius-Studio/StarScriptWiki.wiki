@@ -310,6 +310,24 @@ convention):
 ```
 
 
+## Web and Geyser (Premium)
+
+The built-in Web and Geyser integrations keep their existing placeholder names, including
+the `addon.starscript` prefix. No separate StarScript addon JAR is required. They register
+only when the corresponding integration is enabled on Premium.
+
+| Placeholder | Purpose |
+|---|---|
+| [`<addon.starscript.web.status>`](Addons-Web#placeholders) | Selected HTTP response status. |
+| [`<addon.starscript.web.body>`](Addons-Web#placeholders) | Selected HTTP response body. |
+| [`<addon.starscript.web.server.running>`](Addons-Web#placeholders) | Whether the incoming HTTP listener is running. |
+| [`<addon.starscript.geyser_device>`](Addons-Geyser#placeholders) | The player's reported Bedrock device. |
+| [`<addon.starscript.geyser_input>`](Addons-Geyser#placeholders) | The player's reported Bedrock input mode. |
+
+For PlaceholderAPI, examples are `%starscript_addon_starscript_web_status%` and
+`%starscript_addon_starscript_geyser_device%`. See [Web placeholders](Addons-Web#placeholders)
+and [Geyser placeholders](Addons-Geyser#placeholders) for all fields and unavailable-data behavior.
+
 ## See Also
 - [setstorage](Skills-Mechanics-setstorage) / [getstorage](Skills-Mechanics-getstorage): write/read the values `script.storage.*`/`script.storagelist.*` expose.
 - [offlineplayer](Skills-Placeholders-offlineplayer): `offlineplayer.*`'s full syntax and behavior.

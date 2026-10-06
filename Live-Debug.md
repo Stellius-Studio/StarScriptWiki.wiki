@@ -42,6 +42,28 @@ Leave this field empty if you are unsure which entity is casting.
 
 ## Read the output
 
+Each cast gets one expandable row. Open it to see the checks, targets, dispatch
+steps and captured values. Several steps with the same cast number belong to
+that run. Separate cast numbers stay separate, even for the same skill and caster.
+
+The step labels are color-coded:
+
+- **Green:** a captured value or passed condition.
+- **Amber:** a skipped value, failed condition or blocked step.
+- **Red:** an evaluation error.
+
+For example, `message{m="<caster.health>"} @self` on a zombie shows an amber
+**Values skipped** label at target selection. The message needs a player recipient,
+so it never reads `<caster.health>` for that mob. The row names the affected
+placeholders. Mixed player/mob targets show **Some values skipped**; player values
+can still appear in green. This check also covers `actionmessage` and
+`randommessage`. An explicit message audience or a location target can take a
+different evaluation path, so those are left alone.
+
+Zero observed values by itself is not an error. A line may contain only literal
+text, or an evaluation may be outside Studio's coverage. Studio only gives a
+specific skip reason when it can identify the mechanic's recipient check.
+
 A value row looks like this:
 
 ```text
@@ -71,6 +93,29 @@ If Studio cannot identify the skill or line, it labels that part unavailable.
 A queued or dispatched line may still have delayed work to do. For execution timings
 and slow mechanics, use the [Script Profiler](Script-Profiler).
 
+### Targets and conditions
+
+Target rows show entity types, names, UUIDs and world coordinates. Player targets
+use their player name. Location targets include coordinates, yaw and pitch.
+These describe the targets at that step; later conditions or a fallback can change
+them. Casters have the same details, captured at each step. Value rows also identify
+their target when the placeholder provides one.
+
+Condition results include the condition text, its list index and whether it checked
+the caster, trigger or targets. Failed conditions appear on the cast summary too.
+Expand the row to see the entity checked or the target lists before and after the
+condition. **Condition filtered targets** means some targets were removed but
+execution could continue with those remaining.
+
+Results reflect Mythic's condition action. For example, `CANCEL` reverses the
+predicate's result, so the action is shown beside the status. Only conditions that
+actually ran get a result; a later condition skipped after an earlier failure has
+none. Debugging does not run the checks again.
+
+Each target list shows up to 20 entities and 20 locations, with a count for omitted
+entries. Entity details that cannot safely be read off the server thread are marked
+unavailable. Target and condition details work with value capture turned off.
+
 ### What the values mean
 
 Values come from the skill's actual execution. Studio does not run placeholders or
@@ -84,21 +129,34 @@ what Studio records.
 
 ## Display controls
 
+Use **Windows** to open **Execution**, **Casters**, **Targets**, **Conditions** or
+**Values** separately. Keep **Condensed** open for the full capture in one place.
+You can show any combination, scroll each window independently and drag its bottom
+edge to adjust the height. The Casters window shows the latest matching snapshot
+for each cast; the event rows retain the caster's details at that particular step.
+
+Search, **Show values**, **Follow output** and **Pause display** apply across the
+windows. You can switch windows and search the frozen output while paused. Hiding
+a window only hides its display. Capture continues, and **Download capture** still
+includes every retained event.
+
 | Control | What it does |
 |---------|--------------|
+| **Group by cast** | Shows one expandable row per cast. Turn it off for all events in arrival order. |
 | **Show values** | Shows or hides value rows already being collected. |
-| **Search** | Filters the displayed skills, source text, variables and values. |
+| **Search** | Filters skills, source text, variables and values, and opens matching casts. |
 | **Follow output** | Scrolls to the newest row. |
 | **Pause display** | Freezes the view while recording continues. |
 | **Clear display** | Clears this browser's rows without stopping the capture. |
-| **Download capture** | Saves the retained output, including collected values hidden by **Show values**. |
+| **Download capture** | Saves all retained events, including collapsed steps and hidden values. |
 
 To stop collecting values, stop the capture and start again with **Capture variable
 values** unchecked. Hiding them only changes the view.
 
-The browser keeps up to 1,000 rows or 2 MiB. Check the counters for discarded or missed
-rows, especially after pausing the display or recording a busy server. A download
-contains the rows still retained in the browser.
+The browser keeps up to 1,000 events or 2 MiB, whether casts are collapsed or open.
+Check the counters for discarded or missed events, especially after pausing the
+display or recording a busy server. A download contains the events still retained
+in the browser.
 
 ## Addon and placeholder coverage
 

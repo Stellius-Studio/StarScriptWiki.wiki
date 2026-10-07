@@ -12,7 +12,8 @@ being called must be a StarScript definition with `Returns:`.
 ```yaml
 Skills:
 - skillresult{skill=RepairAmount;arg.base=20;arg.multiplier=2;into=repair}
-- 'message{m="Repair amount: <skill.var.repair>"} @self'
+- |-
+  message{m="Repair amount: <skill.var.repair>"} @self
 ```
 
 This passes `base=20` and `multiplier=2` to `RepairAmount`, saves its answer as `repair`,

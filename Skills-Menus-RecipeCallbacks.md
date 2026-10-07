@@ -81,10 +81,11 @@ Define the named metaskills in MythicMobs' `Skills` folder:
 MinerRepairComplete:
   Skills:
   - incrementstorage{key=completed_repairs;amount=1}
-  - 'message{m="<green>Repaired! Spent <skill.var.recipe-paid-levels> level(s)."} @self
+  - message{m="<green>Repaired! Spent <skill.var.recipe-paid-levels> level(s)."} @self
 MinerRepairFailed:
   Skills:
-  - 'message{m="<red>Repair blocked: <skill.var.recipe-reason>"} @self
+  - |-
+    message{m="<red>Repair blocked: <skill.var.recipe-reason>"} @self
 ```
 
 See the installable [Stellius Forge example](Examples-StelliusForge) for a complete menu,

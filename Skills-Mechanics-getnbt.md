@@ -19,7 +19,8 @@ Reads one NBT tag from the caster's/target's item into a skill variable
 ```yaml
 Skills:
 - getnbt{custom=true;key=owner;type=string;var=itemOwner} @self
-- 'message{m="Owner: <skill.var.itemOwner>"} @self
+- |-
+  message{m="Owner: <skill.var.itemOwner>"} @self
 ```
 
 ```yaml

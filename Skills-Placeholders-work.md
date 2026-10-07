@@ -20,7 +20,8 @@ when using these placeholders. Ready does not imply that the player's inventory 
 
 ```yaml
 Skills:
-- 'message{m="Forge order: <script.work.forge-order.status>, due in <script.work.forge-order.remaining>s"} @self
+- |-
+  message{m="Forge order: <script.work.forge-order.status>, due in <script.work.forge-order.remaining>s"} @self
 ```
 
 See [Deliveries and Jobs](Skills-Mechanics-queuedelivery).

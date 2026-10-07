@@ -54,13 +54,14 @@ skill definitions below belong in the same StarScript file.
 ```yaml
 BasketTotalDemo:
   Skills:
-  - 'collection{op=list;var=basket;type=map;value=[{"name":"bread","quantity":2,"unit":5,"enabled":true},{"name":"apple","quantity":3,"unit":4,"enabled":true},{"name":"stone","quantity":64,"unit":1,"enabled":false}]}'
+  - collection{op=list;var=basket;type=map;value=[{"name":"bread","quantity":2,"unit":5,"enabled":true},{"name":"apple","quantity":3,"unit":4,"enabled":true},{"name":"stone","quantity":64,"unit":1,"enabled":false}]}
   - collection{op=filter;var=basket;skill=BasketEntryEnabled;into=enabled_basket}
   - collection{op=sort;var=enabled_basket;path=unit}
   - collection{op=transform;var=enabled_basket;skill=BasketEntryCost;type=int;into=line_costs}
   - collection{op=reduce;var=line_costs;reduce=sum;type=int;into=total}
   - collection{op=encode;var=line_costs;into=costs_json}
-  - 'message{m="Line costs: <skill.var.costs_json>. Total: <skill.var.total>."} @self'
+  - |-
+    message{m="Line costs: <skill.var.costs_json>. Total: <skill.var.total>."} @self
 
 BasketEntryEnabled:
   Parameters:
@@ -77,7 +78,7 @@ BasketEntryCost:
   Skills:
   - collection{op=get;var=param-value;key=quantity;into=quantity}
   - collection{op=get;var=param-value;key=unit;into=unit}
-  - 'sendresult{expression="<skill.var.quantity>*<skill.var.unit>"}'
+  - sendresult{expression="<skill.var.quantity>*<skill.var.unit>"}
 ```
 
 | Step | Saved result |
@@ -100,19 +101,20 @@ records available instead of replacing them with numbers.
 ```yaml
 DoubleNamedPrices:
   Skills:
-  - 'collection{op=map;var=prices;value={"apple":4,"bread":5};type=int}'
+  - collection{op=map;var=prices;value={"apple":4,"bread":5};type=int}
   - collection{op=transform;var=prices;skill=DoublePrice;type=int;into=doubled}
   - collection{op=keys;var=doubled;into=names}
   - collection{op=values;var=doubled;into=amounts}
   - collection{op=encode;var=doubled;into=prices_json}
-  - 'message{m="Doubled prices: <skill.var.prices_json>"} @self'
+  - |-
+    message{m="Doubled prices: <skill.var.prices_json>"} @self
 
 DoublePrice:
   Parameters:
     value: {type: int}
   Returns: int
   Skills:
-  - 'sendresult{expression="<skill.var.param-value>*2"}'
+  - sendresult{expression="<skill.var.param-value>*2"}
 ```
 
 `doubled` is `{"apple":8,"bread":10}`. The callback changes each value while
@@ -127,12 +129,12 @@ takes precedence over `condition`.
 ```yaml
 ShowPriceList:
   Skills:
-  - 'collection{op=map;var=prices;value={"apple":4,"bread":5};type=int}'
+  - collection{op=map;var=prices;value={"apple":4,"bread":5};type=int}
   - collection{op=foreach;var=prices;skill=ShowOnePrice}
 
 ShowOnePrice:
   Skills:
-  - 'message{m="<skill.var.entry-key> costs <skill.var.entry> (position <skill.var.entry-index>)."} @self'
+  - message{m="<skill.var.entry-key> costs <skill.var.entry> (position <skill.var.entry-index>)."} @self
 ```
 
 This sends `apple costs 4 (position 0).` and `bread costs 5 (position 1).`
@@ -159,9 +161,10 @@ does not clamp a nonempty `min` or `max`; their first entry is the starting valu
 ```yaml
 JoinNames:
   Skills:
-  - 'collection{op=list;var=names;value=["apple","bread","carrot"]}'
-  - 'collection{op=reduce;var=names;reduce=join;separator=" / ";into=label}'
-  - 'message{m="Available: <skill.var.label>"} @self'
+  - collection{op=list;var=names;value=["apple","bread","carrot"]}
+  - collection{op=reduce;var=names;reduce=join;separator=" / ";into=label}
+  - |-
+    message{m="Available: <skill.var.label>"} @self
 ```
 
 This produces `Available: apple / bread / carrot`.
@@ -173,7 +176,8 @@ TotalWithStartingFee:
   Skills:
   - collection{op=list;var=costs;value=[12,10];type=int}
   - collection{op=reduce;var=costs;skill=AddToRunningTotal;initial=5;type=int;into=total}
-  - 'message{m="Total including the starting fee: <skill.var.total>"} @self'
+  - |-
+    message{m="Total including the starting fee: <skill.var.total>"} @self
 
 AddToRunningTotal:
   Parameters:
@@ -181,7 +185,7 @@ AddToRunningTotal:
     accumulator: {type: int}
   Returns: int
   Skills:
-  - 'sendresult{expression="<skill.var.param-accumulator>+<skill.var.param-value>"}'
+  - sendresult{expression="<skill.var.param-accumulator>+<skill.var.param-value>"}
 ```
 
 The accumulator starts at `5`. The first call returns `17` after adding `12`.
@@ -194,7 +198,7 @@ is the initial value converted through `type`.
 ```yaml
 RecipeJsonRoundTrip:
   Skills:
-  - 'collection{op=map;var=recipe;value={"name":"apple","details":{"cost":4,"enabled":true}}}'
+  - collection{op=map;var=recipe;value={"name":"apple","details":{"cost":4,"enabled":true}}}
   - collection{op=get;var=recipe;key=details;into=details}
   - collection{op=set;var=details;key=cost;value=9;type=int}
   - collection{op=set;var=recipe;key=details;value=$details}
@@ -202,7 +206,8 @@ RecipeJsonRoundTrip:
   - collection{op=decode;var=restored;value=$recipe_json}
   - collection{op=map;var=restored;value=$restored}
   - collection{op=get;var=restored;key=details;path=cost;into=cost}
-  - 'message{m="Restored cost: <skill.var.cost>"} @self'
+  - |-
+    message{m="Restored cost: <skill.var.cost>"} @self
 ```
 
 The displayed cost is `9`. Reading `details` creates a copied value. Editing it
@@ -225,8 +230,10 @@ CollectionFailureDemo:
   - collection{op=list;var=prices;value=[3,1,2];type=int}
   - collection{op=get;var=prices;key=0;into=selected}
   - collection{op=get;var=prices;key=99;into=selected}
-  - 'message{m="Read failed: <skill.var.collection_error>"} @self ?CompareValues{val1=<skill.var.collection_success>;val2=false;op=EQUALS}'
-  - 'message{m="Selected: <skill.var.selected>"} @self ?CompareValues{val1=<skill.var.collection_success>;val2=true;op=EQUALS}'
+  - |-
+    message{m="Read failed: <skill.var.collection_error>"} @self ?CompareValues{val1=<skill.var.collection_success>;val2=false;op=EQUALS}
+  - |-
+    message{m="Selected: <skill.var.selected>"} @self ?CompareValues{val1=<skill.var.collection_success>;val2=true;op=EQUALS}
 ```
 
 The second `get` fails because index `99` does not exist. `selected` still contains

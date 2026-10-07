@@ -6,7 +6,8 @@ The debit and credit commit together, or neither changes.
 ```yaml
 Skills:
   - transferstorage{from=caster;to=var:arg-player;key=credits;amount=<skill.var.arg-amount>;min=0;max=1000000;var=payment}
-  - 'message{m="Payment result: <skill.var.payment>"} @self'
+  - |-
+    message{m="Payment result: <skill.var.payment>"} @self
 ```
 
 | Attribute | Description | Default |

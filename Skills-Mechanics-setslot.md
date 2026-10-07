@@ -23,15 +23,15 @@ any are written; an invalid action on one stack cancels the batch for that targe
 ```yaml
 WearInventoryTool:
   Skills:
-  - 'setslot{slot=17;meta=durability{SUB=1}} @self'
+  - setslot{slot=17;meta=durability{SUB=1}} @self
 
 UpdateWorkshopSprite:
   Skills:
-  - 'setslot{slot=18;inv=top;meta=item_model{SET="my_pack:furnace_burn_full"}} @self'
+  - setslot{slot=18;inv=top;meta=item_model{SET="my_pack:furnace_burn_full"}} @self
 
 UpdateWorkshopRow:
   Skills:
-  - 'setslot{slots=18-26;inv=top;meta=item_model{SET="my_pack:furnace_burn_full"}} @self'
+  - setslot{slots=18-26;inv=top;meta=item_model{SET="my_pack:furnace_burn_full"}} @self
 ```
 
 Use your resource pack's actual item model key. Unqualified keys such as `furnace_burn_full`

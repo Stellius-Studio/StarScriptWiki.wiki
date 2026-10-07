@@ -22,7 +22,7 @@ shared config/variables/requirements.
 ```yaml
 AnnounceDemotion:
   Skills:
-  - 'message{m="<red>You have been demoted to <skill.var.event-group-to>."} @self ~onDemote{track=default}'
+  - message{m="<red>You have been demoted to <skill.var.event-group-to>."} @self ~onDemote{track=default}
 ```
 
 

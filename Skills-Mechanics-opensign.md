@@ -29,17 +29,18 @@ RenamePrompt:
 
 ApplyName:
   Conditions:
-  - '?!isEmpty{value=<skill.var.sign-1>}'
+  - ?!isEmpty{value=<skill.var.sign-1>}
   Skills:
-  - 'setvariable{key=nickname;scope=player;value=<skill.var.sign-1>} @self'
-  - 'message{m=<green>Name set to <skill.var.sign-1>} @self'
+  - setvariable{key=nickname;scope=player;value=<skill.var.sign-1>} @self
+  - message{m=<green>Name set to <skill.var.sign-1>} @self
 ```
 
 Inline handler:
 ```yaml
 QuickAsk:
   Skills:
-  - 'opensign{line1=Your guess?;oninput=[- "message{m=You said: <skill.var.sign-1>} @self"]} @self'
+  - |-
+    opensign{line1=Your guess?;oninput=[- "message{m=You said: <skill.var.sign-1>} @self"]} @self
 ```
 
 

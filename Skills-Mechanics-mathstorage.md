@@ -6,7 +6,8 @@ Durably adds, takes or sets a decimal storage value with optional bounds. Uses t
 ```yaml
 Skills:
   - mathstorage{owner=var:arg-player;key=credits;op=add;amount=12.50;min=0;max=1000000;var=credit}
-  - 'message{m="Result: <skill.var.credit>, balance: <skill.var.credit_0>"} @self'
+  - |-
+    message{m="Result: <skill.var.credit>, balance: <skill.var.credit_0>"} @self
 ```
 
 | Attribute | Description | Default |

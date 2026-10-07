@@ -54,8 +54,8 @@ vanilla burn-time table; brewing uses every registered potion mix. Optional tuni
 | `brewsperfuel` | Brews one blaze powder is worth. | `20` |
 
 ```yaml
-- 'openfurnace{vanilla=true;fuel=BLAZE_ROD:4800;cookspeed=1.5} @self'
-- 'openbrewing{vanilla=true;brewtime=200} @self'
+- openfurnace{vanilla=true;fuel=BLAZE_ROD:4800;cookspeed=1.5} @self
+- openbrewing{vanilla=true;brewtime=200} @self
 ```
 
 Most archetypes (all but Workbench) share one shape: a top-level section holding a `Groups:`
@@ -270,13 +270,13 @@ Station:
       - MythicItem:vegetable_stock
       - Item: MythicItem:wild_thyme
         Skills:                           # runs on completion (see "The skill hook")
-        - 'setnbt{slot=var:station-output;custom=true;key=meal-skills;value=Thyme} @self'
+        - setnbt{slot=var:station-output;custom=true;key=meal-skills;value=Thyme} @self
       Output: [MythicItem:soup, minecraft:bowl]   # multi-output
       Time: 300
       OverCookTime: 600                   # ticks the finished result may sit before it burns
       OverCookOutput: MythicItem:burnt_soup
       Skills:                             # recipe-level completion hook
-      - 'message{m="You made a soup."} @self'
+      - message{m="You made a soup."} @self
 ```
 
 | Section field | Description | Default |

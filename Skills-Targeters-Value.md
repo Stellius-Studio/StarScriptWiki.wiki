@@ -17,7 +17,7 @@ be included if present in the variable.
 
 ```yaml
 Skills:
-- 'message{m="You were selected."} @Value{var=arg-recipient;targetself=true}'
+- message{m="You were selected."} @Value{var=arg-recipient;targetself=true}
 ```
 
 This resolves a typed command's `recipient` player argument. Use `param-recipient` for

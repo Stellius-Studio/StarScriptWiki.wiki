@@ -53,7 +53,7 @@ PeekGuildVault:
 # Punch a chest-horse / llama with an empty hand to dump JUST its cargo (keep the saddle & armour).
 RaidTheMule:
   Skills:
-  - 'dropstorage{slots=cargo} @target ~onAttack'
+  - dropstorage{slots=cargo} @target ~onAttack
 ```
 
 ```yaml
@@ -64,8 +64,8 @@ DropTopRow:
 ```
 
 ```yaml
-# Per-item hook. The tidy way: point onitem= at a named meta-skill, so there's no quoting to get wrong,
-# and @self inside it is the dropped Item entity.
+# Per-item hook: onitem= names a meta-skill.
+# Inside that skill, @self is the dropped Item entity.
 FancySpill:
   Skills:
   - dropstorage{name=loot-<caster.uuid>;scope=global;onitem=OnLootDrop} @SelfLocation
@@ -74,22 +74,20 @@ OnLootDrop:
   - setglowing{g=true} @self
   - velocity{y=0.6} @self
   - effect:particles{p=crit;amount=15} @self
-  - 'message{m="<gold>Dropped from slot <skill.var.dropped-slot> x<skill.var.dropped-amount>"} @world'
+  - message{m="<gold>Dropped from slot <skill.var.dropped-slot> x<skill.var.dropped-amount>"} @world
 ```
 
-An inline list also works: `onitem=[- line ; - line]`, `;`-separated. Braces, `=`, `"` and `-`
-are all fine unquoted here; only a few characters actually upset the YAML parser inside the value,
-so there are two ways to handle those:
+An inline list also works: `onitem=[- line ; - line]`, `;`-separated. This form
+does not need quotes around the whole skill line:
 
 ```yaml
-# a) wrap the whole Skills: line in 'single quotes'
 QuickSpill:
   Skills:
-  - 'dropstorage{name=loot-<caster.uuid>;scope=global;onitem=[- setglowing{g=true} @self ; - message{m="From slot <skill.var.dropped-slot>"} @world]} @SelfLocation'
+  - dropstorage{name=loot-<caster.uuid>;scope=global;onitem=[- setglowing{g=true} @self ; - message{m="From slot <skill.var.dropped-slot>"} @world]} @SelfLocation
 ```
 
 ```yaml
-# b) leave it unquoted and escape ONLY the characters that would otherwise break parsing:
+# Use escapes when text would otherwise collide with YAML or inline-list syntax:
 #      <&co> for a literal ": " (colon-space; YAML reads it as a map key)
 #      <&sc> for a literal ";"  (that's the list separator between entries)
 #      <&cm> / <&rb> for a literal "," or "]"  (both would close the inline [ ] list early)

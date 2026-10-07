@@ -25,10 +25,10 @@ WriteJsonValue:
 ```yaml
 WriteWholeJsonFile:
   Skills:
-  - 'writejson{file=data.json;value={"a":1,"b":"two"}} @trigger'
+  - writejson{file=data.json;value={"a":1,"b":"two"}} @trigger
 ```
-> Note the whole line is single-quoted, since the JSON value itself contains characters (`{`, `}`,
-> `:`) that would otherwise confuse YAML/skill-line parsing if left unquoted.
+The compact JSON object can stay in an ordinary skill line. Its colons are not
+followed by spaces, so YAML keeps the line as text.
 
 
 ## Aliases

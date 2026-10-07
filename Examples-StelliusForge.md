@@ -83,7 +83,7 @@ SF_RefineOre:
   - haspermission{p=starscript.example.stelliusforge} true
   - wearing{slot=HAND;item=SF_RawOre} true
   Skills:
-  - 'campfirecook{input=Crucible:SF_RawOre;output=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=1-5};total=100} @TargetedLocation ~onInteract{action=RIGHT_CLICK_BLOCK;block=CAMPFIRE,SOUL_CAMPFIRE;hand=HAND;ignorecancelled=true}'
+  - campfirecook{input=Crucible:SF_RawOre;output=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=1-5};total=100} @TargetedLocation ~onInteract{action=RIGHT_CLICK_BLOCK;block=CAMPFIRE,SOUL_CAMPFIRE;hand=HAND;ignorecancelled=true}
 ```
 
 The output rolls an integer quality from 1 through 5. It keeps the `SF_Ingot` identity and

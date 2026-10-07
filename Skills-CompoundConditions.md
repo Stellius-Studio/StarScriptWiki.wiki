@@ -138,7 +138,7 @@ IsLowHealthInCombat: "caster(healthpercent{p=<<arg1>}) && caster(incombat)"
 ```yaml
 # invoked from a mob's own Conditions: block, no StarScript script involved at all
 Conditions:
-- 'IsLowHealthInCombat{arg1=30}'
+- IsLowHealthInCombat{arg1=30}
 ```
 
 ```yaml

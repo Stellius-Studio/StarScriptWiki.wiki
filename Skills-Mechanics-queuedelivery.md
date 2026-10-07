@@ -76,7 +76,8 @@ Manage a receipt:
 ```yaml
 Skills:
 - deferredwork{action=status;id=order_123;var=order} @self
-- 'message{m="Order status: <skill.var.order_state>"} @self
+- |-
+  message{m="Order status: <skill.var.order_state>"} @self
 ```
 
 See [hasdeferredwork](Skills-Conditions-hasdeferredwork), [work placeholders](Skills-Placeholders-work),

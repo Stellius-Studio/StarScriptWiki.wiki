@@ -14,11 +14,13 @@ the sandbox (one directory above the server directory).
 
 ## Examples
 ```yaml
-- 'skill{s=LoadConfig} @self ?fileexists{path=config/settings.yml;type=file}'
+- skill{s=LoadConfig} @self ?fileexists{path=config/settings.yml;type=file}
+```
 
+```yaml
 RestoreIfMissing:
   Skills:
-  - 'fileop{action=unzip;from=defaults.zip;to=data} @self ?!fileexists{path=data;type=dir}'
+  - fileop{action=unzip;from=defaults.zip;to=data} @self ?!fileexists{path=data;type=dir}
 ```
 
 

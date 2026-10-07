@@ -51,10 +51,10 @@ checks still apply. Attributes are configuration literals; action inputs are not
 ```yaml
 WorkshopItemEdits:
   Skills:
-  - 'itemdata{slot=hand;meta=durability{ADD=-5}.maxdurability{SUB=1};pdc=myserver:charges{SET=int/17}} @self'
-  - 'itemdata{slot=hand;meta=display-name{SET="Display Name"}} @self'
-  - 'itemdata{slot=hand;pdc=int.myserver:charges{MULT=2}} @self'
-  - 'itemdata{slot=hand;pdc=int.myserver:charges{DEL=true}} @self'
+  - itemdata{slot=hand;meta=durability{ADD=-5}.maxdurability{SUB=1};pdc=myserver:charges{SET=int/17}} @self
+  - itemdata{slot=hand;meta=display-name{SET="Display Name"}} @self
+  - itemdata{slot=hand;pdc=int.myserver:charges{MULT=2}} @self
+  - itemdata{slot=hand;pdc=int.myserver:charges{DEL=true}} @self
 ```
 
 Mechanic edits affect the whole selected stack while preserving its quantity. GUI ingredient

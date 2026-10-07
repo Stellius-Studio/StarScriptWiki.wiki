@@ -8,7 +8,8 @@ commit. This mechanic waits for the database; it is intended for meaningful stat
 ```yaml
 Skills:
   - storagetransaction{entries=[{"owner":"group:team.red","key":"tickets","op":"add","value":"-2","min":"0"},{"owner":"group:team.blue","key":"tickets","op":"add","value":"2","max":"100"}];var=trade}
-  - 'message{m="Result: <skill.var.trade>"} @self'
+  - |-
+    message{m="Result: <skill.var.trade>"} @self
 ```
 
 For common numeric operations use [mathstorage](Skills-Mechanics-mathstorage) or

@@ -32,7 +32,8 @@ and values through `Long.MAX_VALUE`. Pass it onwards with `args=var:NAME` or an 
 ReadServerTime:
   Skills:
   - javainvoke{class=java.lang.System;method=currentTimeMillis;var=now}
-  - 'message{m="Current timestamp in milliseconds: <skill.var.now>"} @self'
+  - |-
+    message{m="Current timestamp in milliseconds: <skill.var.now>"} @self
 ```
 
 `currentTimeMillis` belongs to the class, so this uses `class=`. It takes no
@@ -58,7 +59,7 @@ ReadCasterWorld:
   Skills:
   - javainvoke{target=caster;method=getWorld;var=world}
   - javainvoke{target=var.world;method=getName;var=world_name}
-  - 'message{m="You are in <skill.var.world_name>."} @self'
+  - message{m="You are in <skill.var.world_name>."} @self
 ```
 
 `getWorld` gives back a Bukkit `World`, not its name. The second line calls
@@ -76,7 +77,8 @@ ReadPointAboveCaster:
   - javainvoke{target=var.above;method=add;args=double:0,double:3,double:0}
   - javainvoke{target=var.position;method=getY;var=original_y}
   - javainvoke{target=var.above;method=getY;var=above_y}
-  - 'message{m="Original Y: <skill.var.original_y>. Point above: <skill.var.above_y>."} @self'
+  - |-
+    message{m="Original Y: <skill.var.original_y>. Point above: <skill.var.above_y>."} @self
 ```
 
 `Location.add` changes the location object itself. Cloning it first keeps

@@ -7,11 +7,11 @@ Free does not load it.
 ```yaml
 BedrockWelcome:
   Skills:
-    - 'geyserform{id=welcome} @self ~onGeyserJoin{delay=20}'
+    - geyserform{id=welcome} @self ~onGeyserJoin{delay=20}
 
 OpenBedrockSettings:
   Skills:
-    - 'geyserform{id=settings} @self ~onGeyserFormSubmit{id=welcome;button-id=settings}'
+    - geyserform{id=settings} @self ~onGeyserFormSubmit{id=welcome;button-id=settings}
 ```
 
 ## Setup
@@ -78,9 +78,10 @@ StarScript proxy connection mechanics are appropriate for moving between Java ba
 
 ```yaml
   Skills:
-    - 'geyserdata{field=input;var=controls} @self'
-    - 'message{m="Your controls: <skill.var.controls>"} @self'
-    - 'geysercamerashake{intensity=0.25;duration=1;type=positional} @self'
+    - geyserdata{field=input;var=controls} @self
+    - |-
+      message{m="Your controls: <skill.var.controls>"} @self
+    - geysercamerashake{intensity=0.25;duration=1;type=positional} @self
 ```
 
 ## Conditions
@@ -114,9 +115,9 @@ These are client-reported values, not a permission or authentication check.
 ```yaml
 TouchWelcome:
   Conditions:
-    - 'geyserinput{value=touch} true'
+    - geyserinput{value=touch} true
   Skills:
-    - 'message{m="Touch-friendly menus are available here."} @self ~onGeyserJoin'
+    - message{m="Touch-friendly menus are available here."} @self ~onGeyserJoin
 ```
 
 ## Triggers and response values
@@ -149,7 +150,8 @@ Inputs are strings, toggles booleans, sliders numbers, and choice fields zero-ba
 ```yaml
 SettingsChosen:
   Skills:
-    - 'message{m="Menu: <skill.var.geyser-field-menu-text>. Hints: <skill.var.geyser-field-hints>"} @self ~onGeyserFormSubmit{id=settings}'
+    - |-
+      message{m="Menu: <skill.var.geyser-field-menu-text>. Hints: <skill.var.geyser-field-hints>"} @self ~onGeyserFormSubmit{id=settings}
 ```
 
 Use event variables inside response triggers. To read the last reply later, use

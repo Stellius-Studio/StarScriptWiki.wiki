@@ -26,7 +26,8 @@ not by assuming a field called `health` exists.
 ReadMaxInt:
   Skills:
   - javafield{class=java.lang.Integer;field=MAX_VALUE;var=max}
-  - 'message{m="Largest Java int: <skill.var.max>"} @self'
+  - |-
+    message{m="Largest Java int: <skill.var.max>"} @self
 ```
 > Reads the static field `Integer.MAX_VALUE` into the `max` skill variable.
 
@@ -44,7 +45,7 @@ EditJavaPoint:
   - javafield{target=var.point;field=x;value=int:8}
   - javafield{target=var.point;field=x;var=after}
   - javafield{target=var.point;field=y;var=unchanged_y}
-  - 'message{m="X changed from <skill.var.before> to <skill.var.after>; Y is <skill.var.unchanged_y>."} @self'
+  - message{m="X changed from <skill.var.before> to <skill.var.after>; Y is <skill.var.unchanged_y>."} @self
 ```
 
 This small Java example uses `Point`, which has public integer fields `x` and `y`.

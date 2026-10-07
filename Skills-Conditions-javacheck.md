@@ -24,7 +24,7 @@ CheckJavaBoolean:
   Conditions:
   - javacheck{class=java.lang.Boolean;method=parseBoolean;args=str:true} true
   Skills:
-  - 'message{m="The Java condition passed."} @self'
+  - message{m="The Java condition passed."} @self
 ```
 
 `Boolean.parseBoolean("true")` returns true. With no `expect`, the expected value
@@ -38,7 +38,7 @@ CheckParsedNumber:
   Conditions:
   - javacheck{class=java.lang.Integer;method=parseInt;args=str:12;expect=12} true
   Skills:
-  - 'message{m="The parsed number is 12."} @self'
+  - message{m="The parsed number is 12."} @self
 ```
 
 `args=str:12` passes text to `Integer.parseInt(String)`. The Java method returns
@@ -52,7 +52,7 @@ CheckIntegerLimit:
   Conditions:
   - javacheck{class=java.lang.Integer;field=MAX_VALUE;expect=2147483647} true
   Skills:
-  - 'message{m="The Java integer limit matches."} @self'
+  - message{m="The Java integer limit matches."} @self
 ```
 
 Field mode reads the static field directly and takes no arguments. Use either

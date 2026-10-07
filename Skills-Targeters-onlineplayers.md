@@ -8,7 +8,7 @@ selecting a creative player does not make them take ordinary damage.
 ```yaml
 Announcement:
   Skills:
-  - 'message{m="<gold>The event is starting!"} @onlineplayers'
+  - message{m="<gold>The event is starting!"} @onlineplayers
 ```
 
 Use [`@clienttype`](Skills-Targeters-clienttype) for client type/version filters.
@@ -23,8 +23,8 @@ PacketEvents is not required for network delivery.
 ```yaml
 NetworkAnnouncement:
   Skills:
-  - 'message{m="<gold>Hello from <skill.var.network-source-server>!"} @onlineplayers{scope=network}'
-  - 'skill{s=WelcomeEffect} @onlineplayers{scope=network}'
+  - message{m="<gold>Hello from <skill.var.network-source-server>!"} @onlineplayers{scope=network}
+  - skill{s=WelcomeEffect} @onlineplayers{scope=network}
 ```
 
 Enable this on every participating backend, using the same MySQL database and `Network`,

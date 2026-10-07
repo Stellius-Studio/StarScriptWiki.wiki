@@ -41,21 +41,21 @@ All path fields resolve placeholders fresh per cast, so `<skill.var.x>` works ev
 BackupPlayerData:
   Skills:
   # zip this script's own data folder into a sibling backups directory
-  - 'fileop{action=zip;from=playerdata;to=../backups/players-<script.unixtime>.zip} @self'
+  - fileop{action=zip;from=playerdata;to=../backups/players-<script.unixtime>.zip} @self
 
 WriteReport:
   Skills:
-  - 'fileop{action=write;from=reports/latest.txt;content=<skill.var.report>} @self'
-  - 'fileop{action=read;from=reports/latest.txt;var=roundtrip} @self'
+  - fileop{action=write;from=reports/latest.txt;content=<skill.var.report>} @self
+  - fileop{action=read;from=reports/latest.txt;var=roundtrip} @self
 
 RotateLogs:
   Skills:
-  - 'fileop{action=move;from=logs/current.log;to=logs/archive/<script.time>.log} @self'
-  - 'fileop{action=mkdir;from=logs/archive} @self'
+  - fileop{action=move;from=logs/current.log;to=logs/archive/<script.time>.log} @self
+  - fileop{action=mkdir;from=logs/archive} @self
 
 CleanUp:
   Skills:
-  - 'fileop{action=delete;from=tmp} @self'   # deletes the tmp/ dir and everything under it
+  - fileop{action=delete;from=tmp} @self   # deletes the tmp/ dir and everything under it
 ```
 
 

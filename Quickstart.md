@@ -20,7 +20,7 @@ plugins/StarScript/
     example.yml
 ```
 `scripts/example.yml` is a real, working example file. Read it first: it doubles as inline
-documentation for the trigger/condition/YAML-quoting rules below.
+documentation for the trigger, condition and YAML rules below.
 
 Each edition ships its own default `config.yml`. Free includes only settings for Free
 features; Premium includes all settings. With their default switches enabled, Premium
@@ -128,13 +128,19 @@ Registers a real `/daily` command that runs this script's `Skills:` list when us
 
 
 ## Common pitfalls
-- **Colons in text**: a `Skills:` line is plain YAML text, and YAML treats `: ` (colon-space) as
-  a mapping separator, even inside quotes. If a line's text contains `: ` anywhere (e.g.
-  `message{m="Rank: VIP"}`), wrap the **whole line** in single quotes:
-  `- 'message{m="Rank: VIP"} @trigger'`. Skipping this silently drops the line: no crash, no
-  visible error, just a missing trigger. If a script loads with fewer bindings than expected,
-  check `/ss reload`'s console output for a warning about a line parsed as a YAML map instead of
-  text.
+- **Skill lines do not need outer quotes.** Write `- message{m="Hello!"} @trigger` normally.
+  A colon followed by a space is a YAML exception: even inside `m="..."`, it can turn
+  an unquoted line into a mapping. Use a block scalar to keep that line as text:
+
+  ```yaml
+  Skills:
+  - |-
+    message{m="Rank: VIP"} @trigger
+  ```
+
+  The `|-` preserves the text without adding a trailing newline. If a script loads with
+  fewer bindings than expected, check `/ss reload`'s console output for a line parsed
+  as a YAML map instead of text.
 - **A `#` preceded by a space inside a `{...}` block** (e.g. `block=#logs, #stone`) starts a YAML
   comment and would truncate the line the same way, but StarScript auto-quotes it for you at load
   time (with a console warning), so this one fixes itself. See [Block matcher

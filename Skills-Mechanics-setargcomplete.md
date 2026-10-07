@@ -35,7 +35,7 @@ the previous `values=` for that path.
 ```yaml
 WarpArgSuggestions:
   Skills:
-  - 'setargcomplete{path="warp";values="spawn|mine|shop"} @self ~onJoin{delay=1}'
+  - setargcomplete{path="warp";values="spawn|mine|shop"} @self ~onJoin{delay=1}
 ```
 > Typing `/warp <tab>` suggests `spawn`, `mine`, `shop`, even if `/warp` belongs to another
 > plugin entirely.
@@ -43,7 +43,7 @@ WarpArgSuggestions:
 ```yaml
 WarpSetArgSuggestions:
   Skills:
-  - 'setargcomplete{path="warp set";values="north|south|east|west";global=true} @self ~onServerStart'
+  - setargcomplete{path="warp set";values="north|south|east|west";global=true} @self ~onServerStart
 ```
 > Typing `/warp set <tab>` (one level deeper than the first example) suggests the four directions,
 > for every player.

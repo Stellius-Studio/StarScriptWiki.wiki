@@ -27,8 +27,10 @@ WebExampleCheck:
 
 WebExampleCheckResult:
   Skills:
-  - 'message{m="<green>HTTP <skill.var.webstatus>: <skill.var.webbody>"} @self ~onWebResponse{id=health} ?httpsuccess{id=health}'
-  - 'message{m="<red>Request failed: <skill.var.weberror>"} @self ~onWebResponse{id=health;state=ERROR,TIMEOUT,CANCELLED}'
+  - |-
+    message{m="<green>HTTP <skill.var.webstatus>: <skill.var.webbody>"} @self ~onWebResponse{id=health} ?httpsuccess{id=health}
+  - |-
+    message{m="<red>Request failed: <skill.var.weberror>"} @self ~onWebResponse{id=health;state=ERROR,TIMEOUT,CANCELLED}
   - message{m="<yellow>HTTP returned <skill.var.webstatus>"} @self ~onWebResponse{id=health;status=300-599}
 
 WebExamplePublish:
@@ -39,7 +41,8 @@ WebExamplePublish:
 WebExamplePublished:
   Skills:
   - websendpack{id=tabicons;prompt="Install the server's tab icons?"} @onlineplayers ~onWebFileHosted{id=tabicons;state=HOSTED}
-  - 'consolemessage{message="Tab icon publication failed: <skill.var.weberror>"} ~onWebFileHosted{id=tabicons;state=ERROR}'
+  - |-
+    consolemessage{message="Tab icon publication failed: <skill.var.weberror>"} ~onWebFileHosted{id=tabicons;state=ERROR}
 
 WebExampleJoin:
   Skills:
@@ -48,7 +51,8 @@ WebExampleJoin:
 WebExamplePackStatus:
   Skills:
   - message{m="<green>Tab icons are ready."} @self ~onWebPackStatus{id=tabicons;status=SUCCESSFULLY_LOADED}
-  - 'message{m="<yellow>Tab icons were not loaded: <skill.var.webstatus>"} @self ~onWebPackStatus{id=tabicons;status=DECLINED,FAILED_DOWNLOAD,INVALID_URL,FAILED_RELOAD}'
+  - |-
+    message{m="<yellow>Tab icons were not loaded: <skill.var.webstatus>"} @self ~onWebPackStatus{id=tabicons;status=DECLINED,FAILED_DOWNLOAD,INVALID_URL,FAILED_RELOAD}
 
 # Example payload builder. Call this metaskill after changing the URL to your own
 # HTTP service or Discord webhook. It is not automatically run on join or startup.
@@ -66,4 +70,5 @@ WebExampleConnect:
 WebExampleSocket:
   Skills:
   - websocketsend{id=feed;message="Hello from <caster.name>"} @self ~onWebSocket{id=feed;event=open}
-  - 'message{m="<gray>Feed: <skill.var.webbody>"} @self ~onWebSocket{id=feed;event=text}'
+  - |-
+    message{m="<gray>Feed: <skill.var.webbody>"} @self ~onWebSocket{id=feed;event=text}

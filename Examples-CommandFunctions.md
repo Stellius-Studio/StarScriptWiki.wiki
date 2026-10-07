@@ -34,7 +34,8 @@ WorkshopQuoteCommand:
   - collection{op=get;var=quote;key=prices;into=prices}
   - collection{op=get;var=quote;key=total;into=total}
   - collection{op=foreach;var=prices;skill=WorkshopShowPrice}
-  - 'message{m="Quote for <skill.var.sender-name>: prices <skill.var.prices>, total <skill.var.total>."} @Value{var=arg-recipient;targetself=true}'
+  - |-
+    message{m="Quote for <skill.var.sender-name>: prices <skill.var.prices>, total <skill.var.total>."} @Value{var=arg-recipient;targetself=true}
 
 WorkshopPrices:
   Parameters:
@@ -43,9 +44,9 @@ WorkshopPrices:
   Skills:
   - collection{op=list;var=prices;value=[3,1,2];type=int}
   - collection{op=sort;var=prices}
-  - 'collection{op=transform;var=prices;expression="<skill.var.entry>*<skill.var.param-multiplier>";type=int}'
+  - collection{op=transform;var=prices;expression="<skill.var.entry>*<skill.var.param-multiplier>";type=int}
   - collection{op=reduce;var=prices;reduce=sum;type=int;into=total}
-  - 'collection{op=map;var=quote;value={"prices":"$prices","total":"$total"}}'
+  - collection{op=map;var=quote;value={"prices":"$prices","total":"$total"}}
   - sendresult{value=$quote}
 
 WorkshopShowPrice:
@@ -53,7 +54,8 @@ WorkshopShowPrice:
     value: int
   Returns: void
   Skills:
-  - 'message{m="<gray>Component cost: <skill.var.param-value>"} @self'
+  - |-
+    message{m="<gray>Component cost: <skill.var.param-value>"} @self
 
 WorkshopLabelCommand:
   Command:
@@ -62,7 +64,8 @@ WorkshopLabelCommand:
     arguments:
     - {name: label, type: text, greedy: true}
   Skills:
-  - 'message{m="Workshop label: <skill.var.arg-label>"} @self'
+  - |-
+    message{m="Workshop label: <skill.var.arg-label>"} @self
 ```
 
 ## Usage

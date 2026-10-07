@@ -97,7 +97,8 @@ ForgeRepairCommand:
       min: 1
       max: 5
   Skills:
-  - 'message{m="Repair request: <skill.var.arg-amount> points."} @Value{var=arg-recipient;targetself=true}'
+  - |-
+    message{m="Repair request: <skill.var.arg-amount> points."} @Value{var=arg-recipient;targetself=true}
 ```
 
 Accepts `/forge repair Alex` or `/forge repair Alex 5`. Invalid players, non-integer amounts,

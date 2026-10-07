@@ -5,7 +5,8 @@ In StarScript YAML, add `safeteleport=true` to `teleport` or `teleportto`:
 ```yaml
 Skills:
   - teleportto{safeteleport=true;world=world;c=100,65,100;saferadius=4;safevertical=8;var=arrival} @self
-  - 'message{m="Teleport result: <skill.var.arrival>"} @self'
+  - |-
+    message{m="Teleport result: <skill.var.arrival>"} @self
 ```
 
 StarScript translates this opt-in form to `starteleport` or `starteleportto` while compiling

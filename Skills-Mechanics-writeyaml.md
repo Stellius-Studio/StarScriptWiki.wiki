@@ -29,7 +29,8 @@ WriteYamlValue:
 ```yaml
 WriteWholeYamlFile:
   Skills:
-  - 'writeyaml{file=data.yml;value=a: 1\nb: two} @trigger'
+  - |-
+    writeyaml{file=data.yml;value=a: 1\nb: two} @trigger
 ```
 
 

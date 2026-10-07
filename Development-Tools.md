@@ -39,7 +39,7 @@ the filename. For example, the event command creates `scripts/WelcomeMessage.yml
 ```yaml
 WelcomeMessage:
   Skills:
-  - 'message{m="<green>Hello from WelcomeMessage!"} @self ~onJoin'
+  - message{m="<green>Hello from WelcomeMessage!"} @self ~onJoin
 ```
 
 Use a name beginning with a letter, followed by letters, numbers or underscores, up

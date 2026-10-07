@@ -7,7 +7,7 @@ do not need client filters.
 ```yaml
 Announcement:
   Skills:
-  - 'message{m="<gold>The event is starting!"} @clienttype'
+  - message{m="<gold>The event is starting!"} @clienttype
 ```
 
 Install **PacketEvents** to filter by client type or version. With both attributes set,
@@ -21,10 +21,10 @@ a player must match both. Omitting an attribute leaves that part unrestricted.
 ```yaml
 ClientMessages:
   Skills:
-  - 'message{m="<green>You are using Fabric."} @clienttype{type=fabric}'
-  - 'message{m="<aqua>A newer Java client."} @clienttype{type=vanilla/fabric/forge;version=>1.21.11}'
-  - 'message{m="<yellow>Welcome, Bedrock player!"} @clienttype{type=bedrock}'
-  - 'message{m="<yellow>Bedrock 1.21.100 or newer."} @clienttype{type=bedrock;version=>=1.21.100}'
+  - message{m="<green>You are using Fabric."} @clienttype{type=fabric}
+  - message{m="<aqua>A newer Java client."} @clienttype{type=vanilla/fabric/forge;version=>1.21.11}
+  - message{m="<yellow>Welcome, Bedrock player!"} @clienttype{type=bedrock}
+  - message{m="<yellow>Bedrock 1.21.100 or newer."} @clienttype{type=bedrock;version=>=1.21.100}
 ```
 
 `version=>1.21.11` means **strictly newer**. Use `version=>=1.21.11` to include 1.21.11.

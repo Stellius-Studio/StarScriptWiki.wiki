@@ -27,11 +27,11 @@ StarScript's scripts are loaded again and reports the kind through
 ```yaml
 EnchantsReloaded:
   Skills:
-  - 'broadcast{m="<yellow>MythicEnchants reloaded (<skill.var.event-kind>)."} ~onMenchReload'
+  - broadcast{m="<yellow>MythicEnchants reloaded (<skill.var.event-kind>)."} ~onMenchReload
 ```
 
 ```yaml
 EnchantsDatapackReloaded:
   Skills:
-  - 'broadcast{m="<yellow>MythicEnchants datapack regenerated."} ~onMenchReload{kind=DATAPACK}'
+  - broadcast{m="<yellow>MythicEnchants datapack regenerated."} ~onMenchReload{kind=DATAPACK}
 ```

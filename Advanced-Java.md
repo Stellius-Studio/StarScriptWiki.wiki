@@ -35,7 +35,7 @@ JavaListDemo:
   - javainvoke{target=var.entries;method=add;args=str:apple}
   - javainvoke{target=var.entries;method=add;args=str:bread}
   - javainvoke{target=var.entries;method=size;var=count}
-  - 'message{m="The Java list contains <skill.var.count> entries."} @self'
+  - message{m="The Java list contains <skill.var.count> entries."} @self
 ```
 
 The first line constructs an empty list. Both `add` calls use that same object and
@@ -100,17 +100,16 @@ fields use `var:answer` instead. An object's displayed text is not the object it
 
 ### Commas and YAML quoting
 
-Escape a literal argument comma with `\,`. Use YAML single quotes around the whole
-skill line to preserve the backslash, especially when the line also contains spaces
-or a colon followed by a space:
+Escape a literal argument comma with `\,`. An unquoted YAML skill line preserves
+the backslash, so this example needs no outer quotes:
 
 ```yaml
 CommaExample:
   Skills:
   - javanew{class=java.lang.StringBuilder;var=text}
-  - 'javainvoke{target=var.text;method=append;args=str:Hello\, finder17!}'
+  - javainvoke{target=var.text;method=append;args=str:Hello\, finder17!}
   - javainvoke{target=var.text;method=toString;var=greeting}
-  - 'message{m="<skill.var.greeting>"} @self'
+  - message{m="<skill.var.greeting>"} @self
 ```
 
 This appends one string, `Hello, finder17!`. Quotes around text inside `args=` are

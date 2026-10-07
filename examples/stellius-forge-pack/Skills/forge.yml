@@ -14,7 +14,7 @@ SF_RepairComplete:
   Skills:
   - incrementstorage{key=sf_forge_repairs;amount=1}
   - incrementstorage{key=sf_forge_credits;amount=5}
-  - 'message{m="<green>Repair complete. +5 forge credits. Paid <skill.var.recipe-paid-levels> level(s)."} @self'
+  - message{m="<green>Repair complete. +5 forge credits. Paid <skill.var.recipe-paid-levels> level(s)."} @self
   - skill{s=SF_FirstRepairReward} @self
 
 SF_FirstRepairReward:
@@ -45,7 +45,8 @@ SF_TemperingTip:
 
 SF_RecipeFailed:
   Skills:
-  - 'message{m="<red>Recipe could not complete: <skill.var.recipe-reason>"} @self'
+  - |-
+    message{m="<red>Recipe could not complete: <skill.var.recipe-reason>"} @self
 
 SF_OrderComplete:
   Skills:
@@ -53,4 +54,5 @@ SF_OrderComplete:
 
 SF_OrderFailed:
   Skills:
-  - 'message{m="<red>Commission failed: <skill.var.transaction>. No costs were charged."} @self'
+  - |-
+    message{m="<red>Commission failed: <skill.var.transaction>. No costs were charged."} @self

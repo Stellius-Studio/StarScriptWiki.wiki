@@ -48,12 +48,17 @@ SF_Forge:
         - getstorage{key=sf_forge_enchants;var=enchants;default=0}
         - getstorage{key=sf_forge_credits;var=credits;default=0}
         - queryitems{item=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=4-5};var=ingots;property=pdc.int.stelliusforge:quality} @self
-        - 'message{m="<gold>Completed repairs: <skill.var.repairs>, enchants: <skill.var.enchants>, credits: <skill.var.credits>"} @self'
-        - 'message{m="<gray>Quality 4-5 ingots: <skill.var.ingots>; first quality: <skill.var.ingots_value>; slots: <skill.var.ingots_slots>"} @self'
-        - 'message{m="<gray>First-repair delivery: <script.work.forge-first-repair.status>"} @self' 
-        - 'message{m="<gold>Forge visits: <skill.var.visits>"} @self'
+        - |-
+          message{m="<gold>Completed repairs: <skill.var.repairs>, enchants: <skill.var.enchants>, credits: <skill.var.credits>"} @self
+        - |-
+          message{m="<gray>Quality 4-5 ingots: <skill.var.ingots>; first quality: <skill.var.ingots_value>; slots: <skill.var.ingots_slots>"} @self
+        - |-
+          message{m="<gray>First-repair delivery: <script.work.forge-first-repair.status>"} @self
+        - |-
+          message{m="<gold>Forge visits: <skill.var.visits>"} @self
         - queryitems{item=Crucible:SF_Blade;var=blade;property=pdc.string.stelliusforge:finish} @self
-        - 'message{m="<gray>First Forge Blade finish: <skill.var.blade_value>"} @self'
+        - |-
+          message{m="<gray>First Forge Blade finish: <skill.var.blade_value>"} @self
       EnchantItem: {Mapping: EI, Material: DIAMOND_SWORD, Display: '<aqua>Forge Blade'}
       EnchantReagent: {Mapping: ER, Material: LAPIS_LAZULI, Display: '<light_purple>Tempering Dust'}
       FirstOffer: {Mapping: E1, Material: BOOK, Display: '<light_purple>First offer'}
@@ -153,7 +158,7 @@ SF_RefineOre:
   - haspermission{p=starscript.example.stelliusforge} true
   - wearing{slot=HAND;item=SF_RawOre} true
   Skills:
-  - 'campfirecook{input=Crucible:SF_RawOre;output=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=1-5};total=100} @TargetedLocation ~onInteract{action=RIGHT_CLICK_BLOCK;block=CAMPFIRE,SOUL_CAMPFIRE;hand=HAND;ignorecancelled=true}'
+  - campfirecook{input=Crucible:SF_RawOre;output=Crucible:SF_Ingot{pdc.int.stelliusforge:quality=1-5};total=100} @TargetedLocation ~onInteract{action=RIGHT_CLICK_BLOCK;block=CAMPFIRE,SOUL_CAMPFIRE;hand=HAND;ignorecancelled=true}
 
 # Repeatable admin supplies for the walkthrough, not a survival reward command.
 SF_DemoKit:
@@ -163,7 +168,7 @@ SF_DemoKit:
   Conditions:
   - hasinventoryspace{amount=>5} true
   Skills:
-  - 'generateitem{item=SF_Blade;var=blade;meta=durability{SET=5}}'
+  - generateitem{item=SF_Blade;var=blade;meta=durability{SET=5}}
   - giveitem{variable=blade} @self
   - giveitem{items=SF_Hammer 1,SF_RawOre 8,SF_Focus 3} @self
   - message{m="<gold>Kit supplied. Refine ore at a lit campfire, then use /stelliusforge."} @self

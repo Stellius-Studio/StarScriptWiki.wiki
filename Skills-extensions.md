@@ -207,7 +207,8 @@ ReadWorldName:
   Skills:
   - javainvoke{target=caster;method=getWorld;var=world}
   - javainvoke{target=var.world;method=getName;var=world_name}
-  - 'message{m="Current world: <skill.var.world_name>"} @self'
+  - |-
+    message{m="Current world: <skill.var.world_name>"} @self
 ```
 
 The first call saves the caster's world object. The second asks that object for

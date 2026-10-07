@@ -41,7 +41,8 @@ This mechanic does not consume items or apply the matcher's use-time edits.
 ```yaml
 Skills:
 - queryitems{item=Crucible:RefinedIngot{pdc.int.stellius:quality=4-5};inv=main,enderchest;var=ingots;property=pdc.int.stellius:quality} @self
-- 'message{m="High-quality ingots: <skill.var.ingots>. First quality: <skill.var.ingots_value>"} @self
+- |-
+  message{m="High-quality ingots: <skill.var.ingots>. First quality: <skill.var.ingots_value>"} @self
 ```
 
 Use [`itemsmatch`](Skills-Conditions-itemsmatch) for a boolean condition.

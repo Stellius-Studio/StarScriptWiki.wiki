@@ -27,8 +27,8 @@ the binding is skipped. Same off-thread-callback caution as
 ```yaml
 AnnouncePromotion:
   Skills:
-  - 'message{m="<green>You have been promoted to <skill.var.event-group-to>!"} @self ~onPromote{track=default}'
-  - 'broadcast{m="<gold><trigger.name> was promoted to <skill.var.event-group-to>!"} ~onPromote{track=default}'
+  - message{m="<green>You have been promoted to <skill.var.event-group-to>!"} @self ~onPromote{track=default}
+  - broadcast{m="<gold><trigger.name> was promoted to <skill.var.event-group-to>!"} ~onPromote{track=default}
 ```
 
 

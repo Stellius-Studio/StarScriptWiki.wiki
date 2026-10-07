@@ -31,7 +31,7 @@ Use `~onReload{source=MythicCrucible}` to run a script after Crucible reloads:
 ```yaml
 AfterCrucibleReload:
   Skills:
-  - 'log{m="Crucible has reloaded."} ~onReload{source=MythicCrucible}'
+  - log{m="Crucible has reloaded."} ~onReload{source=MythicCrucible}
 ```
 
 This covers Crucible's completion event, its standalone reload command, and

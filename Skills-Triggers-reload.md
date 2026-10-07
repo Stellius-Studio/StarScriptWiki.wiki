@@ -48,19 +48,19 @@ Put these in `plugins/StarScript/scripts/reload-hooks.yml`, or a pack's
 ```yaml
 AfterMythicReload:
   Skills:
-  - 'log{m="MythicMobs and StarScript have reloaded."} ~onReload'
+  - log{m="MythicMobs and StarScript have reloaded."} ~onReload
 
 AfterCrucibleReload:
   Skills:
-  - 'skill{s=RefreshItemEffects} @onlineplayers ~onReload{source=MythicCrucible}'
+  - skill{s=RefreshItemEffects} @onlineplayers ~onReload{source=MythicCrucible}
 
 AfterEnchantsReload:
   Skills:
-  - 'log{m="<skill.var.event-source> reloaded <skill.var.event-reload-kind>."} ~onReload{source=mench}'
+  - log{m="<skill.var.event-source> reloaded <skill.var.event-reload-kind>."} ~onReload{source=mench}
 
 AfterRpgReload:
   Skills:
-  - 'log{m="MythicRPG has reloaded."} ~onReload{source=MythicRPG}'
+  - log{m="MythicRPG has reloaded."} ~onReload{source=MythicRPG}
 ```
 
 Define `RefreshItemEffects` as your own skill. The newly loaded version of a

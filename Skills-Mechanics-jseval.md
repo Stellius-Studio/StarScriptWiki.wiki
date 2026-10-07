@@ -39,25 +39,25 @@ when deliberately passing structured JSON data back to YAML.
 ```yaml
 IgniteImmune:
   Skills:
-  - 'jseval{js="ctx.caster().setFireTicks(0)"} ~onDamaged'
+  - jseval{js="ctx.caster().setFireTicks(0)"} ~onDamaged
 ```
 > Extinguishes the caster whenever they take damage.
 
-Keep the targeter and trigger inside the YAML quotes, as above. The outer single
-quotes belong to YAML; the double quotes around `js=` belong to Mythic's line
-configuration. To put a JavaScript single quote inside the YAML string, double it.
+The double quotes around `js=` belong to Mythic's line configuration. The skill
+line needs no outer quotes, and JavaScript strings use ordinary single quotes.
 
 ## Example: calculate a price and save the answer
 
 ```yaml
 CalculateJsPrice:
   Skills:
-  - 'jseval{js="ctx.variable(''price'', Math.ceil(12.5 * 1.2))"}'
-  - 'message{m="Final price: <skill.var.price>"} @self'
+  - jseval{js="ctx.variable('price', Math.ceil(12.5 * 1.2))"}
+  - |-
+    message{m="Final price: <skill.var.price>"} @self
 ```
 
-YAML turns `''price''` into `'price'`. The snippet multiplies `12.5` by `1.2`,
-rounds up, and stores the text `15` in `price`. Merely writing `return 15` would
+The snippet multiplies `12.5` by `1.2`, rounds up, and stores the text `15` in
+`price`. Merely writing `return 15` would
 not save the number. There is no output `var=` attribute on this mechanic.
 
 ## Example: read a value and use several JavaScript statements
@@ -65,9 +65,10 @@ not save the number. There is no output `var=` attribute on this mechanic.
 ```yaml
 ApplyJsDiscount:
   Skills:
-  - 'jseval{js="ctx.variable(''base'', 40)"}'
-  - 'jseval{js="const base = Number(ctx.variable(''base'')); ctx.variable(''discounted'', Math.max(0, base - 5));"}'
-  - 'message{m="Discounted price: <skill.var.discounted>"} @self'
+  - jseval{js="ctx.variable('base', 40)"}
+  - jseval{js="const base = Number(ctx.variable('base')); ctx.variable('discounted', Math.max(0, base - 5));"}
+  - |-
+    message{m="Discounted price: <skill.var.discounted>"} @self
 ```
 
 The second snippet reads `40` as text, converts it to a number, subtracts `5`,
@@ -79,7 +80,7 @@ and stores `35`. `base` is a local JavaScript variable for that snippet invocati
 ```yaml
 ExtinguishSelectedEntity:
   Skills:
-  - 'jseval{js="const entity = ctx.targetEntity(); if (entity == null) return ''INVALID_TARGET''; entity.setFireTicks(0); return ''SUCCESS'';"} @self'
+  - jseval{js="const entity = ctx.targetEntity(); if (entity == null) return 'INVALID_TARGET'; entity.setFireTicks(0); return 'SUCCESS';"} @self
 ```
 
 `@self` supplies the entity in this example. A location-only target would leave
@@ -101,7 +102,7 @@ a snippet has no visible effect.
 
 These snippets run synchronously. Keep loops bounded and avoid sleeps or blocking
 network/file work. For reusable code spanning many lines, use a `.js` extension
-file and [Extension Scripting](Skills-extensions) instead of a long quoted YAML line.
+file and [Extension Scripting](Skills-extensions) instead of a long skill line.
 
 
 ## Aliases

@@ -19,12 +19,13 @@ RepairAmount:
     multiplier: {type: int, default: 2}
   Returns: int
   Skills:
-  - 'sendresult{expression="<skill.var.param-base>*<skill.var.param-multiplier>"}'
+  - sendresult{expression="<skill.var.param-base>*<skill.var.param-multiplier>"}
 
 ShowRepairAmount:
   Skills:
   - skillresult{skill=RepairAmount;arg.base=20;into=repair}
-  - 'message{m="Repair amount: <skill.var.repair>"} @self'
+  - |-
+    message{m="Repair amount: <skill.var.repair>"} @self
 ```
 
 When `ShowRepairAmount` runs, it asks `RepairAmount` to calculate with a base of `20`.
@@ -81,7 +82,7 @@ so check success before using the answer:
 ```yaml
 Skills:
 - skillresult{skill=RepairAmount;arg.base=$requested;into=repair}
-- 'message{m="Calculated <skill.var.repair>."} @self ?CompareValues{val1=<skill.var.function_success>;val2=true;op=EQUALS}'
+- message{m="Calculated <skill.var.repair>."} @self ?CompareValues{val1=<skill.var.function_success>;val2=true;op=EQUALS}
 ```
 
 ## Advanced behavior and limits

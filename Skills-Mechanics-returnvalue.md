@@ -15,7 +15,7 @@ RepairAmount:
     base: int
   Returns: int
   Skills:
-  - 'sendresult{expression="<skill.var.param-base>*2"}'
+  - sendresult{expression="<skill.var.param-base>*2"}
 ```
 
 Calling this with `skillresult{skill=RepairAmount;arg.base=20;into=repair}` saves `40`

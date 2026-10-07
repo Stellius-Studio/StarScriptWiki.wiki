@@ -28,7 +28,8 @@ ListPrices:
   - collection{op=add;var=prices;value=5}
   - collection{op=get;var=prices;key=0;into=first_price}
   - collection{op=size;var=prices;into=count}
-  - 'message{m="First price: <skill.var.first_price>. Number of prices: <skill.var.count>."} @self'
+  - |-
+    message{m="First price: <skill.var.first_price>. Number of prices: <skill.var.count>."} @self
 ```
 
 The list becomes `[3,1,2,5]`. The message shows a first price of `3` and a count of `4`.
@@ -49,7 +50,8 @@ KeepOriginalPrices:
   - collection{op=add;var=sorted_prices;value=8;type=int}
   - collection{op=encode;var=prices;into=original_json}
   - collection{op=encode;var=sorted_prices;into=sorted_json}
-  - 'message{m="Original: <skill.var.original_json>. Sorted copy: <skill.var.sorted_json>."} @self'
+  - |-
+    message{m="Original: <skill.var.original_json>. Sorted copy: <skill.var.sorted_json>."} @self
 ```
 
 The original is `[3,1,2]`. The second list is `[1,2,3,8]`. Leaving `into` out of
@@ -63,10 +65,11 @@ separate copy: `collection{op=copy;var=prices;into=backup}`.
 
 ```yaml
 Skills:
-- 'collection{op=map;var=recipe;value={"cost":3,"enabled":true}}'
+- collection{op=map;var=recipe;value={"cost":3,"enabled":true}}
 - collection{op=set;var=recipe;key=cost;value=9}
 - collection{op=get;var=recipe;key=cost;into=price}
-- 'message{m="Recipe price: <skill.var.price>"} @self'
+- |-
+  message{m="Recipe price: <skill.var.price>"} @self
 ```
 
 This changes the recipe's `cost` to `9`, reads it into `price`, and displays it.
@@ -82,11 +85,12 @@ one value and does not insert at an index. Removing an entry shifts later indice
 ```yaml
 EditListPositions:
   Skills:
-  - 'collection{op=list;var=names;value=["apple","bread","carrot"]}'
+  - collection{op=list;var=names;value=["apple","bread","carrot"]}
   - collection{op=set;var=names;key=1;value=melon;type=text}
   - collection{op=remove;var=names;key=0}
   - collection{op=get;var=names;key=0;into=first}
-  - 'message{m="New first entry: <skill.var.first>"} @self'
+  - |-
+    message{m="New first entry: <skill.var.first>"} @self
 ```
 
 After replacement the list is `["apple","melon","carrot"]`. After removal it
@@ -99,9 +103,10 @@ Use `key` to select one entry, then `path` to read inside it:
 ```yaml
 ReadNestedRecipe:
   Skills:
-  - 'collection{op=map;var=recipe;value={"details":{"enabled":true,"ingredients":["apple","bread"]}}}'
+  - collection{op=map;var=recipe;value={"details":{"enabled":true,"ingredients":["apple","bread"]}}}
   - collection{op=get;var=recipe;key=details;path=ingredients.1;into=ingredient}
-  - 'message{m="Second ingredient: <skill.var.ingredient>"} @self'
+  - |-
+    message{m="Second ingredient: <skill.var.ingredient>"} @self
 ```
 
 The result is `bread`. A path can walk through map keys and list indices using
@@ -210,17 +215,18 @@ Skills:
 - collection{op=list;var=numbers;value=[3,1,2];type=int}
 - collection{op=copy;var=numbers;into=original}
 - collection{op=sort;var=numbers}
-- 'collection{op=transform;var=numbers;expression="<skill.var.entry>*2";type=int}'
-- 'collection{op=filter;var=numbers;condition="variableInRange{var=skill.entry;value=>2}";into=filtered}'
+- collection{op=transform;var=numbers;expression="<skill.var.entry>*2";type=int}
+- collection{op=filter;var=numbers;condition="variableInRange{var=skill.entry;value=>2}";into=filtered}
 - collection{op=reduce;var=filtered;reduce=sum;into=total}
-- 'message{m="Original: <skill.var.original>. Result: <skill.var.filtered>. Total: <skill.var.total>."} @self'
+- |-
+  message{m="Original: <skill.var.original>. Result: <skill.var.filtered>. Total: <skill.var.total>."} @self
 ```
 
 The original stays `[3,1,2]`, the filtered result is `[4,6]`, and the total is `10`.
 
 ```yaml
 Skills:
-- 'collection{op=map;var=recipe;value={"cost":3,"details":{"enabled":true}}}'
+- collection{op=map;var=recipe;value={"cost":3,"details":{"enabled":true}}}
 - collection{op=set;var=recipe;key=cost;value=9;type=int}
 - collection{op=get;var=recipe;key=details;path=enabled;into=enabled}
 - collection{op=encode;var=recipe;into=recipe_json}

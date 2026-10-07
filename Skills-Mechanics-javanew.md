@@ -54,7 +54,8 @@ CreateJavaList:
   - javainvoke{target=var.entries;method=add;args=str:apple}
   - javainvoke{target=var.entries;method=add;args=str:bread}
   - javainvoke{target=var.entries;method=get;args=int:0;var=first}
-  - 'message{m="First entry: <skill.var.first>"} @self'
+  - |-
+    message{m="First entry: <skill.var.first>"} @self
 ```
 
 With no `args`, StarScript chooses a compatible constructor with no parameters.
@@ -74,7 +75,8 @@ CopyJavaList:
   - javainvoke{target=var.copy;method=add;args=str:bread}
   - javainvoke{target=var.original;method=size;var=original_count}
   - javainvoke{target=var.copy;method=size;var=copy_count}
-  - 'message{m="Original: <skill.var.original_count>. Copy: <skill.var.copy_count>."} @self'
+  - |-
+    message{m="Original: <skill.var.original_count>. Copy: <skill.var.copy_count>."} @self
 ```
 
 The `ArrayList(Collection)` constructor receives the original list object through
@@ -91,9 +93,10 @@ BuildGreeting:
   - java.lang.StringBuilder as GreetingBuilder
   Skills:
   - javanew{class=GreetingBuilder;args=str:Welcome;var=builder}
-  - 'javainvoke{target=var.builder;method=append;args=str: to the server!}'
+  - |-
+    javainvoke{target=var.builder;method=append;args=str: to the server!}
   - javainvoke{target=var.builder;method=toString;var=greeting}
-  - 'message{m="<skill.var.greeting>"} @self'
+  - message{m="<skill.var.greeting>"} @self
 ```
 
 The constructor starts with `Welcome`. `append` changes that builder, and

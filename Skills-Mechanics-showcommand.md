@@ -18,7 +18,7 @@ Has no effect if no matching `hidecommand` rule is currently registered.
 ```yaml
 RevealFaweOnPromotion:
   Skills:
-  - 'showcommand{path="worldedit:/ **"} @self'
+  - showcommand{path="worldedit:/ **"} @self
 ```
 > Cast after a rank-up mechanic elsewhere grants `fawe.tab`, to immediately reveal the commands
 > that [`hidecommand`](Skills-Mechanics-hidecommand)'s example hid at join.

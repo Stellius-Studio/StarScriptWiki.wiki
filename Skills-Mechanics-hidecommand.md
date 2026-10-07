@@ -44,7 +44,7 @@ Reversed by [`showcommand`](Skills-Mechanics-showcommand), which removes a rule 
 ```yaml
 HideFaweFromNonStaff:
   Skills:
-  - 'hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onJoin{delay=1}'
+  - hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onJoin{delay=1}
 ```
 > Hides every WorldEdit `//` subcommand from tab-complete for players who lack `fawe.tab`.
 > They can still run the commands if they otherwise have permission, they just won't see them
@@ -53,7 +53,7 @@ HideFaweFromNonStaff:
 ```yaml
 HideOneMobsSubcommand:
   Skills:
-  - 'hidecommand{path="mm mobs spawn";global=true} @Server ~onServerStart'
+  - hidecommand{path="mm mobs spawn";global=true} @Server ~onServerStart
 ```
 > Hides only `/mm mobs spawn` from every player's tab-complete, leaving the rest of `/mm`
 > untouched.

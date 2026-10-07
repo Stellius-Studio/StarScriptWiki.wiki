@@ -4,6 +4,12 @@ or a config reload. Not player-scoped (there's no casting entity for a server-wi
 this trigger's skill context uses a virtual location at the default world's spawn point instead of
 a player/entity.
 
+Use this trigger when you need the `kind` filter for a standalone MythicEnchants
+reload. To also react when MythicMobs reloads MythicEnchants, use
+[`~onReload{source=mench}`](Skills-Triggers-reload). That trigger waits until
+StarScript's scripts are loaded again and reports the kind through
+`<skill.var.event-reload-kind>` instead of `<skill.var.event-kind>`.
+
 
 ## Config
 | Attribute | Description                                                 | Default |
@@ -19,11 +25,13 @@ a player/entity.
 
 ## Examples
 ```yaml
-Skills:
-- broadcast{m="<yellow>MythicEnchants reloaded (<skill.var.event-kind>)."} @trigger ~onMenchReload
+EnchantsReloaded:
+  Skills:
+  - 'broadcast{m="<yellow>MythicEnchants reloaded (<skill.var.event-kind>)."} ~onMenchReload'
 ```
 
 ```yaml
-Skills:
-- broadcast{m="<yellow>MythicEnchants datapack regenerated."} @trigger ~onMenchReload{kind=DATAPACK}
+EnchantsDatapackReloaded:
+  Skills:
+  - 'broadcast{m="<yellow>MythicEnchants datapack regenerated."} ~onMenchReload{kind=DATAPACK}'
 ```

@@ -24,6 +24,21 @@ Use `Crucible:<id>` to create, match, or identify Crucible items. The ID is the 
 
 Existing crafting, furniture, and item-token syntax works with both Crucible APIs; scripts do not need a separate version setting.
 
+## Reloads
+
+Use `~onReload{source=MythicCrucible}` to run a script after Crucible reloads:
+
+```yaml
+AfterCrucibleReload:
+  Skills:
+  - 'log{m="Crucible has reloaded."} ~onReload{source=MythicCrucible}'
+```
+
+This covers Crucible's completion event, its standalone reload command, and
+reloads caused by MythicMobs. During a MythicMobs reload, the script waits until
+StarScript has loaded its new definitions. Available in both editions; see
+[reload](Skills-Triggers-reload) for timing, variables and command compatibility.
+
 ## See Also
 
 - [Triggers](Skills-Triggers): using event triggers in scripts.

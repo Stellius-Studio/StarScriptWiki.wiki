@@ -83,25 +83,25 @@ WakeEveryone:
 - A targeter name only becomes available once MythicMobs actually needs to resolve it, so load
   order between `targeters/` files and the scripts that reference them doesn't matter.
 
-## Aliases
-StarScript adds some ease-of-use aliases to MythicMob's existing targeters:
-| Alias | Base Targeter | Description |
-|-------|----------------|-------------|
-| `@onlinePlayers` | `@playersOnServer`/`@server` | Targets every online player including the caster. |
+## Online players and client types
 
-### Examples
+[`@onlineplayers`](Skills-Targeters-onlineplayers) selects all online players, including
+creative, spectator and the caster. [`@clienttype`](Skills-Targeters-clienttype) adds
+PacketEvents client filtering, such as `@clienttype{type=fabric;version=>=1.21.11}`.
+
 ```yaml
 AnnounceAll:
   Skills:
   - message{m="<gold>A wild event has started!"} @onlineplayers
 ```
 
-
 ## Built-in Targeters
 Real implemented targeters (not YAML compositions of existing ones) StarScript adds:
 
 | Targeter | Description |
 |----------|-------------|
+| [`onlineplayers`](Skills-Targeters-onlineplayers) | Online players in every game mode. |
+| [`clienttype`](Skills-Targeters-clienttype) | Online players filtered by client type and version through PacketEvents. |
 | [`droppedItems`](Skills-Targeters-droppeditems) (`@droppeditem`) | item entities from inventory drops, death loot, or a `dropslot` on-drop callback. |
 | [`displaysInRadius`](Skills-Targeters-displaysinradius) (`@DIR`) | text/item/block displays and interaction entities in radius. |
 | [`projectiles`](Skills-Targeters-projectiles) | in-flight projectile entities in radius. |

@@ -173,6 +173,7 @@ before using observed changes or merchant clicks to cancel actions or award rewa
 | [`broadcast`](Skills-Triggers-broadcast) | fires when a broadcast message event occurs. |
 | [`weatherChange`](Skills-Triggers-weatherChange) | fires when weather changes. |
 | [`worldLoad`](Skills-Triggers-worldLoad) | fires when a world loads. |
+| [`reload`](Skills-Triggers-reload) | runs after MythicMobs or a selected Mythic addon reloads. |
 | [`lootGenerate`](Skills-Triggers-lootGenerate) | fires when a block/container loot table generates loot, with a live editable loot list. |
 | [`lootTableGenerate`](Skills-Triggers-lootTableGenerate) | the same loot event, including source filtering and full replacement with override=true. |
 | [`entityLootGenerate`](Skills-Triggers-entityLootGenerate) | fires when a non-MythicMobs entity dies, with a live editable drop list. |

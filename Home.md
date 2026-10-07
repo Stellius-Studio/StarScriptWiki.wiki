@@ -54,6 +54,7 @@ Getting Started
 -   [Scripts](Skills-Scripts): how a script file is structured.
 -   [Pack Scripts](Skills-PackScripts): ship scripts/targeters/triggers/extensions inside a MythicMobs pack instead of StarScript's own data folder.
 -   [Triggers](Skills-Triggers): the full trigger catalog (`~onX` tokens).
+-   [Reload Triggers](Skills-Triggers-reload): run a script after MythicMobs, Crucible, MythicEnchants or MythicRPG reloads (both editions).
 -   [MythicCrucible](Integrations-MythicCrucible): crafting and furniture triggers, item tokens, and compatibility with legacy and refactored APIs.
 -   [Compound Triggers](Skills-CompoundTriggers): combine triggers into one named `~onName` in either edition.
 -   [Mechanics](Skills-Mechanics): StarScript's custom mechanics.

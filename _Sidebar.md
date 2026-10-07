@@ -25,6 +25,7 @@
 
 **Triggers**
 - [Triggers](Skills-Triggers)
+- [After a Plugin Reload](Skills-Triggers-reload)
 - [Compound Triggers](Skills-CompoundTriggers)
 
 **Additions**
@@ -33,6 +34,8 @@
 - [Conditions](Skills-Conditions)
 - [Compound Conditions](Skills-CompoundConditions)
 - [Targeters](Skills-Targeters)
+  - [Online players](Skills-Targeters-onlineplayers)
+  - [Client type and version](Skills-Targeters-clienttype)
 - [Custom Commands](Skills-CustomCommands)
 
 **Values**

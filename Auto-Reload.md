@@ -57,6 +57,17 @@ that reload also refreshes StarScript's scripts.
 The watcher checks for changes every 10 server ticks, so reloading may start slightly
 later than the configured delay.
 
+## Run a script after reloading
+
+[`~onReload`](Skills-Triggers-reload) runs after a full MythicMobs reload,
+including one started by the `mythic` watcher. StarScript loads its scripts again
+before firing the trigger, so the new definitions run. Reloading only the
+`scripts` target does not fire it.
+
+The trigger is available in both editions; only the file watcher requires
+Premium. Avoid writing to watched YAML files from a reload script, since that
+can start another reload.
+
 ## Things to know
 
 - Both targets require **StarScript Premium**, including `mythic`. MythicMobs Premium

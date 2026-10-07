@@ -22,5 +22,6 @@ Skills:
 
 
 ## See Also
+- [reload](Skills-Triggers-reload): run a script after MythicMobs or a supported addon reloads.
 - [disable](Skills-Triggers-disable): the shutdown counterpart; pair the two for cleanup that must survive a crash.
 - [timer](Skills-Triggers-timer): the other scheduled (non-Bukkit-event) trigger, for repeating fires.

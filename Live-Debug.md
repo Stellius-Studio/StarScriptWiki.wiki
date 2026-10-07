@@ -21,6 +21,16 @@ Only one capture can run at a time. It belongs to the session that started it;
 other sessions cannot read or stop it. Read-only `/ss editor read` sessions do not
 include live debugging.
 
+Live-debug listeners and placeholder interception start only after **Start capture**.
+They stop when you click **Stop**, disconnect, lose your session, or reach the capture
+duration. Closing the browser, hiding its tab, or losing the connection stops the
+capture after 30 seconds without a readout update. Switching between Studio's own
+tabs keeps a running capture connected while the browser tab stays visible.
+
+Stopping restores the observed skills and placeholder parsers. Opening Studio alone
+does not start a capture. Normal scripts, profiling and other debugging commands keep
+their own behavior.
+
 ## Choose the root
 
 | Root skill | Captures |

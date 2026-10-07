@@ -1,7 +1,8 @@
 # Web Editor
 
-StarScript Studio is a browser editor for your server's YAML scripts. Open existing files,
-create new scripts, check YAML, save changes and reload when you are ready. The editor
+StarScript Studio is a browser editor for your server's YAML definitions. Edit scripts,
+MythicMobs mobs and packs, Crucible items, MythicEnchants enchants and RPG definitions.
+Check a draft, save it, then reload the plugin that owns it. The editor
 includes syntax highlighting, line numbers, undo/redo, search and replace, indentation,
 provider-aware suggestions, local draft recovery and separate tabs for open files.
 Premium also includes a [live skill and variable readout](Live-Debug) alongside the profiler.
@@ -122,15 +123,30 @@ exact origin in `AllowedOrigins`; no wildcard is used. No external panel service
 ## Edit and create scripts
 
 1. Open a file from the left sidebar. Use the search box to narrow the list.
-2. Make your changes. **Check YAML** checks the current draft without saving it.
+2. Make your changes. **Validate draft** checks the current text without saving or running it.
 3. Press **Save** or **Ctrl+S**. This writes the file but does not reload scripts.
-4. Use **Validate saved scripts** to check the files on disk using StarScript's validator.
-5. Use **Reload saved scripts** when you want to apply the saved changes.
+4. For StarScript files, **Validate saved StarScript** checks the files on disk using StarScript's validator.
+5. Use **Reload StarScript** for StarScript changes or **Reload MythicMobs** for MythicMobs and its pack content. Use an addon's own reload command when you only want to reload that addon. Check the server console for reload errors.
 
-**New** opens a draft using a join event, command, function or empty skill as a starting
-point. Choose the root, a relative file path such as `events/welcome.yml`, and a script name.
-Save creates the file and any missing parent directories. It refuses to replace an existing
-file. A newly saved file becomes available to the server only after a reload.
+**New** lets you choose a starting point and preview its YAML before creating a draft:
+
+- **MythicMobs mob** or **target dummy**: type, display, health, options and an empty skill list.
+- **MythicMobs item**: a sword with a display name, lore and a main-hand damage attribute.
+- **MythicCrucible skill item**: a wand with a right-click skill.
+- **MythicEnchants enchantment**: levels, supported items, enchanting costs and an attack skill.
+- A StarScript join event, command, function, empty skill or Mythic stat.
+
+Plugin templates appear only when that plugin is enabled. Set the definition name and file
+path. New files go under `MythicMobs/packs`; paths are relative to that folder.
+Enchantment IDs use lowercase names, such as `my_pack:keen_edge`.
+Open a file in a pack before pressing **New** to keep the new definition in that pack;
+changing from a mob to an item suggests the pack's `items` folder. You can edit the suggested
+path, and changing templates keeps a path you entered yourself. If no pack is selected,
+enter its relative path, such as `MyPack/mobs/boss.yml`.
+
+**Create draft** only opens the generated text in the editor. **Save** creates the file and
+any missing parent directories, and refuses to replace an existing file. Reload the owning
+plugin after saving to load the new definition.
 
 Each file can contain several named scripts, just like files edited locally. The editor
 preserves your YAML text and comments. Suggestions assist with names and attributes;
@@ -164,14 +180,32 @@ Only applicable groups are shown. Selecting an individual attribute shows its de
 default and aliases. Long lists scroll.
 
 Folder names such as `mobs`, `items`/`crucible`, `enchants`/`enchantments`, `archetypes`
-and `spells` select the corresponding YAML keys. Custom `targeters/`, `triggers/` and
-`conditions/` files get their definition keys too. Installed component suggestions
-remain available across folders.
+and `spells`, the root folder and suffixes such as `.mob.yml` select the YAML context.
+The **Definition type** dropdown lets you choose the type for an unusual file layout.
+Suggestions include nested mob options, item attributes and recipes, enchantment options
+and enchanting costs, stats, reagents, RPG archetypes and spells. EnchantData entries
+include effect types, attribute operations and value providers such as `linear` and `formula`.
+Materials, entity types, attributes and loaded skill/stat names come from the server.
+Custom `targeters/`, `triggers/` and `conditions/` files retain their definition suggestions.
 
 The catalog ships with Studio and uses no online completion service. It describes the
 provider source versions used to generate it; availability filtering does not verify
 every component against older plugin versions. Runtime extension names, arbitrary
-configuration keys and definitions in unopened files are not inferred.
+configuration keys are not inferred. Unsaved definitions in other tabs are not added to
+the server's loaded-name list.
+
+## Check a draft
+
+Click **Validate draft** to mark errors in the gutter and open a list you can click to
+jump to each problem. Checks include duplicate YAML keys, malformed skill lines,
+known field types, unavailable providers, suspicious attribute names and missing
+EnchantData value fields. Warnings call out unknown mechanics, unloaded skill references
+and likely misspelled keys. Custom addon entries can be valid even when the catalog does
+not recognize them.
+
+The check uses your current text, including unsaved changes. It does not cast skills,
+register mobs, or change the running server. Placeholders, formulas, custom extensions
+and behavior that depends on a target or world still need a real server test.
 
 ## Recover unsaved drafts
 
@@ -223,14 +257,21 @@ Results list loading errors; a reload is not a transaction that restores every p
 runtime registration if a definition fails. Review validation results first. Reload also
 stops active profiling and live debugging so they cannot mix old and new definitions.
 
-**Check YAML** checks syntax, duplicate keys and YAML limits. **Validate saved scripts**
+**Validate draft** performs the static checks above. **Validate saved StarScript**
 uses the server's existing validator for script references, mechanics, conditions and targeters.
 Some checks need an actual cast, player, dependency or world state. Neither check proves
 that a script will behave correctly in every situation.
 
 ## Folders and backups
 
-`EditorAPI.Roots` controls which folders the API can access. Root names are public identifiers;
+Premium's `LocalEditor.IncludeMythicFiles` defaults to `true`. At startup it adds existing
+definition folders from installed, enabled MythicMobs, Crucible, MythicEnchants and MythicRPG
+plugins. MythicMobs packs and their YAML datapack tags are included. MythicEnchants access
+covers `enchantments/`, `reagents/`, `packs/`, `vanilla_enchants.yml`, `rarities.yml` and
+`enchantability.yml`; it does not include the plugin's main configuration or backups.
+Set this option to `false` and restart to use only your configured roots.
+
+`EditorAPI.Roots` adds your own folders. Root names are public identifiers;
 paths are relative to `plugins/StarScript` unless you supply an absolute path. For example:
 
 ```yaml
@@ -242,8 +283,8 @@ EditorAPI:
 
 Create each configured root directory before enabling the API. Only `.yml` and `.yaml` files
 can be accessed. Paths cannot escape a root or use symbolic links. Include a pack's `Scripts`
-folder explicitly if you want to edit it; the editor does not expose every loaded pack by default.
-All tokens share the configured roots. Give tokens only to people who may administer those
+folder explicitly when automatic provider folders are disabled.
+All tokens share these roots. Give tokens only to people who may administer those
 scripts: scripts themselves can execute powerful server actions after reloading.
 
 Before an existing file is replaced, its previous contents are saved in `editor-backups/`.
@@ -265,6 +306,7 @@ All editor settings take effect after a restart.
 |---------|---------|---------|
 | `EditorAPI.Enabled` | `false` | Make external access available to the start command. |
 | `LocalEditor.Enabled` | `false`, Premium only | Make the bundled panel available to `/ss editor`; does not start on boot. |
+| `LocalEditor.IncludeMythicFiles` | `true`, Premium only | Add installed Mythic providers' existing definition folders and packs. |
 | `EditorAPI.Bind` | `127.0.0.1` | Listening address. |
 | `EditorAPI.Port` | `8766` | Listening port, separate from the scripting Web server. |
 | `EditorAPI.AllowWrites` | `true` | Allow tokens with `write` scope to create and save files. |

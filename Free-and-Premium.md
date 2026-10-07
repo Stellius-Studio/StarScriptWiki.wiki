@@ -16,6 +16,7 @@ functions and collections.
 |---------|------|---------|
 | Number of loaded scripts | Unlimited | Unlimited |
 | [Built-in event triggers](Skills-Triggers) | Included | Included |
+| [Plugin reload trigger](Skills-Triggers-reload) with `source` selection | Included | Included |
 | [Compound triggers](Skills-CompoundTriggers) defined in YAML | Included | Included |
 | [Script commands](Skills-CustomCommands) and [YAML placeholders](Skills-Placeholders) | Included | Included |
 | [Menus and custom recipes](Skills-Menus) | Included | Included |

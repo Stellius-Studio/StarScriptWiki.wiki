@@ -25,7 +25,6 @@
 
 **Triggers**
 - [Triggers](Skills-Triggers)
-- [Cancellable Gameplay Triggers](Skills-Triggers-Gameplay)
 - [State Restoration After a Veto](Skills-Triggers-Restoration)
 - [After a Plugin Reload](Skills-Triggers-reload)
 - [Compound Triggers](Skills-CompoundTriggers)

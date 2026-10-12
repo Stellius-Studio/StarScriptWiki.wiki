@@ -14,11 +14,6 @@ Many triggers work on both Paper and Spigot. Some require a Paper-only event, an
 triggers differ in timing, cancellation or filters. See [Paper and Spigot: triggers](Paper-and-Spigot#trigger-differences),
 especially before using observed changes or merchant clicks to cancel actions or award rewards.
 
-The [60 cancellable gameplay triggers](Skills-Triggers-Gameplay) cover inventory actions,
-brewing, cooking, recipe selection, lecterns, combat, mobs, potions and world interactions.
-Every entry uses a native cancellable event: 34 work on both platforms and 26 require Paper.
-Their pages list filters, variables, examples and what cancellation prevents.
-
 
 ## Session
 | Trigger | Description |

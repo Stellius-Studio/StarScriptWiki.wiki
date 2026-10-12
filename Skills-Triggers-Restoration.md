@@ -45,5 +45,5 @@ With `restore=true`, these variables describe the restoration request during the
 
 ## See Also
 
-- [Cancellable gameplay triggers](Skills-Triggers-Gameplay)
+
 - [Trigger token options](Skills-Scripts#universal-trigger-token-options)

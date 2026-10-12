@@ -125,7 +125,7 @@ triggers, see each trigger's page for its exposed variables, or `<skill.var.coin
 
 
 ## Universal trigger token options
-Every `~onX{...}` token accepts four options on top of its own config, since they're handled by
+Every `~onX{...}` token accepts these dispatch options on top of its own config, since they're handled by
 StarScript's event dispatch itself rather than the trigger:
 
 | Option           | Description                                                          | Default |
@@ -134,6 +134,7 @@ StarScript's event dispatch itself rather than the trigger:
 | `ignorecancelled`   | If `true`, skip firing when the underlying event is already cancelled     | `false` |
 | `cancel`            | If `true`, cancel a cancellable source event when the trigger's own filters match, before skill conditions run | `false` |
 | `delay`             | Ticks to wait before running the skill (20 ticks = 1 second)              | `0` (run immediately) |
+| `restore`           | Opt in to a [supported restoration plan](Skills-Triggers-Restoration) for earlier native state changes when the source remains cancelled. Supported on `pistonRetract`, `blockLootDispense`, `notePlay` and `loveMode`. | `false` |
 
 ```yaml
 Skills:

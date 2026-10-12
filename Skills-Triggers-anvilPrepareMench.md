@@ -4,6 +4,9 @@ Fires when the vanilla anvil recomputes its result item for a MythicEnchants-tra
 [setanvilresult](Skills-Mechanics-setanvilresult) to override the computed result item while the
 event is still in-flight, the same "mutate before commit" shape as the `prepareEnchant` trigger.
 
+Result changes must run inline, before any delay. Use `{sync=true}` explicitly for an override;
+`sync=false` or `delay=N` observes the event later and cannot change its committed result.
+
 
 ## Config
 None.
@@ -25,5 +28,5 @@ Skills:
 
 ```yaml
 Skills:
-- setanvilresult{item=NETHERITE_SWORD} @self ~onAnvilPrepareMench{left=NETHERITE_SWORD}
+- setanvilresult{item=NETHERITE_SWORD} @self ~onAnvilPrepareMench{sync=true}
 ```

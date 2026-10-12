@@ -25,6 +25,8 @@
 
 **Triggers**
 - [Triggers](Skills-Triggers)
+- [Cancellable Gameplay Triggers](Skills-Triggers-Gameplay)
+- [State Restoration After a Veto](Skills-Triggers-Restoration)
 - [After a Plugin Reload](Skills-Triggers-reload)
 - [Compound Triggers](Skills-CompoundTriggers)
 
@@ -60,6 +62,7 @@
 
 **Plugin Integrations**
 - [MythicCrucible](Integrations-MythicCrucible)
+- [MythicRPG](Integrations-MythicRPG)
 - [Web (Built-in Premium)](Addons-Web)
 - [Geyser (Built-in Premium)](Addons-Geyser)
 

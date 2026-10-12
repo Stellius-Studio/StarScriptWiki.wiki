@@ -1,5 +1,5 @@
 ## Description
-True if `ref=` (e.g. `#minecraft:enchantable/sword`) is a recognized enchantable tag for the
+True if `ref=` (e.g. `#minecraft:enchantable/bow`) is a recognized enchantable tag for the
 running Minecraft version.
 
 
@@ -12,7 +12,7 @@ running Minecraft version.
 ## Examples
 ```yaml
 Skills:
-- message{m="Unknown enchantable tag."} @trigger ?ismenchenchantabletag{ref=#minecraft:enchantable/sword;NOT}
+- message{m="Unknown enchantable tag."} @trigger ?ismenchenchantabletag{ref="#minecraft:enchantable/bow";NOT}
 ```
 
 

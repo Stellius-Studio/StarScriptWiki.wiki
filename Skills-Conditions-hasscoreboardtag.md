@@ -2,6 +2,9 @@
 True if the caster has the given vanilla scoreboard tag (as set via the `/tag` command or
 `Entity#addScoreboardTag`). Works on any entity, not just players.
 
+Use `sshasscoreboardtag` to select this StarScript caster condition explicitly. MythicMobs
+registers its own native `hasscoreboardtag` condition, which keeps priority for that name.
+
 
 ## Attributes
 | Attribute | Aliases | Description               | Default |
@@ -12,9 +15,9 @@ True if the caster has the given vanilla scoreboard tag (as set via the `/tag` c
 ## Examples
 ```yaml
 Skills:
-- message{m="has tag"} @trigger ?hasscoreboardtag{tag=KilledBoss1}
+- message{m="has tag"} @trigger ?sshasscoreboardtag{tag=KilledBoss1}
 ```
 
 
 ## Aliases
-None.
+`sshasscoreboardtag`

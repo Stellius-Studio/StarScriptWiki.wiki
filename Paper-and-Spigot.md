@@ -22,6 +22,10 @@ to other plugins. Each addon still needs to support the server it runs on.
 
 ## Trigger differences
 
+The [60 cancellable gameplay triggers](Skills-Triggers-Gameplay) use native events. 34
+work on both platforms; the other 26 require Paper and are not registered on Spigot.
+Each page states its availability and the part of the action that cancellation prevents.
+
 | Trigger | Paper | Spigot |
 | --- | --- | --- |
 | [connect](Skills-Triggers-connect) | Initial connection configuration, before there is a Bukkit player entity. | Bukkit login stage, later in the connection process. StarScript still exposes identity variables without a player target. |

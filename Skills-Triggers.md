@@ -2,15 +2,22 @@
 Scripts react to events via `~onX{config}` tokens on a `Skills:` line: StarScript's own
 trigger catalog (below) covers gaps in Skript-style event coverage; on top of that, scripts can
 ALSO react to any MythicMobs-native trigger directly by using MM's own trigger name as the token
-(e.g. `~onDamaged`, `~onEnterCombat`, or any addon-registered trigger), so there is no need to wrap
-or duplicate MM's own triggers.
+(e.g. `~onDamaged` or `~onEnterCombat`) when the provider publishes the native trigger event.
+[MythicRPG](Integrations-MythicRPG) also supports its direct native trigger dispatch, including
+spell casting, parties, friends, talents and waystones. Use `~onRpgName` to select RPG's native
+scope when its name overlaps an existing script trigger.
 
 Multiple `Skills:` lines sharing the same trigger token fire together on that event. A line with
 no trigger token runs on every event this script is bound to.
 
-The same trigger names are available on Paper and Spigot, but timing, cancellation and some
-filters differ. See [Paper and Spigot: triggers](Paper-and-Spigot#trigger-differences), especially
-before using observed changes or merchant clicks to cancel actions or award rewards.
+Many triggers work on both Paper and Spigot. Some require a Paper-only event, and some shared
+triggers differ in timing, cancellation or filters. See [Paper and Spigot: triggers](Paper-and-Spigot#trigger-differences),
+especially before using observed changes or merchant clicks to cancel actions or award rewards.
+
+The [60 cancellable gameplay triggers](Skills-Triggers-Gameplay) cover inventory actions,
+brewing, cooking, recipe selection, lecterns, combat, mobs, potions and world interactions.
+Every entry uses a native cancellable event: 34 work on both platforms and 26 require Paper.
+Their pages list filters, variables, examples and what cancellation prevents.
 
 
 ## Session
@@ -53,7 +60,13 @@ before using observed changes or merchant clicks to cancel actions or award rewa
 | [`resourcePack`](Skills-Triggers-resourcePack) | fires on the resource-pack status event. |
 | [`foodChange`](Skills-Triggers-foodChange) | fires when a player's food level changes. |
 | [`move`](Skills-Triggers-move) | fires when a player moves position. |
-
+| [`pickupExperience`](Skills-Triggers-pickupExperience) | cancellable experience-orb pickup attempt. Paper only. |
+| [`spawnSet`](Skills-Triggers-spawnSet) | cancellable change or removal of the personal respawn point. Paper only. |
+| [`shieldDisable`](Skills-Triggers-shieldDisable) | cancellable shield-disable attempt. Paper only. |
+| [`itemCooldown`](Skills-Triggers-itemCooldown) | cancellable item cooldown-group update. Paper only. |
+| [`equipSwap`](Skills-Triggers-equipSwap) | cancellable native equipment-slot swap. Paper only. |
+| [`spectateStart`](Skills-Triggers-spectateStart) | Restores the previous camera and prevents the associated native camera teleport and packet. Paper only. |
+| [`spectateStop`](Skills-Triggers-spectateStop) | Restores the previous camera and prevents this return to the player's own camera and its associated teleport and packet. Paper only. |
 
 ## Chat & commands
 | Trigger | Description |
@@ -77,7 +90,20 @@ before using observed changes or merchant clicks to cancel actions or award rewa
 | [`bucketFill`](Skills-Triggers-bucketFill) | fires when a bucket is filled. |
 | [`bucketEmpty`](Skills-Triggers-bucketEmpty) | fires when a bucket is emptied. |
 | [`acquisition`](Skills-Triggers-acquisition) | fires on every way a player can get a new item: pickup, craft, trade, fish, and more, all in one token. |
-
+| [`lecternInsertBook`](Skills-Triggers-lecternInsertBook) | cancellable insertion into an empty lectern. Paper only. |
+| [`lecternTakeBook`](Skills-Triggers-lecternTakeBook) | cancellable lectern take-book action. Paper and Spigot. |
+| [`lecternPageChange`](Skills-Triggers-lecternPageChange) | cancellable lectern page-change request. Paper only. |
+| [`flowerPotManipulate`](Skills-Triggers-flowerPotManipulate) | cancellable pot insertion or extraction. Paper only. |
+| [`signOpen`](Skills-Triggers-signOpen) | cancellable sign-editor opening. Paper only. |
+| [`entityName`](Skills-Triggers-entityName) | cancellable entity naming. Paper only. |
+| [`attackAttempt`](Skills-Triggers-attackAttempt) | cancellable player attack attempt before damage processing. Paper only. |
+| [`shearBlock`](Skills-Triggers-shearBlock) | cancellable block-shearing interaction. Paper only. |
+| [`armorStandManipulate`](Skills-Triggers-armorStandManipulate) | cancellable armor-stand equipment exchange. Paper and Spigot. |
+| [`beaconEffectSelect`](Skills-Triggers-beaconEffectSelect) | cancellable beacon settings and payment. Paper only. |
+| [`itemFrameChange`](Skills-Triggers-itemFrameChange) | Prevents the item placement, rotation or removal. Paper only. |
+| [`pickBlock`](Skills-Triggers-pickBlock) | Prevents this middle-click block pick from selecting a slot, moving an existing inventory item, or creating a creative-mode item; the block is unchanged. Paper only. |
+| [`pickEntity`](Skills-Triggers-pickEntity) | Prevents this middle-click entity pick from selecting a slot, moving an existing inventory item, or creating a creative-mode item; the entity is unchanged. Paper only. |
+| [`entityPlace`](Skills-Triggers-entityPlace) | Prevents the proposed armor stand, boat, minecart or end crystal from being added and prevents its placement item from being consumed. Paper and Spigot. |
 
 ## Entity & combat
 | Trigger | Description |
@@ -115,7 +141,19 @@ before using observed changes or merchant clicks to cancel actions or award rewa
 | [`damageByBlock`](Skills-Triggers-damageByBlock) | fires when the damage source is a block or environmental block cause. |
 | [`entityTrackPlayer`](Skills-Triggers-entityTrackPlayer) | fires when the server starts tracking an entity for a player. |
 | [`entityUntrackPlayer`](Skills-Triggers-entityUntrackPlayer) | fires when the server stops tracking an entity for a player. |
-
+| [`areaEffectApply`](Skills-Triggers-areaEffectApply) | cancellable application of an area-effect cloud to its victims. Paper and Spigot. |
+| [`airChange`](Skills-Triggers-airChange) | cancellable remaining-air update. Paper and Spigot. |
+| [`exhaustion`](Skills-Triggers-exhaustion) | cancellable hunger exhaustion, excluding enchantment causes. Paper and Spigot. |
+| [`loveMode`](Skills-Triggers-loveMode) | cancellable breeding love-mode entry. Paper and Spigot. |
+| [`entityTransform`](Skills-Triggers-entityTransform) | cancellable entity conversion or replacement. Paper and Spigot. |
+| [`itemMerge`](Skills-Triggers-itemMerge) | cancellable merging of dropped item entities. Paper and Spigot. |
+| [`loadCrossbow`](Skills-Triggers-loadCrossbow) | cancellable crossbow loading. Paper only. |
+| [`entitySit`](Skills-Triggers-entitySit) | cancellable sitting-state change. Paper only. |
+| [`entityDye`](Skills-Triggers-entityDye) | cancellable wool or collar dyeing. Paper only. |
+| [`piglinBarter`](Skills-Triggers-piglinBarter) | cancellable piglin barter rewards. Paper and Spigot. |
+| [`lingeringPotionSplash`](Skills-Triggers-lingeringPotionSplash) | cancellable lingering potion cloud creation. Paper and Spigot. |
+| [`itemDespawn`](Skills-Triggers-itemDespawn) | Prevents this timed despawn; current native server resets despawn age. Paper and Spigot. |
+| [`explosionPrime`](Skills-Triggers-explosionPrime) | Prevents the entity detonation before native explosion damage/block destruction. Paper and Spigot. |
 
 ## Inventory / crafting / enchanting
 | Trigger | Description |
@@ -128,6 +166,15 @@ before using observed changes or merchant clicks to cancel actions or award rewa
 | [`smelt`](Skills-Triggers-smelt) | fires when furnace-like smelting completes. |
 | [`furnaceExtract`](Skills-Triggers-furnaceExtract) | fires when a player takes output from a furnace. |
 | [`anvilPrepare`](Skills-Triggers-anvilPrepare) | fires when an anvil recomputes its result item. |
+| [`inventoryDrag`](Skills-Triggers-inventoryDrag) | cancellable cursor drag across inventory slots. Paper and Spigot. |
+| [`brew`](Skills-Triggers-brew) | cancellable brewing completion and ingredient consumption. Paper and Spigot. |
+| [`brewingFuel`](Skills-Triggers-brewingFuel) | cancellable brewing fuel loading. Paper and Spigot. |
+| [`furnaceBurn`](Skills-Triggers-furnaceBurn) | cancellable new furnace fuel burn. Paper and Spigot. |
+| [`blockCook`](Skills-Triggers-blockCook) | cancellable furnace or campfire cooking completion. Paper and Spigot. |
+| [`tradeSelect`](Skills-Triggers-tradeSelect) | cancellable merchant sidebar selection. Paper and Spigot. |
+| [`recipeBookClick`](Skills-Triggers-recipeBookClick) | cancellable recipe-book ingredient placement. Paper only. |
+| [`stonecutterSelect`](Skills-Triggers-stonecutterSelect) | cancellable stonecutter result preparation. Paper only. |
+| [`loomPatternSelect`](Skills-Triggers-loomPatternSelect) | cancellable loom pattern selection. Paper only. |
 
 
 ## Blocks
@@ -176,8 +223,24 @@ before using observed changes or merchant clicks to cancel actions or award rewa
 | [`reload`](Skills-Triggers-reload) | runs after MythicMobs or a selected Mythic addon reloads. |
 | [`lootGenerate`](Skills-Triggers-lootGenerate) | fires when a block/container loot table generates loot, with a live editable loot list. |
 | [`lootTableGenerate`](Skills-Triggers-lootTableGenerate) | the same loot event, including source filtering and full replacement with override=true. |
+| [`cauldronLevelChange`](Skills-Triggers-cauldronLevelChange) | cancellable cauldron level or contents change. Paper and Spigot. |
+| [`targetHit`](Skills-Triggers-targetHit) | cancellable target-block hit signal and credit. Paper only. |
+| [`tntPrime`](Skills-Triggers-tntPrime) | cancellable TNT-block priming. Paper and Spigot. |
+| [`blockGrow`](Skills-Triggers-blockGrow) | cancellable crop or plant growth. Paper and Spigot. |
+| [`blockFade`](Skills-Triggers-blockFade) | cancellable block fading, melting or decay. Paper and Spigot. |
 | [`entityLootGenerate`](Skills-Triggers-entityLootGenerate) | fires when a non-MythicMobs entity dies, with a live editable drop list. |
-
+| [`blockLootDispense`](Skills-Triggers-blockLootDispense) | Prevents vault unlock/reward registration or the current trial-spawner reward ejection. Paper and Spigot. |
+| [`beaconEffect`](Skills-Triggers-beaconEffect) | Prevents one beacon application to one player. Paper only. |
+| [`notePlay`](Skills-Triggers-notePlay) | Prevents this note playback. Paper and Spigot. |
+| [`vaultDisplayItem`](Skills-Triggers-vaultDisplayItem) | Prevents this preview replacement and preserves the previous display. Paper and Spigot. |
+| [`blockBurn`](Skills-Triggers-blockBurn) | Cancellation prevents this fire attempt from replacing or removing the burned block. Paper and Spigot. |
+| [`blockSpread`](Skills-Triggers-blockSpread) | Cancellation prevents this proposed destination-state change. Paper and Spigot. |
+| [`blockForm`](Skills-Triggers-blockForm) | Cancellation prevents this proposed formed state from being applied. Paper and Spigot. |
+| [`blockFromTo`](Skills-Triggers-blockFromTo) | Cancellation prevents this specific movement into its destination. Paper and Spigot. |
+| [`pistonExtend`](Skills-Triggers-pistonExtend) | Cancellation prevents this proposed extension and its affected block movements. Paper and Spigot. |
+| [`pistonRetract`](Skills-Triggers-pistonRetract) | Cancellation vetoes the proposed carried-block movement, such as a sticky piston pulling a block. Paper and Spigot. |
+| [`spongeAbsorb`](Skills-Triggers-spongeAbsorb) | Cancellation prevents this absorption batch from removing water and prevents the dry sponge becoming wet for that attempt. Paper and Spigot. |
+| [`moistureChange`](Skills-Triggers-moistureChange) | Cancellation keeps the current moisture for this attempt. Paper and Spigot. |
 
 ## Scheduled
 These aren't Bukkit events; they're driven by StarScript's own scheduler.

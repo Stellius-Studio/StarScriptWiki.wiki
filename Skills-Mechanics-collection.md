@@ -174,6 +174,7 @@ needs `any`, or `type=map` when making a list of such records.
 | `keys`, `values` | Produce a list of keys or values. List keys are index strings. |
 | `contains` | Test key existence if `key` is supplied, otherwise exact value equality. |
 | `clear`, `copy` | Empty the collection, or copy it to `into`. |
+| `merge` | Merge `value` into a map/list; `deep=true` recurses into matching container types. |
 | `sort` | Stable numeric ordering for numbers, otherwise case-insensitive text ordering. Nulls sort last ascending. Maps retain the sorted key order. |
 | `filter` | Retain entries passing `condition` or a function returning boolean. |
 | `transform` | Replace values using `expression` or a returning function; keep map keys. |
@@ -184,6 +185,33 @@ needs `any`, or `type=map` when making a list of such records.
 Nonempty min/max reductions start with the first entry. Empty joins return `initial`,
 which defaults to empty text.
 An empty fallback incompatible with `type` fails conversion.
+
+## Merge maps and lists
+
+`collection{op=merge;var=base;value=$patch;deep=true;arrays=append;into=result}`
+requires two maps or two lists. Patch values override matching scalars, including
+explicit nulls; null does not delete a map key. New map keys follow existing
+keys in patch order. With `deep=false` (default), a matching nested map/list is
+replaced wholesale. With `deep=true`, matching nested maps are merged recursively.
+
+`arrays=replace` is the default. `arrays=append` concatenates source entries
+before patch entries. This setting applies to root lists and matching nested
+lists reached by deep merge. A shallow map merge still replaces a list-valued
+key. Duplicate list values are retained.
+
+Both inputs are copied. A different `into` preserves `base`; leaving it out
+replaces `base`. The patch stays unchanged. Invalid root types or exceeded
+collection limits fail before changing either output or source.
+
+```yaml
+MergeSettings:
+  Skills:
+  - collection{op=map;var=base;value={"shop":{"enabled":true,"cost":5}}}
+  - collection{op=map;var=patch;value={"shop":{"cost":9}}}
+  - collection{op=merge;var=base;value=$patch;deep=true;into=merged}
+```
+
+`merged` is `{"shop":{"enabled":true,"cost":9}}`; the inputs stay unchanged.
 
 ## Advanced: run a skill for each entry
 

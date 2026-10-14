@@ -153,8 +153,8 @@ especially before using observed changes or merchant clicks to cancel actions or
 ## Inventory / crafting / enchanting
 | Trigger | Description |
 |---------|-------------|
-| [`inventoryOpen`](Skills-Triggers-inventoryOpen) | fires when an inventory GUI is opened. |
-| [`inventoryClose`](Skills-Triggers-inventoryClose) | fires when an inventory GUI is closed. |
+| [`inventoryOpen`](Skills-Triggers-inventoryOpen) | fires when an inventory GUI is opened, with optional menu/title/type filters and menu identity context. |
+| [`inventoryClose`](Skills-Triggers-inventoryClose) | fires when an inventory GUI is closed, with optional menu/title/type filters and menu identity context. |
 | [`inventoryClick`](Skills-Triggers-inventoryClick) | fires on inventory click actions. |
 | [`craft`](Skills-Triggers-craft) | fires when a crafting result is crafted. |
 | [`enchantItem`](Skills-Triggers-enchantItem) | fires when an item is enchanted at a table. |

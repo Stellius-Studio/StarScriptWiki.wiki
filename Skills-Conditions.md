@@ -22,6 +22,8 @@ and resource-pack timing, native state checks and Minecraft-version limits on it
 | [`listany`](Skills-Conditions-listany) | CSV-list any-true logic. |
 | [`listall`](Skills-Conditions-listall) | CSV-list all-true logic. |
 | [`hasstorage`](Skills-Conditions-hasstorage) | checks storage key presence or exact value inline. |
+| [`yamlnode`](Skills-Conditions-yamlnode) | checks whether a cached YAML path exists or has a specific value type. |
+| [`jsonnode`](Skills-Conditions-jsonnode) | checks an exact JSON node type or existence using a JSON pointer, including explicit null. |
 
 
 ## Entity state
@@ -60,6 +62,7 @@ entity-state checks:
 | [`isswimming`](Skills-Conditions-isswimming) | true if the entity is swimming. |
 | [`isticking`](Skills-Conditions-isticking) | true if the entity is actively ticking. |
 | [`isvalid`](Skills-Conditions-isvalid) | true if the entity reference is valid. |
+| [`hasentitymemory`](Skills-Conditions-hasentitymemory) | true if the living entity has a value for the requested AI memory key. |
 | [`isignited`](Skills-Conditions-isignited) | true if the entity is ignited. |
 | [`ispandaeating`](Skills-Conditions-ispandaeating) | true if a Panda is eating. |
 | [`ispandaonback`](Skills-Conditions-ispandaonback) | true if a Panda is on its back. |
@@ -72,6 +75,7 @@ entity-state checks:
 | Condition | Description |
 |-----------|-------------|
 | [`isbeehivesedated`](Skills-Conditions-isbeehivesedated) | true if the beehive is sedated or smoked. |
+| [`isspawneractivated`](Skills-Conditions-isspawneractivated) | true if a loaded vanilla spawner is activated; requires the optional Paper API and a synchronous check. |
 | [`isbellresonating`](Skills-Conditions-isbellresonating) | true if the bell is resonating. |
 | [`isbellringing`](Skills-Conditions-isbellringing) | true if the bell is ringing. |
 | [`isentitystoragefull`](Skills-Conditions-isentitystoragefull) | true if the storage is full. |
@@ -134,6 +138,14 @@ entity-state checks:
 | Condition | Description |
 |-----------|-------------|
 | [`caninventoryfit`](Skills-Conditions-caninventoryfit) | true if an inventory can fit the given item set. |
+| [`hasstarmenuopen`](Skills-Conditions-hasstarmenuopen) | true if the evaluated player has a StarScript menu open, optionally by script name. |
+| [`hasinventoryopen`](Skills-Conditions-hasinventoryopen) | checks an open inventory view, optionally by type/title, excluding the default player view. |
+| [`isplayertimerelative`](Skills-Conditions-isplayertimerelative) | true if the player's displayed time advances relative to world time. |
+| [`hasplayertimeoverride`](Skills-Conditions-hasplayertimeoverride) | true if the player has fixed time or a nonzero time offset. |
+| [`isplayerlisted`](Skills-Conditions-isplayerlisted) | checks whether the caster/viewer lists a target player in its tablist; requires Paper. |
+| [`isscorepresent`](Skills-Conditions-isscorepresent) | distinguishes an unset main-scoreboard score from an explicitly stored zero. |
+| [`clientweatheris`](Skills-Conditions-clientweatheris) | checks a player's clear/downfall override or normal world weather state. |
+| [`clientcookiestate`](Skills-Conditions-clientcookiestate) | checks a retained client-cookie request state for the evaluated player. |
 | [`fileexists`](Skills-Conditions-fileexists) | true if a sandboxed file or directory exists (needs `FileOps.Enabled`). |
 | [`canfly`](Skills-Conditions-canfly) | true if the player can fly. |
 | [`canseechatcolors`](Skills-Conditions-canseechatcolors) | true if the player can see chat colors. |

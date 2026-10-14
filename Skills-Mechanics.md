@@ -124,6 +124,36 @@ Native player-data saves and restores work without StarSync. The [item-storage g
 | [`releaseentity`](Skills-Mechanics-releaseentity) | spawns a captured entity back from a carrier item and consumes it. |
 
 
+## Player time
+
+| Mechanic | Description |
+|----------|-------------|
+| [`playertime`](Skills-Mechanics-playertime) | sets a player's displayed time or world-time offset, or resets it to normal. |
+| [`getplayertime`](Skills-Mechanics-getplayertime) | reads displayed time, world-time offset, or relative mode into a skill variable. |
+
+
+## Gameplay state
+
+| Mechanic | Description |
+|----------|-------------|
+| [`regenrate`](Skills-Mechanics-regenrate) | sets or resets saturated/unsaturated food-based regeneration intervals on Paper. |
+| [`setmaxnodamageticks`](Skills-Mechanics-setmaxnodamageticks) | changes a living entity's maximum damage-immunity duration. |
+| [`removeattributemodifier`](Skills-Mechanics-removeattributemodifier) | removes an entity attribute modifier by namespaced key. |
+| [`entitymemory`](Skills-Mechanics-entitymemory) | reads, sets, or clears supported typed AI memory values. |
+| [`setspawnerstate`](Skills-Mechanics-setspawnerstate) | updates validated vanilla spawner settings without loading chunks. |
+| [`worldspawnlimit`](Skills-Mechanics-worldspawnlimit) | sets or resets a world's vanilla spawn-category cap. |
+
+
+## Client state
+
+| Mechanic | Description |
+|----------|-------------|
+| [`clientweather`](Skills-Mechanics-clientweather) | gives a player clear/downfall weather or restores world weather. |
+| [`storeclientcookie`](Skills-Mechanics-storeclientcookie) | stores namespaced client-cookie bytes on a compatible client. |
+| [`retrieveclientcookie`](Skills-Mechanics-retrieveclientcookie) | retrieves a client cookie asynchronously with named completion/error/timeout callbacks. |
+| [`clientcookieresult`](Skills-Mechanics-clientcookieresult) | reads a retained cookie request's fields into skill variables. |
+
+
 ## Client-side illusions & overrides (PacketEvents)
 Requires the PacketEvents plugin. None of these change the real server-side state; only the
 chosen player(s)/`audience=` sees the override; everyone else, and the server itself, sees the
@@ -276,6 +306,8 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 | Mechanic | Description |
 |----------|-------------|
 | [`openstarmenu`](Skills-Mechanics-openstarmenu) | opens a script's `Menu:` definition to a player, by script name. |
+| [`inventoryview`](Skills-Mechanics-inventoryview) | reads the current inventory view's title, type, size, or viewers. |
+| [`setstarmenutitle`](Skills-Mechanics-setstarmenutitle) | updates the current StarScript menu title while retaining its holder and contents. |
 | `openfurnace` / `openanvil` / `openworkbench` / `openstonecutter` / `opengrindstone` / `openbrewing` / `openloom` / `opencartography` / `opensmithing` / `openenchanting` | interchangeable aliases of `openstarmenu`; the distinct names document which archetype the target script declares. Each also takes `vanilla=true` (aliases `native` / `real` / `digital`) to open the **real native station window** for that type instead of a scripted menu, including a fully-functional, persistent digital furnace/brewing stand (`fuel=` / `cookspeed=` / `brewtime=` tunable). See [Functional Archetypes](Skills-Menus-Archetypes). |
 
 
@@ -392,7 +424,23 @@ players).
 | [`readyaml`](Skills-Mechanics-readyaml) | reads a YAML file or key. |
 | [`writeyaml`](Skills-Mechanics-writeyaml) | writes a YAML file or key. |
 | [`removeyamlkey`](Skills-Mechanics-removeyamlkey) | removes a YAML key. |
+| [`yamlkeys`](Skills-Mechanics-yamlkeys) | reads sorted YAML section keys into a skill variable as JSON text, optionally including descendants. |
+| [`yamlsize`](Skills-Mechanics-yamlsize) | reads a YAML section's direct child count or a list's length into an integer skill variable. |
+| [`yamllist`](Skills-Mechanics-yamllist) | reads or atomically edits typed YAML list entries using zero-based indices. |
+| [`filecache`](Skills-Mechanics-filecache) | reloads a clean cached YAML/JSON document, preserving cached state after failure. |
+| [`fileinfo`](Skills-Mechanics-fileinfo) | reads sandboxed file size or timestamps. |
+| [`filelines`](Skills-Mechanics-filelines) | reads or counts bounded UTF-8 text lines without loading the whole file. |
+| [`zipentries`](Skills-Mechanics-zipentries) | lists bounded archive contents without extracting them. |
 | [`fileop`](Skills-Mechanics-fileop) | copy / move / rename / delete / mkdir / zip / unzip / write / read / list a sandboxed file or directory (off by default; needs `FileOps.Enabled`). |
+
+
+## Text and collections
+
+| Mechanic | Description |
+|----------|-------------|
+| [`texthash`](Skills-Mechanics-texthash) | computes an allowlisted digest of UTF-8 text. |
+| [`normalizetext`](Skills-Mechanics-normalizetext) | performs Unicode normalization with optional combining-mark removal. |
+| [`collection`](Skills-Mechanics-collection) | includes object/list merge with explicit deep, array, and destination behavior. |
 
 
 ## Statistics
@@ -552,6 +600,7 @@ in `config.yml`; a separate StarScript addon JAR is not needed.
 | [`webroute`, `webrespond`, `webserverstart`](Addons-Web#incoming-http-routes) | Serve incoming requests and respond from scripts. |
 | [`webhost`, `websendfile`, `websendpack`](Addons-Web#hosted-files-and-resource-packs) | Host files and deliver links or resource packs to players. |
 | [`websocketopen`, `websocketsend`, `websocketclose`](Addons-Web#websocket-clients) | Connect to WebSocket servers and exchange messages. |
+| [`websocketping`](Skills-Mechanics-websocketping) | initiates a bounded WebSocket control-frame heartbeat through Premium Web. |
 | [`geyserform`, `geyserdata`, `geysertransfer` and client effects](Addons-Geyser#mechanics) | Send Bedrock forms, read client data, transfer players or apply supported effects through Geyser/Floodgate. |
 
 See [Web](Addons-Web) and [Geyser](Addons-Geyser) for all mechanics, parameters and provider

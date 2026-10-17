@@ -7,11 +7,12 @@ includes syntax highlighting, line numbers, undo/redo, search and replace, inden
 provider-aware suggestions, local draft recovery and separate tabs for open files.
 Premium also includes a [live skill and variable readout](Live-Debug) alongside the profiler.
 
-The normal editor's **YAML / Visual graph** toggle opens [visual scripting](Visual-Graphs)
-for the same active draft. Under **Diagnostics**, select **Debugging**, then choose
+Use the editor's **YAML / Visual graph** toggle to edit the current draft with
+[connected nodes](Visual-Graphs). Under **Diagnostics**, select **Debugging**, then choose
 **Live capture** or [**Scenario Lab**](Scenario-Lab) from the **Debugging tool** dropdown.
-Scenario Lab provides automated isolated simulations with fixtures, assertions,
-source snapshots, replay, comparisons and JSON/JUnit reports.
+In Scenario Lab, attach your scripts and set the starting player or mob state to
+simulate what happens. Inspect the calculated results, add optional assertions,
+replay runs or export JSON/JUnit reports.
 
 The **built-in panel requires Premium**. The **editor API is available on Free and Premium**,
 so an external panel can read, create and edit scripts on either edition. Detailed profiling

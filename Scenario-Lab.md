@@ -1,26 +1,26 @@
 # Scenario Lab
 
-Scenario Lab is a **Premium** tool with two modes: **Simulation** runs skills
-against fixture state and shows what happens; **Live skill** casts a loaded skill on the server
-and records its execution. Open **Diagnostics → Debugging**, then choose
+Scenario Lab is a **Premium** tool for testing StarScript and MythicMobs skills.
+Use **Simulation** to see what a skill does with test players, mobs and stored
+values. Use **Live skill** to cast a loaded skill on your server and record it.
+Open **Diagnostics → Debugging**, then choose
 **Scenario Lab** in the **Debugging tool** dropdown.
 
-The normal editor's **Visual graph** toggle remains in the editor. A Scenario Lab
-simulation trace can open its captured source in that graph and highlight lines observed in
-the selected scenario. If the current editor draft differs, Studio opens an
-unsaved snapshot so the graph corresponds to the tested content.
+You can open a simulation trace in the editor's **Visual graph** view to highlight
+the lines that ran. If your current draft has changed, Studio opens an unsaved
+copy of the tested source.
 
 ## Choose a test mode
 
-Use **Simulation** to run an attached YAML snapshot with fixture entities and a
-controlled clock. Assertions are optional checks on the calculated result; they
-do not create that result. It accepts ordinary MythicMobs skill files as
-well as StarScript files. Attaching captures source without executing it or
-replacing an edited suite. Choose an **Attached skill**, set **Observe (ticks)**
-and click **Simulate skill**. Use **Your script** and **Load starter** when you
-want to author a multi-step suite. **Combat encounter**, **Metaskill combo**,
-**Status effects**, **Server script** and **Mythic variables & conditions** provide complete examples
-without assertions.
+**Simulation** runs a copy of your YAML against fixtures: the entities, variables,
+storage and other test data you supply. It calculates the result using a clock you
+control. Assertions are optional comparisons against that result.
+
+Attach a MythicMobs or StarScript file, choose an **Attached skill**, set
+**Observe (ticks)** and click **Simulate skill**. Attaching a file leaves your suite
+unchanged. For a multi-step test, choose **Your script** and **Load starter**, or try
+**Combat encounter**, **Metaskill combo**, **Status effects**, **Server script** or
+**Mythic variables & conditions**. These examples work without assertions.
 
 Use **Live skill** to execute a currently loaded StarScript or MythicMobs skill
 through the real server runtime. For example, the stock `SmashAttack` uses a mob's
@@ -28,11 +28,11 @@ current target, teleportation, radius selection and knockback. Select its actual
 Mythic mob as the caster when testing that behavior. A player or location caster
 does not reproduce the mob's AI and threat state.
 
-Simulation reports distinguish fixture state changes from recorded effect
-intents. A simulated sound, summon or knockback record describes the requested
-effect; it does not prove that Minecraft played the sound, spawned the provider's
-mob or moved a real entity. Unsupported behavior remains explicit. Use **Test
-loaded skill** to open the matching live skill without casting it automatically.
+Simulation changes test data and records requested effects. A sound or summon
+entry shows what the skill requested; use a live cast to hear the sound or check
+the spawned mob. Throw and knockback move simulated entities only when those
+entities have a physics profile. The report flags behavior it cannot simulate.
+**Test loaded skill** opens the matching live skill for you to cast.
 
 ## Test an existing MythicMobs file
 
@@ -40,7 +40,7 @@ loaded skill** to open the matching live skill without casting it automatically.
 2. Under **Script sources**, choose **Current editor file** and click **Attach
    snapshot**. Use **Workspace files and open drafts** when the skill calls skills
    from other files. Every referenced skill must be present in the snapshot.
-3. Choose a real **Attached skill**, such as `SmashAttack`. Set the caster, target
+3. Choose an **Attached skill**, such as `SmashAttack`. Set the caster, target
    fixtures and **Observe (ticks)**, then click **Simulate skill**. Use **Edit
    fixtures** to open **Advanced suite & optional assertions**. The quick run uses
    the chosen scenario's fixtures without replacing your edited suite or running
@@ -49,9 +49,9 @@ loaded skill** to open the matching live skill without casting it automatically.
    fixture state. No assertion is required. For a multi-step scenario, edit its
    suite and use **Run suite**; advance the clock explicitly after delays.
    **Validate suite** reports source and simulation coverage issues before a run.
-5. Add optional assertions and use **Run suite** when a result should become a repeatable check.
-   **Unsupported** means the model cannot verify that
-   execution path; it is not a successful test of the live mechanic.
+5. Add optional assertions and use **Run suite** to check expected results after
+   later edits. **Unsupported** means the simulator could not calculate part of
+   the skill. Review the reported gap before relying on that result.
 6. For a real test, save the source and use **Reload MythicMobs** first. Open
    **Live skill**, choose the MythicMobs skill, an actual caster and an observation
    window, then explicitly click **Cast skill**.
@@ -72,8 +72,8 @@ loaded skill** to open the matching live skill without casting it automatically.
    Native targeters still choose targets according to the skill. In particular,
    `@target` can read the caster mob's existing target; selecting an explicit
    target here does not change its AI target or threat table.
-4. Set the observation duration and click **Cast skill**. This performs one native
-   dispatch, using the skill's normal conditions, cooldowns and side effects.
+4. Set the observation duration and click **Cast skill**. The server casts it once,
+   using its normal conditions, cooldowns and side effects.
    The player and target must still be available when dispatch begins.
 5. Inspect the dispatch result and execution log, or **Export observation** to JSON.
 
@@ -81,33 +81,35 @@ Live casts can change players and the world. They use the currently loaded serve
 definition. Save and reload editor changes first; simulation sources and unsaved
 drafts are not loaded by a live cast.
 
-Only loaded skill names can be cast; inline skill source is rejected. The API
-accepts `mythic:Name` and `starscript:Name` as provider prefixes. When a provider
-is supplied explicitly, a matching loaded literal name takes precedence; prefix
-shorthand is used only when no such name exists. Conflicting prefix shorthand is
-rejected. Selecting a
-mob preserves its actual native caster identity. The lab does not spawn a mob or
-retarget one merely by selecting it. Mob discovery is bounded and reports when
-additional loaded mobs were omitted.
+Select an existing mob to use its current state as the caster. Selecting it does
+not spawn another mob or change its target. The mob list reports when its limit
+leaves out additional loaded mobs.
 
-The report distinguishes dispatching, dispatched, blocked and error results.
+The API accepts loaded skill names, including `mythic:Name` and `starscript:Name`
+shorthand. When you also specify a provider, a loaded skill with that exact name
+takes precedence over shorthand. Conflicting shorthand is rejected. Inline skill
+source cannot be cast through this mode.
+
+The report shows whether the cast is dispatching, dispatched, blocked or in error.
 **Observation window ended** means the capture finished; delayed work may still
 be running. **Stop observing** stops capture only and does not cancel or undo the
 skill. There is no automatic pass/fail assertion attached to a live cast.
 
-**Capture coverage** identifies StarScript chain checkpoints, selected native
-skill checkpoints, or dispatch checkpoints only. Native-root observation can
-provide fewer details for nested native skills. A capture warning explains when
-detailed hooks could not be installed; the cast still uses the normal runtime.
+Check **Capture coverage** to see how much detail was recorded. Depending on the
+available hooks, the report may include StarScript chain checkpoints, selected
+native skill checkpoints or just the dispatch result. Nested native skills can
+have less detail. A warning explains when detailed hooks are unavailable; the
+skill still runs normally.
 
-A lost cast response is shown as uncertain. **Check request** reads the receipt by
-its request UUID; Studio never resends the cast automatically. A missing receipt
-does not prove that no effects occurred. A later explicit **Cast skill** sends a
-new request. Receipts deduplicate the same request and input for 15 minutes; a
-receipt can remain after its detailed observation report was removed. The shared
-retry ledger survives Lab session eviction, logout and listener stops within the
-same EditorService/plugin lifetime, with at most 8,000 receipts globally and 1,000
-per owner. Restarting the plugin loses these in-memory receipts.
+If the cast response is lost, Studio marks the result as uncertain. Use **Check
+request** to look up the original request. Studio does not resend it automatically:
+a second click on **Cast skill** is a new cast, and a missing receipt does not
+prove the first cast had no effects.
+
+Request receipts prevent duplicate casts with the same request ID and input for
+15 minutes. They can outlive the detailed report, logout or an editor listener
+stop, but a plugin restart clears them. Up to 8,000 receipts are kept globally,
+with a limit of 1,000 per owner.
 
 Live capture retains up to 300 native trace entries with up to 500 detail characters
 per entry, for 1–120 seconds (the configured limit may be lower). Capture limits
@@ -131,7 +133,7 @@ depends on `LiveDebug.Enabled`.
 ## Run a suite
 
 1. Load **Combat encounter**, **Server script** or **Mythic variables & conditions**
-   for an observation-first example.
+   to see calculated results without assertions.
    **Reward once**, **Controlled time**, **Inventory-safe purchase** and
    **Stubbed HTTP** demonstrate optional automated checks. These starters attach their own
    source snapshots. Loading a starter replaces the current suite and attachments;
@@ -143,9 +145,9 @@ depends on `LiveDebug.Enabled`.
 3. Define fixtures and action steps in **Suite YAML**. Omit `assert` or use
    `assert: []` to observe the result without checks. Set the
    random seed and UTC clock in **Run settings**.
-4. Click **Validate suite**, then **Run suite**. Validation checks structure and
-   reports unsupported mechanic warnings; execution determines whether the invoked
-   paths and assertions are supported.
+4. Click **Validate suite**, then **Run suite**. Validation checks the YAML and
+   warns about unsupported mechanics. Running the suite shows which parts of the
+   skill execute and which checks can be completed.
 5. Select a scenario to inspect its **Simulation outcome**, arena replay, calculated changes,
    final fixture state and full trace. Optional assertion results are separate.
    Trace search covers all retained entries, displayed in pages of 50. Export the
@@ -155,10 +157,10 @@ Runs use attached snapshots until you explicitly attach newer content. **Replay
 inputs** repeats a selected run's captured suite, sources, seed and clock, including
 after the current editor draft changes. **Set baseline** compares later runs by
 scenario ID. The comparison reports status, assertion and final-state changes.
-When both reports contain playback, it also detects changed event timing and
-calculated observations; a changed playback alone is not an automatic regression.
-Removing a previously passing scenario counts as a regression. Changed timing or
-provider behavior on a live server needs separate verification.
+When both reports contain playback, the comparison also shows timing and outcome
+changes. A playback difference alone is not counted as a regression; removing a
+previously passing scenario is. Check timing or provider behavior on a live server
+when your change depends on them.
 
 ## Built-in starters
 
@@ -177,8 +179,8 @@ one combat simulation. **Run suite** executes four independent cases:
 | Low energy | Five available energy fails the requirement of at least ten. |
 
 Blocked attacks leave health, energy and hit counters unchanged. Select a case to
-inspect only its evaluated conditions, variable changes and timeline; gates after
-an earlier block are not claimed as tested. No assertions are included.
+inspect its conditions, variable changes and timeline. Conditions after the one
+that blocked the attack are skipped. The starter has no assertions.
 
 The first damage value comes from
 `<caster.var.power>*<global.var.damageScale>`. The follow-up uses
@@ -190,11 +192,11 @@ fixtures** to change the variables, or attach your own skill snapshot and use th
 same fixtures. **Simulate skill** uses the selected scenario's fixtures; **Run
 suite** evaluates all four cases.
 
-**Server script** supplies a declared join event and a player visit counter. The
+**Server script** includes a join event and a player visit counter. The
 event increments storage, sets a skill variable, sends a welcome message and
 schedules a second message twenty ticks later. **Run suite** replays that declared
-join event against fixtures; it does not fire a real server event or write real
-player data. The observation window is twenty ticks and assertions are optional.
+join event with test data. Real player data is unchanged. The observation window
+is twenty ticks and assertions are optional.
 
 **Mythic variables & conditions** supplies a boss with typed power, rage and
 enraged variables plus a global multiplier. It calculates eight damage from
@@ -221,8 +223,8 @@ the remaining lifetime at the selected tick.
 
 ## Timed status effects and health mechanics
 
-Supported `potion` effects now change fixture status state. Skills can test that
-state with `haspotioneffect` and remove effects with `potionclear`. An effect's
+Use `potion` to apply a supported effect, `haspotioneffect` to test for it and
+`potionclear` to remove it. An effect's
 duration counts controlled ticks: an effect applied at tick zero for ten ticks
 is absent when a delayed skill resumes at tick ten. An infinite duration uses
 `duration=-1`. Levels are zero-based, matching MythicMobs: `level=1` represents
@@ -246,8 +248,8 @@ StrikeWhileMarked:
 ```
 
 A target starting at twenty health takes five damage from the first child call.
-The second child is blocked because the mark has expired. The report retains
-the application, expiry and evaluated gates. Target conditions inspect each
+The second child is blocked because the mark has expired. The report shows
+when the mark was applied, when it expired and which conditions ran. Target conditions inspect each
 candidate entity, so an unmarked nearby player can be filtered from a radius
 selection independently.
 
@@ -264,25 +266,24 @@ Final entity state includes `potionEffects` keyed by canonical effect name, with
 `level`, `durationTicks`, `remainingTicks`, `expiresAtTick` and the configured
 `ambient`, `particles` and `icon` flags. Infinite effects report remaining ticks
 as `-1` and expiry as `null`. Up to 32 effects are allowed per entity. The optional
-`statuses` capability manifest lists the supported types and replacement behavior.
+`statuses` capability list describes supported effects and replacement behavior.
 The modeled types are SPEED, SLOWNESS, HASTE, MINING_FATIGUE, JUMP_BOOST, NAUSEA,
 BLINDNESS, NIGHT_VISION, INVISIBILITY, GLOWING, DARKNESS, LUCK, UNLUCK,
 DOLPHINS_GRACE, WATER_BREATHING, POISON, WITHER, REGENERATION, RESISTANCE and
 ABSORPTION. Native legacy names such as SLOW are accepted.
 
-`overwrite=true` replaces the existing effect. Supported unforced reapplication
-can extend the same level or retain an existing dominant effect. Combinations
-that need native hidden-effect stacking or unverified presentation-flag merging
-stop with an explanation; use an explicit overwrite when replacement is intended.
+`overwrite=true` replaces an existing effect. Without it, reapplying an effect can
+extend its duration at the same level or keep an existing stronger effect.
+Combinations that depend on native hidden-effect stacking or flag merging stop
+with an explanation. Use an explicit overwrite when you want replacement.
 
-This models status presence, lifetime and condition checks. POISON, WITHER and
-REGENERATION also calculate periodic health changes. RESISTANCE and ABSORPTION
-require an explicit combat profile. Speed and Slowness affect the optional chase
-profile; invisibility does not implement native AI visibility, and effect flags
-do not render native particles or icons. Other unsupported health-changing types
-remain explicit. Status fixtures cannot
-be edited through a `set` step; use `potion` and `potionclear` so lifetime state
-and playback stay consistent.
+POISON, WITHER and REGENERATION calculate periodic health changes. RESISTANCE and
+ABSORPTION need a combat profile, while Speed and Slowness affect chase speed.
+Invisibility does not change native AI visibility, and the preview does not render
+effect particles or icons. Unsupported health effects are reported.
+
+Change effects through `potion` and `potionclear`. A `set` step cannot edit them,
+because their expiry and playback records must stay in sync.
 
 `damagepercent{percent=0.25}` subtracts a quarter of maximum health;
 `currentHealth=true` uses current health instead. `healpercent{multiplier=0.1}`
@@ -302,8 +303,8 @@ optional. The fixture arena and 3D preview read the same calculated entity state
 
 ### Combat profiles and potion ticks
 
-Damage keeps the existing raw-health behavior unless the target declares a
-`combat` profile. For example:
+By default, damage is subtracted directly from health. Add a `combat` profile to
+the target to include armor, protection, absorption and damage immunity:
 
 ```yaml
 fixtures:
@@ -358,13 +359,14 @@ fixtures:
         cooldown: 20
 ```
 
-Gravity, drag, swept collision, landing and fall damage are integrated on
-controlled ticks. Supported velocity and throw mechanics move profiled entities;
-entities without a profile retain the earlier intent-only behavior. The optional
-AI profile without selector lists steers toward its current living target and
-makes range/cooldown checked melee requests through the combat model. This keeps
-existing suites' straight-line behavior. A case is bounded to 2,000 integrated
-movement ticks, 64 entities and 256 solid fixture blocks.
+On each simulated tick, the movement profile calculates gravity, drag, collisions,
+landing and fall damage. Supported velocity and throw mechanics move entities
+with a profile; for other entities, the report records the request.
+
+An AI profile without selector lists follows its current living target in a
+straight line and tries melee attacks within its range and cooldown. Combat
+profiles determine the resulting damage. Each case allows up to 2,000 movement
+ticks, 64 entities and 256 solid blocks.
 
 To test authored Mythic AI, supply `ai.goals` and `ai.targets` using the native
 priority-prefixed selector syntax. For example:
@@ -387,29 +389,28 @@ fixtures:
         targets: [clear, '1 players', '2 hurtbytarget']
 ```
 
-The selectors choose among declared living fixture entities. Supply floors and
-obstacles as `solidBlocks`; the simulator cannot discover a server's real terrain.
-Explicit empty lists and `clear` do not invent a melee goal. `enabled: false`
-pauses AI while physics and already scheduled skill work continue. `owner` refers
-to a declared fixture entity, and `team` supplies a simple team snapshot; native
-faction diplomacy is not inferred.
+Selectors choose among the living entities in your fixtures. Define floors and
+obstacles with `solidBlocks`; the simulator does not read your world's terrain.
+An empty goal list, or a list containing only `clear`, leaves the mob without a
+melee goal. `enabled: false` pauses AI while physics and scheduled skills continue.
+Set `owner` to another fixture entity's ID and use `team` to group allies. The
+simulator does not read native faction relationships.
 
-This is a deterministic approximation of supported goal and target families,
-with bounded obstacle routing and recorded goal/target decisions. It does not run
-Minecraft's native brain or pathfinder. Species defaults, navigation through
-fluids, arbitrary collision shapes and world-dependent interactions require live
-validation. Unsupported selectors and attributes remain visible in coverage.
+AI uses repeatable approximations of the supported goals and target selectors.
+The report records target choices, active goals and routes around obstacles.
+Minecraft's native brain, species defaults, fluid navigation and complex collision
+shapes need a live test. Unsupported selectors and attributes appear in coverage.
 The [Mythic AI reference](https://wiki.mythiccraft.io/mythicmobs/Mobs/Custom-AI)
-describes the source configuration syntax; the runner's capability manifest
-describes the subset and approximations available in this simulator.
+describes the configuration syntax. Check the simulator's capability list for
+supported options and their limitations.
 
-Choose **Custom AI encounter** for a no-assertion starter that compares routing
+Choose **Custom AI encounter** to compare routing
 around a wall, an open route and a skill-controlled AI pause. Its AI panel shows
 the selected target, active goal, path status and measured work counters. The
-ordinary X/Z arena includes the supplied wall footprint.
+X/Z arena shows the wall's position. The starter needs no assertions.
 
-The current manifest covers 31 goal types, including four conditional variants,
-and all 14 native target selector types as fixture approximations:
+The simulator covers 31 goal types, including four conditional variants, and
+14 target selector types:
 
 | Family | Selectors |
 | --- | --- |
@@ -420,67 +421,57 @@ and all 14 native target selector types as fixture approximations:
 | Conditional goals | `gotolocationconditional`, `meleeattackconditional`, `movetowardstargetconditional`, `movewithindistanceoftargetconditional` |
 | Target selectors | `players`, `villagers`, `irongolems`, `monsters`, `hurtbytarget`, `nearestconditionaltarget`, `nearestotherfaction`, `nearestotherfactionmonsters`, `nearestspecificfaction`, `nearestspecificfactionmonsters`, `ownerhurtby`, `ownertarget`, `parenthurtby`, `parenttarget` |
 
-Authored priorities, `clear`, target `reset` and supported native aliases are
-retained. Each selector list accepts at most 32 entries. `runaigoalselector`,
+Selector priorities, `clear`, target `reset` and supported aliases work in the
+fixtures. Each selector list accepts at most 32 entries. `runaigoalselector`,
 `runaitargetselector`, `setai` and `setspeed` can change the fixture's AI during a
 skill. Speed changes multiply its configured base speed. Supported conditional
 selectors use the runner's ordinary entity condition evaluator.
 
 Ranged weapon goals and projectile aiming, door interaction, breeding, creeper
 swelling, grass eating, sun/village behavior, random flying and navigation to
-native block/fluid features require a live test. They are explicitly listed as
-unsupported goals rather than being treated as ordinary melee or wandering.
-Clearing/resetting native species defaults is also different from inventing a
-replacement default brain in the simulator.
+native block/fluid features require a live test. They are listed as unsupported
+goals. Specify the selectors you want to test; the simulator does not add a
+species' default AI.
 
-AI selectors compile once per fixture. Target scans and routes are reused rather
-than recomputed on every replay frame. The server calculates each requested run
-on an editor HTTP worker, with at most two simultaneous runs, under the suite's
-three-second deadline, operation, pathfinding and report-size limits. No simulated mobs or AI tasks are installed
-in the live world. The browser replays the captured decisions and positions; it
-does not run a second AI simulation. Complex encounters can reach those limits;
-shorten the observation window or reduce the number of moving entities when a
-budget is reached.
+Simulation runs on an editor HTTP worker, with at most two runs at once and a
+three-second limit per suite. It also limits operations, pathfinding and report
+size. Simulated mobs never enter the live world. Browser playback uses the saved
+decisions and positions, so replaying a result does not rerun the AI.
 
-Each case also has a 1 MiB playback text budget. Every retained decision and
-movement event contributes to that budget, so the maximum entity count does not
-guarantee a full 2,000-tick recording with every entity moving. Budget exhaustion
-stops the run explicitly and preserves the recorded interval; it does not silently
-sample the encounter. Start with one or two moving mobs and a 200-tick window,
-then increase the fixture size while inspecting coverage and output limits.
+Start with one or two moving mobs and a 200-tick window. Increase the encounter
+size gradually and check the work counters. Movement and decision records share
+a 1 MiB playback text limit per case; many moving entities can reach it before
+2,000 ticks. Reaching a limit stops the run with an explanation and keeps the
+recorded portion. Shorten the window or reduce the number of mobs to continue.
 
 ### Animated model and camera views
 
 Open **Textures**, then choose **Animation preview** in the **Texture view**
-dropdown. This workspace renders a captured `.bbmodel` with its bone hierarchy,
-pivots, textured geometry and numeric animation tracks. Import a local model or
-choose a server source model, then select an animation by its actual clip name.
-Custom animation states appear alongside idle, walk and attack when authored in
-the model. Playback, speed and scrubbing inspect the model without casting a
-skill. Unsupported clips report their limitations.
+dropdown. Import a `.bbmodel` or choose a server model, then select one of its
+animations. Custom states appear alongside idle, walk and attack when the model
+includes them. The preview uses the model's bones, pivots, textures and supported
+animation tracks. Play, change speed or scrub through ticks to inspect it.
+Unsupported animation features are listed with the model.
 
-The environment controls choose a sky background or studio background and day
-or night lighting. The selected appearance is captured with the draft, including
-when block textures are unavailable. It affects the model and terrain render,
-not the simulated clock or skill conditions. The sky is a lightweight procedural
-preview; native weather, client shaders and biome-dependent lighting still need
-an in-game check.
+Choose **World sky** or **Studio** for the background and **Day** or **Night** for
+lighting. These settings travel with the exported draft, even without block
+textures. They change the preview's appearance; simulation time and conditions
+use the suite's clock. The world sky is procedural. Weather, client shaders and
+biome lighting need an in-game check.
 
 Blockbench textures with `render_mode: emissive` preserve their alpha-based
 emission mask: visible low-alpha pixels stay brighter while opaque pixels retain
 ordinary lighting. Near-transparent cutouts remain hidden. Cubes with
 `light_emission` from 0 to 15 receive an approximate minimum self-light level.
-These parts can stay visible under night lighting without casting light onto
-nearby blocks. Model Engine's own BB parser does not apply these Blockbench
-appearance fields, so the preview reports that provider difference. Native glow
-outlines, arbitrary glow metadata, PBR channels and additive materials require a
-live rendering check. The preview does not add bloom or dynamic light sources.
+Emissive parts can stay visible at night but do not light nearby blocks. Model Engine
+does not apply these Blockbench fields directly, so the preview warns that the
+in-game appearance may differ. Check glow outlines, custom glow metadata, PBR
+channels and additive materials in game. Bloom and dynamic lights are not rendered.
 
-Images keep a 4-megapixel per-image limit and a 4,096-pixel side limit. Distinct
-decoded model PNGs share an 8-megapixel budget; terrain images and grass tint
-working canvases share a separate 8-megapixel budget. Repeated model PNGs reuse
-the decoded image. This prevents small compressed files from allocating an
-unbounded amount of browser/GPU texture memory.
+Each image is limited to 4 megapixels and 4,096 pixels per side. Model PNGs share
+an 8-megapixel decoded-image budget. Terrain images and grass tinting use a
+separate 8-megapixel budget. Identical model PNGs reuse one decoded image to
+reduce browser and GPU memory use.
 
 **Export GIF** renders the selected camera, model, textures and animation range
 into an animated GIF in the browser. Exports support up to ten seconds, 200
@@ -490,36 +481,29 @@ result. The link stays available for another download until a new render
 replaces it or the preview closes. Export reuses captured inputs and does not
 run a server skill.
 
-Choose **Export to simulator** to prepare a Scenario Lab draft containing the
-model, animation metadata and captured terrain textures. This opens the draft
-without running it. The simulator shows its 3D view only for a draft exported
-from Animation preview; ordinary scenario starters retain their numeric and
-timeline views. GIF exports omit the 3D helper grid; interactive animation and
-simulator views retain their guides and the X/Z arena. The origin marker and
-captured assets remain with exported suites and retained history.
+Choose **Export to simulator** to open a Scenario Lab draft with the model,
+animation settings and terrain textures. Run the draft when you are ready.
+Only drafts exported from Animation preview show a 3D view; ordinary starters
+use the outcome tables, timeline and X/Z arena. The exported suite and run history
+keep their model assets. GIFs hide the 3D helper grid; interactive previews keep it.
 
 Export also checks Mythic mob sources for that model ID, including model
 mechanics reached through named skills. Select the matching mobs to include;
 up to eight mobs can be exported as separate scenario cases. The export captures
-their definitions and linked skill dependencies from the server again before
-preparing the draft. Original YAML stays in the source archive, while executable
-skill snapshots preserve conditions, variables, targeters and trigger bindings.
-Missing, ambiguous, dynamic or truncated dependencies are reported. The exporter
-does not silently treat an incomplete source graph as complete.
+their definitions and called skills from the server again before preparing the
+draft. The source archive keeps the original YAML. The simulation copies include
+conditions, variables, targeters and trigger bindings. Export reports missing
+skills, ambiguous names, dynamic references and sources that exceeded its limits.
 
 Imported mob fixtures use literal health, damage, movement speed, follow range and
 NoAI values when available. Explicit `AIGoalSelectors`/`AIGoals` and
 `AITargetSelectors`/`AITargets` lists carry into their AI fixture, including
-priorities and clearing. Their supported spawn, timer, melee attack, damaged and death
-bindings follow the fixture lifecycle. A plain cast of the whole mob skill list
-would run unrelated bindings, so imported cases use the lifecycle bridge instead.
-Other native triggers, species defaults, remaining mob Options and level
-scaling require live validation. The original definitions remain available for
-inspection. When no matching mob is found, the animation-only fallback is an
-explicit choice.
-Timer intervals start from the scenario clock; they do not reproduce a native
-server's existing global timer phase. Unsupported bindings remain visible in
-coverage rather than being invoked as generic skill lines.
+priorities and clearing. Spawn, timer, melee attack, damaged and death bindings
+fire at the corresponding points in the simulated encounter. Other triggers,
+species defaults, remaining mob Options and level scaling need live testing.
+Timer intervals start from the scenario clock and can differ from the server's
+current timer phase. Unsupported bindings appear in coverage. If no matching
+mob is found, you can choose an animation-only export.
 
 In an exported simulation, select an entity/model slot and a camera view: orbit
 for inspection, caster or target eye views, or chase. Playback and tick scrubbing
@@ -528,7 +512,7 @@ follow the calculated encounter. This viewer follows recorded skill states;
 animation inspection and render export live in the Textures workspace.
 
 The selected entity and model slot render their full textured mesh. Other actors
-appear as proxy bodies using their fixture dimensions. Eye views assume a
+appear as simple bodies using their fixture dimensions. Eye views assume a
 standing player's eye height of 1.62 blocks; mob eye height is approximated as
 90% of the configured body height. These camera offsets do not reproduce every
 entity species, pose or native eye-height adjustment.
@@ -539,11 +523,11 @@ force restart and removal. Native frame timing includes the initial transition
 tick and rendered endpoint; a twenty-tick once clip with zero lerps is retained
 through tick twenty-one and removed at tick twenty-two. Default idle, walk and
 death clips follow modeled movement and health when present.
-Default idle/walk transitions use five-tick fades. The animation clock reproduces
-the source runtime's ordered floating-point updates at different speeds, with
-an explicit 200,000-update limit per clip calculation and a bounded clock cache.
+Default idle/walk transitions use five-tick fades. Animation speed follows the
+source runtime's frame updates. A clip calculation stops after 200,000 updates;
+very slow or long clips can reach this limit.
 
-Blueprint metadata is supplied in the suite:
+Define animation lengths and loop settings under `fixtures.models`:
 
 ```yaml
 fixtures:
@@ -556,22 +540,22 @@ fixtures:
 ```
 
 Attach the matching model asset in Animation preview, or select a source model
-through its authenticated server model browser. Model attachments and their raw assets
-are captured with the browser's run inputs and exports. Geometry is used by the
-preview; the backend calculates the bounded animation metadata. Missing textures,
+through the server model browser. Runs and exports keep a copy of the attached
+model and textures. The browser renders geometry; the server calculates the
+animation state used by the simulation. Missing textures,
 unsupported animation expressions and unsupported model features are reported.
 Bezier keyframes, global-space rotation tracks, Molang expressions and animation
 effect or script timelines produce warnings, and affected animation clips are
 omitted. The browser does not execute Molang or model scripts.
 
-The server model finder lists source `.bbmodel` files from installed providers,
+The server model finder lists `.bbmodel` files from installed providers,
 including Model Engine blueprints and models in Mythic packs. Search by model ID
 or source path, select the source, then attach it to the selected fixture entity.
 The suggested Model Engine ID is the lowercase filename without its final
 extension. Folders and the Blockbench document name do not change that ID.
 Different files with the same ID remain separate choices and produce a warning.
-Finding a source file does not prove the model is loaded in Model Engine's live
-registry. A server that retains only its generated resource pack still needs the
+The list shows readable files, which may include models that are not loaded in
+Model Engine. A server with only its generated resource pack still needs the
 original `.bbmodel` to preview its authored bone animations.
 
 Ground textures can use the server-version Minecraft assets or a selected server
@@ -582,19 +566,17 @@ changes the appearance of fixture blocks, while their collision stays a full
 unit cube. These presets do not evaluate arbitrary blockstates or pack shaders.
 Missing pack faces fall back to vanilla when available and are reported.
 
-Minecraft textures are acquired through the existing version-matched asset cache,
-using `LocalEditor.VanillaAssets` settings; they are not bundled in StarScript.
+Minecraft textures come from the version-matched asset cache configured under
+`LocalEditor.VanillaAssets`; they are not bundled in StarScript.
 Selected texture images and source information are captured with the browser's
 suite, history and exports. Browser playback can reuse those captured images
 without requesting the server every frame. Terrain images and model geometry are
 not sent to the isolated simulation runner.
 
-This preview follows the supported Model Engine coordinate and animation rules.
-It does not reproduce native display-entity packets, resource-pack shaders,
-client interpolation settings, custom render behaviors or procedural IK. Use a
-live cast with the actual resource pack for those final visual checks. Visual
-model scale does not change the fixture body's collision dimensions; configure
-`physics.width` and `physics.height` explicitly. Model hitbox scaling is unsupported.
+Check the final appearance in game with your resource pack. Display-entity
+packets, shaders, client interpolation, custom render behavior and procedural IK
+are outside this preview. Visual model scale does not change collision dimensions;
+set `physics.width` and `physics.height` separately. Model hitbox scaling is unsupported.
 
 ## Reusable metaskills
 
@@ -630,25 +612,24 @@ child receives a copy of its parent's parameter map; an override belongs to that
 child and its descendants. Parameters are separate from `<skill.var.name>`
 variables. Ordinary calls share skill variables with their chain.
 
-Named metaskill eligibility checks use inherited parameters before the call's
-overrides are injected; its mechanics use the overridden child parameters. When
-those maps differ and conditions were evaluated, the calls table shows both gate
-inputs and execution inputs. A parameterized call combined with child
-`TargetConditions` remains unsupported because the native target-copy and
-filtering interaction is not modeled.
+A named metaskill checks its conditions with the inherited parameters, then uses
+the call's overrides for its mechanics. When these values differ, the calls table
+shows both the condition inputs and execution inputs. Calls that combine
+parameter overrides with child `TargetConditions` are unsupported because their
+native target filtering is not modeled.
 
 Use `branch=true` or `fork=true` to copy the current skill-variable registry into
 a separate branch. It starts with the caller's values, but its later skill-variable
 changes do not overwrite the caller. Entity, world and global variables and entity
 health remain shared: branching does not create a separate fixture world.
 
-The **Metaskill calls** table shows actual calls, their parent, start or blocked
-state, inherited targets, resolved parameters and shared or branched context.
-Timeline events retain call and branch identities across delayed work. Inline
-calls identify their captured calling line rather than claiming a separate source
-file. The final skill-variable view stays with the most recent top-level cast;
-branch activity is retained in its events. Calculated changes label separate
-skill-variable branches instead of combining their values into the root counter.
+The **Metaskill calls** table shows each call's parent, status, targets, resolved
+parameters and variable branch. You can follow the same call or branch through
+delays in the timeline. Inline calls link to their calling line.
+
+The final skill-variable view belongs to the most recent top-level cast. Check a
+branch's events and calculated changes for its own values; they are kept separate
+from the parent's values.
 
 ### Mechanic timing
 
@@ -662,24 +643,24 @@ executions occur at ticks ten, fifteen and twenty. When `repeatInterval=0`, Myth
 different rule applies: `repeat=2` executes twice immediately, and that immediate
 repeat form ignores the mechanic delay. The `repeatI` alias is also accepted.
 
-Repeated and delayed work uses the same controlled clock and captured skill
-context. Explicit targeters run when the scheduled mechanic executes, using the
-fixture positions and current mob target at that tick; inherited target IDs remain
-captured. Delayed work also checks caster liveness and records cancellation when
-the modeled caster has died, subject to the supported event-cause rules.
-Recursion, pending work and retained events remain bounded. Unsupported
-reserved attributes are reported explicitly instead of being treated as custom
-parameters. Dynamic skill-name mechanics, server threading and world physics
-still require live execution.
+Repeated and delayed mechanics use the same simulation clock and skill context.
+A targeter runs when its scheduled mechanic executes, using positions and the
+mob's current target at that tick. Inherited targets keep their captured IDs.
+Delayed work checks whether the caster is alive and records cancellation when
+the caster has died, subject to the supported event-cause rules.
 
-Combining timing modifiers with a nonzero mechanic `cooldown` is currently
-unsupported; that native cooldown is checked on each execution callback. A
+Unsupported reserved attributes are reported as unsupported rather than passed through
+as custom parameters. Dynamic skill names, server threading and world physics
+need live testing.
+
+Timing modifiers combined with a nonzero mechanic `cooldown` are unsupported;
+the native runtime checks that cooldown on every scheduled execution. A
 metaskill's own `Cooldown` and `OnCooldownSkill` remain supported. Iteration values
 are skill variables, read as `<skill.var.itr>` and `<skill.var.interval>`.
 
 ## Observe a skill without assertions
 
-The runner interprets supported skill lines using the supplied fixture state.
+The simulator runs supported skill lines with your test data.
 For example, a player with 20 health hit by `damage{amount=5}` ends with 15 health
 in the fixture model. An assertion is only needed if you want an automatic check
 that this result stays unchanged after later edits.
@@ -687,21 +668,20 @@ that this result stays unchanged after later edits.
 Each case includes an ordered playback from its initial entities to the final
 calculated state. Use **Play timeline** or the timeline slider to inspect targeting, movement,
 health changes, condition gates, cooldown blocks and delayed continuations.
-The condition results table lists only conditions actually evaluated, with their
-subject, actual value and type when available, expected result and gate decision.
-Conditions skipped after an earlier block are not claimed as tested.
-Sound, particles, summon and throw entries describe effect requests;
-the arena does not invent native spawned mobs or apply unmodeled world physics.
+The condition table shows the subject, value, type, expected result and decision
+for each condition that ran. Conditions after an earlier block are skipped.
+Sound, particle and summon entries record requested effects. Throw changes
+velocity for entities with a physics profile and records the request for others.
 
 Execution outcomes describe what ran:
 
 | Outcome | Meaning |
 | --- | --- |
 | Completed | The supported execution finished within the chosen clock window. |
-| Blocked | Root calls were stopped by their conditions or cooldowns. A call count alone does not prove that mechanics ran. |
+| Blocked | The initial calls were stopped by conditions or cooldowns. Their call counts can still increase even though no mechanics ran. |
 | Pending | Delayed work remains. The result includes the pending count and next due tick; advance the observation window to inspect it. |
 | Unsupported | Execution reached behavior the fixture model cannot calculate. Earlier recorded changes remain available as partial results. |
-| Error | Invalid fixtures or a work/output budget stopped execution. Earlier recorded changes remain partial results. |
+| Error | Invalid fixtures or a work/output limit stopped execution. Earlier recorded changes remain available as partial results. |
 
 Checks separately show **not requested**, **passed**, **failed** or **incomplete**.
 Incomplete means execution stopped before every declared check could run. A failed
@@ -752,22 +732,24 @@ scenarios:
     equals: 1
 ```
 
-Each scenario starts with fresh fixtures. Scenario-level `fixtures` recursively
-override suite fixtures. An empty mapping does not erase inherited map entries.
-The optional suite `repeat` repeats cases with deterministic derived seeds; the
-effective seed appears in each case report. The UI seed and clock override the
-values written in YAML and are included in exported bundles. Final `assert` is
-optional and may be empty. An explicit intermediate `assert` step must contain at
-least one check.
+Each scenario starts with fresh fixtures. Its own `fixtures` override matching
+values from the suite, including values inside nested maps. An empty map leaves
+the inherited entries in place.
+
+Set the suite's optional `repeat` value to repeat its cases with derived random
+seeds. Each case report includes the seed used. The UI seed and clock take
+precedence over the YAML values and are included in exports. A final `assert`
+list is optional and can be empty; an intermediate `assert` step needs at least
+one check.
 
 ### Caster and target fixtures for Mythic skills
 
-The existing `player` fixture remains available. Add named `entities` when a
-skill needs a distinct mob caster, target or nearby players. `caster`, `target`
+Use `player` for a single test player. Add named `entities` when a
+skill needs a mob caster, another target or nearby players. `caster`, `target`
 and `trigger` reference fixture entity IDs; `player` is the ID of the player
 fixture. Positions are explicit and include a world name. A fixture mob's
-`target` models its current AI target. The suite or cast step's `target` supplies
-initial metadata targets; it does not retarget a mob. Native `@target` and
+`target` is its current AI target. The suite or cast step's `target` supplies the
+skill's initial target list; it does not change a mob's AI target. `@target` and
 `targetwithin` read the fixture mob's own current target.
 
 With the stock MythicMobs `ExampleSkills.yml` attached, this suite checks the
@@ -806,9 +788,9 @@ scenarios:
 
 Here `advance: 10` means ten simulated ticks, or half a second. Without that step,
 the skill is still waiting at `delay 10` and its damage has not occurred. The
-health and position assertions test the fixture model. Summons,
-knockback and visual/audio effects are recorded intents; use a live cast to verify
-their actual server behavior.
+health and position assertions check the calculated result. This example has no
+physics profile, so knockback is recorded without moving the target. Summons and
+visual/audio effects are also recorded requests. Check them with a live cast.
 
 | Fixture | Purpose |
 | --- | --- |
@@ -821,11 +803,11 @@ their actual server behavior.
 | `entities`, `caster`, `target`, `trigger` | Up to 64 named fixture entities, including `player`, with explicit identity, health and positions for native target selection. |
 | `http` | Explicit external-response fixtures; the runner makes no network request. |
 
-Additional entities model targeting, identity and health. Player/skill storage and
-inventory transactions still require the primary `player` caster. Non-global
-HTTP fixtures also require the primary player context. Other entity contexts are
-reported as unsupported for those operations; the runner does not create
-separate persistent accounts for each fixture entity.
+Additional entities have their own identity, health and targeting state.
+Player/skill storage, inventory transactions and non-global HTTP fixtures require
+the primary `player` as caster. Using another entity for those operations produces
+an unsupported result. The simulator does not create separate player accounts
+for fixture entities.
 
 Final state includes `vars`, `variables`, `calls`, `effects`, `http`, `tick`, `time`,
 `pendingTasks` and `nextTaskTick` alongside fixture state. Storage mechanics persist
@@ -835,9 +817,9 @@ that are later skipped by a condition or cooldown.
 
 ### Mythic variables and condition gates
 
-Seed variables in the registry that owns them. Caster and target scopes select
-entity registries at execution time; they are not separate copies of the same
-entity's variables.
+Put starting values under the scope that owns them. Caster and target scopes read
+the corresponding entity's variables when the skill runs. They share that entity's
+values rather than keeping separate copies.
 
 ```yaml
 fixtures:
@@ -867,16 +849,16 @@ fixtures:
 
 Supported scalar types are `INTEGER`, `LONG`, `FLOAT`, `DOUBLE`, `BOOLEAN` and
 `STRING`. Use explicit types when numeric precision or comparison behavior matters.
-Names use simple named keys of at most 128 characters. Each registry is bounded
-to 1,024 entries and each value to 16 Ki characters.
-Scalar fixture shorthand infers a type; it is fixture convenience syntax rather
-than MythicMobs YAML. An entry may also declare `expiresAfterTicks` and `save`.
-Expiry follows the scenario clock. Saving is recorded metadata; the simulator
-does not persist variables to the server. A positive expiry uses Mythic's savable
-timestamp marker, even when `save: false` was supplied; a non-expiring temporary
-variable remains ineligible for saving.
+Names are simple keys of up to 128 characters. Each registry allows 1,024 entries,
+with up to 16 Ki characters per value. Plain scalar fixture values infer their
+type; this shorthand is specific to fixtures.
 
-Use native variable mechanics and placeholders in attached skill source:
+An entry can also declare `expiresAfterTicks` and `save`. Expiry uses the scenario
+clock. The report includes save metadata, but no variables are saved to the server.
+A positive expiry sets Mythic's savable timestamp marker even with `save: false`.
+A temporary variable without expiry cannot be saved.
+
+Use Mythic variable mechanics and placeholders in your attached skill:
 
 ```yaml
 LabVariableHit:
@@ -910,14 +892,14 @@ through caster scope, following Mythic's source rewrite.
 There is no separate Mythic trigger-variable scope. Use `TriggerConditions` to
 test a trigger entity's caster/target-scoped registry.
 
-Numeric variable inputs support a bounded arithmetic subset with parentheses,
+Numeric variable inputs support arithmetic with parentheses,
 unary signs and `+`, `-`, `*`, `/`, `%`, `^`. Function calls and external parsers
-are not evaluated, and a leading `=` is unsupported. A supported variable expression is limited to 1,024 characters
-with bounded parser work and nesting.
-Unsafe negative `LONG` literals can differ between native parser profiles and
-are reported as unsupported in skill input. Use an exact typed fixture for those
-values. Arithmetic on a missing variable is also unsupported, matching the native
-invalid-configuration boundary instead of silently creating a value.
+are not evaluated, and a leading `=` is unsupported. Expressions are limited to
+1,024 characters, with limits on parser work and nesting.
+
+Some negative `LONG` literals are unsupported in skill input. Set those values
+with typed fixtures. Arithmetic on a missing variable is also unsupported;
+define it first.
 
 Supported variable conditions are `variableequals`, `variableisset` and
 `variableinrange`, including native aliases and `scope`/`s` overrides. Evaluation
@@ -931,11 +913,10 @@ keeps Mythic's context differences:
 
 Supported entity gates also work in `TargetConditions` and `TriggerConditions`:
 health, player identity, death, online state and supported potion presence.
-These gates inspect the supplied target or trigger entity. Other condition
-contexts remain explicit in preflight and execution coverage.
-Trigger health and potion gates accept literal values; placeholders there are
-unsupported because the native entity-only overload does not retain the original
-skill metadata. `isplayer` also requires the modeled player to be online.
+These conditions inspect the supplied target or trigger entity. Validation and
+run reports identify unsupported condition contexts. Trigger health and potion
+conditions accept literal values only: their native checks run without the
+original skill metadata. `isplayer` also requires the fixture player to be online.
 Mythic's range condition reads the registry through a float conversion: an absent
 value, or a `LONG` variable unsupported by that native getter, compares as zero.
 Use typed equality when checking a `LONG` value. The condition report retains
@@ -952,11 +933,10 @@ Final `variables` contains raw values under `skill`, `global`, `world` and
 and `expiresAtTick`. `vars` remains the raw skill-variable view for compatibility.
 Calculated changes and playback use paths such as
 `variables.entities.boss.rage`; these paths also work in optional assertions.
-Unsafe `LONG` values in this scoped snapshot are represented as decimal strings
-to avoid browser rounding; their metadata retains the `LONG` type. The legacy
-`vars` view keeps its earlier numeric representation.
-Treat variable registry paths as output for inspection. Seed variables through
-fixtures and change them through the supported mechanics.
+`LONG` values outside the browser's safe integer range are shown as decimal
+strings, with `LONG` retained in their type metadata. The legacy `vars` view uses
+numbers. Use these paths to inspect results or write assertions. Set starting
+values in fixtures and change them through variable mechanics.
 
 Assertions use one operator and a `path`. Supported operators are `equals`,
 `notEquals`, `exists`, `contains`, `count`, `gte`, `lte`, `gt` and `lt`. Paths support
@@ -985,10 +965,9 @@ steps:
 - advance: 20
 ```
 
-An event step requires an explicit supplied script and a matching declared binding,
-such as a skill line ending in `~onJoin`. It supplies fixture event fields; it does
-not fire a Bukkit event. Trigger modifiers need live testing and are reported as
-unsupported by this runner.
+An event step needs an attached script with a matching trigger binding, such as
+a skill line ending in `~onJoin`. Its `fields` supply the test event data. It does
+not fire a Bukkit event, and trigger modifiers require live testing.
 
 `advance` moves the virtual clock in ticks, with 20 ticks per second. A `delay 20`
 suspends the rest of that skill until the clock advances far enough. For example,
@@ -1037,22 +1016,22 @@ unused. Without `delayTicks`, matched responses are available immediately.
 
 ## Supported simulation and limits
 
-The capability manifest appears under **Fixtures and supported simulation** and is
-also returned by the API. Supported names do not imply every provider option is
-implemented. Unsupported arguments, placeholders, targeters and script settings
-produce **unsupported** when invoked, rather than a passing result.
+Open **Fixtures and supported simulation** for the capability list, also available
+through the API. Check the supported options as well as the mechanic name.
+Unsupported arguments, placeholders, targeters and script settings produce an
+**unsupported** result when they run.
 
 | Area | Supported subset |
 | --- | --- |
 | Storage | `setstorage`, `getstorage`, `removestorage`, `incrementstorage`, `decrementstorage`; isolated player/global/skill/custom scopes. `decrementstorage` retains the runtime alias behavior: the supplied amount keeps its sign. |
 | Variables and calls | Typed skill/caster/target/world/global variables through `setvariable`, `variableadd`, `variablesubtract`, `variableunset` and native aliases; captured named and inline metaskills, call parameters and branched skill variables; unweighted `randomskill` choices and the graph-generated boolean `switch` shape (`case true=NamedSkill case default=NamedSkill`, in that order, with `uniqueresult=true`). |
-| Effects and time | Message records; fixture health changes through `heal`, `damage`, `healpercent`, `damagepercent` and `sethealth`; cooldowns; delayed continuations and bounded mechanic `delay`/`repeat`/`repeatInterval` scheduling. |
-| Native state models | Separate fixture entities, optional combat profiles, periodic supported potion state through `potion`/`potionclear`, optional fixture movement/AI, captured model animation metadata, zero-spread teleport, `targetwithin`, strict radius selection and per-caster cooldowns. Native damage events and custom provider changes need live coverage. |
-| Native effect intents | `sound`/`effect:sound`, `particles`/`effect:particles`, visual `effect:explosion` and `summon` record requested effects. Throw applies modeled velocity when its target has a physics profile, otherwise it records the request. Native spawned mobs and plain damaging `explosion` remain unsupported. |
+| Effects and time | Messages; health changes through `heal`, `damage`, `healpercent`, `damagepercent` and `sethealth`; cooldowns; delayed skills and mechanic `delay`/`repeat`/`repeatInterval` scheduling within the work limits below. |
+| Entity state | Separate entities, optional combat profiles, potion effects through `potion`/`potionclear`, optional movement/AI, model animation state, zero-spread teleport, `targetwithin`, strict radius selection and per-caster cooldowns. Native damage events and custom provider changes need live testing. |
+| Recorded effects | `sound`/`effect:sound`, `particles`/`effect:particles`, visual `effect:explosion` and `summon` record requested effects. Throw changes velocity when its target has a physics profile, otherwise it records the request. Native spawned mobs and plain damaging `explosion` are unsupported. |
 | Transactions | `itemtransaction`/`payandreward` with fixture materials, levels and player/global currency storage. |
 | HTTP | `httprequest`, `httpget`, `webrequest` and `webresult` against explicit fixtures. |
 | Conditions | `hasstorage`, `storageequals`, `variableequals`, `variableisset`, `variableinrange`, `haspermission`, `permission`, `isplayer`, `isdead`, `isonline`, `health`, `haspotioneffect`, `chance`, `stringequals`, `comparevalues`. Supported entity gates can filter targets and check the trigger. |
-| Targeters | `@self`, `@caster`, `@trigger`, `@target`/`@t`, and `@PlayersInRadius`/`@PIR` against explicitly positioned fixture players. Unsupported selector/filter options remain explicit. |
+| Targeters | `@self`, `@caster`, `@trigger`, `@target`/`@t`, and `@PlayersInRadius`/`@PIR` against positioned fixture players. Unsupported selector/filter options are reported. |
 | Placeholders | Mythic scalar variables in skill/caster/target/world/global scopes with fallbacks, `<skill.parameter>` call parameters, supported caster/mob/target/trigger identity and health fields, `<&co>`, declared event fields, `scenario.tick`, `scenario.time` and seeded `scenario.random`. |
 
 Each top-level `cast` or `event` starts with fresh skill variables. Nested normal
@@ -1062,7 +1041,7 @@ cast; older delayed work and separate branches do not replace it. Transaction
 callbacks receive a copied registry. Persistent fixture storage
 remains available across actions in the same scenario.
 
-The supported options are deliberately narrow. `stringequals` is case-sensitive
+Some supported mechanics have narrower options here. `stringequals` is case-sensitive
 and requires both operands; `ignorecase` is unsupported. `variableequals` requires
 `value`, `val` or `v`. `setvariable` defaults to `INTEGER`; numeric types keep
 their native precision and overflow behavior. Boolean addition/subtraction uses
@@ -1077,24 +1056,22 @@ Delay lines accept `delay 20` or `delay{ticks=20}`. HTTP request options `header
 as `PENDING` and become `COMPLETE` when their fixture completion runs. An
 HTTP fixture request must use an absolute HTTP(S) URL with a host and no user info
 or fragment, and a native supported HTTP method. Host allowlists and DNS behavior
-still require live testing. A fresh
-database read is unsupported; `getstorage` uses its literal `default` value, and
+still require live testing. A fresh database read is unsupported;
+`getstorage` uses its literal `default` value, and
 `incrementstorage` takes a fixed numeric amount. Large numeric exponents and
-expanded decimal values are bounded before arithmetic or output allocation.
+expanded decimal values have size limits to keep calculations and output manageable.
 
-Unmodeled world behavior, server scheduling parity, packets, real databases, SQL behavior,
-provider internals, custom items and unlisted mechanics require a real test server.
-A completed simulated run reports calculated behavior within this subset.
-Optional assertions check that behavior against expected values. It does not
-establish live gameplay coverage. JUnit marks unsupported cases as
-skipped; the CI runner still returns a failing exit status for them.
+Use a live server to test world behavior, scheduling, packets, real databases,
+SQL, provider internals, custom items and unlisted mechanics. A completed
+simulation covers the supported behavior described here. JUnit marks unsupported
+cases as skipped; the CI runner returns a failing exit status for them.
 
 | Limit | Budget |
 | --- | --- |
 | Suite YAML | 256 KiB. |
 | Sources | 1–128 files; 2 MiB total encoded source records. |
-| Source preflight | Up to 1,000 named skills and 200 findings per skill; names and individual lines up to 16 Ki characters, with 1 Mi characters of warning text. Execution still checks invoked paths. |
-| Fixture entities | Up to 64, including the existing `player` fixture. |
+| Source validation | Up to 1,000 named skills and 200 findings per skill; names and individual lines up to 16 Ki characters, with 1 Mi characters of warning text. A run also checks each path it executes. |
+| Fixture entities | Up to 64, including `player`. |
 | API request | Up to 8 MiB, including any baseline; server configuration may lower this limit. |
 | Cases | 100 including repeats. |
 | Steps / final assertions | Up to 1,000 of each per case. |
@@ -1102,19 +1079,20 @@ skipped; the CI runner still returns a failing exit status for them.
 | Simulation work | 10,000 operations and 4,000 trace entries per case; nested calls up to 32; three seconds per suite. |
 | Playback | Up to 4,000 ordered events and 1 Mi characters per case, also subject to the final report budget. Overflow stops execution visibly; events are not sampled. |
 | Controlled clock | Up to 10 million ticks. |
-| Value and output size | Values up to 16 Ki characters; state and trace up to 1 Mi characters each per case; aggregate case reports bounded to keep the encoded final response within 8 MiB. |
+| Value and output size | Values up to 16 Ki characters; state and trace up to 1 Mi characters each per case; all case reports must fit within the 8 MiB final response. |
 | Browser history | Up to 12 runs within 16 MiB, retaining the current report for export. |
 | Local recovery | 1 MiB per workspace, up to five workspaces and five saved runs per workspace; results are pruned first, then oversized source attachments. |
 | Server history | Per credential, up to 20 runs within 8 MiB; sessions expire after 15 minutes without a Scenario Lab request. |
 
-Hitting a simulation budget stops execution with a failure. Trace entries are not
-sampled to fit. Download important suites and reports before closing the browser;
-local recovery can be unavailable or evicted by the browser. **Clear local recovery**
+Reaching a simulation limit stops the run with a failure; trace entries are not
+dropped to make it fit. Download important suites and reports before closing the
+browser; saved local data can be unavailable or evicted by the browser. **Clear local recovery**
 removes this workspace's saved data and disables further writes until reconnecting.
 Disconnecting keeps the in-memory suite and attachments available for export and
-hides results. A different workspace login starts a separate view. Studio asks you to export the complete suite bundle before switching or disconnecting if local recovery cannot preserve its source attachments. **Cancel
-request** cancels the browser's wait and ignores late responses; it does not issue
-a server interruption command.
+hides results. A different workspace login starts a separate view. If local
+recovery cannot keep the source attachments, Studio asks you to export the full
+suite before switching or disconnecting. **Cancel request** stops waiting in the
+browser and ignores late responses. It does not interrupt the server's work.
 
 ## Enable access and use CI
 
@@ -1124,10 +1102,11 @@ scopes. It does not require `write` or `reload`, and it works independently of
 a token with `[read, debug]` can run them without file-write access.
 
 The API also works when `LocalEditor.Enabled` is false and the Editor API listener
-is enabled. All Scenario Lab routes enforce the same entitlement and scopes.
+is enabled. All Scenario Lab routes require the same edition and scopes.
 
-The included Node.js 22+ runner sends snapshots to that listener and writes
-`report.json` and `junit.xml`. Store credentials in the CI secret environment:
+The source repository's `tools/scenario-lab.mjs` runner requires Node.js 22 or
+newer. It sends snapshots to the listener and writes `report.json` and `junit.xml`.
+Store credentials in your CI secret environment:
 
 ```powershell
 $env:STARSCRIPT_EDITOR_URL = 'http://127.0.0.1:8766'
@@ -1141,13 +1120,12 @@ node tools/scenario-lab.mjs --bundle starscript-scenario-suite.json --baseline r
 one file; `--sources` recursively collects YAML while skipping symlinks, `.git`,
 `node_modules`, `.gradle` and `build`. `--url` overrides the URL environment setting.
 An exported Studio bundle contains suite YAML, captured sources and seed/clock
-overrides. Unchecked runs print execution outcomes instead of presenting them as
-passing assertion tests. The legacy API `status` remains compatible with existing
-clients; inspect `cases[].playback.outcome` for execution and check status.
+overrides. Runs without assertions print their execution outcomes. API clients
+can read `cases[].playback.outcome` for execution and check status; the legacy
+`status` field is also available.
 Exit status `0` means a nonempty supported run without failed checks or baseline
 regressions, `1` means invalid validation, failed/unsupported cases or regressions,
 and `2` means an input or API error. A running Premium API listener is required;
 the runner does not boot a server or cast skills in-game.
 
-See [Editor API integration](EDITOR_API_INTEGRATION.md) for authentication and the
-Scenario Lab endpoint contracts.
+See [Editor API](Editor-API) for authentication and connection settings.

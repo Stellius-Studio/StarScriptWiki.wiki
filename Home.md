@@ -46,8 +46,8 @@ Getting Started
 -   [Automatic Reloading](Auto-Reload): reload scripts and MythicMobs YAML files when you save changes (StarScript Premium).
 -   [Development Tools](Development-Tools): generate starter scripts, search loaded definitions, inspect direct skill calls and profile execution (StarScript Premium).
 -   [Web Editor](Web-Editor): edit and create YAML scripts in the Premium panel, or connect an external panel through the [Editor API](Editor-API) on either edition.
--   [Visual Graphs](Visual-Graphs): author script nodes and reusable skills from a toggle in the normal Premium editor.
--   [Scenario Lab](Scenario-Lab): run repeatable isolated script simulations with fixtures, assertions, replay and CI reports (Premium).
+-   [Visual Graphs](Visual-Graphs): build scripts and reusable skills with connected nodes in Premium Studio.
+-   [Scenario Lab](Scenario-Lab): simulate scripts and combat, inspect the results and add optional checks (Premium).
 -   [Script Profiler](Script-Profiler): inspect aggregate and per-script timings, component hotspots, call trees, flame graphs and sampled Java stacks (Premium).
 -   [Live Debugging](Live-Debug): follow skill calls and resolved variable values in Studio, including supported MythicEnchants, Crucible and RPG execution (Premium).
 -   [Skill Snapshots](Skill-Snapshots): log variables, observed conditions and effect state around a script or MythicMobs skill cast (StarScript Premium).

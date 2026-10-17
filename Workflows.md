@@ -1,10 +1,12 @@
 # Persistent workflows and quests
 
-Workflows turn a named script into a saved sequence of stages, objectives and
-deadlines. Progress belongs to a player, party, guild or server owner key and
-survives disconnects and restarts. **The runtime, YAML definitions, mechanics and
-quest starter work on Free and Premium.** Premium adds visual stage authoring in
-the normal editor and a live inspector under **Diagnostics → Workflows**.
+Use workflows for quests and other scripts that need to remember their progress.
+A workflow has stages, objectives and optional deadlines. Progress is saved for a
+player, party, guild or server and survives disconnects and restarts.
+
+**Workflows and the quest starter are available in Free and Premium.** Free users
+configure them in YAML. Premium also includes a stage graph in the editor and a
+run inspector under **Diagnostics → Workflows**.
 
 | Capability | Free | Premium |
 | --- | --- | --- |
@@ -17,23 +19,24 @@ the normal editor and a live inspector under **Diagnostics → Workflows**.
 
 ## Try the quest starter
 
-Run `/ss create quest ZombieHunt`, then `/ss validate` and `/ss reload`. Creating a
-starter writes a YAML file without replacing an existing file. The other `/ss
-create` templates remain Premium features. Premium Studio also offers **StarScript
-· Persistent quest** in the New dialog; this creates a normal editor draft.
+Run `/ss create quest ZombieHunt`, then `/ss validate` and `/ss reload`. The command
+creates a YAML file and will refuse to overwrite an existing file. Other `/ss
+create` templates require Premium. In Premium Studio, you can also choose
+**StarScript · Persistent quest** from the New dialog to create an editor draft.
 
-The starter provides `/zombiehuntaccept` and `/zombiehuntclaim`. Accept the quest,
-defeat three zombies, then claim it. Its real `~onEntityKill{entity=ZOMBIE}` hook
-counts the player's zombie kills. The claim signal only matches the claim stage,
-so claiming early does not skip the hunt. The reward adds ten `quest_coins` through
-normal persistent storage and displays a message. `Repeatable: false` keeps an
-ordinary second accept from creating another reward run. There is no player
-command that grants progress directly.
+The starter adds `/zombiehuntaccept` and `/zombiehuntclaim`. Accept the quest,
+defeat three zombies, then claim your reward. The `~onEntityKill{entity=ZOMBIE}`
+trigger counts your kills. The claim command works once you reach the claim stage,
+so using it early will not skip the hunt.
+
+The reward adds ten `quest_coins` to persistent storage and displays a message.
+With `Repeatable: false`, accepting the quest again will not create another reward
+run. Players must earn the kill progress through the trigger.
 
 ## Define a workflow
 
-Place `Workflow` inside a named script in the normal scripts folder or a supported
-script pack. The containing script's name is the workflow ID.
+Add `Workflow` to a named script in your scripts folder or a supported script pack.
+The script name becomes the workflow ID. This example uses `ZombieHunt`:
 
 ```yaml
 ZombieHunt:
@@ -69,71 +72,77 @@ ZombieHuntReward:
   - message{m="<green>Quest complete!"} @self
 ```
 
-Start the example from a normal player command, menu or event with
+Start the example from a player command, menu or event with
 `workflowstart{workflow=ZombieHunt} @self`. Send
 `workflowsignal{workflow=ZombieHunt;signal=claim} @self` from the claim command or
-menu. Signals update matching objectives in the current stage; unmatched signals
-are recorded without inventing progress. Counts stop at the objective target.
+menu. A signal only updates objectives in the current stage that use that signal
+name. Other signals appear in the run history but do not change progress. Counts
+stop at the objective's required amount.
 
 | Definition field | Behavior |
 | --- | --- |
 | `Version` | Definition format version; only `1` is supported. Defaults to `1`. |
 | `Scope` | `player`, `party`, `guild` or `server`; default `player`. |
-| `Repeatable` | Default `false`. Starting an existing run ordinarily returns that run. A repeatable terminal run needs explicit `restart=true` to start again. |
+| `Repeatable` | Defaults to `false`. Starting an existing run returns that run. To start a finished repeatable run again, use `restart=true`. |
 | `Start` | Initial stage ID; defaults to the first declared stage. |
 | `Stages` | Named stage mapping, up to 128 stages. |
 
-Stage IDs are case-sensitive, start with a letter or underscore and accept
-letters, numbers, underscores, dots and hyphens, up to 64 characters. Objective IDs
-use the same format. Signal names accept up to 128 characters. A run retains the
-definition snapshot and hash it started with. Editing or reloading the current
-YAML does not silently rewrite existing runs; a new run uses the newly loaded
-definition. The stage graph is pinned, but `EnterSkill` resolves its currently
-loaded skill implementation; it does not preserve an old copy of that skill's
-YAML or provider code.
+Stage IDs are case-sensitive and can contain up to 64 characters. Start with a
+letter or underscore, then use letters, numbers, underscores, dots or hyphens.
+Objective IDs follow the same rules. Signal names can contain up to 128
+characters.
+
+Each run keeps a copy of the workflow definition it started with. Editing the YAML
+and reloading affects new runs; existing runs keep their stages, objectives and
+deadlines. Entry skills are different: `EnterSkill` calls the currently loaded
+skill, so changes to that skill also affect existing runs when they next enter
+the stage.
 
 ## Stages, branches and time
 
-Every named stage is a durable checkpoint. `EnterSkill` names a loaded skill that
-the real runtime dispatches when entering that stage. It follows normal skill
-conditions, cooldowns, target behavior and side effects. An empty stage with no
-entry skill can advance automatically; automatic cycles are rejected.
+Each stage saves a checkpoint. Set `EnterSkill` to a loaded skill name to cast it
+when the run enters that stage. The skill uses its usual conditions, cooldowns and
+targets. An empty stage with no entry skill can advance automatically. Validation
+rejects automatic stage loops.
 
 | Stage field | Behavior |
 | --- | --- |
 | `Name` | Display name, up to 128 characters. |
-| `EnterSkill` | Loaded skill name, rather than an inline mechanic expression. |
+| `EnterSkill` | Name of a loaded skill to cast on entry. Inline mechanic expressions are not supported here. |
 | `Objectives` | Up to 32 objectives, each with `Signal`, `Count` and optional `Next`. |
 | `Require` | `all` by default, or `any`. |
 | `Next` | Stage reached when objectives complete; defaults to `$complete`. `$fail` ends with failure. |
 | `DeadlineSeconds` | Wall-clock stage deadline from 1 to 31,536,000 seconds. |
 | `OnTimeout` | Timeout stage, `$fail` or `$complete`; defaults to `$fail` and requires a deadline. |
 
-An objective `Count` is 1–1,000,000. With `Require: all`, every objective must reach
-its count. With `Require: any`, the first completed objective wins and its optional
-`Next` can choose a branch. Objective-specific `Next` requires `Require: any`.
-Use `workflowadvance` from a normal condition-controlled skill for other branch
-decisions.
+An objective's `Count` can be 1–1,000,000. With `Require: all`, every objective must
+reach its count before the stage advances. With `Require: any`, the first completed
+objective advances the stage and can choose its own destination with `Next`.
+Objective-specific `Next` is only valid with `Require: any`. For branches based on
+other conditions, use a skill with those conditions and `workflowadvance`.
 
-Deadlines store an absolute timestamp. A stopped server does not freeze the
-wall-clock deadline; elapsed deadlines are handled after the runtime resumes.
-In-flight entry dispatch is reconciled before it is timed out underneath its
-acknowledgement.
+Deadlines use real time, including time while the server is stopped. StarScript
+handles an expired deadline after the runtime resumes. If a stage's entry skill
+was interrupted during dispatch, the runtime resolves that entry state before
+processing its timeout.
 
-An entry skill's accepted dispatch is not proof that its delayed mechanics have
-finished. Put durable waiting into objective signals and deadlines. A normal
-`delay` inside a skill remains ordinary runtime work and is not resumed from the
-middle after a restart.
+The workflow can move on after an entry skill is accepted, even if that skill
+contains delayed mechanics. Use objectives and deadlines when the workflow needs
+to wait for something. A skill's normal `delay` will not resume from the middle
+after a restart.
 
 ## Ownership and mechanics
 
-Player workflows use the target player's UUID, or the player caster when no target
-is supplied. Server workflows use the literal `server` owner by default. Party and
-guild workflows require an explicit stable `owner` key; StarScript does not infer
-membership from a display name or automatically connect a party/guild provider.
-Your scripts choose which members may signal a shared owner.
-An explicit server owner key creates a separate campaign or instance channel.
-These channels share the same local runtime and database ownership lease.
+Player workflows use the target player's UUID, or the caster's UUID when the
+caster is a player and no target is supplied. Server workflows use `server` as
+their default owner key. Give a server workflow a different owner key if you need
+separate campaigns or instances.
+
+Party and guild workflows need a stable `owner` key from your integration, such as
+`guild-42`. StarScript does not look up membership through a party or guild
+provider. Your scripts must supply the shared key and decide which players may
+send progress to it. These shared workflows run on the same local runtime; they
+do not create a cross-server service.
 
 ```yaml
 - workflowstart{workflow=ZombieHunt} @self
@@ -145,93 +154,104 @@ These channels share the same local runtime and database ownership lease.
 - workflowsignal{workflow=GuildCampaign;owner=guild-42;signal=boss_defeated;amount=1} @self
 ```
 
-`workflow` also accepts `w` or `id`; `owner` accepts `key`; `signal` accepts `event`;
-and `stage` accepts `to`. Signal `amount` defaults to one. `workflowrecover`
-accepts `decision=ack`, `retry` or `cancel`. An explicit `request`/`requestid`
-identifier deduplicates a mutation; the same request ID with different inputs is
-rejected. Without one, the mechanic generates a new UUID. `var` defaults to
-`workflow_request_id` and receives the request ID.
+The parameter aliases are `w` or `id` for `workflow`, `key` for `owner`, `event`
+for `signal`, and `to` for `stage`. Signal `amount` defaults to one.
+`workflowrecover` accepts `decision=ack`, `retry` or `cancel`.
 
-Mechanics enqueue database work. A returned request ID identifies the queued
-operation, rather than proving that its stage or reward already completed. Do not
-depend on the next skill line immediately seeing a completed asynchronous
-workflow transition.
+Each operation has a request UUID. Supply `request` or `requestid` when a retry
+must refer to the same operation. Reusing that UUID with the same inputs avoids
+applying the change twice; using it with different inputs is rejected. Without an
+explicit UUID, the mechanic creates one. The ID is written to the skill variable
+named by `var`, which defaults to `workflow_request_id`.
+
+Workflow mechanics queue their database work. Receiving a request ID means the
+operation was queued, so the next skill line may run before the stage changes or
+the reward is cast. Use the request ID to check the result if needed.
 
 ## Recovery
 
-The runtime persists the entry claim before dispatching external skill effects.
-An interrupted or failing entry can therefore require review instead of replaying
-a reward blindly. Runtime side effects and the workflow database are not one
-transaction.
+Before casting a stage's entry skill, StarScript saves that it is about to do so.
+If a shutdown or error interrupts the cast, the run may pause for review. A reward
+could have reached the player even when its completion was not saved, so the
+runtime will not automatically cast an uncertain entry again.
 
 | Status | Meaning |
 | --- | --- |
-| `ENTRY_PENDING` | Entry dispatch is queued or deferred. |
-| `ENTRY_IN_FLIGHT` | An entry claim was persisted and dispatch is being acknowledged. |
+| `ENTRY_PENDING` | The entry skill is waiting to be dispatched. |
+| `ENTRY_IN_FLIGHT` | The entry was saved as started and is waiting for its dispatch result. |
 | `WAITING` | Waiting for objectives or the deadline. |
-| `PAUSED_BLOCKED` | Normal entry checks blocked dispatch; inspect the reason. |
-| `PAUSED_RECOVERY` | Interrupted or possibly partial entry effects need reconciliation. |
-| `COMPLETE`, `FAILED`, `CANCELLED` | Terminal run states. |
+| `PAUSED_BLOCKED` | Entry checks blocked the skill. Inspect the reason before continuing. |
+| `PAUSED_RECOVERY` | An interrupted entry needs review because some effects may already have happened. |
+| `COMPLETE`, `FAILED`, `CANCELLED` | The run has ended. |
 
-If the database saves an entry claim but its response is lost before the host
-queues the skill, the run can remain `ENTRY_IN_FLIGHT`. StarScript does not
-dispatch it again automatically. Restart the server to reconcile that uncertain
-claim into `PAUSED_RECOVERY`, then inspect the game state before choosing recovery.
+If the database response is lost after saving the entry as started, the run can
+remain `ENTRY_IN_FLIGHT` even when the skill was never queued. Restart the server
+to move this uncertain entry into `PAUSED_RECOVERY`, then check what happened in
+game before choosing a recovery action.
 
-For a paused run, review its history and the actual game state. **Acknowledge**
-marks the entry handled without dispatching it again. **Retry** attempts entry
-again and can repeat effects. **Cancel** ends the run without undoing prior world,
-inventory or storage changes. Recovery uses the current persisted revision;
-stale administrative edits are rejected.
+Review the paused run's history and check the player's inventory, storage or other
+affected game state. **Acknowledge** treats the entry as handled and continues
+without casting it again. **Retry** casts the entry again, which can repeat a
+reward or other effects. **Cancel** ends the run and leaves earlier world,
+inventory and storage changes in place.
+
+Recovery requires the run's current revision. If another action changed the run
+since you inspected it, refresh it before trying again.
 
 ## Administrative commands
 
-`/ss workflow` is available in both editions with `starscript.admin`. Use console
-or an administrator account to inspect and reconcile saved runs:
+Use `/ss workflow` from the console or an administrator account with
+`starscript.admin`. These commands are available in both editions:
 
 | Command after `/ss workflow` | Purpose |
 | --- | --- |
 | `list [definition\|*] [page]` | Page through saved runs. |
 | `info <runUUID> [historyPage]` | Inspect a run and its paged history. |
-| `request <requestUUID>` | Look up a persisted mutation receipt. |
+| `request <requestUUID>` | Look up the saved result of an operation. |
 | `start <definition> <owner\|player\|self> [--actor <player\|UUID>] [--restart]` | Start a run, or explicitly restart an eligible repeatable quest. |
 | `signal <runUUID> <signal> [amount]` | Send objective progress. |
 | `advance <runUUID> <stage\|$complete\|$fail>` | Move a run to an explicit stage or terminal state. |
 | `cancel <runUUID>` | End a run without undoing effects. |
-| `recover <runUUID> <ack\|retry\|cancel> <observedRevision>` | Reconcile a paused entry using its observed revision. |
+| `recover <runUUID> <ack\|retry\|cancel> <observedRevision>` | Recover a paused entry using the revision shown when you inspected it. |
 
-All mutations accept `--request <UUID>` for an exact retry. `signal`, `advance`
-and `cancel` also accept `--revision <number>` to reject a stale update. Preserve
-the request UUID printed by the command when checking an uncertain result.
-Party and guild owner keys must come from your integration; `--actor` selects
-the player context used for entry skills.
+Commands that change a run accept `--request <UUID>` to retry the same operation.
+`signal`, `advance` and `cancel` also accept `--revision <number>` to reject an
+update if the run has changed. Keep the request UUID printed by the command so
+you can look up its result if the response is unclear.
+
+For party and guild workflows, supply an owner key from your integration.
+`--actor` selects the player used as the context for entry skills.
 
 ## Premium Studio tools
 
-The normal **YAML / Visual graph** toggle includes a workflow stage view for a
-definition with `Workflow`. Add or edit stages, objectives, next-stage links,
-entry skills and deadlines in the same YAML draft. Save and reload explicitly to
-load definition changes. **View progress** opens the runtime inspector filtered
-to that definition.
+Open a script containing `Workflow` and switch from **YAML** to **Visual graph**
+to edit its stages. You can change objectives, next-stage links, entry skills and
+deadlines in the graph; those changes update the same YAML draft. Save and reload
+to load the new definition. **View progress** opens the run inspector for that
+definition.
 
-Under **Diagnostics → Workflows**, filter runs by definition, scope, owner and
-status. Select a run to see its saved stage, objective counts, deadline, revision,
-recovery reason and complete paged history. The inspector refreshes every five
-seconds while visible; **Auto refresh** can turn this off. History is displayed in
-pages of 50 events. **Export snapshot** includes the run and the displayed history
-page with its offset and total.
+Under **Diagnostics → Workflows**, filter runs by definition, scope, owner or
+status. Select a run to see its stage, objective counts, deadline, revision,
+recovery reason and history. History has 50 events per page. **Export snapshot**
+includes the selected run and the history page currently displayed, with that
+page's offset and the total number of events.
 
-**Start a workflow** requires an explicit definition and owner key. Tick **Restart
-a repeatable workflow** only when intentionally starting another eligible terminal
-run. The inspector does not force-reset nonrepeatable quests. An optional actor
-UUID supplies the online player used for normal entry-skill context.
+The inspector refreshes every five seconds while visible. Turn off **Auto refresh**
+to inspect a run without the display updating.
 
-Inspection requires Premium, `read` and `debug`; administrative start, signal,
-move-stage, cancel and recovery actions also require `write` and enabled editor
-writes. Controls use an expected revision and request UUID. **Check request**
-reads a receipt after an uncertain response; Studio never retries a mutation
-automatically. Free users can author YAML and use the runtime mechanics and
-commands without Studio.
+To use **Start a workflow**, enter its definition and owner key. Tick **Restart a
+repeatable workflow** to start a finished repeatable run again. This cannot reset
+a nonrepeatable quest. Supply an actor UUID when the entry skill needs an online
+player as its context.
+
+Viewing runs requires Premium and the editor's `read` and `debug` permissions.
+Starting, signalling, moving, cancelling or recovering a run also requires `write`
+and enabled editor writes. Studio submits the run's revision and a request UUID
+with each change. If a response is lost, use **Check request** to look up the
+result; Studio will not automatically submit the change again.
+
+Free users can configure workflows in YAML and manage them through mechanics and
+commands.
 
 ## Storage and configuration
 
@@ -247,22 +267,25 @@ Workflows:
   MaxDefinitions: 1024
 ```
 
-`TickInterval` is in server ticks. Queue and batch limits bound admission and
-background work; deadlines use their persisted wall-clock time. Existing storage
-configuration selects SQLite or MySQL. Workflow instances, owner heads, mutation
-receipts and append-only history live in the `workflow_*` database tables. History
-and receipts have no automatic TTL or silent sampling. Back up this database with
-the server's other persistent data.
+`TickInterval` is measured in server ticks. `QueueCapacity` limits queued work, and
+`BatchSize` limits how much background work is processed in one batch. Deadlines
+still use real time.
 
-Only one active workflow runtime can use a database at a time. MySQL holds a
-dedicated `GET_LOCK` connection and SQLite uses a sibling `.workflows.lock` OS lock; a
-second runtime refuses workflow initialization. Party and guild owner keys share
-progress within that runtime, and do not enable concurrent multi-server workflow
-execution. Disable `Workflows.Enabled` on other servers sharing that database.
-With workflows enabled, MySQL reserves one extra pooled connection for this
-ownership lease in addition to `Storage.MySQL.PoolSize`. SQLite keeps its normal
-single database connection; the OS lock does not occupy a pooled connection.
+Workflows use the SQLite or MySQL database selected in your storage configuration.
+Runs, owner records, request results and history are stored in the `workflow_*`
+tables. History and request results do not expire automatically. Include this
+database in your server backups.
 
-Unavailable storage refuses new workflow work. Corrupt persisted state is not
-replaced with a new empty run. Keep definitions and entry skills available while
-active runs reference them, and investigate the reported error before recovery.
+Only one server can run workflows against a database at a time. Disable
+`Workflows.Enabled` on other servers sharing that database. Shared party and guild
+keys do not change this restriction.
+
+MySQL enforces this with a dedicated `GET_LOCK` connection and reserves one extra
+pooled connection beyond `Storage.MySQL.PoolSize`. SQLite uses a `.workflows.lock`
+file beside the database and keeps its normal single database connection. A
+second runtime will refuse to start workflows while the first holds the lock.
+
+If storage is unavailable, StarScript refuses new workflow operations. If saved
+state is corrupt, it reports an error and leaves the stored run in place. Keep
+definitions and entry skills available while runs still use them, and investigate
+storage errors before attempting recovery.

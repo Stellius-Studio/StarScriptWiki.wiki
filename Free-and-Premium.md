@@ -21,7 +21,7 @@ functions and collections.
 | [Script commands](Skills-CustomCommands) and [YAML placeholders](Skills-Placeholders) | Included | Included |
 | [Menus and custom recipes](Skills-Menus) | Included | Included |
 | [Persistent storage](Skills-Mechanics-setstorage) and built-in data tools | Included | Included |
-| [Persistent workflows and quests](Workflows): YAML, saved progress, deadlines and runtime mechanics | Included | Included |
+| [Persistent workflows and quests](Workflows): YAML definitions, saved progress and deadlines | Included | Included |
 | [Workflow stage graph and Studio run inspector](Workflows#premium-studio-tools) | Unavailable | Included |
 | [Functions and return values](Skills-Functions), [collections](Skills-Mechanics-collection) | Included | Included |
 | [Built-in targeters](Skills-Targeters#built-in-targeters) and aliases | Included | Included |
@@ -44,7 +44,7 @@ functions and collections.
 | [Editor API](Editor-API) for remote script reading, creation, editing, validation and reload | Included | Included |
 | [Built-in Studio panel](Web-Editor) | Unavailable | Included |
 | [Visual scripting graphs](Visual-Graphs) in the normal editor | Unavailable | Included |
-| [Scenario Lab](Scenario-Lab): automated fixture simulations, assertions, replay and CI reports | Unavailable | Included |
+| [Scenario Lab](Scenario-Lab): script and combat simulations, optional checks, replay and test reports | Unavailable | Included |
 | [One-use Studio login links](Web-Editor#commands-and-private-login-links) with `/ss editor` | Unavailable | Included |
 | [Live skill calls and resolved variable values](Live-Debug) | Unavailable | Included |
 | [Script and Mythic skill snapshots](Skill-Snapshots) with `/ss snapshot` | Unavailable | Included |
@@ -112,17 +112,19 @@ remain available on Free.
 
 ### Web editor and external panels
 
-Premium's [visual graph editor](Visual-Graphs) is a **YAML / Visual graph** toggle
-inside the normal editor. Both views edit the same draft and use the existing Save
-and Reload actions. Set `LocalEditor.VisualGraphs: false` to hide the graph tool.
+Premium's [visual graph editor](Visual-Graphs) opens from the **YAML / Visual graph**
+toggle in Studio's editor. Both views edit the same draft and use the same **Save**
+and **Reload** actions. Set `LocalEditor.VisualGraphs: false` to hide the toggle.
 
 [Scenario Lab](Scenario-Lab) is under **Diagnostics > Debugging > Scenario Lab**.
-It runs isolated simulations of supported operations using source snapshots,
-fixture data, controlled time and seeded randomness. Tests can assert state,
-compare reports, replay captured inputs, and export JSON or JUnit for CI.
-It requires `ScenarioLab.Enabled` and read plus debug access, independently of
-live capture and editor write access. Unsupported operations are incomplete
-coverage and still require a live test server.
+Attach your scripts, set starting values for players and mobs, then run a repeatable
+simulation. Results show calculated damage, movement, variables and other supported
+effects. Assertions are optional checks on those results. You can replay a run,
+compare reports and export JSON or JUnit reports for automated tests.
+
+Scenario Lab requires `ScenarioLab.Enabled` and read plus debug access. Live capture
+and editor write access are not required. Use a live test server for operations
+the simulator cannot reproduce.
 
 The [Studio panel](Web-Editor) is bundled with Premium and enabled through `LocalEditor`.
 It starts only when an administrator runs `/ss editor` or `/ss editor start`, then shuts

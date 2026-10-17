@@ -1,63 +1,67 @@
 # Visual Graphs
 
-Premium Studio's normal editor has a **YAML / Visual graph** toggle. Both views
-edit the same active draft, and every graph change participates in editor undo.
-Switching views does not save or reload. Use the editor's usual **Save** and reload
-controls when ready.
-The graph toolbar's **Undo / Redo** buttons use that same editor history.
+Use the **YAML / Visual graph** toggle in Premium Studio to build skills as nodes.
+Both views edit the same draft and share the same **Undo / Redo** history. You can
+switch between them while working. Click **Save**, then reload the script when you
+want to use your changes on the server.
 
 ## Start building
 
-Open a script and choose **Visual graph**, then select a **Definition** and **View**.
-The graph supports `Skills`, named skill lists, `Conditions`, `TargetConditions`,
-`TriggerConditions`, and nested lists such as menu click handlers.
+Open a script and choose **Visual graph**. Select the script or skill under
+**Definition**, then choose the list to edit under **View**. You can edit `Skills`,
+named skill lists, `Conditions`, `TargetConditions`, `TriggerConditions` and nested
+lists such as menu click handlers.
 
-The catalog inserts mechanics after the selected node, or at the end when no node
-is selected. **Custom expression** accepts a full skill or condition expression
-without the YAML `-` prefix. Choose **Edit** on a node to change the expression or
-use **Component parameters** for attributes. Defaults are hints; blank fields omit
-the attribute. Quoted values and expressions are accepted, and custom parameters
-remain in the expression.
+Choose a mechanic from the catalog to insert it after the selected node. If no node
+is selected, it goes at the end of the list. To write a line yourself, use **Custom
+expression** and leave off the YAML `-` prefix.
+
+Choose **Edit** on a node to change its expression, or use **Component parameters**
+to fill in individual attributes. Default values are shown as hints. A blank field
+leaves that attribute out of the expression. You can enter quoted values and
+expressions, and any custom parameters already on the node are kept.
 
 Choose **Triggers**, **Targeters** or **Conditions** in the catalog to attach one
 to the selected skill. A trigger or targeter replaces the node's existing one;
 conditions can be added individually. Click an attached component to inspect its
 parameters.
 
-**Available providers only** uses the connected server's provider list. Uncheck it
-to browse other providers. Missing providers and unknown components produce notices
-without removing existing expressions. Check the draft against the actual installed
-provider before using it on your server.
+**Available providers only** filters the catalog to providers on the connected
+server. Uncheck it to browse the full catalog. The graph shows a notice for missing
+providers or unknown components and keeps those expressions in your draft. Install
+the required provider before using its components on the server.
 
 ## Order and layout
 
 Arrows between main nodes show YAML list order. Choose **Connect →**, then another
-node, to move that node directly after its source. Triggers, conditions, targeters,
-chance and suffixes stay attached to their expressions. Connections do not add a
-wait or override event filtering.
+node, to move the second node directly after the first. Triggers, conditions,
+targeters, chance and suffixes stay attached to their expressions. Connecting nodes
+only changes their order; it does not add a delay or change their event filters.
 
 The inspector's **↑ / ↓** buttons and **Alt + ↑ / ↓** on a focused node also change
-order. **Duplicate** copies a node; **Remove** removes it. Reordering an alias before
-its YAML anchor is refused.
+order. Use **Duplicate** to copy a node and **Remove** to delete it. A YAML alias
+cannot be moved before the anchor it references.
 
 Drag node headings to arrange the canvas, drag empty space to pan, and use **− / +**
-to zoom. **Arrange** restores the vertical layout. Layout stays local to the view;
-it is not saved as executable YAML. Lists over 60 nodes use explicit page controls.
+to zoom. **Arrange** restores the vertical layout. Node positions are local to the
+view and do not affect the script. Lists with more than 60 nodes are split into pages.
 
 ## Reusable skills
 
-In a script or skill definitions file, use **New skill** to create a named definition
-with an empty `Skills` list. Other definition types can edit their existing nested
-skill lists and call server skills. The
-catalog's **Reusable skills** picker inserts `skill{s=Name} @self` calls from this
-draft or the connected server's skill symbols. The node inspector can open a called
-skill when it is defined in the same document.
+In a script or skill definitions file, choose **New skill** to add a named skill
+with an empty `Skills` list. Use **Reusable skills** in the catalog to call a skill
+from the current draft or connected server. The picker inserts
+`skill{s=Name} @self`; you can change the targeter afterward.
+
+If the called skill is in the same file, you can open it from the node inspector.
+For other definition types, such as mobs, edit their existing skill lists and call
+skills from there. Create new skill definitions in a script or skill definitions file.
 
 ## True / false branches
 
 Choose **Conditional branches** to enter a condition and select a skill for each
-outcome. The builder requires the connected MythicMobs provider. It creates a
-single `switch` mechanic with one condition case and a default:
+outcome. Connect to a server with MythicMobs to use this builder. It creates a
+`switch` mechanic with a true case and a default:
 
 ```yaml
 CheckAccess:
@@ -73,56 +77,58 @@ Denied:
     - message{m="You need permission"} @self
 ```
 
-The generated `@self` branch checks one condition case, without separately testing
-its inverse. Changing the targeter can evaluate target conditions per target: a
-successful target selects the true skill, and no successful target selects the
-default. **True** and **False** ports lead to the named skills, which keep the
-engine's normal targeting and scheduling rules. Click an
-outcome to open its definition in this draft. Select the branch node to edit the
-condition and both destinations; event bindings and other parameters are preserved.
+New branches use `@self`. The switch checks the condition once and uses the default
+when it fails. If you change the targeter, the condition may be checked for each
+target: a matching target selects the true skill, and no matching targets selects
+the default. The called skills use MythicMobs' normal targeting and scheduling rules.
+
+Click a **True** or **False** outcome to open its skill if it is in the current
+draft. Select the branch node to edit the condition and both destinations. Its
+event bindings and other parameters are kept.
 
 Use the expression or YAML editor for advanced switches, inline skill blocks and
-condition action suffixes. Existing advanced switches are retained without conversion
-into the two-outcome builder. Condition forms also expose `onpassskill` and
-`onfailskill` when the provider catalog supplies them.
+condition action suffixes. The graph keeps these advanced switches as written;
+the branch form edits only the two-outcome format above. Condition forms also offer
+`onpassskill` and `onfailskill` when they are available in the provider catalog.
 
 ## Workflow stages
 
-Persistent workflows run in both Free and Premium. Premium Studio adds stage
-authoring through this same **Visual graph** toggle. Open a definition containing
-`Workflow`, then choose **Workflow stages** in **View**. A workflow-only definition
-opens this view automatically. To add one to an existing script definition,
-choose **New section → Workflow stages → Add section**.
+Workflows run in both Free and Premium. Premium Studio lets you edit their stages
+in **Visual graph**. Open a definition containing `Workflow`, then choose
+**Workflow stages** under **View**. A definition with only a workflow opens this
+view automatically. To add a workflow to an existing script, choose
+**New section → Workflow stages → Add section**.
 
-The left panel edits scope, start stage and repeatability, and adds named stages.
+Use the left panel to set the scope, start stage and repeatability, or add stages.
 Select a stage to edit its display name, entry skill, objective waits and deadline.
-Add objectives by ID, then supply each signal and count. Signal names are matched
-by the runtime; use `workflowsignal` in ordinary skills to report progress, with
-native conditions on that mechanic when a signal needs filtering.
+Add an objective with an ID, then enter the signal it waits for and the required
+count. Use `workflowsignal` in your skills to report progress with that signal
+name. Add conditions to the mechanic when only some events should count.
 
-Stage arrows have executable destinations:
+Connect stages to set what happens next:
 
-- **Next →**, followed by a stage or terminal, writes that stage's `Next` field.
+- Choose **Next →**, then another stage or a terminal, to set the stage's `Next` field.
 - An **All objectives** stage advances when every count is met. An **Any objective**
   stage advances when the first objective is met; that objective can choose a
   destination instead of the stage's `Next`.
-- **Deadline** arrows follow `DeadlineSeconds` and `OnTimeout`. Terminal destinations
-  are `$complete` and `$fail`.
+- **Deadline** arrows show where `OnTimeout` leads after `DeadlineSeconds`.
+- Use `$complete` or `$fail` to end the workflow.
 
-An entry skill is dispatched once per stage entry. A stage without objectives
-continues after entry dispatch; native delayed mechanics can still run afterward.
-For a conditional stage transition, use normal native conditions or a `switch` in
-the entry skill and call `workflowadvance`. The workflow graph does not evaluate
-Mythic conditions itself. **Open entry skill** opens a local definition in the
-ordinary skill graph.
+The entry skill runs once each time a stage starts. A stage with no objectives
+continues as soon as its entry skill is dispatched; it does not wait for delayed
+mechanics to finish. For a conditional transition, check conditions or use a
+`switch` in the entry skill, then call `workflowadvance`. The workflow graph itself
+does not evaluate Mythic conditions. Choose **Open entry skill** to edit that skill
+in the graph when it is in the same file.
 
-Stage and objective IDs retain their YAML identity. The graph changes addressed
-fields without rebuilding unrelated stages, comments or unknown fields. Unknown
-workflow fields remain visible in configuration notices because the runtime
-rejects them. Removing a start stage or a stage with incoming connections requires
-rewiring those connections first. Layout changes do not reorder or execute stages.
-Automatic stages that form a loop without an entry skill or objective wait show a
-configuration notice.
+Changing a stage's display name leaves its ID and connections intact. Editing
+a stage keeps unrelated stages, fields and comments in place. Unknown workflow
+fields appear in configuration notices and must be fixed before the workflow can
+load. Before removing a stage, change the start stage and any connections pointing
+to it as needed. Moving nodes on the canvas does not change execution order.
+
+The graph also warns about loops made entirely of automatic stages with no entry
+skills or objective waits.
 
 **View progress** opens the workflow inspector filtered to the saved definition.
 The graph edits the draft; existing runs retain their saved definition snapshot.
@@ -130,25 +136,27 @@ Save and reload the script before starting a run from the edited definition.
 
 ## Preserving existing scripts
 
-The graph works on the YAML draft's nodes. Scalar edits replace their source range;
-block-list operations retain item text, comments and unrelated fields. Flow-list
-edits serialize that list's YAML nodes. Unknown mechanics, parameters and suffixes
-are retained.
+The graph edits the current YAML draft. It keeps unknown mechanics, parameters and
+suffixes, and preserves comments and unrelated fields when editing ordinary block
+lists. Editing a flow-style list (`[item, item]`) may reformat that list.
 
 Structured mappings, sequences, non-string values and aliases inside a script list
-appear as **Structured YAML** nodes. Open them in YAML to edit their contents.
-Unrecognised fields remain in YAML. Invalid YAML, duplicate keys, multiple documents
-or unresolved aliases prevent graph changes and leave the draft available for repair.
-If the draft changes while a graph edit is being prepared, the graph refreshes first.
+appear as **Structured YAML** nodes. Switch to YAML to edit their contents. The
+graph also leaves unrecognised fields in place.
 
-Add sections in YAML first for flow-mapped definitions. Adding definitions after an
-explicit YAML document terminator, and some switches with complex quoting, also
-requires the YAML or raw expression editor.
+Fix invalid YAML, duplicate keys, multiple documents or unresolved aliases in the
+YAML view before editing the graph. Your draft remains available while graph
+editing is blocked. If the draft changes during a graph edit, the graph refreshes
+before applying the change.
+
+For flow-mapped definitions (`Name: {Skills: [...]}`), add sections in YAML first.
+Use YAML to add definitions after an explicit document terminator (`...`). Some
+switches with complex quoting also need the YAML or raw expression editor.
 
 ## Scenario traces
 
 [Scenario Lab](Scenario-Lab) trace rows offer **Open captured source in graph**.
 Studio opens the source snapshot from that run, focuses the matching node and
-highlights executed source lines. Your open draft is preserved. The highlights show
-the isolated scenario's execution, not a paused live server or proof of in-game
-behavior for unsupported mechanics.
+highlights executed source lines while keeping your open draft. These highlights
+come from the scenario simulation. Unsupported mechanics still need testing on a
+server; use live debugging to inspect an actual cast.

@@ -1,6 +1,11 @@
 ## Description
 Resizes and/or repositions a world border (defaults to the caster's world).
 
+To check whether proposed island or build bounds fit inside the current
+border, use the [`withinworldborder`](Skills-Conditions-withinworldborder)
+condition. That check is available in Free and Premium from 1.1.3.6 and does
+not modify the border or load chunks.
+
 `duration=` and `warningtime=` are in **ticks**. Paper accepts warning time in ticks; Spigot's
 API accepts whole seconds, so StarScript rounds up. For example, `warningtime=21` becomes a
 two-second warning on Spigot. See [Paper and Spigot](Paper-and-Spigot#other-mechanic-details).

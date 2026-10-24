@@ -28,7 +28,7 @@ None.
 ```yaml
 RefreshTabCompleteOnPermChange:
   Skills:
-  - hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onPermissionUpdate
+  - hidecommand{path="worldedit:/ **"} @self ~onPermissionUpdate ?!permission{p=fawe.tab}
 ```
 > Re-applies a tab-complete visibility rule every time this player's permissions change, e.g.
 > after a rank plugin grants/revokes `fawe.tab` mid-session, not just at join.

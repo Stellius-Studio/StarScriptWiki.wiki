@@ -4,7 +4,7 @@ Removes fake block overlays and sends the current real block state to the viewer
 
 Target players with `@self`, `@UUID`, or another player entity targeter. Without a target, `viewer` chooses the player. A location target restores the overlay at that position for `viewer`, without applying the ID or group filters.
 
-Requires PacketEvents. Restoration uses the current world state, including changes made since the preview began.
+Requires PacketEvents. Restoration reads the current world state when its queued updates are sent, including changes made since the preview began. Normal restoration shares `FakeVisuals.MaxBlockChangesPerTick`, `MaxBlockStateBytesPerTick` and `MaxBlockPacketsPerTick` with other block overlays, so a large cleanup can take several ticks. The byte budget estimates section block-state payload; restored block entity NBT uses the shared packet-count budget.
 
 ## Attributes
 
@@ -34,5 +34,6 @@ ClearAllFakeBlocks:
 ## See Also
 
 - [setfakeblock](Skills-Mechanics-setfakeblock): create a private block preview.
+- [loadschematic](Skills-Mechanics-loadschematic): preview and clear a schematic using one ID and group.
 - [removefakeentities](Skills-Mechanics-removefakeentities): clear private mob models.
 - [Per-player fake blocks and entities](Skills-FakeVisuals): ownership, expiry and automatic cleanup.

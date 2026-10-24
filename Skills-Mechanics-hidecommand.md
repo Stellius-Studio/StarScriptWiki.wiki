@@ -44,7 +44,7 @@ Reversed by [`showcommand`](Skills-Mechanics-showcommand), which removes a rule 
 ```yaml
 HideFaweFromNonStaff:
   Skills:
-  - hidecommand{path="worldedit:/ **"} ?!permission{p=fawe.tab} @self ~onJoin{delay=1}
+  - hidecommand{path="worldedit:/ **"} @self ~onJoin{delay=1} ?!permission{p=fawe.tab}
 ```
 > Hides every WorldEdit `//` subcommand from tab-complete for players who lack `fawe.tab`.
 > They can still run the commands if they otherwise have permission, they just won't see them

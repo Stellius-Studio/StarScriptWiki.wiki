@@ -4,10 +4,59 @@ StarScript uses the same JAR and script syntax on Paper and Spigot. You do not n
 Spigot download or a setting to select the platform. Some features use different server hooks,
 so a script can load on both platforms while observing an action at a different time.
 
-This page describes the 1.1.1.6 implementation. Use **Java 25** and **MythicMobs 5.13.0 or newer**,
+Use **Java 25** and **MythicMobs 5.13.0 or newer**,
 with a MythicMobs build that starts successfully on your exact server version. PacketEvents is
 optional; install it separately for features that require it, such as client-ready triggers,
 fake visuals, custom tab layouts and per-player biome visuals.
+
+## Current version checks
+
+The biome datapack implementation explicitly recognizes 1.21.11, 26.1
+(including 26.1.1/26.1.2), 26.2 and 26.3. A declared adapter or datapack format
+does not establish complete runtime coverage. This packet-feature campaign
+records the exact servers checked on 2026-10-21:
+
+| Server | Build | Current result |
+| --- | --- | --- |
+| Paper 1.21.11 | 132 | Passed native-client checks for optimized selection rendering/lifecycle, scale, grouped fake visuals, schematic rotation/paste/undo and StarLog previews; Free and Premium were exercised. |
+| Paper 26.1.2 | 74 / e4e17fc | Passed 20/20 Premium checks and a native-client visual check: scale, optimized selection/movement, shared glow teams, grouped fake blocks, rotated NBT paste/undo and cleanup. |
+| Paper 26.2 | 129 / 9240f58 | Passed 20/20 Premium checks and a native-client visual check, with the same focused coverage as 26.1.2. |
+| Paper 26.3 | 147 / ddb45eb, beta | Passed 20/20 Premium checks and a native-client visual check, with the same focused coverage as 26.1.2. |
+| Spigot 26.x | Not rerun | Unverified; no current clean full-stack or native-client result. |
+
+The 26.x checks use PacketEvents **2.14.0**, standalone WorldEdit **7.4.6**
+and the owned, unmodified **MythicMobs Premium 5.13.1-SNAPSHOT-c3bbd014**.
+PacketEvents 2.13.0 failed to initialize on the recorded Paper 26.3 fixture;
+use 2.14.0 for that pairing. FAWE 2.15.1's bundled native adapters stop at
+26.1, so these runs do not establish FAWE support on 26.2 or 26.3. The prior
+1.21.11 campaign used PacketEvents 2.13.0 and tested FAWE and WorldEdit in
+separate runs. Its ModelEngine render check required a test-only generated
+pack metadata correction.
+
+An owned MythicMobs Premium snapshot is not a public-release or MythicMobs
+Free test. StarScript Premium does not unlock MythicMobs Premium mechanics;
+Mythic-resolved schematic pastes retain that separate requirement. Earlier
+Spigot fixtures encountered upstream MythicMobs enable errors, so their
+partial owned-feature checks are not a clean current integration result.
+The three current 26.x runs passed **60/60 checks** plus native-client visual
+checks, without production fixes. They do not repeat the full 1.21.11 campaign
+or establish 26.x Spigot, ModelEngine or StarLog coverage.
+The 32768-block FPS comparison was not repeated on 26.x.
+Those 26.x checks predate native/display structure bounds and do not verify
+that feature's rendered behavior on those clients.
+
+### Structure bounds — 2026-10-22
+
+[Packet structure bounds](Skills-Mechanics-showstructurebounds) passed focused
+native-client visual checks on **Paper 1.21.11 build 132** for native outlines
+and default `auto` display edges in Survival. The Survival check used 12 edges
+and preserved the viewer's game mode, abilities and permissions.
+An additional **37/37 bounded live checks** passed for renderer transitions,
+expiry, ownership, capacity, block-entity restoration and reload cleanup.
+
+Local-source and packet metadata encoding checks covered 1.21.11, 26.1.2,
+26.2 and 26.3. Matching 26.x client visual checks have not been run for these
+new renderers; the older 60/60 campaign does not establish that coverage.
 
 ## What works on both
 

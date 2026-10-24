@@ -21,7 +21,8 @@ MyScript:
 ```
 
 - **`Skills:`**: a list of skill lines, exactly like a MythicMobs mob's `Skills:` section.
-  Each line is `mechanic{config} ?condition{config} @targeter ~trigger{config}`.
+  Each line is `mechanic{config} @targeter ~trigger{config} ?condition{config}`.
+  Trigger tokens follow the skill and targeter; inline conditions follow the trigger.
 - **Triggers** (`~onX`) determine WHEN a line fires; see [Triggers](Skills-Triggers) for the full catalog.
   Lines sharing the same trigger token fire together on that event. A line with NO trigger token
   runs on every script event this script is bound to.
@@ -134,7 +135,14 @@ StarScript's event dispatch itself rather than the trigger:
 | `ignorecancelled`   | If `true`, skip firing when the underlying event is already cancelled     | `false` |
 | `cancel`            | If `true`, cancel a cancellable source event when the trigger's own filters match, before skill conditions run | `false` |
 | `delay`             | Ticks to wait before running the skill (20 ticks = 1 second)              | `0` (run immediately) |
+| `sync` / `inline`   | `true` keeps a synchronous native event inline; `false` defers the skill one tick. A positive `delay` still defers execution. | trigger-specific; `respawn`, `teleport`, `portal` and `worldChange` defer, other synchronous native events run inline |
 | `restore`           | Opt in to a [supported restoration plan](Skills-Triggers-Restoration) for earlier native state changes when the source remains cancelled. Supported on `pistonRetract`, `blockLootDispense`, `notePlay` and `loveMode`. | `false` |
+
+Asynchronous native events always schedule the skill onto the main server
+thread, even with `sync=true`. This option cannot preserve an asynchronous
+event's live mutation scope. Mechanics such as
+[`setblockform`](Skills-Mechanics-setblockform) require a synchronous source
+event and an inline binding with no delay.
 
 ```yaml
 Skills:

@@ -39,9 +39,8 @@ filter can silently swallow console output you still needed to see.
 ```yaml
 # Silences a specific noisy warning from another plugin, without touching StarScript's own config.
 SilenceNoisyWarning:
-  Events:
-  - ~onConsoleMessage{contains="[SomePlugin] Deprecated API usage";cancel=true}
-  Skills: []
+  Skills:
+  - delay 0 ~onConsoleMessage{contains="[SomePlugin] Deprecated API usage";cancel=true}
 ```
 
 ```yaml

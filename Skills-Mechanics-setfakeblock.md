@@ -4,7 +4,17 @@ Shows a different block to one player at the targeted location without changing 
 
 The casting player is the default viewer. Use `viewer` to select another online player in the same world. Entries are tracked by viewer, group and ID. Recasting an entry replaces it; at a shared block position, the latest entry replaces the previous owner.
 
-Requires PacketEvents. See [Per-player fake blocks and entities](Skills-FakeVisuals) for requirements, limits, chunk replay and lifecycle details. Block overlays refresh once per second and after chunk reloads. Real block updates can briefly appear between refreshes. Client collision prediction follows the fake block, while server physics and interactions use the real block.
+Requires PacketEvents. See [Per-player fake blocks and entities](Skills-FakeVisuals) for requirements, delivery budgets, chunk replay and lifecycle details. Changes and refreshes use queued chunk-section packets, with refreshes requested every 20 ticks. Real block updates can briefly appear while refresh packets wait. Client collision prediction follows the fake block, while server physics and interactions use the real block.
+
+Individual casts share the same grouped section queue as schematic and addon
+bulk previews. A section packet can contain up to 4096 block states; block
+changes, packet count and estimated state-byte budgets pace delivery per viewer.
+Ordinary fake-block and fake-entity packets share a batch flush. With
+`FakeVisuals.BundlePackets: true` and 1.19.4+ server/viewer protocols, supported
+packets also use bounded bundles. Older protocols retain ordered writes.
+Acceptance starts the lifetime while delivery remains queued. See
+[grouped packet delivery](Skills-FakeVisuals#grouped-packet-delivery) for limits
+and restored block entity data.
 
 ## Attributes
 
@@ -31,6 +41,7 @@ ClearSelection:
 ## See Also
 
 - [restorefakeblocks](Skills-Mechanics-restorefakeblocks): remove overlays and restore current real blocks.
+- [loadschematic](Skills-Mechanics-loadschematic): show a complete WorldEdit or FAWE schematic preview.
 - [fakeentity](Skills-Mechanics-fakeentity): private mob models and glowing move markers.
 - [Per-player fake blocks and entities](Skills-FakeVisuals): viewer ownership, expiry, cleanup and examples.
 - [setplayerbiome](Skills-Mechanics-setplayerbiome): per-player biome appearance.

@@ -14,6 +14,8 @@ Requires PacketEvents. See [Per-player fake blocks and entities](Skills-FakeVisu
 | group | | Group used for replacement and cleanup. | `default` |
 | viewer | player | `caster`, `self`, `trigger`, an online player's UUID, or their exact name. | `caster` |
 | type | t | Spawnable living Bukkit entity type, such as `SHULKER` or `SHEEP`. | `SHULKER` |
+| scale | modelscale | Vanilla client scale from `0.0625` through `16`; with `model`, Model Engine scale greater than zero through 64. Supports placeholders. | `1` |
+| model | modelid, meg | Optional loaded Model Engine 4 blueprint ID; requires Model Engine and its resource pack. | empty |
 | invisible | | Hide the model; it can still have a glowing outline. | `false` |
 | glowing | glow | Enable the glowing outline. | `false` |
 | color | colour, glowcolor | Minecraft named team colour, such as `GREEN` or `RED`. | `WHITE` |
@@ -21,7 +23,29 @@ Requires PacketEvents. See [Per-player fake blocks and entities](Skills-FakeVisu
 | oninteract | onclick | Skill called on the viewer's main-hand right-click within six blocks. | none |
 | tag | | String passed to the callback as `<skill.var.fake-tag>`. | empty |
 
-Recasting the same viewer, group and ID replaces the model and its colour team. These models have no server AI, collision, damage, drops or pathfinding, and cannot be MythicMobs entity targets. Use `goto` on real mobs for movement.
+Recasting the same viewer, group and ID replaces the model and updates its colour-team membership. Glowing fake entities share one private team per viewer and colour; the team is removed when its last visible member leaves. These models have no server AI, collision, damage, drops or pathfinding, and cannot be MythicMobs entity targets. Use `goto` on real mobs for movement.
+
+Without `model`, a scale other than `1` requires both a Minecraft 1.20.5+ server
+and a 1.20.5+ viewer client. It scales the vanilla client model and client hitbox;
+there is still no server entity. Unsupported versions or invalid scales fail
+without replacing an existing entry. Default scale preserves existing behavior
+and sends no extra scale packet. With `model`, scale uses Model Engine instead.
+Both variants work in Free and Premium.
+
+Native spawn, metadata, scale and private glow-team packets are queued together
+in order. Removal and chunk replay share the viewer's entity delivery budget
+(`FakeVisuals.MaxEntityPacketsPerTick`, default 256, minimum 4). Related spawn
+packets stay in one tick's batch. With `BundlePackets: true`, server and viewer
+client protocols 1.19.4+ use bounded bundles alongside ordinary fake-block
+updates; older protocols keep ordered writes. Acceptance queues the visual and
+starts its lifetime; a short duration can expire before delivery. Model Engine
+model/bone packets remain under Model Engine's own batching and are outside
+this native entity cap. See the [grouped delivery settings](Skills-FakeVisuals#grouped-packet-delivery).
+
+If a Model Engine model shows fallback items, check the client resource-pack
+log. A `version declaration mismatch` in `pack.mcmeta` requires matching
+overlay version ranges. This occurred with Model Engine 4.1.0 on 1.21.11;
+correcting a separate test pack allowed ordinary models to render and scale.
 
 ## Examples
 
@@ -35,8 +59,14 @@ ChooseSquare:
   - message{m="You selected <skill.var.fake-tag>."} @self
 ```
 
+```yaml
+ShowLargeSheep:
+  Skills:
+  - fakeentity{id=large-sheep;type=SHEEP;scale=2;duration=200} @origin
+```
+
 ## See Also
 
-- [removefakeentities](Skills-Mechanics-removefakeentities): remove models and their private colour teams.
+- [removefakeentities](Skills-Mechanics-removefakeentities): remove models and their colour-team membership.
 - [setfakeblock](Skills-Mechanics-setfakeblock): per-player block previews.
 - [Per-player fake blocks and entities](Skills-FakeVisuals): callback variables, validation and lifecycle.

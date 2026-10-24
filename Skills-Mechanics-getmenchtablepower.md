@@ -13,9 +13,11 @@ or the custom table feature is disabled.
 ## Examples
 ```yaml
 Skills:
-- getmenchtablepower{var=power} @self ~onInteract @location
-- message{m="Table power: <skill.var.power>"} @trigger
+- getmenchtablepower{var=power} @origin ~onInteract{action=RIGHT_CLICK_BLOCK}
+- message{m="Table power <skill.var.power>"} @self
 ```
+
+For block interactions, `@origin` is the clicked block's location.
 
 
 ## Aliases

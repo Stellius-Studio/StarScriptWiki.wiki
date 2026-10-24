@@ -24,7 +24,8 @@ Four modes:
 
 ## Defining a compound trigger
 Drop one or more `.yml` files in `plugins/StarScript/scripts/triggers/`. Each top-level key
-becomes a trigger name, usable as `~onName` on any skill line or `Events:` entry, in any script.
+becomes a trigger name, usable after the skill and targeter as `~onName`, in any script.
+Place inline conditions after that trigger token.
 
 ```yaml
 # scripts/triggers/onplayerhurt.yml

@@ -12,6 +12,14 @@ See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data) 
 and resource-pack timing, native state checks and Minecraft-version limits on item components.
 
 
+## WorldEdit and FAWE selections
+
+| Condition | Description |
+| --- | --- |
+| [`hasworldeditselection`](Skills-Conditions-hasworldeditselection) | Checks complete selection or any selected point. |
+| [`worldeditselectioncontains`](Skills-Conditions-worldeditselectioncontains) | Tests a target position against the actual selection shape. |
+| [`worldeditselectionvolume`](Skills-Conditions-worldeditselectionvolume) | Compares bounding-box volume including air; does not count mapped non-air blocks. |
+
 ## Text & list
 | Condition | Description |
 |-----------|-------------|
@@ -74,6 +82,7 @@ entity-state checks:
 ## Block / world / chunk state
 | Condition | Description |
 |-----------|-------------|
+| [`withinworldborder`](Skills-Conditions-withinworldborder) | true if inclusive X/Z block bounds fit entirely inside a loaded world's current global border; Free and Premium. |
 | [`isbeehivesedated`](Skills-Conditions-isbeehivesedated) | true if the beehive is sedated or smoked. |
 | [`isspawneractivated`](Skills-Conditions-isspawneractivated) | true if a loaded vanilla spawner is activated; requires the optional Paper API and a synchronous check. |
 | [`isbellresonating`](Skills-Conditions-isbellresonating) | true if the bell is resonating. |

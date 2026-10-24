@@ -16,7 +16,7 @@ An absent or expired flag reads as `false`.
 ## Examples
 ```yaml
 Skills:
-- message{m="Your enchantments fizzle against it."} @trigger ?menchenchantimmune @NearestPlayer
+- message{m="Your enchantments fizzle against it."} @NearestPlayer ?menchenchantimmune
 ```
 
 ```yaml

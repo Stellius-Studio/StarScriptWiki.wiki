@@ -166,6 +166,15 @@ real thing underneath.
 | [`itemrestoremodel`](Skills-Mechanics-itemrestoremodel) | ends a fake item model/material illusion. |
 | [`itemrestorematerial`](Skills-Mechanics-itemrestorematerial) | ends a fake item material/model illusion (symmetric alias of `itemrestoremodel`). |
 | [`setfakeblock` / `fakeblock`](Skills-Mechanics-setfakeblock) | shows tracked per-player block previews with IDs, groups and expiry. |
+| [`loadschematic`](Skills-Mechanics-loadschematic) | shows timed viewer-only schematic previews using WorldEdit or FAWE. |
+| [`showselection`](Skills-Mechanics-showselection) | maps a live WorldEdit/FAWE selection with optimized packet shulkers or native/display bounds. |
+| [`hideselection`](Skills-Mechanics-hideselection) | cancels pending selection mapping and removes its markers. |
+| [`showstructurebounds`](Skills-Mechanics-showstructurebounds) | shows cuboid outlines for corners, regions or sized areas, using native bounds or 12 packet display edges. |
+| [`hidestructurebounds`](Skills-Mechanics-hidestructurebounds) | removes native bounds or packet display edges and restores any overridden world blocks. |
+| [`setworldeditselection`](Skills-Mechanics-setworldeditselection) | sets a WorldEdit/FAWE primary or secondary selection point. |
+| [`getworldeditselection`](Skills-Mechanics-getworldeditselection) | reads selection completeness, shape and bounds into variables. |
+| [`clearworldeditselection`](Skills-Mechanics-clearworldeditselection) | clears selection points while retaining the selector type. |
+| [`rotateschematic` / `rotatepreview`](Skills-Mechanics-rotateschematic) | rotates a loaded schematic preview while retaining its anchor and expiry. |
 | [`restorefakeblocks`](Skills-Mechanics-restorefakeblocks) | removes previews and restores current real blocks for a viewer. |
 | [`fakeentity`](Skills-Mechanics-fakeentity) | shows private living mob models with coloured glow and right-click callbacks. |
 | [`removefakeentities`](Skills-Mechanics-removefakeentities) | removes a viewer's fake entities and private colour teams. |
@@ -342,6 +351,9 @@ Storage](Skills-Menus-Augments) for dynamic archetype-swapping slots and persist
 ## Blocks
 | Mechanic | Description |
 |----------|-------------|
+| [`setblockform`](Skills-Mechanics-setblockform) | changes a natural water/lava generator's pending stone or cobblestone material during an inline blockForm binding; Free and Premium. |
+| [`pasteschematicpreview` / `pastepreview`](Skills-Mechanics-pasteschematicpreview) | pastes a loaded schematic into the real world at its retained position and current rotation. |
+| [`mapblocks`](Skills-Mechanics-mapblocks) | captures reusable block-state JSON from two corners, a StarScript region, or a WorldEdit selection. |
 | [`brushableitem`](Skills-Mechanics-brushableitem) | places a suspicious sand/gravel block that drops a custom item (+ weighted extras) when brushed. |
 | [`bannerlayer`](Skills-Mechanics-bannerlayer) | adds, sets, removes or clears a pattern layer on a banner block or held banner item. |
 | [`containerlock`](Skills-Mechanics-containerlock) | sets, clears or reads a native container lock using a named or custom item key. |

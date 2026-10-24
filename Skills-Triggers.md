@@ -15,6 +15,20 @@ triggers differ in timing, cancellation or filters. See [Paper and Spigot: trigg
 especially before using observed changes or merchant clicks to cancel actions or award rewards.
 
 
+## WorldEdit and FAWE selections
+
+These triggers observe session geometry on the server thread. Initial state is
+a silent baseline; multiple edits between polls coalesce.
+
+| Trigger | Description |
+| --- | --- |
+| [`worldeditSelection`](Skills-Triggers-worldeditSelection) | Observes changes from wand use, commands or plugin APIs. |
+| [`worldeditSelectionComplete`](Skills-Triggers-worldeditSelectionComplete) | Fires on an observed change resulting in a complete selection. |
+| [`worldeditSelectionClear`](Skills-Triggers-worldeditSelectionClear) | Fires when selection points are cleared. |
+
+Matching `faweSelection`, `faweSelectionComplete` and `faweSelectionClear`
+aliases are available. See [live mapping](Skills-Mechanics-showselection).
+
 ## Session
 | Trigger | Description |
 |---------|-------------|
@@ -230,7 +244,7 @@ especially before using observed changes or merchant clicks to cancel actions or
 | [`vaultDisplayItem`](Skills-Triggers-vaultDisplayItem) | Prevents this preview replacement and preserves the previous display. Paper and Spigot. |
 | [`blockBurn`](Skills-Triggers-blockBurn) | Cancellation prevents this fire attempt from replacing or removing the burned block. Paper and Spigot. |
 | [`blockSpread`](Skills-Triggers-blockSpread) | Cancellation prevents this proposed destination-state change. Paper and Spigot. |
-| [`blockForm`](Skills-Triggers-blockForm) | Cancellation prevents this proposed formed state from being applied. Paper and Spigot. |
+| [`blockForm`](Skills-Triggers-blockForm) | Cancellation prevents the proposed formed state; inline bindings can use [setblockform](Skills-Mechanics-setblockform) for eligible water/lava generators. Paper and Spigot. |
 | [`blockFromTo`](Skills-Triggers-blockFromTo) | Cancellation prevents this specific movement into its destination. Paper and Spigot. |
 | [`pistonExtend`](Skills-Triggers-pistonExtend) | Cancellation prevents this proposed extension and its affected block movements. Paper and Spigot. |
 | [`pistonRetract`](Skills-Triggers-pistonRetract) | Cancellation vetoes the proposed carried-block movement, such as a sticky piston pulling a block. Paper and Spigot. |

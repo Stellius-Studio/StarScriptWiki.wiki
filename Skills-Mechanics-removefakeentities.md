@@ -1,6 +1,6 @@
 ## Description
 
-Removes a player's fake entities and their private colour teams. Aliases: `removefakeentity`, `clearfakeentities`.
+Removes a player's fake entities and their private colour-team membership. A shared colour team is removed when its last visible member leaves. Aliases: `removefakeentity`, `clearfakeentities`.
 
 Target players with `@self`, `@UUID`, or another player entity targeter. Without a target, `viewer` chooses the player. A group selects all entries in that group; an ID selects matching entries, optionally limited to a group. Use `all=true` explicitly when neither filter is supplied.
 

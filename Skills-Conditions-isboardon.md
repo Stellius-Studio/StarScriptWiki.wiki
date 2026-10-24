@@ -9,7 +9,7 @@ None.
 ## Examples
 ```yaml
 Skills:
-- toggleboard @trigger ?!isboardon @trigger
+- toggleboard @trigger ?!isboardon
 ```
 
 

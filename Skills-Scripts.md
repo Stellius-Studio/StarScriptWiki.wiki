@@ -20,6 +20,10 @@ MyScript:
   - heal{amount=5} @self ~onRespawn
 ```
 
+An optional top-level [`Configuration` header](Script-Configuration) binds prices, bounds,
+commands, menus and other typed values from a separate `config.yml` before the script is
+parsed. It is available in both editions; ordinary files do not need it.
+
 - **`Skills:`**: a list of skill lines, exactly like a MythicMobs mob's `Skills:` section.
   Each line is `mechanic{config} @targeter ~trigger{config} ?condition{config}`.
   Trigger tokens follow the skill and targeter; inline conditions follow the trigger.

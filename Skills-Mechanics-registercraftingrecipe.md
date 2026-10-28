@@ -35,3 +35,11 @@ Skills:
 
 ## Aliases
 None.
+
+## Exact items and managed recipes
+
+`id`, `result` and `ingredients` now resolve placeholders at cast time. `result=var:name` accepts a cast-local item snapshot. `exact=true` resolves every nonempty ingredient to an ExactChoice, including deterministic metadata/PDC item-rule tokens or `var:` snapshots; stack counts do not increase per-slot consumption. The default remains the existing material/provider choice behavior.
+
+`managed=true` opts the recipe into script lifecycle cleanup. Script unload/reload removes managed registrations and restores recipes they replaced; the next load must register current definitions again. Use `~onReload{source=StarScript;sync=true}`, which fires after initial script loading and every subsequent script rebind. Registrations remain per-recipe. Invalid definitions do not replace an existing recipe during the same registration call.
+
+Natural crafting must enforce progression on `~onCraft`, not only through recipe-book discovery. `event-recipe`, `event-recipe-key` and `event-recipe-namespace` identify the selected native recipe. Automated crafters emit `~onCrafterCraft` and need a separate policy.

@@ -59,6 +59,12 @@ manager, never double-parsed as a plain script too.
 startup (targeters → compound triggers → extensions → scripts). See
 [Extension Scripting](Skills-extensions)'s reload section for how extensions specifically behave.
 
+Packs can keep operator settings in a root `config.yml` and bind ordinary scripts through
+the native [Configuration header](Script-Configuration). A script directly under `Scripts/`
+uses `File: ../config.yml`. Binding, typed validation and same-process rejected-reload
+snapshot retention are available in both editions; the transaction boundary is one script
+file, rather than every file in a pack.
+
 
 ## See Also
 - [Scripts](Skills-Scripts): the basic script file format.

@@ -20,3 +20,5 @@ Skills:
 
 ## Aliases
 None.
+
+The `id` attribute resolves placeholders per cast. Discovery controls recipe-book visibility; it does not by itself forbid manually crafting a recipe.

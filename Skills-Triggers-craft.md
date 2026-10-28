@@ -19,3 +19,7 @@ Fires when a player crafts an item (`CraftItemEvent`).
 Skills:
 - message{m="<green>Crafted!"} @self ~onCraft{item=DIAMOND_SWORD}
 ```
+
+## Recipe identity
+
+`id` optionally filters by the exact namespaced recipe key. `event-recipe` is the full key; `event-recipe-key` and `event-recipe-namespace` expose its parts. `event-craft-shift` reports shift-click. For recipes without a Bukkit Keyed identity these strings are empty. `cancelevent` in an inline HIGHEST binding refuses taking the result, including shift-crafting. The event is an attempted craft, not proof that an external reward should be paid.

@@ -14,6 +14,7 @@
 - [Skill Snapshots (Premium)](Skill-Snapshots)
 - [Paper and Spigot](Paper-and-Spigot)
 - [Scripts](Skills-Scripts)
+- [Script Configuration](Script-Configuration)
 - [Optional Script Features](Skills-Features)
 - [Pack Scripts](Skills-PackScripts)
 - [Commands](Skills-Commands)
@@ -30,6 +31,7 @@
 - [Triggers](Skills-Triggers)
 - [State Restoration After a Veto](Skills-Triggers-Restoration)
 - [After a Plugin Reload](Skills-Triggers-reload)
+- [Redis Signals](Skills-Triggers-redisSignal)
 - [Compound Triggers](Skills-CompoundTriggers)
 
 **Additions**
@@ -85,3 +87,4 @@
 - [StarSync (Optional)](Addons-StarSync)
 - [StarSync Script Mechanics](Addons-StarSync-Mechanics)
 - [GeoRouter](Addons-GeoRouter)
+

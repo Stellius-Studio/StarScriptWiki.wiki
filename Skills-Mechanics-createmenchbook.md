@@ -78,3 +78,5 @@ digits, underscores, dots or hyphens, up to 101 characters after normalization.
 ## Aliases
 
 None.
+
+With `give=false` and `var=...`, snapshot creation also supports startup/non-living casters. No inventory or world drop occurs. Default `give=true` still requires a living caster. This allows validated enchant-book snapshots to become native recipe results.

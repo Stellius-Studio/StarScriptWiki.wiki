@@ -87,3 +87,5 @@ and cannot be observed by this trigger.
 - [menchReload](Skills-Triggers-menchReload) for MythicEnchants-specific reload filtering.
 - [serverStart](Skills-Triggers-serverStart) for startup initialization.
 - [disable](Skills-Triggers-disable) for shutdown cleanup.
+
+`source=StarScript` (alias `ss`) fires after the initial script load and every subsequent script rebind, with `event-reload-kind=scripts-loaded`. All current script bindings are installed before this event. Use inline execution for managed recipe registration. Do not recursively reload scripts from this callback.

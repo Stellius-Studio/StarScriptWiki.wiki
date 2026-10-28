@@ -6,6 +6,11 @@ YAML text.
 Files may be located at any path the script provides; there is no sandboxing to the plugin's
 data folder. Reads are served from an in-memory cache after the first access.
 
+For operator settings that must configure constructor-parsed command/menu fields, use the
+native [Configuration header](Script-Configuration). It binds typed YAML data at script
+load time. `readyaml` remains a cast-time cached read and returns text; the two features
+have different reload and validation boundaries.
+
 
 ## Attributes
 | Attribute | Aliases | Description                                                | Default |

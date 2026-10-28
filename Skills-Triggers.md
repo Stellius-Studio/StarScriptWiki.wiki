@@ -261,6 +261,7 @@ These aren't Bukkit events; they're driven by StarScript's own scheduler.
 | [`timer`](Skills-Triggers-timer) | fixed tick-count interval scheduling. |
 | [`cron`](Skills-Triggers-cron) | wall-clock scheduling via a standard Unix 5-field cron expression. |
 | [`serverStorageUpdate`](Skills-Triggers-serverStorageUpdate) | fires when a watched database row or file changes, including changes made by something other than StarScript. |
+| [`redisSignal`](Skills-Triggers-redisSignal) | fires on Redis key notifications or Pub/Sub channel messages, with key, pattern and operation filters. |
 | [`resourcePackResponse`](Skills-Triggers-resourcePackResponse) | fires on a resource-pack response packet, with the specific pack's id (needs PacketEvents). |
 | [`biomeSwapped`](Skills-Triggers-biomeSwapped) | fires when `changebiome` actually mutates real world biome data, including a temporary change's rollback. |
 | [`permissionUpdate`](Skills-Triggers-permissionUpdate) | fires whenever a player's effective permissions are recalculated (needs LuckPerms). |

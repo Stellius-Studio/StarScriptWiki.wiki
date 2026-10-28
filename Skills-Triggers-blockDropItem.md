@@ -68,3 +68,4 @@ FortuneStone:
 - [`addlootitem`](Skills-Mechanics-addlootitem) / [`removelootitem`](Skills-Mechanics-removelootitem) / [`clearlootitems`](Skills-Mechanics-clearlootitems) / [`getlootitems`](Skills-Mechanics-getlootitems): edit the pending drop list this trigger exposes.
 - [`haslootitem`](Skills-Conditions-haslootitem): check the pending drop list without editing it.
 - [`~onLootGenerate`](Skills-Triggers-lootGenerate) / [`~onEntityLootGenerate`](Skills-Triggers-entityLootGenerate): the block/container-loot-table and entity-death-drops counterparts.
+

@@ -60,6 +60,48 @@ actually contains always comes from which sibling sections (`Furnace:`, `Anvil:`
 ...) the script declares, never from `Type:`.
 
 
+## Values from the opening skill
+
+In the current development build, both editions can show values computed before
+`openstarmenu` (or another `open<Archetype>` mechanic) runs. A title, icon display name or
+lore line containing `<skill.var.NAME>` is resolved once using that opening cast and the
+recipient player. Each viewer receives a separate presentation snapshot; the shared
+script/menu definition is unchanged.
+
+```yaml
+WalletMenu:
+  Commands:
+  - name: walletmenu
+  Skills:
+  - getstorage{key=coins;var=coins;default=0}
+  - openstarmenu{name=WalletMenu} @self
+  Menu:
+    Display: '<gold>Wallet: <skill.var.coins>'
+    Size: 9
+    Schema: ['W . . . . . . . .']
+    Icons:
+      Wallet:
+        Mapping: W
+        Material: EMERALD
+        Display: '<green>Your wallet'
+        Lore: ['<gray>Coins: <skill.var.coins>']
+```
+
+Reopening computes a new snapshot. These cast values are not a live balance subscription;
+an already-open menu can show its opening values until it is reopened. All animation-frame
+text containing cast variables is snapshotted too. Text without cast variables retains the
+existing viewer/animation placeholder path.
+
+This affects presentation only. Item materials/models, layouts, click skill lines and
+click conditions are not substituted from the opening cast. Actions still evaluate their
+own current permissions, prices and state when clicked. No opening `SkillMetadata` is
+retained by the menu. Native Java callers using the existing two-argument
+`MenuOpener.open(player, script)` keep the previous context-free behavior; the new
+three-argument overload accepts an opening cast.
+
+For constructor-time prices, command definitions and menu structures from a separate
+`config.yml`, see [Script Configuration](Script-Configuration).
+
 ## `Icons:`
 Each `Icons:` entry is one button/decoration, keyed by a descriptive name (used in
 [`~onMenuIconClick`](Skills-Triggers-menuIconClick)'s `icon=` filter and error messages) and

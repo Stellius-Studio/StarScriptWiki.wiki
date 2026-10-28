@@ -39,7 +39,7 @@ WatchArenaState:
 
 WatchSharedVariables:
   Skills:
-  - consolemessage{m="Redis variable changed: <skill.var.event-key>"} ~onRedisSignal{keypattern=starscript:var:*;event=hset,del}
+  - consolemessage{m="Redis variable changed <skill.var.event-key>"} ~onRedisSignal{keypattern=starscript:var:*;event=hset,del}
 ```
 
 Redis key names are case sensitive. `key=` matches a literal key, including any

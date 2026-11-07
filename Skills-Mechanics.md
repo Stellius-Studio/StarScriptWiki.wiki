@@ -259,6 +259,7 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 | [`unmarklootchest`](Skills-Mechanics-unmarklootchest) | removes a marklootchest marker. |
 | [`cancelblockbreak`](Skills-Mechanics-cancelblockbreak) | prevents a block from breaking at all. |
 | [`cancelblockdrops`](Skills-Mechanics-cancelblockdrops) | lets a block break while suppressing its vanilla drops and/or experience. |
+| [`setsystemmessage`](Skills-Mechanics-setsystemmessage) | rewrites or hides the join/quit/death message of the running event. |
 
 
 ## Server list

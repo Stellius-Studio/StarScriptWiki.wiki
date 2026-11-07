@@ -25,6 +25,7 @@ functions and collections.
 | [Workflow stage graph and Studio run inspector](Workflows#premium-studio-tools) | Unavailable | Included |
 | [Functions and return values](Skills-Functions), [collections](Skills-Mechanics-collection) | Included | Included |
 | [Built-in targeters](Skills-Targeters#built-in-targeters) and aliases | Included | Included |
+| [Geometry shapes](Skills-Targeters-geometry) and [black/white image maps](Skills-Targeters-imagemap), 1.1.5.0+ | Included | Included |
 | [Custom targeters defined in YAML](Skills-Targeters#defining-your-own-targeter) | Included | Included |
 | [Scripts inside MythicMobs packs](Skills-PackScripts) | Included | Included |
 | [Addon API and managed addons](AddonAPI) | Included | Included |
@@ -45,6 +46,8 @@ functions and collections.
 | [Built-in Studio panel](Web-Editor) | Unavailable | Included |
 | [Visual scripting graphs](Visual-Graphs) in the normal editor | Unavailable | Included |
 | [Scenario Lab](Scenario-Lab): script and combat simulations, optional checks, replay and test reports | Unavailable | Included |
+| [Particle skill preview](Particle-Skill-Preview): captured sprites, geometry/image masks, model synchronization and GIFs, 1.1.6.0+ | Unavailable | Included |
+| [Studio creators](Studio-Creators): MOTDs, heads, banners and display entities, 1.1.7.0+ | Unavailable | Included |
 | [One-use Studio login links](Web-Editor#commands-and-private-login-links) with `/ss editor` | Unavailable | Included |
 | [Live skill calls and resolved variable values](Live-Debug) | Unavailable | Included |
 | [Script and Mythic skill snapshots](Skill-Snapshots) with `/ss snapshot` | Unavailable | Included |
@@ -201,6 +204,8 @@ Free includes only settings for Free features. Shared settings have the same def
 | File or setting | Free | Premium |
 |---|---|---|
 | Main `config.yml` | Shared settings, including `EditorAPI` | Shared settings plus `LocalEditor`, `LiveDebug`, `Profiler`, `Web`, `Geyser`, `Extensions`, `DevAutoReload` and `DevelopmentSnapshots` |
+| [`Targeters.Geometry` / `Targeters.ImageMap`](Skills-Targeters-patternplacement#configuration-and-lifecycle) in main `config.yml` | Shared pattern limits | Same shared limits |
+| [`images/`](Skills-Targeters-imagemap) | Local PNG/JPEG/BMP image masks | Same local image masks |
 | `web/config.yml` | Not bundled or created | Created when `Web.Enabled` is `true` |
 | `web/files/`, `web/downloads/`, `web/host-cache/` | Not created | Created when Web starts |
 | `geyser/forms.yml` | Not bundled or created | Created when `Geyser.Enabled` is `true` |

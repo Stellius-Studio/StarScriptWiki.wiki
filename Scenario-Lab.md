@@ -1129,3 +1129,14 @@ and `2` means an input or API error. A running Premium API listener is required;
 the runner does not boot a server or cast skills in-game.
 
 See [Editor API](Editor-API) for authentication and connection settings.
+
+## Particle skill preview
+
+In **Premium 1.1.6.0+**, open **Textures → Animation preview → Skill effects** to capture
+a skill from the editor or workspace and replay its particles with a model or by themselves.
+Scenario Lab reports containing particle events also offer this 3D preview. Colors, delays,
+repeats and geometry/image targeters share the same timeline as model animation.
+
+[Particle Skill Preview](Particle-Skill-Preview) covers sprite capture from the existing
+Minecraft assets, image masks, coverage limits, GIF export and saved replay snapshots.
+**Open skill simulation draft** carries captured inputs back here without running or casting.

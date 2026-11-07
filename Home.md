@@ -48,6 +48,8 @@ Getting Started
 -   [Web Editor](Web-Editor): edit and create YAML scripts in the Premium panel, or connect an external panel through the [Editor API](Editor-API) on either edition.
 -   [Visual Graphs](Visual-Graphs): build scripts and reusable skills with connected nodes in Premium Studio.
 -   [Scenario Lab](Scenario-Lab): simulate scripts and combat, inspect the results and add optional checks (Premium).
+-   [Particle Skill Preview](Particle-Skill-Preview): play captured particle skills alongside models, including colors, geometry and image masks (Premium, 1.1.6.0+).
+-   [Studio Creators](Studio-Creators): design MOTDs, heads, banners and display entities with draft previews (Premium, 1.1.7.0+).
 -   [Script Profiler](Script-Profiler): inspect aggregate and per-script timings, component hotspots, call trees, flame graphs and sampled Java stacks (Premium).
 -   [Live Debugging](Live-Debug): follow skill calls and resolved variable values in Studio, including supported MythicEnchants, Crucible and RPG execution (Premium).
 -   [Skill Snapshots](Skill-Snapshots): log variables, observed conditions and effect state around a script or MythicMobs skill cast (StarScript Premium).
@@ -63,6 +65,8 @@ Getting Started
 -   [Advanced Mechanics](Advanced-Mechanics): detailed collections, Java method calls, object creation, fields, Java conditions and inline JavaScript guides with worked examples.
 -   [Conditions](Skills-Conditions): StarScript's custom conditions.
 -   [Targeters](Skills-Targeters): StarScript's custom targeters.
+-   [Particle Geometry](Skills-Targeters-geometry): sixteen named shapes using MythicMobs' native particle mechanic (both editions, 1.1.5.0+).
+-   [Black/White Image Maps](Skills-Targeters-imagemap): cached local image masks, thresholding and point sampling (both editions, 1.1.5.0+).
 -   [Menus](Skills-Menus): GUI scripts: the `Menu:` schema, functional archetypes (furnace/anvil/workbench/...), and augments.
 -   [Extension Scripting](Skills-extensions): write your own mechanics/conditions/targeters in Java or JavaScript, or call Java directly from a script (Premium).
 -   [Placeholders](Skills-Placeholders): StarScript's placeholders.

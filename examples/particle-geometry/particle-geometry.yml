@@ -1,0 +1,39 @@
+# Optional examples. Copy to MythicMobs/Skills and reload MM to try them.
+# StarScript registers the targeters. MM's own particle mechanic renders every point.
+# Keep amount=1 and zero spread/speed to see the sampled geometry clearly.
+
+Geometry_Atom:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @geometry{shape=atom;rings=3;rad=6;points=192;oy=2}
+
+Geometry_TorusKnot:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @geometry{shape=torusknot;rad=3;tube=1;p=2;q=3;points=256;oy=3}
+
+Geometry_Heart:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @geometry{shape=heart;rad=3;height=6;points=160;oy=3}
+
+Geometry_DNA:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @geometry{shape=dna;rad=2;height=8;turns=3;strands=2;rungs=12;points=512;oy=4}
+
+Geometry_Star:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @geometry{shape=star;petals=5;ratio=0.4;rad=4;points=160;rx=90;oy=3}
+
+Geometry_Butterfly:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @geometry{shape=butterfly;rad=4;height=6;points=320;oy=3}
+
+# First copy the supplied sigil-mask.png into plugins/StarScript/images/examples/.
+# /ss reload refreshes the image cache asynchronously. Wait for the image-load log.
+Geometry_ImageBlack:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @imagemap{file=examples/sigil-mask.png;width=8;threshold=128;points=1024;plane=xy;oy=4}
+
+# Use this variant for white foreground pixels on a black image.
+# Copy the supplied sigil-mask-white.png to the same images/examples/ folder.
+Geometry_ImageWhite:
+  Skills:
+  - particles{particle=end_rod;amount=1;hS=0;vS=0;speed=0;y=0} @imagemap{file=examples/sigil-mask-white.png;width=8;threshold=128;invert=true;points=1024;plane=xy;oy=4}

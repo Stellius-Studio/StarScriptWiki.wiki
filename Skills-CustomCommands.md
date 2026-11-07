@@ -33,8 +33,10 @@ A script can register more than one command by listing multiple entries under `C
 | aliases | A single alias string, or a list of them. | (none) |
 | cooldown | Seconds between uses, per sender (player UUID, or a shared console cooldown). `0` = no cooldown. | `0` |
 | console | Whether console can run this command. `false` restricts it to players only. | `true` |
-| tabcomplete | Map of argument position (1-based) → suggestion. Either `@players` (online player names) or a `\|`-separated literal list (e.g. `"gold\|diamond\|emerald"`). | (none) |
-| usage | Usage message, also exposed as `<skill.var.usage>`. Invalid typed arguments show it automatically. Raw commands decide when to display it. | Generated from argument declarations, otherwise `/<name>` |
+| tabcomplete | Map of argument position (1-based) → suggestions. Accepts `@players` (online player names), a YAML list, or a literal list separated by `\|` or `,` (e.g. `"gold,diamond,emerald"`). Placeholders are resolved for the player typing, and a list variable such as `<caster.var.pets>` is expanded into its elements. | (none) |
+| usage | MiniMessage usage message. `<skill.var.usage>` exposes it with tags stripped. Invalid typed arguments show it automatically. Raw commands decide when to display it. | Generated from argument declarations, otherwise `/<name>` |
+| description | MiniMessage description shown in `/help`. | (none) |
+| no-permission | MiniMessage sent to a sender lacking `permission`. Placeholders resolve for players. Setting it makes the command visible in tab-complete to everyone (the permission is still enforced when run), otherwise Paper hides it from players without the node. | `You do not have permission to use this command.` |
 | arguments | Ordered typed argument definitions. `[]` explicitly enforces no arguments. | Raw arguments unless the name declares shorthand arguments |
 
 

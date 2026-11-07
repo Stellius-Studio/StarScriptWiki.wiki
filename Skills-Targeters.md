@@ -6,6 +6,20 @@ wrapping one or more base targeters and combining their entities.
 
 See [Free and Premium](Free-and-Premium) for the edition comparison.
 
+## Particle geometry and images
+
+StarScript 1.1.5.0 adds two built-in location targeters in **Free and Premium**:
+
+- [`@geometry`](Skills-Targeters-geometry): sixteen named shapes, including atom, torus,
+  torus knots, DNA, hearts, stars and butterflies.
+- [`@imagemap`](Skills-Targeters-imagemap): local black/white image masks with threshold,
+  inversion, transparency handling and bounded point sampling.
+
+Use MythicMobs' native particle mechanic to render their points. See
+[Pattern placement and limits](Skills-Targeters-patternplacement) for shared centers,
+rotations, scale, point budgets and main configuration. These targeters register
+automatically; they are not YAML entity-union definitions.
+
 ## Targeting stored values
 
 [`@Value{var=name}`](Skills-Targeters-Value) resolves a player/entity value, UUID or list
@@ -100,6 +114,8 @@ Real implemented targeters (not YAML compositions of existing ones) StarScript a
 
 | Targeter | Description |
 |----------|-------------|
+| [`geometry`](Skills-Targeters-geometry) (`@ssgeometry`) | Sixteen bounded location patterns with shared placement. |
+| [`imagemap`](Skills-Targeters-imagemap) (`@ssimagemap`) | Cached local black/white image masks mapped to locations. |
 | [`onlineplayers`](Skills-Targeters-onlineplayers) | Online players in every game mode. |
 | [`clienttype`](Skills-Targeters-clienttype) | Online players filtered by client type and version through PacketEvents. |
 | [`droppedItems`](Skills-Targeters-droppeditems) (`@droppeditem`) | item entities from inventory drops, death loot, or a `dropslot` on-drop callback. |

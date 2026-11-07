@@ -49,6 +49,7 @@ Every script command execution exposes these, readable via `<skill.var.NAME>`:
 | args | The full argument string, space-joined |
 | arg-count | Number of arguments passed |
 | arg-1, arg-2, ... | Each individual argument, 1-indexed |
+| command, route, route-count, route-1, ... | Which declared command route ran; see [Route variables](#route-variables) |
 | usage | This command's usage string (the `usage:` field, or `/<name>` if unset) |
 
 The caster/trigger context is the player who ran the command, or a spawn-anchored non-entity
@@ -171,6 +172,34 @@ as text.
 
 Original `args`, `arg-count` and `arg-1` variables retain Bukkit's raw tokens, including
 literal subcommands. Named arguments also feed matching [Parameters](Skills-Functions).
+
+### Route variables
+
+When several routes share one root, the script can tell which one ran without counting
+positional arguments. Route variables describe the *declared* literal words, never what the
+sender typed, so they are separate from the `arg-*` fields and are always set (even on a
+single-route or raw command, where they are empty / `0`).
+
+| Variable | Value for `/forge rename <name:text>` |
+|----------|----------------------------------------|
+| command | `forge` (the root name) |
+| route | `rename` (all declared literals joined by a space; empty for the bare root) |
+| route-count | `1` |
+| route-1, route-2, ... | `rename` (each declared literal, 1-indexed, in declared casing) |
+
+```yaml
+ForgeCommands:
+  Commands:
+  - name: forge rename <name:text>
+  - name: forge improve [level:int=1]
+  Skills:
+  - skill{s=ForgeRename} ?CompareValues{val1=<skill.var.route-1>;val2=rename;op=EQUALS}
+  - skill{s=ForgeImprove} ?CompareValues{val1=<skill.var.route-1>;val2=improve;op=EQUALS}
+```
+
+Matching of the typed word is case-insensitive, but `route-1` always carries the declared
+spelling, so comparing against it is safe. These variables are additive: `arg-*`, `args`
+and `arg-count` are unchanged.
 
 ## See Also
 

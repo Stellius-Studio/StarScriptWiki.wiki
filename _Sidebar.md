@@ -38,6 +38,7 @@
 
 **Additions**
 - [Mechanics](Skills-Mechanics)
+- [Change the Inherited Target (skilltgt)](Skills-Mechanics-skilltgt)
 - [Per-player Fake Blocks and Entities](Skills-FakeVisuals)
 - [Reusable Block Maps](Skills-Mechanics-mapblocks)
 - [Generator Formation Materials](Skills-Mechanics-setblockform)

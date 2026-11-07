@@ -11,6 +11,12 @@ packs (see [Pack Scripts](Skills-PackScripts)), so a script/targeter/compound-tr
 extension bundle can ship alongside a pack's `Mobs:`/`Skills:`/etc. content instead of StarScript's
 own data folder.
 
+Mobs, items and MythicMobs skill files can call a script with `skill{s=ScriptName}`.
+MythicMobs loads its files before StarScript registers scripts, so at startup and after
+`/mm reload` it prints `Could not find MetaSkill ScriptName` for those lines. StarScript then
+links them as soon as the scripts load and logs `Linked N MythicMobs skill{s=...} line(s) to
+scripts [...]`. When that line names the script, ignore the earlier warning.
+
 
 ## Basic structure
 ```yaml
@@ -84,6 +90,28 @@ tab completion) and the skill variables exposed to the script.
 A command's caster and trigger are the same player object, so `@trigger` silently self-filters
 to zero targets and the command runs with no visible effect at all, no error anywhere.
 
+## `PreSkills:`: set up the target before the checks
+
+`PreSkills:` lines run after `Conditions:` and `Cooldown:` pass but before `TargetConditions:`
+and `Skills:`. Use them to pick the target the rest of the script works on, usually with
+[skilltgt](Skills-Mechanics-skilltgt). `TargetConditions:` then checks the new target, and
+`Skills:` runs on it.
+
+```yaml
+cmd_thing:
+  PreSkills:
+  - skilltgt{t=@uuid{u=<skill.var.focus>}} ?varisset{var=focus}
+  TargetConditions:
+  - entitytype{types=PLAYER}
+  OnFailSkills:
+  - message{m="<&c>That target can't be used."} @self
+  Skills:
+  - message{m="<caster.name> picked you."}
+```
+
+When `focus` is set, the target becomes that UUID. When it isn't, the target stays as it was.
+If `TargetConditions:` fail, `OnFailSkill(s):` runs as usual. PreSkills apply to every
+`~trigger` group of the script.
 
 ## `Parameters:` and `Returns:`
 

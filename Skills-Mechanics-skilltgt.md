@@ -28,8 +28,26 @@ including conditions, delays and chance on later lines. Several `skilltgt` lines
 |-------|---------|-------------|---------|
 | target | t, targeter | Targeter that supplies the new inherited targets. May also be written after the mechanic as `skilltgt @Targeter`. | `@targeted` (no change) |
 
-Conditions written after the line (`skilltgt{t=@X} ?cond`) gate the whole rest of the skill, as they
-would on `skill{s=...}`.
+Conditions written after the line (`skilltgt{t=@X} ?cond`) decide only whether the target changes.
+When they pass, the rest of the skill runs on `@X`. When they fail, it runs on the current targets.
+The conditions are checked once, before the switch, so `?~` target conditions check the current
+targets, not the new ones. To stop the rest of the skill instead, put the condition on a separate
+`skill{s=...}` line or in the script's `Conditions:`.
+
+## With `PreSkills:`
+
+In a script, put `skilltgt` in [`PreSkills:`](Skills-Scripts) to choose the target before
+`TargetConditions:` is checked:
+
+```yaml
+cmd_thing:
+  PreSkills:
+  - skilltgt{t=@uuid{u=<skill.var.focus>}} ?varisset{var=focus}
+  TargetConditions:
+  - entitytype{types=PLAYER}
+  Skills:
+  - message{m="<caster.name> picked you."}
+```
 
 ## Notes
 
@@ -45,6 +63,7 @@ would on `skill{s=...}`.
 - Targeters such as `@PIR` resolve exactly as they do on a `skill{}` hop, so their search center is
   the hopped skill's origin, not necessarily the previous target.
 - A `Cooldown:`/`Conditions:` on the script applies once, to the start of the script, not to each tail.
+  `TargetConditions:` is checked against the starting target, unless the `skilltgt` is in `PreSkills:`.
 
 ## See Also
 

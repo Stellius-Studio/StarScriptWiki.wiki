@@ -8,14 +8,16 @@ the message. On a `delay=`ed, `ready=true` or otherwise deferred run the message
 so the mechanic reports `CONDITION_FAILED` and changes nothing. Gate it behind a `?condition`
 (permission, meta, ...) to get per-player variants.
 
-Aliases `setjoinmessage`, `setquitmessage` and `setdeathmessage` pin `type=` so they can never
-rewrite the wrong message.
+Aliases `setjoinmsg`, `setquitmsg` and `setdeathmsg` pin the mechanic to the join, quit or death message, using the same
+`message=`/`m=` syntax as MythicRPG's `setJoinMessage`/`SetQuitMessage`, so scripts written for
+either read the same (`setdeathmsg` follows the same pattern). They are deliberately not named `setjoinmessage`/`setquitmessage`, which
+MythicRPG owns. You can also pin with `type=`.
 
 
 ## Config
 | Option | Aliases | Default | Description |
 |--------|---------|---------|-------------|
-| `message` | `msg`, `text` | none | The new message, MiniMessage. Placeholders resolve against the event's player. Required unless `hide=true`. |
+| `message` | `m`, `msg`, `text` | none | The new message, MiniMessage. Placeholders resolve against the event's player. Required unless `hide=true`. |
 | `hide` | `suppress` | `false` | Suppress the message entirely. |
 | `type` | | any | `join`, `quit` or `death`. Only act when the running event is of that kind. |
 
@@ -25,13 +27,13 @@ rewrite the wrong message.
 # Players arriving from another server get a custom join message; admins join silently.
 Skills:
 - setsystemmessage{type=join;hide=true} @trigger ~onJoin -hasPermission{node=join.silent}
-- setjoinmessage{message="<yellow><player.name> arrived from the hub"} @trigger ~onJoin -hasPermission{node=join.arrived}
+- setjoinmsg{m="<yellow><player.name> arrived from the hub"} @trigger ~onJoin -hasPermission{node=join.arrived}
 ```
 
 ```yaml
 # Keep "left the game" for everyone except players with a custom departure line.
 Skills:
-- setquitmessage{message="<yellow><player.name> departed to another server"} @trigger ~onQuit -hasPermission{node=quit.departed}
+- setquitmsg{m="<yellow><player.name> departed to another server"} @trigger ~onQuit -hasPermission{node=quit.departed}
 ```
 
 

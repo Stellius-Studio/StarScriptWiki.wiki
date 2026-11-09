@@ -132,8 +132,20 @@ exact origin in `AllowedOrigins`; no wildcard is used. No external panel service
 1. Open a file from the left sidebar. Use the search box to narrow the list.
 2. Make your changes. **Validate draft** checks the current text without saving or running it.
 3. Press **Save** or **Ctrl+S**. This writes the file but does not reload scripts.
+   Ctrl+S works from anywhere on the Editor page, including the file list and Problems.
 4. For StarScript files, **Validate saved StarScript** checks the files on disk using StarScript's validator.
 5. Use **Reload StarScript** for StarScript changes or **Reload MythicMobs** for MythicMobs and its pack content. Use an addon's own reload command when you only want to reload that addon. Check the server console for reload errors.
+
+The line under the editor says where the file stands in one sentence, for example
+"Saved · reload StarScript to apply it". The chips below it show each step:
+**Validated**, **Problems found** or **Validation out of date**; **Saved** or
+**Not saved**; and **Not reloaded**, **Reloading…** or **Live**. An error message
+stays until you dismiss it or the same action next succeeds.
+
+Right-click a file in the sidebar, or use the **⋯** on its row, to open, rename,
+move, duplicate or delete it. Folders have a menu too: **New definition here…**
+opens the New dialog with the path set to that folder, and **Expand** or
+**Collapse everything inside** opens or closes the whole branch.
 
 **New** lets you choose a starting point and preview its YAML before creating a draft:
 
@@ -341,6 +353,11 @@ Out-of-range values are clamped. These controls are supplied only in Premium's c
 
 ## Connection troubleshooting
 
+While the server is unreachable or your session has expired, a banner under
+Studio's header says so and what still works. Your drafts stay open. After an
+expiry, its **Sign in again** button opens the login dialog; the banner goes away
+once the connection is back.
+
 - **Connection refused:** run `/ss editor status`, then `/ss editor start` if it is stopped.
   Check the console for bind errors. In a container, bind to an available container
   interface and forward the allocated external port to the listener. An open firewall
@@ -352,6 +369,8 @@ Out-of-range values are clamped. These controls are supplied only in Premium's c
   as user activity. Start it again and obtain a fresh login link.
 - **The link expired or was already used:** run `/ss editor` again. Recover local drafts
   after reconnecting; never paste an old session token into a URL.
+- **A Diagnostics tool is dimmed:** hover or select it to see what is missing, such as a
+  server switch, Premium or the `debug` permission.
 
 ## Refresh the suggestion catalog locally
 
@@ -382,6 +401,8 @@ directories must exist; a failed import leaves the previous catalog in place.
 
 ## See also
 
+- [Visual Graphs](Visual-Graphs): edit a draft as connected nodes.
+- [Model Studio](Model-Studio): edit Model Engine blueprints and emissive textures.
 - [Script Profiler](Script-Profiler): inspect script totals and slow components.
 - [Live Debugging](Live-Debug): follow skill calls and resolved variable values.
 - [Editor API](Editor-API): integrate an external panel.

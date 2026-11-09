@@ -232,7 +232,7 @@ definition.
 
 Under **Diagnostics → Workflows**, filter runs by definition, scope, owner or
 status. Select a run to see its stage, objective counts, deadline, revision,
-recovery reason and history. History has 50 events per page. **Export snapshot**
+recovery reason and history. History has 50 events per page. **Download snapshot**
 includes the selected run and the history page currently displayed, with that
 page's offset and the total number of events.
 
@@ -242,13 +242,17 @@ to inspect a run without the display updating.
 To use **Start a workflow**, enter its definition and owner key. Tick **Restart a
 repeatable workflow** to start a finished repeatable run again. This cannot reset
 a nonrepeatable quest. Supply an actor UUID when the entry skill needs an online
-player as its context.
+player as its context. UUID fields suggest online players by name, and **Copy**
+buttons copy a run's ID, owner key and request ID.
 
 Viewing runs requires Premium and the editor's `read` and `debug` permissions.
 Starting, signalling, moving, cancelling or recovering a run also requires `write`
 and enabled editor writes. Studio submits the run's revision and a request UUID
 with each change. If a response is lost, use **Check request** to look up the
-result; Studio will not automatically submit the change again.
+result; Studio will not automatically submit the change again. **Cancel run**,
+**Move stage** and **Apply recovery** ask you to confirm first, naming the run, its
+owner and its current stage. When an action is unavailable, a line beside the
+buttons says why.
 
 Free users can configure workflows in YAML and manage them through mechanics and
 commands.

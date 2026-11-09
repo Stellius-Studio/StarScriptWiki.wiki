@@ -90,12 +90,20 @@ tab completion) and the skill variables exposed to the script.
 A command's caster and trigger are the same player object, so `@trigger` silently self-filters
 to zero targets and the command runs with no visible effect at all, no error anywhere.
 
-## `PreSkills:`: set up the target before the checks
+## `PreSkills:`: run skills before everything else
 
-`PreSkills:` lines run after `Conditions:` and `Cooldown:` pass but before `TargetConditions:`
-and `Skills:`. Use them to pick the target the rest of the script works on, usually with
-[skilltgt](Skills-Mechanics-skilltgt). `TargetConditions:` then checks the new target, and
-`Skills:` runs on it.
+`PreSkills:` lines run first, before `Conditions:`, `Cooldown:`, `TriggerConditions:`,
+`TargetConditions:` and `Skills:`. Use them to do setup work, such as setting variables or
+picking the target the rest of the script works on, usually with
+[skilltgt](Skills-Mechanics-skilltgt). The checks then run after them, `TargetConditions:`
+against the new target, and `Skills:` runs on it.
+
+Because PreSkills run on every trigger, even ones that would fail a condition or be on cooldown,
+keep them cheap, or guard individual lines with a `?condition`.
+
+To skip PreSkills while the script is cooling down, add `PreSkillsRespectCooldown: true`. The
+`Cooldown:` check (and `OnCooldownSkill(s):`) then happens before PreSkills, and everything else
+(`TriggerConditions:`, `Conditions:`, `TargetConditions:`) still happens after them.
 
 ```yaml
 cmd_thing:
@@ -110,7 +118,7 @@ cmd_thing:
 ```
 
 When `focus` is set, the target becomes that UUID. When it isn't, the target stays as it was.
-If `TargetConditions:` fail, `OnFailSkill(s):` runs as usual. PreSkills apply to every
+If the checks fail, `OnFailSkill(s):` (or `OnCooldownSkill(s):` for a cooldown) runs as usual. PreSkills apply to every
 `~trigger` group of the script.
 
 ## `Parameters:` and `Returns:`

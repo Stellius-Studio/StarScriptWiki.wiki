@@ -12,6 +12,7 @@
 - [Scenario Lab (Premium)](Scenario-Lab)
 - [Particle Skill Preview (Premium)](Particle-Skill-Preview)
 - [Studio Creators (Premium)](Studio-Creators)
+- [Model Studio (Premium)](Model-Studio)
 - [Editor API](Editor-API)
 - [Skill Snapshots (Premium)](Skill-Snapshots)
 - [Paper and Spigot](Paper-and-Spigot)

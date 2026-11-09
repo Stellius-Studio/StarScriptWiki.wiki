@@ -50,6 +50,7 @@ Getting Started
 -   [Scenario Lab](Scenario-Lab): simulate scripts and combat, inspect the results and add optional checks (Premium).
 -   [Particle Skill Preview](Particle-Skill-Preview): play captured particle skills alongside models, including colors, geometry and image masks (Premium, 1.1.6.0+).
 -   [Studio Creators](Studio-Creators): design MOTDs, heads, banners and display entities with draft previews (Premium, 1.1.7.0+).
+-   [Model Studio](Model-Studio): edit Model Engine blueprints, set emissive textures and preview the glow (Premium).
 -   [Script Profiler](Script-Profiler): inspect aggregate and per-script timings, component hotspots, call trees, flame graphs and sampled Java stacks (Premium).
 -   [Live Debugging](Live-Debug): follow skill calls and resolved variable values in Studio, including supported MythicEnchants, Crucible and RPG execution (Premium).
 -   [Skill Snapshots](Skill-Snapshots): log variables, observed conditions and effect state around a script or MythicMobs skill cast (StarScript Premium).

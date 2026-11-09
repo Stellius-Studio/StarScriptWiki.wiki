@@ -14,7 +14,8 @@ a skill through its calls or check what a value such as `<skill.var.damage>` con
 4. Click **Start capture**, then use the command, hit the mob, or trigger the event
    you want to check.
 
-Starting a capture does not cast anything. Run the skill normally while it records.
+Starting a capture does not cast anything. Run the skill normally while it records;
+the status shows elapsed and total time.
 Click **Stop** to finish early, or **Download capture** to save the output as JSON.
 
 Only one capture can run at a time. It belongs to the session that started it;
@@ -46,7 +47,8 @@ their own behavior.
 Use your loaded skill, item, spell or enchantment IDs. Names are case-insensitive,
 but must match in full; display names and patterns such as `Fire*` do not work.
 
-The optional **Caster UUID** field narrows the capture to one entity. For a mob's
+The optional **Caster UUID** field narrows the capture to one entity, and suggests
+online players by name. For a mob's
 `~onDamaged` skill, the caster is the mob, even when a player caused the damage.
 Leave this field empty if you are unsure which entity is casting.
 
@@ -157,7 +159,7 @@ includes every retained event.
 | **Search** | Filters skills, source text, variables and values, and opens matching casts. |
 | **Follow output** | Scrolls to the newest row. |
 | **Pause display** | Freezes the view while recording continues. |
-| **Clear display** | Clears this browser's rows without stopping the capture. |
+| **Discard captured events** | Clears this browser's rows without stopping the capture. Asks you to confirm first. |
 | **Download capture** | Saves all retained events, including collapsed steps and hidden values. |
 
 To stop collecting values, stop the capture and start again with **Capture variable

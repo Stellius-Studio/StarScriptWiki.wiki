@@ -75,7 +75,10 @@ entities have a physics profile. The report flags behavior it cannot simulate.
 4. Set the observation duration and click **Cast skill**. The server casts it once,
    using its normal conditions, cooldowns and side effects.
    The player and target must still be available when dispatch begins.
-5. Inspect the dispatch result and execution log, or **Export observation** to JSON.
+   Only the **Cast skill** button casts; pressing Enter in a field does not. The
+   first cast of a skill, caster and target asks you to confirm, and repeating
+   that same cast does not ask again.
+5. Inspect the dispatch result and execution log, or **Download observation** to JSON.
 
 Live casts can change players and the world. They use the currently loaded server
 definition. Save and reload editor changes first; simulation sources and unsaved
@@ -459,14 +462,24 @@ textures. They change the preview's appearance; simulation time and conditions
 use the suite's clock. The world sky is procedural. Weather, client shaders and
 biome lighting need an in-game check.
 
-Blockbench textures with `render_mode: emissive` preserve their alpha-based
-emission mask: visible low-alpha pixels stay brighter while opaque pixels retain
-ordinary lighting. Near-transparent cutouts remain hidden. Cubes with
-`light_emission` from 0 to 15 receive an approximate minimum self-light level.
-Emissive parts can stay visible at night but do not light nearby blocks. Model Engine
-does not apply these Blockbench fields directly, so the preview warns that the
-in-game appearance may differ. Check glow outlines, custom glow metadata, PBR
-channels and additive materials in game. Bloom and dynamic lights are not rendered.
+Textures set to the Blockbench **Emissive** render mode (`render_mode: emissive`)
+are drawn the way Model Engine draws them: every face using the texture glows at
+full light, day or night. Set the mode in [Model Studio](Model-Studio#make-a-texture-glow)
+or in Blockbench. **Emissive textures** under Preview settings chooses the look,
+matching Model Engine's `Model-Generator.Emissive-Mode`:
+
+- **Vanilla** (`VANILLA`, the default): glowing faces keep Minecraft's face shading.
+- **Fullbright** (`FULLBRIGHT`): glowing faces are flat and fully lit, like the
+  Blockbench preview. In game this needs `Create-Shader: true` and a 1.21.6 or
+  newer client; 1.21.2 to 1.21.5 clients still see the Vanilla look.
+
+The choice is a preference for this browser, shared with Model Studio. It is not
+stored in the draft and does not read or change the server's setting. Cubes with
+`light_emission` from 0 to 15 receive an approximate minimum self-light level;
+Model Engine does not import that field. Emissive parts do not light nearby
+blocks. Model Engine builds without emissive texture support ignore the render
+mode. Check glow outlines, custom glow metadata, PBR channels and additive
+materials in game. Bloom and dynamic lights are not rendered.
 
 Each image is limited to 4 megapixels and 4,096 pixels per side. Model PNGs share
 an 8-megapixel decoded-image budget. Terrain images and grass tinting use a

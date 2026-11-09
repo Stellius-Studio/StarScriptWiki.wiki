@@ -64,6 +64,7 @@ cmd_thing:
   the hopped skill's origin, not necessarily the previous target.
 - A `Cooldown:`/`Conditions:` on the script applies once, to the start of the script, not to each tail.
   `TargetConditions:` is checked against the starting target, unless the `skilltgt` is in `PreSkills:`.
+  `PreSkills:` themselves run before `Conditions:` and `Cooldown:`.
 
 ## See Also
 

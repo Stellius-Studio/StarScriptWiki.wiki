@@ -40,11 +40,22 @@ only changes their order; it does not add a delay or change their event filters.
 
 The inspector's **↑ / ↓** buttons and **Alt + ↑ / ↓** on a focused node also change
 order. Use **Duplicate** to copy a node and **Remove** to delete it. A YAML alias
-cannot be moved before the anchor it references.
+cannot be moved before the anchor it references. With focus in the graph, Ctrl+Z
+undoes, Ctrl+Y or Ctrl+Shift+Z redoes, and Delete or Backspace removes the selected
+node. While you type in a field, those keys edit the text as usual.
 
 Drag node headings to arrange the canvas, drag empty space to pan, and use **− / +**
-to zoom. **Arrange** restores the vertical layout. Node positions are local to the
-view and do not affect the script. Lists with more than 60 nodes are split into pages.
+or Ctrl+wheel to zoom; Ctrl+wheel zooms around the pointer. **Fit** zooms and scrolls
+so every node is visible, never above 100%. Nodes you drag keep their place when you
+add, remove or reorder steps, and Studio remembers the arrangement for each file in
+this browser. **Arrange** returns the nodes to the default layout. Node positions do
+not affect the script and are never saved to the server. Lists with more than 60
+nodes are split into pages.
+
+**Hide side panels** gives the catalog's and the inspector's space to the canvas,
+which helps on a small window or with a large text size. **Show side panels** brings
+them back. The choice covers script and workflow graphs and is remembered in this
+browser.
 
 ## Reusable skills
 
@@ -113,6 +124,12 @@ Connect stages to set what happens next:
   destination instead of the stage's `Next`.
 - **Deadline** arrows show where `OnTimeout` leads after `DeadlineSeconds`.
 - Use `$complete` or `$fail` to end the workflow.
+
+The stage view has the same **Fit**, Ctrl+wheel zoom and **Hide side panels**
+controls. Stages are arranged in columns by how many steps they are from the start
+stage, and an ending that no stage leads to yet sits beside the other ending.
+Delete or Backspace removes the selected stage, or the objective you clicked in the
+inspector. The start stage, and a stage that others still lead to, are not removed.
 
 The entry skill runs once each time a stage starts. A stage with no objectives
 continues as soon as its entry skill is dispatched; it does not wait for delayed

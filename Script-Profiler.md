@@ -29,7 +29,7 @@ when following work across multiple delayed scripts.
 
 The capture stops at its duration, when requested, or when scripts reload. Its report stays
 in memory until another capture replaces it, `/ss profile clear` clears it, or the plugin
-stops. **Export report** downloads JSON for later use with **Open report**. Nothing is uploaded
+stops. **Download report** saves JSON for later use with **Open report**. Nothing is uploaded
 to a public report service automatically.
 
 ## Read the totals
@@ -70,6 +70,10 @@ that a target was affected.
 | Call tree | Which script or mechanic called the expensive component? |
 | Flame graph | How is execution time divided among a call's children? Click a frame to focus it. |
 | Java stacks | Which Java methods were sampled during an expensive call, and was the thread running or waiting? |
+
+In the Scripts and Hotspots tables, click a column header to sort by it and click
+again to reverse. Headers stay visible while you scroll, and a note says when a long
+list is cut short. While a capture runs, its status shows elapsed and total time.
 
 Hotspots merge the same component across calling paths. The call tree keeps those paths
 separate. Mechanics, condition evaluation and checks appear with source locations; custom

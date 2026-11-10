@@ -8,8 +8,39 @@ Use `@targeted` for the hit entity. The shooter is the caster and can be address
 ## Config
 | Attribute  | Description                                                       | Default |
 |------------|-----------------------------------------------------------------------|---------|
-| projectile | Only fire if the projectile type matches (comma-separated list allowed) | any     |
+| `projectile` | Match a Paper or Spigot projectile name. Accepts a case-insensitive, comma-separated list. | any |
 
+Use the server's Bukkit entity type name, its namespaced ID, or its registered projectile
+interface name. For example, `ENDER_PEARL`, `minecraft:ender_pearl`, and `EnderPearl` all match
+an ender pearl. `projectile=ARROW,SNOWBALL` matches either type.
+
+### Projectile types
+
+| Group | Current entity type names |
+|-------|---------------------------|
+| Arrows and tridents | `ARROW`, `SPECTRAL_ARROW`, `TRIDENT` |
+| Thrown items | `EGG`, `ENDER_PEARL`, `EXPERIENCE_BOTTLE`, `LINGERING_POTION`, `SNOWBALL`, `SPLASH_POTION` |
+| Fireballs and wind charges | `BREEZE_WIND_CHARGE`, `DRAGON_FIREBALL`, `FIREBALL`, `SMALL_FIREBALL`, `WIND_CHARGE`, `WITHER_SKULL` |
+| Other projectiles | `FIREWORK_ROCKET`, `FISHING_BOBBER`, `LLAMA_SPIT`, `SHULKER_BULLET` |
+
+The available types depend on your server version. See the entity type references for
+[Paper 1.21.11](https://jd.papermc.io/paper/1.21.11/org/bukkit/entity/EntityType.html),
+[Paper 26.3](https://jd.papermc.io/paper/26.3/org/bukkit/entity/EntityType.html), or
+[Spigot](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
+
+### Compatibility names
+
+| Also accepted | Matches |
+|---------------|---------|
+| `THROWN_EXP_BOTTLE`, `THROWN_EXP_POTION`, `XP_BOTTLE`, `minecraft:xp_bottle`, `ThrownExpBottle` | `EXPERIENCE_BOTTLE` (Bottle o' Enchanting) |
+| `FIREWORK`, `FIREWORKS_ROCKET`, `minecraft:fireworks_rocket` | `FIREWORK_ROCKET` |
+| `FISHING_HOOK`, `minecraft:fishing_hook`, `FishHook` | `FISHING_BOBBER` |
+| `LARGE_FIREBALL`, `LargeFireball` | `FIREBALL` |
+| `POTION`, `minecraft:potion`, `THROWN_POTION`, `ThrownPotion` | Splash and lingering potions |
+| `TIPPED_ARROW`, `minecraft:tipped_arrow`, `TippedArrow` | Tipped arrows only. `ARROW` matches both plain and tipped arrows. |
+
+`SPLASH_POTION` and `LINGERING_POTION` also distinguish the two thrown items on servers
+that report both as `POTION`. `event-projectile` always reports the server's entity type name.
 
 ## Skill Variables
 | Variable            | Description                                                              |
@@ -22,9 +53,20 @@ Use `@targeted` for the hit entity. The shooter is the caster and can be address
 
 
 ## Examples
+Leave `projectile` out to see the type name your server reports for a hit.
+
 ```yaml
 Skills:
-- message{m="<aqua>Hit!"} @self ~onProjectileHit
+- message{m="Hit with <skill.var.event-projectile>"} @self ~onProjectileHit
+```
+
+Match only thrown Bottles o' Enchanting.
+
+```yaml
+BottleImpact:
+  Trigger: ~onProjectileHit{projectile=EXPERIENCE_BOTTLE}
+  Skills:
+  - message{m="Your experience bottle hit!"} @self
 ```
 
 The hitface vector, combined with `@targetedLocation{x=;y=;z=}`, reaches the block adjacent to

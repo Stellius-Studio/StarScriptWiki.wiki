@@ -43,6 +43,8 @@ Paths below are relative to the API listener, for example `http://127.0.0.1:8766
 | `GET /api/v1/file?root=scripts&path=welcome.yml` | `read` | `{root, path, content, revision}` and an `ETag` header. |
 | `POST /api/v1/file` | `write` | Create a YAML file; requires `If-None-Match: *`. Returns the document with status 201. |
 | `PUT /api/v1/file` | `write` | Save an existing file; requires `If-Match` containing its revision. Returns the document. |
+| `GET /api/v1/completions` | `read` | The suggestion and validation catalog for enabled plugins, with an `ETag`. Includes [catalogs supplied by installed plugins](Plugin-Catalogs). |
+| `GET /api/v1/completions/external` | `read` | Only the plugin-supplied part, with its templates. |
 | `POST /api/v1/validate` | `read` | Check draft YAML: `{valid, errors, notes}`. Does not save. |
 | `POST /api/v1/validate-saved` | `read` | Queue server validation; returns a job with status 202. |
 | `POST /api/v1/reload` | `reload` | Queue a StarScript reload; returns a job with status 202. |

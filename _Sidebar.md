@@ -14,6 +14,7 @@
 - [Studio Creators (Premium)](Studio-Creators)
 - [Model Studio (Premium)](Model-Studio)
 - [Editor API](Editor-API)
+- [Plugin Catalogs](Plugin-Catalogs)
 - [Skill Snapshots (Premium)](Skill-Snapshots)
 - [Paper and Spigot](Paper-and-Spigot)
 - [Scripts](Skills-Scripts)

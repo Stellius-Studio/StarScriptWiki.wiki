@@ -43,6 +43,49 @@ parsed. It is available in both editions; ordinary files do not need it.
   StarScript's own additions on top of MythicMobs' built-in condition set.
 
 
+## `Trigger:`: trigger the whole script
+When every line of a script belongs to one event, put the trigger on the script instead of on
+each line. This is the same `Trigger:` key MythicRPG spells use.
+
+```yaml
+beehive_harvest:
+  Hidden: true
+  Trigger: ~onInteract{action=RIGHT_CLICK_BLOCK;hand=HAND;block=[honey_level=5]}
+  Conditions:
+  - isplayer
+  - sneaking false
+  - (holding{i=GLASS_BOTTLE} || holding{i=shears} cast [ - swingarm @self ])
+  Skills:
+  - dropitem{i=EXPERIENCE 1to3} @origin
+```
+
+When the event fires, the script's `Conditions:` and `Cooldown:` are checked once, then every
+line in `Skills:` runs. There is no wrapper `skill{s=[...]}` line and no second script to call.
+
+- The value is an ordinary trigger token. It takes the same config and the same
+  [universal options](#universal-trigger-token-options) (`cancel=`, `priority=`, `delay=`, `sync=`)
+  as a token on a skill line.
+- The `~` and the `on` are optional: `~onInteract`, `onInteract` and `interact` all work.
+- Use a list to bind the script to several events:
+
+```yaml
+WelcomeBack:
+  Trigger:
+  - ~onJoin{delay=20}
+  - ~onRespawn
+  Skills:
+  - message{m="<aqua>Welcome back, <trigger.name>!"} @self
+```
+
+- `Triggers:` and `Events:` are accepted as other spellings of the same key.
+- Use either `Trigger:` or per-line `~onX` tokens in one script, not both. A script-level
+  trigger runs every line, including lines that carry their own token, so StarScript logs a
+  warning at load when a script mixes them.
+
+The condition line with `cast [ ... ]` in the first example is a
+[condition action](Skills-Conditions#condition-actions).
+
+
 ## `@self` vs `@trigger`
 MythicMobs' entity targeters silently drop the caster from their resolved target set by
 default: if a targeter resolves to an entity whose UUID equals the caster's, that entity is

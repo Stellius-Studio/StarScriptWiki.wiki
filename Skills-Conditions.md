@@ -12,6 +12,46 @@ See [Paper and Spigot](Paper-and-Spigot#items-conditions-and-saved-player-data) 
 and resource-pack timing, native state checks and Minecraft-version limits on item components.
 
 
+## Condition actions
+A condition line can end with a MythicMobs
+[condition action](https://wiki.mythiccraft.io/mythicmobs/Skills/conditions#condition-actions),
+which says what happens when the check passes or fails. StarScript supports the three actions that
+cast a skill, in `Conditions:`, `TargetConditions:`, `TriggerConditions:` and inline `?condition`
+tokens.
+
+| Action | When it casts | Does the script continue? |
+|--------|---------------|---------------------------|
+| `cast <skill>` | The condition passes. | Yes. |
+| `castinstead <skill>` | The condition passes. | No, the skill replaces the script. |
+| `orElseCast <skill>` | The condition fails. | No. |
+
+`<skill>` is a skill or script name, or an inline block of skill lines in square brackets:
+
+```yaml
+ShearBonus:
+  Trigger: ~onInteract{action=RIGHT_CLICK_BLOCK;hand=HAND;block=[honey_level=5]}
+  Conditions:
+  - holding{i=shears} orElseCast [ - message{m="<red>You need shears."} @self ]
+  - sneaking true cast SneakHarvestEffects
+  Skills:
+  - dropitem{i=EXPERIENCE 1to3} @origin
+```
+
+The action goes after the condition and its optional `true`/`false` argument.
+
+An action also works on one branch of a parenthesised `||` / `&&` condition:
+
+```yaml
+  Conditions:
+  - (holding{i=GLASS_BOTTLE} || holding{i=shears} cast [ - swingarm @self ])
+```
+
+Branches are checked left to right and checking stops as soon as the result is known. Above, the
+arm swing happens only when the player is not holding a bottle and is holding shears. A branch
+that is never checked never casts its action, so put the action on the branch you expect to
+decide the result.
+
+
 ## WorldEdit and FAWE selections
 
 | Condition | Description |

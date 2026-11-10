@@ -152,10 +152,12 @@ opens the New dialog with the path set to that folder, and **Expand** or
 - **MythicMobs mob** or **target dummy**: type, display, health, options and an empty skill list.
 - **MythicMobs item**: a sword with a display name, lore and a main-hand damage attribute.
 - **MythicCrucible skill item**: a wand with a right-click skill.
-- **MythicEnchants enchantment**: levels, supported items, enchanting costs and an attack skill.
+- **MythicEnchants**: an enchantment, an armor enchantment, a curse, a rarity tier and an
+  enchanting reagent. MythicEnchants supplies these itself, so keep it up to date.
 - A StarScript join event, command, function, empty skill or Mythic stat.
 
-Plugin templates appear only when that plugin is enabled. Set the definition name and file
+Plugin templates appear only when that plugin is enabled. A plugin can supply its own
+templates and suggestions; see [Plugin Catalogs](Plugin-Catalogs). Set the definition name and file
 path. New files go under `MythicMobs/packs`; paths are relative to that folder.
 Enchantment IDs use lowercase names, such as `my_pack:keen_edge`.
 Open a file in a pack before pressing **New** to keep the new definition in that pack;
@@ -178,7 +180,8 @@ drafts. Unsaved changes also have local recovery copies as described below.
 
 ## Suggestions and attributes
 
-Suggestions cover StarScript, MythicMobs, MythicCrucible, MythicEnchants and MythicRPG.
+Suggestions cover StarScript, MythicMobs, MythicCrucible and MythicRPG, plus any installed
+plugin that supplies its own catalog, as MythicEnchants does.
 They appear as you type; **Ctrl+Space** opens them manually, **Enter** accepts one and
 **Escape** closes the list. Each entry identifies its provider.
 
@@ -391,7 +394,7 @@ Ordinary plugin builds consume the checked-in catalog and assets without Node or
 | StarScript | Current checkout. |
 | MythicMobs | `~/Desktop/Dev_sources/mythicmobs-master`. |
 | MythicCrucible | `~/Desktop/Dev_sources/mythiccrucible-api-refactor`. |
-| MythicEnchants | `~/mench/MythicEnchants`. |
+| MythicEnchants | `~/mench/MythicEnchants`. Read, but its entries are written to that checkout's `src/main/resources/starscript/catalog.json`, which MythicEnchants supplies at runtime. |
 | MythicRPG | `~/Desktop/Dev_sources/mythicrpg-master`. |
 
 Use `-PeditorSourcesRoot=...` for a different source parent, or override individual
@@ -406,4 +409,5 @@ directories must exist; a failed import leaves the previous catalog in place.
 - [Script Profiler](Script-Profiler): inspect script totals and slow components.
 - [Live Debugging](Live-Debug): follow skill calls and resolved variable values.
 - [Editor API](Editor-API): integrate an external panel.
+- [Plugin Catalogs](Plugin-Catalogs): supply your own plugin's suggestions and templates.
 - [Free and Premium](Free-and-Premium): edition requirements.

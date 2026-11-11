@@ -2,7 +2,10 @@
 Fires when a player's projectile hits something (`ProjectileHitEvent`). The target is the hit
 entity (if any) or the hit block's location (if any).
 
-Use `@targeted` for the hit entity. The shooter is the caster and can be addressed with `@self`; it is not included among the hit targets.
+`@origin` uses the projectile's position when the server fires the hit event. For a thrown
+Bottle o' Enchanting on current Paper, that is the point of impact. Use `@targetedLocation`
+for the hit block's coordinates and `@targeted` for the hit entity. The shooter is the caster
+and can be addressed with `@self`.
 
 
 ## Config
@@ -75,7 +78,7 @@ the hit block (e.g. to remove fire the snowball put itself next to rather than t
 ```yaml
 ExtinguishImpact:
   Skills:
-  - skill{s=ExtinguishAdjacentFire} @origin{x=<skill.var.event-hitface-x>;y=<skill.var.event-hitface-y>;z=<skill.var.event-hitface-z>} ~onProjectileHit{projectile=SNOWBALL} ?variableisset{var=skill.event-hitface}
+  - skill{s=ExtinguishAdjacentFire} @targetedLocation{x=<skill.var.event-hitface-x>;y=<skill.var.event-hitface-y>;z=<skill.var.event-hitface-z>} ~onProjectileHit{projectile=SNOWBALL} ?variableisset{var=skill.event-hitface}
 
 ExtinguishAdjacentFire:
   TargetConditions:

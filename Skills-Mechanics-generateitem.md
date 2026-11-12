@@ -9,7 +9,7 @@ one call, this lets other skill lines mutate the generated stack's NBT/lore firs
 ## Attributes
 | Attribute  | Aliases | Description                                          | Default |
 |-------------|---------|-------------------------------------------------------|---------|
-| item        | i       | The MythicMobs item's internal name, resolved fresh per cast | none (required) |
+| item        | i, material, mat, m, type, t | The MythicMobs item's internal name, resolved fresh per cast | none (required) |
 | amount      | a       | Stack size to generate                                  | 1 |
 | var         | variable | Skill-variable name to stash the generated item under      | none (required) |
 

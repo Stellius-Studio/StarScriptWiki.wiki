@@ -12,7 +12,7 @@ False (never an error) on any other trigger, since there's simply no pending lis
 ## Config
 | Attribute | Description | Default |
 |-----------|-------------|---------|
-| item      | Item token to match, same grammar as [`addlootitem`](Skills-Mechanics-addlootitem)'s `item=`. | (required) |
+| item      | Item token to match, same grammar as [`addlootitem`](Skills-Mechanics-addlootitem)'s `item=`., i, material, mat, m, type, t | (required) |
 
 
 ## Examples

@@ -21,7 +21,7 @@ Requires the PacketEvents plugin installed alongside StarScript (soft dependency
 ## Attributes
 | Attribute | Aliases | Description | Default |
 |-----------|---------|--------------|---------|
-| material | mat, type | Material to show instead of the real one (e.g. `wooden_sword`). Required. | none (required) |
+| material | mat, type, t, item, i | Material to show instead of the real one (e.g. `wooden_sword`). Required. | none (required) |
 | model | m | Optional model to ALSO apply to the spoofed material: same syntax as [itemfakemodel](Skills-Mechanics-itemfakemodel)'s `model=` | unset |
 | slot | s | Which equipment slot on the holder to fake: `hand`, `offhand`, `head`, `chest`, `legs`, `feet`, `body`, `saddle` | hand |
 | audience | | Who sees the fake: see [itemfakemodel](Skills-Mechanics-itemfakemodel) for the full list of values | unset (skill's own targets) |

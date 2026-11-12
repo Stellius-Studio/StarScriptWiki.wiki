@@ -17,7 +17,7 @@ one side is a tile entity (or neither is), no NBT carryover is attempted.
 ## Attributes
 | Attribute | Aliases      | Description                                        | Default |
 |-----------|--------------|------------------------------------------------------------|---------|
-| material  | block, type  | The new material to swap the block to                        | none (required) |
+| material  | block, type, mat, m, b, t | The new material to swap the block to                        | none (required) |
 | physics   |              | Whether to trigger a physics/neighbor update                 | true    |
 
 

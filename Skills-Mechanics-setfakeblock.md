@@ -20,7 +20,7 @@ and restored block entity data.
 
 | Attribute | Aliases | Description | Default |
 | --- | --- | --- | --- |
-| block | material | Bukkit block data, such as `gold_block` or `oak_stairs[facing=north]`. Required. | none |
+| block | material, b, mat, m, type, t | Bukkit block data, such as `gold_block` or `oak_stairs[facing=north]`. Required. | none |
 | id | | Entry ID within its group. Omitted IDs use the world and block coordinates. | location-derived |
 | group | | Group used for replacement and cleanup. | `default` |
 | viewer | player | `caster`, `self`, `trigger`, an online player's UUID, or their exact name. | `caster` |

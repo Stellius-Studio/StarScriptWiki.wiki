@@ -10,7 +10,7 @@ stack has room for however many more fit before the stack caps out.
 ## Attributes
 | Attribute | Aliases | Description                        | Default |
 |-----------|---------|------------------------------------|---------|
-| item      | i       | The material name to check room for | (empty) |
+| item      | i, material, mat, m, type, t | The material name to check room for | (empty) |
 | amount    | a       | The quantity to check room for      | 1       |
 
 

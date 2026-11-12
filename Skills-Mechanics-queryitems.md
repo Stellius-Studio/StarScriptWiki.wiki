@@ -8,7 +8,7 @@ Aliases: `itemquery`, `finditems`. Targets an inventory-holding entity; defaults
 
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
-| item | match, i | Item matcher; `*` matches any real item. | `*` |
+| item | match, i, material, mat, m, type, t | Item matcher; `*` matches any real item. | `*` |
 | inv | inventory | Comma-separated `main`, `enderchest`, or `top` inventories. | `main` |
 | slots | slot | Single slot, inclusive range, comma-separated combination, `all`, or `*`. Every selected inventory must support the specified slot numbers. | `all` |
 | property | data | Property to read from the first match, such as `meta.durability` or `pdc.int.stellius:quality`. | None |

@@ -13,10 +13,10 @@ installed; an unrecognised/unavailable prefix simply fails to resolve).
 ## Attributes
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
-| output    | item, drop | The item token dropped when the block is fully brushed. Resolved fresh per cast (supports `<skill.var.x>` etc). | none (required) |
+| output    | item, drop, i | The item token dropped when the block is fully brushed. Resolved fresh per cast (supports `<skill.var.x>` etc). | none (required) |
 | amount    | a       | Stack size of the `output` drop | 1 |
 | extras    | extra   | Comma-separated `token:chance` list; each entry rolled **independently** on brush, e.g. `minecraft:emerald:0.25, Nexo:gold_coin:0.5`. A malformed entry is skipped. | (none) |
-| block     | material, type | `SUSPICIOUS_SAND` or `SUSPICIOUS_GRAVEL` | `SUSPICIOUS_SAND` |
+| block     | material, type, b, mat, m, t | `SUSPICIOUS_SAND` or `SUSPICIOUS_GRAVEL` | `SUSPICIOUS_SAND` |
 | physics   |         | Whether placing the block triggers a neighbour update | true |
 
 

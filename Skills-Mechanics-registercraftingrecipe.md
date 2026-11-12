@@ -22,15 +22,27 @@ result carries this count into recipe previews and crafting.
 
 
 ## Examples
-```yaml
-Skills:
-- registercraftingrecipe{id=myplugin:fancy_stick;result=STICK;shaped=true;ingredients=IRON_INGOT,AIR,AIR,IRON_INGOT}
-```
+
+The mechanic only runs when its skill runs, so it needs a trigger. A script with no `Trigger:`
+(or no `~on...` token) never executes and registers nothing. Recipes registered once stay
+registered until the server stops, so run the mechanic on a load trigger:
 
 ```yaml
-Skills:
-- registercraftingrecipe{id=myplugin:strong_emerald;result=MythicItem:strong_emerald;shaped=false;ingredients=EMERALD,EMERALD,EMERALD}
+register_recipes:
+  Trigger: ~onReload{source=StarScript;sync=true}
+  Skills:
+  - registercraftingrecipe{id=myplugin:fancy_stick;result=STICK;shaped=true;ingredients=IRON_INGOT,AIR,AIR,IRON_INGOT}
+  - registercraftingrecipe{id=myplugin:strong_emerald;result=MythicItem:strong_emerald;shaped=false;ingredients=EMERALD,EMERALD,EMERALD}
 ```
+
+`~onReload{source=StarScript;sync=true}` fires after the initial script load and again after
+every `/ss reload`, so new or edited recipes apply without a restart. `~onServerStart` also
+works, but it only fires on the real server start: a recipe script added and then loaded with
+`/ss reload` does nothing until the next restart.
+
+Registration failures (an unknown item token, a wrong ingredient count, an invalid `id`) are
+not logged. If a recipe is missing, check that the skill actually ran, for example with a
+`consolelog` line before it, and that `/recipe give <player> <id>` knows the recipe.
 
 
 ## Aliases

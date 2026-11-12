@@ -7,7 +7,7 @@ Alias: `hasmatchingitems`. Evaluates an inventory-holding entity on the server t
 
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
-| item | match, i | Vanilla, MythicItem/Crucible, Nexo or ItemsAdder matcher, optionally with metadata/PDC rules. | `*` |
+| item | match, i, material, mat, m, type, t | Vanilla, MythicItem/Crucible, Nexo or ItemsAdder matcher, optionally with metadata/PDC rules. | `*` |
 | inv | inventory | Inventory names, as supported by `queryitems`. | `main` |
 | slots | slot | Slot selection, as supported by `queryitems`. | `all` |
 | amount | a | Quantity comparison: `>`, `>=`, `<`, `<=`, `=`, or `!=` followed by an integer. | `>0` |

@@ -13,7 +13,7 @@ restarts and waits for its owner to be online. `queuedelivery` delivers stored i
 | uuid | owner | Explicit owner UUID, including an offline player. | Targeted player, or caster |
 | action | | `queue`/`add`, `claim`, `status`/`get`, `list`, `cancel`, or `retry`. `list` does not require an ID. | `queue`; `claim` for `claimdelivery` |
 | kind | | `delivery` or `job` when queueing. | `job` for `schedulejob`, otherwise `delivery` |
-| items | give, item | Delivery outputs, separated by `\|`, each optionally suffixed with `*N`. | None |
+| items | give, item, i | Delivery outputs, separated by `\|`, each optionally suffixed with `*N`. | None |
 | seconds | after | Nonnegative whole seconds until due, measured by wall-clock time. | `0` |
 | skill | ondeliver | Required named metaskill for a job; optional after-delivery callback for items. | None |
 | auto | | Automatically deliver when ready and online. Set `false` for manual item claims. Jobs are always automatic. | `true` |

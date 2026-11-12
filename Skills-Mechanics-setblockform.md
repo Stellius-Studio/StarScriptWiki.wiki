@@ -14,7 +14,7 @@ still cancel the formation.
 
 | Attribute | Aliases | Description | Default |
 | --- | --- | --- | --- |
-| `material` | `type`, `m` | Replacement Bukkit material name. Supports MythicMobs placeholders. Must be a solid, non-gravity block. | empty; supply a valid material |
+| `material` | type, m, mat, block, b, t | Replacement Bukkit material name. Supports MythicMobs placeholders. Must be a solid, non-gravity block. | empty; supply a valid material |
 
 There are no mechanic-name aliases. This is a no-target mechanic; no targeter
 is needed. It always uses the current formation event, rather than a targeted

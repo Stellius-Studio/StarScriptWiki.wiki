@@ -16,7 +16,7 @@ in MythicMobs, then reload MythicMobs before reloading StarScript.
 
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
-| `item` | | Vanilla or custom item token, such as `DIAMOND`, `MythicItem:legendary_sword`, `Crucible:...`, `Nexo:...` or `ItemsAdder:...`. Supports `*N` and placeholders. Supply either `item` or `table`. | none |
+| `item` | i, material, mat, m, type, t | Vanilla or custom item token, such as `DIAMOND`, `MythicItem:legendary_sword`, `Crucible:...`, `Nexo:...` or `ItemsAdder:...`. Supports `*N` and placeholders. Supply either `item` or `table`. | none |
 | `amount` | | Explicit item amount, overriding the item's native count and `*N`. Supports placeholders. Applies only to `item`. | native item count multiplied by `*N`, normally 1 |
 | `table` | `loottable`, `droptable` | Mythic drop-table ID, explicit `mythic:ID`, or vanilla/datapack key such as `minecraft:chests/simple_dungeon`. Supports placeholders. A registered Mythic ID takes precedence when supplied without a prefix. | none |
 | `random` | | Scatter stacks into random empty slots when directly targeting a container. `false` uses normal inventory insertion. Event-generated container loot always uses Paper's own scattering. | `true` |

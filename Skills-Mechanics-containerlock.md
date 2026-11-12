@@ -12,7 +12,7 @@ chests, barrels, shulker boxes, furnaces, hoppers, dispensers and droppers.
 |-----------|---------|-------------|---------|
 | operation | action, mode | `set` / `lock`, `clear` / `remove` / `unlock`, or `get` / `read`. | `set` |
 | key | name | Required custom item name. Use exactly one of `key` and `item` when setting a lock. | none |
-| item | | Required item token: vanilla, `MythicItem:id`, `Crucible:id`, `Nexo:id`, or `ItemsAdder:namespace:id`. Custom items require their provider plugin. | none |
+| item | i, material, mat, m, type, t | Required item token: vanilla, `MythicItem:id`, `Crucible:id`, `Nexo:id`, or `ItemsAdder:namespace:id`. Custom items require their provider plugin. | none |
 | var | variable | Skill variable receiving `true` when locked, otherwise `false`, after any successful operation. | `containerlocked` |
 
 `operation`, `key` and `item` support placeholders resolved at cast time.

@@ -14,7 +14,7 @@ six-line dance. Frog bucket, slime bucket, and pet carrier all fall out of this 
 ## Attributes
 | Attribute | Aliases | Description | Default |
 |-----------|---------|-------------|---------|
-| item      | base, i | Carrier item token: vanilla, `MythicItem:id`, `Crucible:id`, `Nexo:id`, `ItemsAdder:id` | `BUCKET` |
+| item      | base, i, material, mat, m, type, t | Carrier item token: vanilla, `MythicItem:id`, `Crucible:id`, `Nexo:id`, `ItemsAdder:id` | `BUCKET` |
 | var       | variable, slot | **Required**: skill-variable name to stash the carrier under (an item variable, so `giveitem{variable=NAME}` and `slot=var:NAME` both see it) | none |
 | model     | custommodeldata, cmd | Custom model data int for the carrier | (none) |
 | name      | displayname | MiniMessage display name for the carrier, e.g. `<green>Captured Frog` | (none) |

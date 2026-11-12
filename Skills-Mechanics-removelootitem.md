@@ -13,7 +13,7 @@ from the world.
 ## Config
 | Attribute | Description | Default |
 |-----------|-------------|---------|
-| item      | Item token to match, using the same grammar as [`addlootitem`](Skills-Mechanics-addlootitem)'s `item=`, matched material/custom-item-aware, ignoring amount. | (required) |
+| item      | Item token to match, using the same grammar as [`addlootitem`](Skills-Mechanics-addlootitem)'s `item=, matched material, custom-item-aware, ignoring amount., i, material, mat, m, type, t | (required) |
 | all       | `true` removes every match; `false` removes only the first match found. | `true` |
 
 

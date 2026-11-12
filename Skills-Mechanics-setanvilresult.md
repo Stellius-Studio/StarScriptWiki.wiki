@@ -16,7 +16,7 @@ is retained.
 ## Attributes
 | Attribute | Aliases | Description                                                                    | Default |
 |-----------|---------|--------------------------------------------------------------------------------|---------|
-| item      |         | The replacement result item: a vanilla material name or a prefixed custom-item token (e.g. `NETHERITE_SWORD`, `MythicItem:foo`) | none (required) |
+| item      | i, material, mat, m, type, t | The replacement result item: a vanilla material name or a prefixed custom-item token (e.g. `NETHERITE_SWORD`, `MythicItem:foo`) | none (required) |
 
 
 ## Examples

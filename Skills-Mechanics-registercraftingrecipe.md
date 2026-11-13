@@ -40,9 +40,12 @@ every `/ss reload`, so new or edited recipes apply without a restart. `~onServer
 works, but it only fires on the real server start: a recipe script added and then loaded with
 `/ss reload` does nothing until the next restart.
 
-Registration failures (an unknown item token, a wrong ingredient count, an invalid `id`) are
-not logged. If a recipe is missing, check that the skill actually ran, for example with a
-`consolelog` line before it, and that `/recipe give <player> <id>` knows the recipe.
+A recipe that cannot be registered logs a console warning naming the recipe, the reason and
+the line, for example:
+`Could not register crafting recipe 'sstest:bad_item': ingredient #1 'oak_slabb' is not a known item`.
+If a recipe is missing and nothing is logged, the skill never ran: check its trigger, for example
+with a `consolelog` line before it. `/recipe give <player> <id>` shows whether the server knows
+the recipe.
 
 
 ## Aliases

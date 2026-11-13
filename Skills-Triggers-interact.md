@@ -1,32 +1,78 @@
 ## Description
-Fires when a player interacts with the world (`PlayerInteractEvent`), right-clicking or
-left-clicking a block or air.
 
-If MythicCrucible is installed, note it registers its own interact trigger at a higher event
-priority (`HIGHEST`); see [Universal trigger token
-options](Skills-Scripts#universal-trigger-token-options) if this trigger needs to run before
-or regardless of what else is listening.
+Fires when a player interacts with a block, air or an entity. Block and air interactions use
+`PlayerInteractEvent`. Entity right-clicks use `PlayerInteractEntityEvent` and
+`PlayerInteractAtEntityEvent`, with runtime event routing to handle each click once.
 
+MythicCrucible registers its own interact trigger at `HIGHEST` priority. The universal options
+control priority, cancellation handling and synchronous execution. See
+[Universal trigger token options](Skills-Scripts#universal-trigger-token-options).
 
 ## Config
-| Attribute | Description                                                                          | Default |
-|-----------|-------------------------------------------------------------------------------------------|---------|
-| action    | Comma-separated list of Bukkit `Action` names to filter on (e.g. `RIGHT_CLICK_BLOCK,LEFT_CLICK_AIR`) | any     |
-| block     | [Block matcher](Skills-Scripts#block-matcher-filters), only checked if a block was clicked | any     |
-| hand      | `HAND` or `OFF_HAND`                                                                       | any     |
 
+| Attribute | Aliases | Description | Default |
+|-----------|---------|-------------|---------|
+| action | | Comma-separated Bukkit action names such as `RIGHT_CLICK_BLOCK,LEFT_CLICK_AIR`. Entity right-clicks use `RIGHT_CLICK_ENTITY` | any |
+| block | blocks, b | [Block matcher](Skills-Scripts#block-matcher-filters) for the clicked block | any |
+| entity | entities | Comma-separated clicked entity types such as `ITEM_FRAME,GLOW_ITEM_FRAME`, namespaced types such as `minecraft:item_frame`, or `*` | any |
+| hand | | `HAND` or `OFF_HAND` | any |
+| mob | type | Filters a native MythicMobs interaction by Mythic mob ID | none |
+
+A `block` filter requires a clicked block. An `entity` filter requires a clicked entity.
+`mob` and `type` use the provider's native MythicMobs interaction event.
+
+## Execution context
+
+| Context | Value for vanilla interactions |
+|---------|-------------------------------|
+| `@caster` or `@self` | The player doing the clicking |
+| `@target` | The clicked entity, or the clicked block's location |
+| `@origin` | The clicked entity or block's location |
+| `@trigger` | The player doing the clicking |
+| Default inherited target | The player doing the clicking |
+| `@targetedLocation` | The clicked entity or block's location |
+
+A `skill{s=...}` call without its own targeter inherits the clicking player. Explicit targeters
+select their own targets, including through nested metaskill calls. Air interactions use the
+player's location as origin and have no clicked subject for `@target`.
+
+Native MythicMobs bindings such as `~onInteract{mob=Shopkeeper}` retain the interacting mob as
+caster, use that mob as the clicked target and origin, and use the clicking player as trigger
+and default inherited target. The older `~onInteractEntity` trigger retains its clicked-entity
+default target.
 
 ## Skill Variables
-| Variable        | Description                                                                    |
-|-------------------|-------------------------------------------------------------------------------------|
-| `event-action`     | The `Action` enum name                                                              |
-| `event-hand`       | The event's hand, `HAND` or `OFF_HAND`; empty when no hand applies |
-| `event-item`       | Material used for the interaction, or `AIR` for an empty hand |
-| `event-block`      | Only set if a block was clicked: the block's material name; the target is also set to the clicked block's location in that case |
 
+| Variable | Description |
+|----------|-------------|
+| `event-action` | The Bukkit action name, or `RIGHT_CLICK_ENTITY` for entity right-clicks |
+| `event-hand` | `HAND` or `OFF_HAND`, or an empty string when no hand applies |
+| `event-item` | Material used for the interaction, or `AIR` for an empty hand |
+| `event-block` | The clicked block's material name, for block interactions |
+| `event-entity` | The clicked entity's type name, for vanilla entity interactions |
 
 ## Examples
+
 ```yaml
-Skills:
-- message{m="<gray>You right-clicked <skill.var.event-block>."} @self ~onInteract{action=RIGHT_CLICK_BLOCK}
+campfire_interact:
+  Hidden: true
+  Trigger: ~onInteract{action=RIGHT_CLICK_BLOCK;block=#minecraft:campfires;hand=HAND}
+  Skills:
+  - particle{p=SOUL_FIRE_FLAME;a=5} @target
+  - message{m="You clicked a campfire."} @trigger
+  - skill{s=CampfirePlayerReward}
+
+frame_interact:
+  Hidden: true
+  Trigger: ~onInteract{entity=ITEM_FRAME,GLOW_ITEM_FRAME;hand=HAND}
+  Skills:
+  - getentitynbt{all=true;var=frameSNBT} @target
+  - message{m="You clicked an item frame."} @trigger
+
+CampfirePlayerReward:
+  Hidden: true
+  Skills:
+  - message{m="The reward skill inherited you as its target."}
 ```
+
+`CampfirePlayerReward` receives the clicking player through normal target inheritance.

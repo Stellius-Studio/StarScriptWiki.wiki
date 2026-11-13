@@ -147,6 +147,7 @@ entity-state checks:
 ## Item / equippable-component state
 | Condition | Description |
 |-----------|-------------|
+| [`inhand`](Skills-Conditions-inhand) | Checks the main hand, off hand or either hand using Mythic item matching. |
 | [`isitemunbreakable`](Skills-Conditions-isitemunbreakable) | true if the item is unbreakable. |
 | [`isequipdispensable`](Skills-Conditions-isequipdispensable) | true if the equippable item is dispensable. |
 | [`isequipswappable`](Skills-Conditions-isequipswappable) | true if the equippable item is swappable. |

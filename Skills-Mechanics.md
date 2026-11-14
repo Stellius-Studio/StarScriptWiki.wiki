@@ -377,7 +377,7 @@ entity at a target **location**, not an item.
 
 | Mechanic | Description |
 |----------|-------------|
-| [`getblockstate`](Skills-Mechanics-getblockstate) | reads one BlockData state from a block. |
+| [`getblockstate`](Skills-Mechanics-getblockstate) | reads one or all BlockData states into a skill variable, with an optional explicit value type. |
 | [`setblockstate`](Skills-Mechanics-setblockstate) | sets one BlockData state on a block. |
 | [`mergeblockdata`](Skills-Mechanics-mergeblockdata) | merges a full blockdata string onto a block (same type only). |
 | [`swapblock`](Skills-Mechanics-swapblock) | changes a block's material, translating states across the type change. |

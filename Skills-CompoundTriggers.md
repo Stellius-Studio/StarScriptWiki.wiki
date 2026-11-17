@@ -27,6 +27,10 @@ Drop one or more `.yml` files in `plugins/StarScript/scripts/triggers/`. Each to
 becomes a trigger name, usable after the skill and targeter as `~onName`, in any script.
 Place inline conditions after that trigger token.
 
+A definition named `RecipeCheck:` or `onRecipeCheck:` is referenced as `~onRecipeCheck`.
+Names are case-insensitive and shared across loaded packs. Those two spellings identify
+the same trigger, so defining both is a duplicate.
+
 ```yaml
 # scripts/triggers/onplayerhurt.yml
 onPlayerHurt:

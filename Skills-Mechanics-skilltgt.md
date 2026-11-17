@@ -30,9 +30,9 @@ including conditions, delays and chance on later lines. Several `skilltgt` lines
 
 Conditions written after the line (`skilltgt{t=@X} ?cond`) decide only whether the target changes.
 When they pass, the rest of the skill runs on `@X`. When they fail, it runs on the current targets.
-The conditions are checked once, before the switch, so `?~` target conditions check the current
+The conditions are checked once, before the switch, so `?@` target conditions check the current
 targets, not the new ones. To stop the rest of the skill instead, put the condition on a separate
-`skill{s=...}` line or in the script's `Conditions:`.
+`skill{s=...}` line or in the script's `Conditions:`. `?~` conditions check the trigger.
 
 ## With `PreSkills:`
 

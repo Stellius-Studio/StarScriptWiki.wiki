@@ -119,6 +119,7 @@ Real implemented targeters (not YAML compositions of existing ones) StarScript a
 | [`onlineplayers`](Skills-Targeters-onlineplayers) | Online players in every game mode. |
 | [`clienttype`](Skills-Targeters-clienttype) | Online players filtered by client type and version through PacketEvents. |
 | [`droppedItems`](Skills-Targeters-droppeditems) (`@droppeditem`) | item entities from inventory drops, death loot, or a `dropslot` on-drop callback. |
+| [`lastSpawned`](Skills-Targeters-lastspawned) | The latest entity spawned by the current cast, optionally filtered by entity type. |
 | [`displaysInRadius`](Skills-Targeters-displaysinradius) (`@DIR`) | text/item/block displays and interaction entities in radius. |
 | [`projectiles`](Skills-Targeters-projectiles) | in-flight projectile entities in radius. |
 | [`fluidSurface`](Skills-Targeters-fluidsurface) | topmost fluid surface below each inherited location. |

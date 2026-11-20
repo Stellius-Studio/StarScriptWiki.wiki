@@ -120,4 +120,5 @@ LaunchDrops:
 
 ## See Also
 - [dropslot](Skills-Mechanics-dropslot): drops inventory slots and invokes the callback.
+- [`@lastSpawned`](Skills-Targeters-lastspawned) selects the latest entity spawned by the current cast.
 - [Targeters](Skills-Targeters): built-in and custom targeters.

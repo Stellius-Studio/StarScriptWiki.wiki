@@ -63,6 +63,7 @@
   - [Pattern placement and limits](Skills-Targeters-patternplacement)
   - [Online players](Skills-Targeters-onlineplayers)
   - [Client type and version](Skills-Targeters-clienttype)
+  - [Last spawned entity](Skills-Targeters-lastspawned)
 - [Custom Commands](Skills-CustomCommands)
 
 **Values**

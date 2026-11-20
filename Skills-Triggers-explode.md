@@ -32,12 +32,13 @@ Use `explosionYield` to control the native event's yield.
 
 ## Examples
 
-Allow eligible destroyed blocks to drop at full yield for all explosion types.
+Make creeper explosions drop every eligible destroyed block. Omit `entity=CREEPER` to apply
+full yield to both entity and block explosions.
 
 ```yaml
 full_explosion_drops:
   Hidden: true
-  Trigger: ~onExplode{explosionYield=100%;sync=true}
+  Trigger: ~onExplode{entity=CREEPER;explosionYield=100%;sync=true}
   Skills:
   - command{c="say Incoming explosion yield was <skill.var.explosion-yield>"}
 ```

@@ -34,7 +34,8 @@ include a count such as `returnItem=GLASS_BOTTLE*3`.
 
 Cancelled crafts award no return. Vanilla ingredient remainders, such as the three empty
 buckets from a cake recipe, are also retained. Item returns enter the player's inventory and
-any overflow drops at the player's location.
+any overflow drops at the player's location. An [automated crafter](Skills-Triggers-crafterCraft)
+drops the return above the crafter block after a successful craft.
 
 ## Examples
 
@@ -51,6 +52,9 @@ register_recipes:
   - craftrecipe{id=myplugin:strong_emerald;r=MythicItem:strong_emerald;shape=false;in=EMERALD,EMERALD,EMERALD}
   - recipe{id=stellius_coal-block_dye;g=black_dyes;shape=false;in=coal,water_bottle;r=black_dye;ri=glass_bottle}
 ```
+
+The shapeless dye recipe consumes one coal and one water bottle. It produces black dye and
+returns one glass bottle per completed craft.
 
 `~onServerStart` also works and runs on server startup. A recipe script added later can use
 the reload trigger to apply its registration through `/ss reload`.

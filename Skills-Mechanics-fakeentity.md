@@ -47,6 +47,17 @@ log. A `version declaration mismatch` in `pack.mcmeta` requires matching
 overlay version ranges. This occurred with Model Engine 4.1.0 on 1.21.11;
 correcting a separate test pack allowed ordinary models to render and scale.
 
+## Animations
+
+Use animation or anim to start a clip when spawning a ModelEngine model. Set animationspeed or speed to a playback multiplier greater than zero and at most 100. Use fakeentityanimation or fakeentityanim to play or stop a named clip on an existing fake, using the same id, group, and viewer.
+
+```yaml
+- fakeentity{id=guard;model=quest_guard;anim=idle;speed=0.75} @origin
+- fakeentityanimation{id=guard;anim=wave;speed=1.5}
+- fakeentityanimation{id=guard;anim=wave;stop=true}
+```
+
+For the same controls on a real entity's viewer-only replacement, see [entityappearance](Skills-Mechanics-entityappearance#animations).
 ## Examples
 
 ```yaml

@@ -17,6 +17,17 @@ section, with detailed guides and complete examples.
 | [skillresult](Skills-Mechanics-callfunction) | Runs another skill and saves its answer. Aliases: `callfunction`, `functioncall`. |
 | [sendresult](Skills-Mechanics-returnvalue) | Sends the answer back and stops the called skill. Alias: `returnvalue`. |
 
+## Skill execution and state
+
+| Mechanic | Description |
+| --- | --- |
+| [`awaitskill`](Skills-Mechanics-awaitskill) | Starts a skill and continues from a completion callback. |
+| [`iterateskill`](Skills-Mechanics-iterateskill) | Runs a skill for each list entry or map value. |
+| [`skilltask`](Skills-Mechanics-skilltask) | Schedules, queries or cancels a named delayed skill. |
+| [`scriptflag`](Skills-Mechanics-scriptflag) | Reads and updates flags, including lists and indexed values. |
+| [`openstarinventory`](Skills-Mechanics-openstarinventory) | Opens a temporary inventory with an optional structured contents map. |
+| [`scriptinventory`](Skills-Mechanics-scriptinventory) | Builds and tracks a temporary inventory in several skill steps. |
+
 ## Admin / Moderation
 | Mechanic | Description |
 |----------|-------------|
@@ -255,8 +266,9 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 | [`clearlootitems`](Skills-Mechanics-clearlootitems) | clears the entire pending loot/drop list. |
 | [`getlootitems`](Skills-Mechanics-getlootitems) | reads the pending loot/drop list into skill variables. |
 | [`rolllootable`](Skills-Mechanics-rolllootable) | rolls a named loot table on demand, independent of a trigger. |
-| [`marklootchest`](Skills-Mechanics-marklootchest) | marks a container to auto-roll a table on first open, with optional respawn. |
+| [`marklootchest`](Skills-Mechanics-marklootchest) | marks a container to auto-roll a table on first open, with optional respawn, per-player loot and refill rules. |
 | [`unmarklootchest`](Skills-Mechanics-unmarklootchest) | removes a marklootchest marker. |
+| [`getlootchest`](Skills-Mechanics-getlootchest) | reads a marked loot chest's table and time until its next refill into skill variables. |
 | [`cancelblockbreak`](Skills-Mechanics-cancelblockbreak) | prevents a block from breaking at all. |
 | [`cancelblockdrops`](Skills-Mechanics-cancelblockdrops) | lets a block break while suppressing its vanilla drops and/or experience. |
 | [`setsystemmessage`](Skills-Mechanics-setsystemmessage) | rewrites or hides the join/quit/death message of the running event. |
@@ -636,5 +648,5 @@ requirements, or [Free and Premium](Free-and-Premium) for edition differences.
 | [`itemtransaction`](Skills-Mechanics-itemtransaction) | Validates item, XP and storage currency costs together with item rewards. |
 | [`queuedelivery`](Skills-Mechanics-queuedelivery) | Queues persistent item deliveries, including offline recipients and manual claims. |
 | [`schedulejob`](Skills-Mechanics-queuedelivery) | Schedules a persistent named metaskill for a player. |
-| [`deferredwork`](Skills-Mechanics-queuedelivery) | Queries, cancels or retries delivery and job receipts. |
+| [`deferredwork`](Skills-Mechanics-queuedelivery) | Manages delivery and job receipts, or schedules and manages a one-shot task with `kind=task`. |
 | [`claimdelivery`](Skills-Mechanics-queuedelivery) | Claims a ready item delivery. |

@@ -342,3 +342,7 @@ Skills:
 - [Menus](Skills-Menus): GUI scripts, the `Menu:` schema.
 - [Extension Scripting](Skills-extensions): write your own mechanics/conditions/targeters in Java/JS, or call Java directly with `Imports:` (Premium).
 - [Placeholders](Skills-Placeholders): StarScript's placeholders.
+
+## Combining event filters
+
+[Common Bukkit filters](Skills-Trigger-Filters) let event-backed bindings combine caster, trigger entity, origin world, and cancellation filters with their own parameters. In native MythicMobs mob skill lines, use [`?bukkittrigger{...}`](Skills-Conditions-bukkittrigger) after the trigger.

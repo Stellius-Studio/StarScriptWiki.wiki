@@ -11,6 +11,10 @@ skill's entity target.
 | remove    |         | `true` removes the entry instead of adding it | false |
 
 
+`team=` is resolved each time the mechanic runs, so it accepts placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

@@ -62,8 +62,12 @@ CleanUp:
 ## Notes
 - `zip` on a directory archives every regular file under it, keeping the tree structure; on a
   single file it archives just that file.
-- `unzip` extracts into the `to=` directory (created if missing), refusing any entry that would
-  write outside it (zip-slip guard).
+- `zip` never includes the archive it is writing, so `to=` may be inside `from=`.
+- `unzip` extracts into the `to=` directory (created if missing). The whole archive is checked
+  before anything is written: it is refused if any entry would land outside that directory
+  (zip-slip guard), if it has more than 100,000 entries, if it would expand to more than 4 GiB, or
+  if the disk would be left with less than 256 MB free. Those three limits are
+  `FileOps.Unzip.MaxEntries`, `MaxSizeMB` and `KeepFreeMB` in `config.yml`; `0` switches one off.
 - `delete` on a directory removes it recursively. It will never delete the sandbox root itself.
 - On failure the mechanic returns `CONDITION_FAILED` (sandbox violation, missing source, refused
   overwrite) or `ERROR` (an underlying I/O failure); chain a `?fileexists` check or use the
@@ -74,8 +78,9 @@ CleanUp:
 - [`fileexists`](Skills-Conditions): the matching condition.
 - [`readyaml`](Skills-Mechanics-readyaml) / [`writeyaml`](Skills-Mechanics-writeyaml) /
   [`readjson`](Skills-Mechanics-readjson) / [`writejson`](Skills-Mechanics-writejson):
-  structured read/write of a single YAML/JSON file (no sandbox; those are for config-style data,
-  `fileop` is for whole-file / directory / archive operations).
+  structured read/write of a single YAML/JSON file. A path written out in full is not limited to
+  the sandbox; a path built from placeholders may go anywhere inside it. Those are for
+  config-style data; `fileop` is for whole-file / directory / archive operations.
 
 
 ## Aliases

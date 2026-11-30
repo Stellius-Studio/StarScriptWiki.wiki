@@ -33,6 +33,9 @@
 
 **Triggers**
 - [Triggers](Skills-Triggers)
+  - [Common Bukkit filters](Skills-Trigger-Filters)
+  - [NPC interaction](Skills-Triggers-npcInteract)
+  - [Damage context](Skills-Triggers-damaged)
 - [State Restoration After a Veto](Skills-Triggers-Restoration)
 - [After a Plugin Reload](Skills-Triggers-reload)
 - [Redis Signals](Skills-Triggers-redisSignal)
@@ -40,6 +43,10 @@
 
 **Additions**
 - [Mechanics](Skills-Mechanics)
+  - [Functional GUI stat bonuses](Skills-Menus-StatBonus)
+  - [Named skill tasks](Skills-Mechanics-skilltask)
+  - [Script flags](Skills-Mechanics-scriptflag)
+  - [Temporary inventories](Skills-Mechanics-scriptinventory)
 - [Change the Inherited Target (skilltgt)](Skills-Mechanics-skilltgt)
 - [Per-player Fake Blocks and Entities](Skills-FakeVisuals)
 - [Reusable Block Maps](Skills-Mechanics-mapblocks)

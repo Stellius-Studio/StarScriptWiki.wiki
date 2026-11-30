@@ -30,3 +30,5 @@ Skills:
 ## See Also
 - [damageByEntity](Skills-Triggers-damageByEntity): fires specifically when another entity caused the damage, with the damager as target.
 - [attack](Skills-Triggers-attack): fires on the attacker instead of the victim.
+
+- [damaged](Skills-Triggers-damaged) documents the Mythic damage binding and its optional expanded Bukkit context.

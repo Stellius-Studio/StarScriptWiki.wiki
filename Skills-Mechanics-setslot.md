@@ -54,3 +54,7 @@ GUI-owned items, so changing their appearance does not make them collectible pla
 - [Item Data](Skills-Mechanics-itemdata)
 - [Drop Slot](Skills-Mechanics-dropslot)
 - [Menus](Skills-Menus)
+
+## Functional GUI stat slots
+
+[StatBonus](Skills-Menus-StatBonus) slot previews are protected. Use the menu's transfer controls or the StatBonus Java API to update the stored item.

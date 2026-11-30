@@ -22,6 +22,10 @@ components. See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display
 | suffix                   |         | The team's nametag suffix (MiniMessage)                                          | unchanged |
 
 
+`id=`, `displayname=`, `color=`, `prefix=` and `suffix=` are resolved each time the mechanic runs, so they accept placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

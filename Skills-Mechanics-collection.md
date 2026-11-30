@@ -267,3 +267,7 @@ Skills:
 - [Skills That Give Back a Result](Skills-Functions)
 - [Typed commands](Skills-CustomCommands)
 - [Complete example](Examples-CommandFunctions)
+
+## Online player UUIDs
+
+`collection{op=onlineplayers;var=online}` snapshots the online players' UUIDs into an ordered list at cast time. Use `into=` to choose a different result variable. Each UUID can be used as `skullowner` on a player-head descriptor or passed to a typed skill.

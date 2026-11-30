@@ -13,6 +13,10 @@ Bukkit's `StructureManager`, with no WorldEdit/FAWE dependency, unlike MythicMob
 | includeentities |         | Whether to capture entities standing in the region                        | true    |
 
 
+`id=`, `corner1=` and `corner2=` are resolved each time the mechanic runs, so they accept placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

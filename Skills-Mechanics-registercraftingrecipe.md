@@ -20,10 +20,36 @@ result carries this count into recipe previews and crafting.
 | result | r | The output item token, with an optional `*N` count | required |
 | shaped | shape, s | `true` for shaped crafting or `false` for shapeless crafting | true |
 | ingredients | in | Shaped recipes use 4 or 9 comma-separated entries in row order, with blank or `AIR` entries for empty slots. Shapeless recipes accept 1 to 9 ingredients | required |
+| horizontal | h | Registers a left-right mirror of a shaped recipe | false |
+| vertical | v | Registers a top-bottom mirror of a shaped recipe | false |
 | group | g | Groups recipes together in the recipe book | none |
 | returnItem | return, ri | An additional item token, Mythic drop type or drop table awarded per successful craft | none |
 | exact | | Resolves nonempty ingredients as exact item choices, including item metadata | false |
 | managed | | Restores a replaced recipe when this registration is unloaded | false |
+
+## Mirrored shapes
+
+Use `horizontal=true` to swap the left and right columns and `vertical=true` to swap the
+top and bottom rows. Enabling both adds the horizontal, vertical and combined layouts,
+skipping identical layouts. These flags apply to shaped recipes only. Vanilla shaped
+crafting already matches horizontally mirrored inputs.
+
+```yaml
+- craftrecipe{id=example:mirrored_axe;r=GOLDEN_AXE;in=GOLD_INGOT,GOLD_INGOT,AIR,GOLD_INGOT,STICK,AIR,AIR,STICK,AIR;h=true;v=true}
+```
+
+Discover `example:mirrored_axe` to show the original layout in the recipe book. The extra
+layouts can be assembled by hand under the default crafting rules. They share the original
+result, exact ingredient choices and `returnItem`. StarScript reports the original recipe ID
+for these layouts in `~onCraft` and `~onCrafterCraft`.
+
+Minecraft's limited-crafting gamerule requires the specific native recipe ID to be
+discovered. Layouts that need a hidden mirror recipe, such as the upside-down axe, require
+limited crafting to be disabled for the player to craft them.
+
+Re-registering the original replaces its mirrors. Removing the original with
+[removerecipe](Skills-Mechanics-removerecipe) also removes its mirrors, and `managed=true`
+includes them in unload and reload cleanup.
 
 ## Returned items
 
@@ -64,6 +90,13 @@ For example, `Could not register crafting recipe 'sstest:bad_item': ingredient #
 `/recipe give <player> <id>` checks whether the server knows the recipe. A `consolelog` line
 before registration can confirm that the registration skill ran.
 
+## Recipe command completion
+
+On Paper, the original IDs of registered StarScript recipes appear in Minecraft's
+`/recipe give <player> <namespace>:` and `/recipe take` tab completion after the
+registration skill runs. Generated mirrors stay hidden. `updateserverrecipes` refreshes
+client recipe data separately.
+
 ## Aliases
 
 `craftrecipe`, `recipe`
@@ -83,5 +116,5 @@ loading and each script rebind. Registrations remain per recipe. Invalid definit
 an existing recipe during the same registration call.
 
 Natural crafting can enforce progression on `~onCraft`. `event-recipe`, `event-recipe-key`
-and `event-recipe-namespace` identify the selected native recipe. Automated crafters emit
+and `event-recipe-namespace` identify the recipe, using the original ID for generated mirrors. Automated crafters emit
 `~onCrafterCraft` and need their own progression policy.

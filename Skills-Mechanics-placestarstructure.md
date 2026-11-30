@@ -17,6 +17,10 @@ Previously named `placestructure`. Update existing StarScript skill lines to
 | palette         |         | Palette index to use, or `-1` for a random palette                              | -1      |
 
 
+`id=` is resolved each time the mechanic runs, so it accepts placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

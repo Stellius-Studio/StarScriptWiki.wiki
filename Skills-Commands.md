@@ -94,6 +94,10 @@ are one-based, not physical file line numbers. Dynamic values are checked during
 Provider availability, live conditions, targets and third-party behavior still depend on
 the runtime. Mythic/addon parsers can also emit their own configuration messages.
 
+## /ss crucible scrub
+Preview or update versioned MythicCrucible items in player data and existing chunks.
+See [Crucible item scrub](Skills-Commands-CrucibleItemScrub) for coverage and backups.
+
 ## /starscript trace
 
 Execute and record one script cast:

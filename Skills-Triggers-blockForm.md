@@ -1,6 +1,6 @@
 ## Description
 
-Fires before ordinary block formation, such as concrete powder hardening, water freezing or lava solidifying. The origin and default location target are the block that would change. Entity-caused formation, including Frost Walker, snow-golem trails and wither roses, is excluded. Block spreading is handled by [blockSpread](Skills-Triggers-blockSpread). Works on **Paper and Spigot**. There is no player actor.
+Fires before ordinary block formation, such as concrete powder hardening, water freezing or lava solidifying. The origin and default location target are the block that would change. Entity-caused formation, including Frost Walker, snow-golem trails and wither roses, is excluded by default. Set `includeentity=true` to include these events. Block spreading is handled by [blockSpread](Skills-Triggers-blockSpread). Works on **Paper and Spigot**. There is no player actor.
 
 Cancellation prevents this proposed formed state from being applied. It does not undo the action that caused formation, such as placing neighboring water, or stop future formation attempts.
 
@@ -21,6 +21,8 @@ See the [BlockFormEvent API](https://hub.spigotmc.org/javadocs/spigot/org/bukkit
 |-----------|-------------|---------|
 | block / blocks / b | [Block matcher](Skills-Scripts#block-matcher-filters) for the event block. | any |
 | newBlock / result | Comma-separated material names for the proposed formed state. | any |
+| newBlockData | [Block matcher](Skills-Scripts#block-matcher-filters) for the proposed state. Combine it with `newBlock` to require both filters. | any |
+| includeentity | Also listen for formations caused by entities, such as Frost Walker and snow-golem trails. | `false` |
 | cancel | Apply the native cancellation flag when the filters match. | `false` |
 | sync / inline | Run the skill during the event when `true`; `false` defers it one tick. Required to remain inline for `setblockform`; a positive `delay` also defers execution. | `true` for this trigger |
 
@@ -65,3 +67,10 @@ IronGenerator:
 The generator example applies to every matching formation. See
 [`setblockform`](Skills-Mechanics-setblockform) for world filtering, weighted
 output, material restrictions and island upgrade checks.
+
+A binding can inspect the proposed block data, including for entity-caused formation.
+
+```yaml
+Skills:
+- message{m="Two layers of snow are forming."} @PlayersInRadius{r=12} ~onBlockForm{includeentity=true;newBlockData=minecraft:snow[layers=2]}
+```

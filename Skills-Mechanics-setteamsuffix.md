@@ -16,6 +16,10 @@ or other rich component data. Paper uses a native component. See
 | value     |         | The suffix text (MiniMessage)         | none (required) |
 
 
+`team=` and `value=` are resolved each time the mechanic runs, so they accept placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

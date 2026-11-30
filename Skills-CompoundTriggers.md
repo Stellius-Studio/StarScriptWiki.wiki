@@ -160,6 +160,9 @@ MythicMobs trigger names in the same list is fine, same as anywhere else trigger
 - A `Triggers:` list needs at least 2 valid entries; an unknown trigger name in the list is
   skipped with a warning (check `/starscript reload`'s output), and if fewer than 2 valid
   entries remain the whole definition is skipped.
+- Only triggers fired by a game event can be steps. Timers, `~onCron`, `~onConsoleMessage` and
+  the service-driven triggers (`~onPlayerReady`, `~onMenuIconClick`, `~onPermissionUpdate` and
+  similar) are skipped with a warning, because a compound waiting on one could never complete.
 - `Mode: all`/`Mode: ordered`/`Mode: simultaneous` progress is tracked per **player**. A
   non-player caster (e.g. a MythicMob itself triggering one of the listed events) doesn't count
   toward or complete a sequence.

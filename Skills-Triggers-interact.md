@@ -76,3 +76,17 @@ CampfirePlayerReward:
 ```
 
 `CampfirePlayerReward` receives the clicking player through normal target inheritance.
+
+## Opt-in click modes
+
+`clickmode` defaults to the ordinary interaction rules above. Use `clickmode=skript` for first-click-per-player tracking within a tick and hand cancellation propagation. Use `clickmode=denizen` to observe the individual Bukkit interaction callbacks and capture clicked and adjacent locations. These modes omit physical-interaction events.
+
+| Attribute | Description | Default |
+| --- | --- | --- |
+| clickmode | `skript` or `denizen` to opt into the respective click semantics. | Ordinary interaction |
+| helditem | Bukkit material filter for the item in the participating hand. Applies in either click mode. | Any |
+| clickcancel | In `denizen` mode, `active` selects active clicks, `cancelled` selects cancelled clicks, or `any` accepts both. Use the universal cancellation options if another listener has already cancelled an event. | `active` |
+
+Right-clicks on entities (`action=RIGHT_CLICK_ENTITY`) in either mode add `event-click-item`, `event-entity-name` and `event-entity-uuid`. `denizen` mode also adds `event-click-cancelled`, the lowercase item name on block or air clicks, and `event-click-hand` (`mainhand` or `offhand`) on entity clicks.
+
+For block and entity clicks in `denizen` mode, the `event-click-location-` prefix exposes `x`, `y`, `z`, `block-x`, `block-y`, `block-z` and `world`. Block interactions also expose those fields under `event-click-relative-` for the adjacent block on the clicked face.

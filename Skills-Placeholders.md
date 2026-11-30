@@ -343,3 +343,9 @@ and [Geyser placeholders](Addons-Geyser#placeholders) for all fields and unavail
 [`<script.work.ID.status>`](Skills-Placeholders-work) and related fields expose per-player
 receipt status, due time, remaining seconds and attempt count. `<script.work.count>`
 counts pending and ready work.
+
+## Skill values from inventory, combat, and NPC interactions
+
+Use `<skill.var.NAME>` for the skill variables listed with [inventory clicks](Skills-Triggers-inventoryClick), [inventory drags](Skills-Triggers-inventoryDrag), [interactions](Skills-Triggers-interact), [Bukkit damage](Skills-Triggers-damaged), and [NPC interactions](Skills-Triggers-npcInteract). [Named tasks](Skills-Mechanics-skilltask), [flags](Skills-Mechanics-scriptflag) and [loops](Skills-Mechanics-iterateskill) each list their result and callback variables. A value may be absent if the event has no corresponding entity, block, or inventory.
+
+In a [StatBonus](Skills-Menus-StatBonus) menu's title, `<statbonus.owner>` is the slot owner's name. Slot conditions can read `$stat-bonus-item` and `<skill.var.stat-bonus-slot>`.

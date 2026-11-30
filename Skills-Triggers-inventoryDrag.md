@@ -50,3 +50,14 @@ Item objects are independent snapshots for inspecting event items. Their mutatio
 Skills:
 - message{m="<red>Dragging items into this chest is disabled."} @self ~onInventoryDrag{type=CHEST;top=true;cancel=true}
 ```
+
+## Optional inventory title
+
+Use `menu=` to match the Functional GUI script name or `title=` to match the exact view title. Either filter selects the extended context, which exposes `event-menu`, `event-title`, `event-type`, and `event-size`. Use `inventorycontext=true` to expose these without filtering. Use `inventorycontext=false` to force the original context. Drag slot and cursor values keep their existing indexing and snapshots.
+
+Use the same zero-based `rawslot=` or `raw-slot=` filter with either context. The optional title is the title of the whole inventory view.
+
+```yaml
+Skills:
+- message{m="Dragged across <skill.var.event-raw-slots> in <skill.var.event-title>"} @self ~onInventoryDrag{inventorycontext=true;type=CHEST;top=true}
+```

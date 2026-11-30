@@ -5,8 +5,9 @@ GeoIP lookups on connecting players and applies country-based routing, then hand
 two talk over plugin messaging and/or Redis; see [Setup](#setup) below for what to install where.
 
 This page documents the backend addon's script-facing surface (placeholders, condition, and
-mechanics). For the proxy plugin's own config (GeoIP provider choice, routing table, database
-refresh), see its `config.yml`, which is generated with commented defaults on first run.
+mechanics), plus a short overview of how the proxy keeps its GeoIP database current. The proxy's
+full config (GeoIP provider choice, routing table, update checks) is in its `config.yml`, which
+is generated with commented defaults on first run.
 
 
 ## Setup
@@ -24,6 +25,28 @@ refresh), see its `config.yml`, which is generated with commented defaults on fi
    with matching channel names. Plugin messaging works with zero extra setup and is enabled by
    default; Redis is optional, for larger networks.
 
+The proxy sends a player's geo-data to every backend they join during their session, not just
+the first one, so placeholders and `geoipcountry` work after a server switch on either transport.
+
+
+## GeoIP Database Updates
+The proxy reads a local database file; no GeoIP request leaves the proxy per player join. Only
+the proxy that handles initial connections needs the database. Backends never download it.
+
+- **MaxMind** (`geoip.provider: maxmind`): every `geoip.check-hours` (default `12`) the proxy
+  sends a `HEAD` request to MaxMind's direct-download link and compares the release date with the
+  local copy. MaxMind doesn't count these checks toward the download limit (30 per 24 hours for a
+  free GeoLite account). The database is only downloaded when a new release is out, which for
+  GeoLite2 City/Country is about twice a week (Tuesdays and Fridays). `geoip.scope: COUNTRY` uses
+  the smaller `GeoLite2-Country` edition; `CITY` and `COORDINATES` use `GeoLite2-City`.
+- **IP2Location** (`geoip.provider: ip2location`): IP2Location has no free release-date check, so
+  the proxy re-downloads once the local file is older than `geoip.ip2location.refresh-hours`
+  (default `168`, a week). The LITE databases are republished monthly.
+
+Restarting the proxy never forces a download on its own: it loads the file already on disk and
+only downloads if the file is missing or an update is due. A failed or rejected download (bad
+credentials, quota reached) is logged and the current database stays in use.
+
 
 ## Placeholders
 Resolved per-viewer (the player being asked about); returns an empty string if no GeoIP data has
@@ -32,18 +55,23 @@ resolved their IP).
 
 | Placeholder | Description |
 |---|---|
-| `<addon.starscriptgeorouteraddon.country>` | ISO country code, e.g. `US` |
-| `<addon.starscriptgeorouteraddon.countryname>` | Full country name, e.g. `United States` |
-| `<addon.starscriptgeorouteraddon.region>` | Region/subdivision name (empty if the proxy's `geoip.scope` is `COUNTRY`) |
-| `<addon.starscriptgeorouteraddon.city>` | City name (empty if the proxy's `geoip.scope` is `COUNTRY`) |
-| `<addon.starscriptgeorouteraddon.routedserver>` | Which backend the proxy actually sent the player to |
+| `<addon.starscript.georouter_country>` | ISO country code, e.g. `US` |
+| `<addon.starscript.georouter_countryname>` | Full country name, e.g. `United States` |
+| `<addon.starscript.georouter_region>` | Region/subdivision name (empty if the proxy's `geoip.scope` is `COUNTRY`) |
+| `<addon.starscript.georouter_city>` | City name (empty if the proxy's `geoip.scope` is `COUNTRY`) |
+| `<addon.starscript.georouter_routedserver>` | The backend the player is currently on, as named on the proxy |
 
-Also available via PlaceholderAPI (if installed) as `%starscript_addon_starscriptgeorouteraddon_country%` etc.
+Also available via PlaceholderAPI (if installed) as `%starscript_addon_starscript_georouter_country%` etc.
+
+Managed addons register placeholders under StarScript's own namespace (`addon.starscript.`), so
+each name carries a `georouter_` prefix. Before addon version 1.1.0 these pages listed
+`<addon.starscriptgeorouteraddon.country>` and similar; those names never resolved. Update any
+script that uses them.
 
 ```yaml
 AnnounceOrigin:
   Skills:
-  - message{m="<gray>Welcome from <addon.starscriptgeorouteraddon.countryname>!"} @self ~onJoin{delay=20}
+  - message{m="<gray>Welcome from <addon.starscript.georouter_countryname>!"} @self ~onJoin{delay=20}
 ```
 
 

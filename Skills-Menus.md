@@ -219,3 +219,9 @@ real item-handling behavior, which always takes priority for the slot's actual c
 Functional recipes share live `Conditions`, `OnPreview`, `OnSuccess` and `OnFailure`.
 See [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks) for configuration
 and item snapshot variables.
+
+## Item counts and StatBonus
+
+Set `StackAmount:` from 1 through 99 on a menu icon or on each entry under `Frames:`. When omitted, the chosen material or item supplies its own amount.
+
+See [StatBonus regions](Skills-Menus-StatBonus) for persistent item slots, vanilla equipment mirrors, player inventory buttons, and owner inspection. See [openstarmenu](Skills-Mechanics-openstarmenu#per-opening-contents-and-owner-views) for filling a decorative layout from a skill value.

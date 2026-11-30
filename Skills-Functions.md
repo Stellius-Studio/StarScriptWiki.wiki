@@ -106,3 +106,7 @@ Skills:
 - [sendresult](Skills-Mechanics-returnvalue)
 - [Lists and named values](Skills-Mechanics-collection)
 - [Workshop quote example](Examples-CommandFunctions)
+
+## Inventory values and continuations
+
+Use `inventory` in `Parameters:` or `Returns:` to pass a temporary [script inventory](Skills-Mechanics-scriptinventory) through a function. A YAML item list or text name is a different value type. See [iterateskill](Skills-Mechanics-iterateskill) and [awaitskill](Skills-Mechanics-awaitskill) for continuations. Returning functions require the body and continuation to be synchronous.

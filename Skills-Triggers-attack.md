@@ -32,3 +32,12 @@ Skills:
 
 ## See Also
 - [damageByEntity](Skills-Triggers-damageByEntity): the victim's-perspective equivalent.
+
+## Damage filters
+
+Combine the victim `entity=` filter with [`cause`, `damager`, `matchsource`, `projectile`, `weapon`, and `cancelled`](Skills-Conditions-bukkittrigger). The filter can inspect a projectile directly or resolve its shooter. The caster is still the player attacker.
+
+```yaml
+Skills:
+- message{m="Sword hit confirmed."} @self ~onAttack{entity=ZOMBIE;cause=ENTITY_ATTACK;weapon=IRON_SWORD;originworld=arena}
+```

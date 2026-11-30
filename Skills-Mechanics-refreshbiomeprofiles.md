@@ -27,6 +27,9 @@ This updates the separate client visual profiles. Changes to real profile biomes
   26.3 required 2.14.0 because 2.13.0 did not initialize there.
 - The client must use the same protocol version as the server.
 - The player must have connected with the biome service enabled so the original registries were captured.
+- The player must have connected while at least one profile existed in `biome-effects.yml`.
+  With no profiles, logins use the normal compact registry exchange, which cannot be replayed;
+  after adding the first profile, players who were already online reconnect once.
 - Paper must allow the connection to reenter configuration. Legacy `PlayerLoginEvent` listeners
   in other plugins block this; the mechanic reports their plugin names in the server log.
 - A connection that already used the legacy login path must reconnect once after the blocking

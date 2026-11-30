@@ -1,5 +1,7 @@
 ## Description
-Removes one Bukkit recipe by id, or clears the Bukkit recipe registry.
+Removes one Bukkit recipe by id, or clears the Bukkit recipe registry. Removing the
+original ID of a [mirrored crafting recipe](Skills-Mechanics-registercraftingrecipe#mirrored-shapes)
+also removes its generated mirrors.
 
 ## Paper and Spigot
 

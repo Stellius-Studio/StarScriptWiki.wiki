@@ -87,7 +87,8 @@ aliases are available. See [live mapping](Skills-Mechanics-showselection).
 ## Movement & interaction
 | Trigger | Description |
 |---------|-------------|
-| [`interact`](Skills-Triggers-interact) | fires when a player interacts with air or a block. |
+| [`interact`](Skills-Triggers-interact) | Fires when a player interacts with air, a block, or an entity. Optional click modes expose extra context. |
+| [`npcInteract`](Skills-Triggers-npcInteract) | Fires on left and right clicks on MythicMobs NPCs and on Citizens NPCs when Citizens is installed. |
 | [`interactEntity`](Skills-Triggers-interactEntity) | fires when a player interacts with an entity. |
 | [`sneak`](Skills-Triggers-sneak) | fires when a player toggles sneak. |
 | [`sprint`](Skills-Triggers-sprint) | fires when a player toggles sprint. |
@@ -120,7 +121,8 @@ aliases are available. See [live mapping](Skills-Mechanics-showselection).
 | [`kill`](Skills-Triggers-kill) | fires when the caster kills an entity. |
 | [`entityKill`](Skills-Triggers-entityKill) | fires when any tracked entity kills another. |
 | [`death`](Skills-Triggers-death) | fires when an entity or player dies. |
-| [`damage`](Skills-Triggers-damage) | fires when an entity takes damage. |
+| [`damage`](Skills-Triggers-damage) | Fires when a player takes damage. |
+| [`damaged`](Skills-Triggers-damaged) | Observes Mythic damage or Bukkit damage, depending on the binding and its filters. |
 | [`damageByEntity`](Skills-Triggers-damageByEntity) | fires when the damage source is an entity. |
 | [`attack`](Skills-Triggers-attack) | fires when an entity attacks another. |
 | [`shoot`](Skills-Triggers-shoot) | fires when a projectile is launched. |
@@ -230,6 +232,7 @@ aliases are available. See [live mapping](Skills-Mechanics-showselection).
 | [`weatherChange`](Skills-Triggers-weatherChange) | fires when weather changes. |
 | [`worldLoad`](Skills-Triggers-worldLoad) | fires when a world loads. |
 | [`reload`](Skills-Triggers-reload) | runs after MythicMobs or a selected Mythic addon reloads. |
+| [`lootChestRoll`](Skills-Triggers-lootChestRoll) | fires when a `marklootchest` container rolls for the player opening it, with a live editable loot list. |
 | [`lootGenerate`](Skills-Triggers-lootGenerate) | fires when a block/container loot table generates loot, with a live editable loot list. |
 | [`lootTableGenerate`](Skills-Triggers-lootTableGenerate) | the same loot event, including source filtering and full replacement with override=true. |
 | [`cauldronLevelChange`](Skills-Triggers-cauldronLevelChange) | cancellable cauldron level or contents change. Paper and Spigot. |
@@ -330,3 +333,7 @@ Geyser events need the relevant provider; emotes require local Geyser.
 | [`Compound Triggers`](Skills-CompoundTriggers) | combines triggers into one named `~onName` token, with any, all, ordered and simultaneous modes. Available in StarScript Free and Premium. |
 | [`Mechanics`](Skills-Mechanics) | StarScript's other custom mechanics. |
 | [`Conditions`](Skills-Conditions) | StarScript's other custom conditions. |
+
+## Common filters
+
+See [Common Bukkit filters](Skills-Trigger-Filters) for parameters you can combine with the individual event filters below. [`bukkittrigger`](Skills-Conditions-bukkittrigger) provides the same filters in native MythicMobs mob skill lines.

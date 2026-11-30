@@ -218,3 +218,9 @@ fields on the group and continues to use MythicEnchants' offer API.
 
 See [Recipe Conditions and Callbacks](Skills-Menus-RecipeCallbacks) and the complete
 [Stellius Forge example](Examples-StelliusForge).
+
+## Matching a Mythic item type
+
+In a [StatBonus](Skills-Menus-StatBonus) slot's `Accepts` list, use `MythicType:RING` to match the Mythic type stored on the stack. For a Crucible item, this type comes from `Options.SkillType`. Use `Crucible:RoyalRing` to require a specific item ID. Either form can include the metadata and PDC checks above.
+
+Item rules match real stacks. A StatBonus slot shows a copy of the stored item. Move the item out of the slot before using it as an ingredient.

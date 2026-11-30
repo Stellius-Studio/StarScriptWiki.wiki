@@ -29,6 +29,10 @@ ReleaseFromVariable:
 
 ## Notes
 - Fails with `INVALID_TARGET` if the resolved item carries no capture payload.
+- With `consume=true`, `slot=trigger` only works where the triggering event can give up its
+  item: inventory clicks, items picked up, dropped or fished, and bucket fills. On any other
+  trigger it fails with `INVALID_TARGET` and spawns nothing, because the carrier could not be
+  removed. Use `slot=hand` or an inventory index there, or `consume=false` to keep the carrier.
 
 
 ## Aliases

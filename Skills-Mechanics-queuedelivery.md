@@ -83,3 +83,15 @@ Skills:
 See [hasdeferredwork](Skills-Conditions-hasdeferredwork), [work placeholders](Skills-Placeholders-work),
 and the complete [Stellius Forge example](Examples-StelliusForge). Existing `queueskill`
 continues to support its original next-join behavior.
+
+## One-shot tasks
+
+Use `deferredwork{kind=task}` for a named one-shot task. This mode takes the same options and returns the same variables as [skilltask](Skills-Mechanics-skilltask). Tasks use `op=schedule`, `op=status`, and `op=cancel`. The receipt modes above use `action=` and keep their existing receipt IDs and result variables.
+
+```yaml
+Skills:
+- deferredwork{kind=task;op=schedule;id=workshop-reminder;scope=player;after=30s;skill=WorkshopReminder} @self
+- deferredwork{kind=task;op=status;id=workshop-reminder;scope=player;var=reminder} @self
+```
+
+Read `<skill.var.reminder>` for the status and `<skill.var.reminder_remaining>` for seconds until due. For a player-scoped task, use the same player in every operation.

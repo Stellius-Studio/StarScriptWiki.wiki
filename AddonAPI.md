@@ -212,3 +212,9 @@ matches if your plugin/addon reloads, not as a live on/off switch.
 - [Mechanics](Skills-Mechanics) / [Conditions](Skills-Conditions) /
   [Targeters](Skills-Targeters) / [Triggers](Skills-Triggers): StarScript's own built-in
   additions, registered the same way internally.
+
+## Functional GUI and workflow events
+
+[StatBonus regions](Skills-Menus-StatBonus) publish `MenuStatBonusAttemptEvent` before a transfer commits and `MenuStatBonusChangeEvent` after it commits. The attempt event is cancellable. Both expose the owner, actor, stable region and slot IDs, and item snapshots. See [workflows](Workflows#restoring-progress-through-the-java-api) for checking and restoring saved player progress.
+
+Call `plugin.getMenuOpener().statBonus().getItem(player, regionKey, slotId)` on the server thread to read a snapshot. `setItem(player, regionKey, slotId, replacement)` validates a write and fires the transfer events. Pass `null` to clear a slot. The caller handles any transfer to or from inventories.

@@ -177,7 +177,7 @@ runtime will not automatically cast an uncertain entry again.
 
 | Status | Meaning |
 | --- | --- |
-| `ENTRY_PENDING` | The entry skill is waiting to be dispatched. |
+| `ENTRY_PENDING` | The entry skill is waiting to be dispatched. Signals already count toward the stage's objectives. |
 | `ENTRY_IN_FLIGHT` | The entry was saved as started and is waiting for its dispatch result. |
 | `WAITING` | Waiting for objectives or the deadline. |
 | `PAUSED_BLOCKED` | Entry checks blocked the skill. Inspect the reason before continuing. |
@@ -269,6 +269,9 @@ Workflows:
   BatchSize: 32
   TickInterval: 20
   MaxDefinitions: 1024
+  Retention:
+    ReceiptDays: 0
+    HistoryDays: 0
 ```
 
 `TickInterval` is measured in server ticks. `QueueCapacity` limits queued work, and
@@ -277,7 +280,13 @@ still use real time.
 
 Workflows use the SQLite or MySQL database selected in your storage configuration.
 Runs, owner records, request results and history are stored in the `workflow_*`
-tables. History and request results do not expire automatically. Include this
+tables. History and request results are kept forever by default. Set `Retention.HistoryDays`
+or `Retention.ReceiptDays` to delete rows older than that many days; run state itself is
+never deleted. A request id is only recognised as a repeat while its receipt still exists, so
+leave `ReceiptDays` at `0` if scripts reuse a fixed request id to make something happen once.
+
+If the database connection drops, workflows pause and reconnect on their own; entries that
+were being dispatched at that moment are reconciled the same way as after a restart. Include this
 database in your server backups.
 
 Only one server can run workflows against a database at a time. Disable
@@ -293,3 +302,9 @@ If storage is unavailable, StarScript refuses new workflow operations. If saved
 state is corrupt, it reports an error and leaves the stored run in place. Keep
 definitions and entry skills available while runs still use them, and investigate
 storage errors before attempting recovery.
+
+## Restoring progress through the Java API
+
+`WorkflowService.checkSavedQuest(SavedQuest)` validates a player checkpoint and returns the loaded definition hash. A checkpoint includes the definition ID, owner UUID, stage, objective counts, and optional deadline as epoch milliseconds. The stage must have pending objectives, or be `$complete` or `$fail`. Terminal checkpoints carry no counts or deadline.
+
+Pass the checked definition hash to `restoreSavedQuests`. It accepts 1–32 checkpoints, leaves existing owner runs intact, and returns inserted, existing and replayed counts. This records the saved state without firing the stage's entry, reward or failure skills. An active restored run resumes from that stage and its original deadline.

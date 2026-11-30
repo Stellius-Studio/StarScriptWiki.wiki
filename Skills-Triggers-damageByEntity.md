@@ -32,3 +32,12 @@ Skills:
 ## See Also
 - [attack](Skills-Triggers-attack): the attacker's-perspective equivalent.
 - [damage](Skills-Triggers-damage): fires for any damage cause, not just entity damagers.
+
+## Damage filters
+
+Combine `entity=`, which checks the direct Bukkit damager, with [`cause`, `damager`, `matchsource`, `projectile`, `weapon`, and `cancelled`](Skills-Conditions-bukkittrigger).
+
+```yaml
+Skills:
+- message{m="A skeleton shot you."} @self ~onDamageByEntity{entity=ARROW;damager=SKELETON;matchsource=resolved;cause=PROJECTILE}
+```

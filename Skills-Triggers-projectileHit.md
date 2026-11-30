@@ -90,3 +90,16 @@ ExtinguishAdjacentFire:
 
 ## See Also
 - [shoot](Skills-Triggers-shoot): fires when the projectile is launched.
+
+## Hit filters
+
+| Parameter | Checks |
+| --- | --- |
+| `hitentity` | Type of the entity struck. Accepts namespaced types and comma-separated lists. |
+| `hitblock` | [Block filter](Skills-Scripts#block-matcher-filters) for the block struck. |
+| `hitface` | Struck block face, such as `UP` or `NORTH`. Accepts comma-separated lists. |
+
+```yaml
+Skills:
+- message{m="Your arrow hit the top of the stone."} @self ~onProjectileHit{projectile=ARROW;hitblock=STONE;hitface=UP;eventcancelled=false}
+```

@@ -18,6 +18,10 @@ See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
 | slot         |         | A `DisplaySlot` name (e.g. `SIDEBAR`, `BELOW_NAME`, `PLAYER_LIST`)        | not shown |
 
 
+`id=` and `displayname=` are resolved each time the mechanic runs, so they accept placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

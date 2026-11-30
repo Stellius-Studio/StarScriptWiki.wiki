@@ -25,7 +25,7 @@ plugins/MythicMobs/packs/MyAddon/
   Mobs/
     my_mob.yml
   Scripts/
-    my_script.yml            <- plain script, same as scripts/my_script.yml
+    my_script.yml            <- plain script, hidden by default
     targeters/
       my_targeter.yml         <- see Targeters
     triggers/
@@ -43,9 +43,26 @@ plugins/MythicMobs/
     my_script.yml
 ```
 
-All four content types are discovered from every pack at once (not just one): a script pack and
-a mob pack can each ship their own `Scripts/` folder independently, and everything gets merged
-together at load time exactly as if it all lived in one folder.
+StarScript loads content from every pack together. A script pack and a mob pack can each
+ship their own `Scripts/` folder.
+
+
+## Skill visibility
+Scripts under a pack's `Scripts/` folder are hidden from MythicMobs' `/mm test cast`
+suggestions by default. This applies to nested folders and the base pack. Hidden
+scripts still run on their triggers and can be called with `skill{s=ScriptName}`.
+
+Set `Hidden: false` on a script to include it in cast suggestions.
+
+```yaml
+WelcomeScript:
+  Hidden: false
+  Skills:
+  - message{m="Welcome!"} @self ~onJoin
+```
+
+MythicMobs' `Skills/` definitions and `plugins/StarScript/scripts/` scripts are
+visible by default. Set `Hidden: true` to hide one of those skills.
 
 
 ## Reserved subfolder names

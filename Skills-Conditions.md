@@ -60,6 +60,14 @@ decide the result.
 | [`worldeditselectioncontains`](Skills-Conditions-worldeditselectioncontains) | Tests a target position against the actual selection shape. |
 | [`worldeditselectionvolume`](Skills-Conditions-worldeditselectionvolume) | Compares bounding-box volume including air; does not count mapped non-air blocks. |
 
+## Script state and values
+
+| Condition | Description |
+| --- | --- |
+| [`hasscriptflag`](Skills-Conditions-hasscriptflag) | Checks for a flag or nested value, with an optional nonempty collection check. |
+| [`hasscriptinventory`](Skills-Conditions-hasscriptinventory) | Checks the tracked group of the inventory in the current event. |
+| [`valuetruthy`](Skills-Conditions-valuetruthy) | Tests a script value's truthiness. |
+
 ## Text & list
 | Condition | Description |
 |-----------|-------------|
@@ -249,6 +257,7 @@ trigger.
 | [`eggwillhatch`](Skills-Conditions-eggwillhatch) | reads whether an [`eggThrow`](Skills-Triggers-eggThrow) event will hatch. |
 | [`willconsumefirework`](Skills-Conditions-willconsumefirework) | reads whether an [`elytraBoost`](Skills-Triggers-elytraBoost) event will consume the firework. |
 | [`haslootitem`](Skills-Conditions-haslootitem) | true if the pending loot/drop list ([`lootGenerate`](Skills-Triggers-lootGenerate)/[`entityLootGenerate`](Skills-Triggers-entityLootGenerate)/[`blockDropItem`](Skills-Triggers-blockDropItem)) contains a matching item. |
+| [`islootchest`](Skills-Conditions-islootchest) | true if the target block is a container marked by `marklootchest`. |
 | [`islootgeneratetable`](Skills-Conditions-islootgeneratetable) | true if the current [`lootGenerate`](Skills-Triggers-lootGenerate) event's table matches a given namespaced key. |
 
 
@@ -378,3 +387,7 @@ to be enabled. Geyser conditions also need Geyser/Floodgate to supply Bedrock pl
 | [`hasdeferredwork`](Skills-Conditions-hasdeferredwork) | Checks persistent delivery or job receipts. |
 | [`hasdelivery`](Skills-Conditions-hasdeferredwork) | Checks item-delivery receipts. |
 | [`hasjob`](Skills-Conditions-hasdeferredwork) | Checks delayed-job receipts. |
+
+## Trigger context
+
+Use [`bukkittrigger`](Skills-Conditions-bukkittrigger) to check the existing event context in a native MythicMobs or StarScript skill.

@@ -47,3 +47,23 @@ Reaching the block behind the open inventory (e.g. changing the anvil block itse
 Skills:
 - swapblock{material=CHIPPED_ANVIL;chance=0.05} @origin ~onInventoryClick{type=ANVIL;slot=2} ?compound{(CompareValues{value1=<skill.var.event-clicked-top>;value2=true;type=STRING} && !CompareValues{value1=<skill.var.event-inventory-action>;value2=NOTHING;type=STRING})}
 ```
+
+## Extended inventory context
+
+The extended context is selected automatically by `menu`, `title`, `action`, `cursor`, `rawslot`, or `slottype`. Use `inventorycontext=true` to read the additional variables without filtering. Use `inventorycontext=false` to force the original context. The original slot values and `slot=` filter are zero-based.
+
+| Additional filter | Description |
+| --- | --- |
+| menu | Functional GUI script name, case-insensitive. |
+| title | Exact view title, case-sensitive. |
+| action | Bukkit inventory actions, such as `MOVE_TO_OTHER_INVENTORY`, comma-separated. |
+| cursor | Cursor item material, or `AIR` for an empty cursor. |
+| rawslot | Zero-based view slot numbers, comma-separated. |
+| slottype | Bukkit slot types, such as `CONTAINER`, `QUICKBAR`, or `OUTSIDE`, comma-separated. |
+
+Extended bindings expose `event-type`, `event-menu`, `event-title`, `event-size`, `event-clicked-title`, `event-slot-number`, `event-raw-slot-number`, `event-slot-type`, `event-shift-click`, `event-hotbar-number`, `event-material-name` and `event-cursor-material-name`. The material names are lowercase. The one-based hotbar number is zero for a click without a hotbar number. `event-hotbar-button` remains the original zero-based Bukkit value.
+
+```yaml
+Skills:
+- message{m="Clicked <skill.var.event-slot-number>"} @self ~onInventoryClick{menu=Workshop;action=PICKUP_ALL;rawslot=2}
+```

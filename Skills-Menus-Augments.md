@@ -18,6 +18,10 @@ Storage:
 still-supported equivalent; `Storage:` (this sibling section) is preferred and takes priority
 when both are present on the same script.
 
+A shared chest (`Personal: false`) is open to one player at a time. Anyone else who tries to open
+it while it is in use is told it is already being viewed and can open it once the first player
+closes it. This also applies when two different scripts use the same `Key`.
+
 Note: `Key:` (this section's persistence identity) is distinct from the optional `Id:` field
 every functional section (including this one) can carry: `Id:` is an [Augments](#augments)
 target identity, not a storage key. See below.

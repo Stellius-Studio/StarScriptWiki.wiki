@@ -10,6 +10,10 @@ Sets one option (collision rule, death message visibility, or nametag visibility
 | status    |         | `always`, `never`, `forownteam`, or `forotherteams`                       | none (required) |
 
 
+`team=` is resolved each time the mechanic runs, so it accepts placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

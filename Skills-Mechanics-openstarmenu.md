@@ -65,3 +65,19 @@ visible in the skill line itself.
 ## See Also
 - [~onMenuIconClick](Skills-Triggers-menuIconClick): fires when a player clicks an icon in an opened menu.
 - [Targeters](Skills-Targeters): the `@self` vs `@trigger` self-filter rule in general.
+
+## Per-opening contents and owner views
+
+| Attribute | Description | Default |
+| --- | --- | --- |
+| fill | Typed list of items or [item descriptors](Skills-Mechanics-openstarinventory) to display for this opening. | Empty |
+| fillslots | List of distinct zero-based empty layout slots. Use together with `fill`. | Empty |
+| owner | Online player name or UUID for [StatBonus inspection](Skills-Menus-StatBonus). | Viewer |
+| edit | Allow editing another player's StatBonus view if the viewer has edit permission. | `false` |
+
+Runtime filling applies to decorative menus. Mapped icons keep their places. StarScript pairs the items with the listed slots in order, up to the shorter list. Use a fresh cast to refresh the list next time the menu opens. `fill` and `fillslots` are for scripted layouts and require a viewer-owned view.
+
+```yaml
+Skills:
+- 'openstarmenu{name=WorkshopBoard;fill=["PAPER","BOOK"];fillslots=[1,2]} @self'
+```

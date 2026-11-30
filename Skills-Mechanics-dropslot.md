@@ -113,3 +113,7 @@ DecorateDrops:
 - [dropstorage](Skills-Mechanics-dropstorage): drops named script storage or an entity's own inventory.
 - [openplayerinventory](Skills-Mechanics-openplayerinventory): view or edit another player's inventory.
 - [openenderchest](Skills-Mechanics-openenderchest): view or edit another player's ender chest.
+
+## Functional GUI stat slots
+
+[StatBonus](Skills-Menus-StatBonus) slot previews are protected. Use the menu's transfer controls to remove the stored item.

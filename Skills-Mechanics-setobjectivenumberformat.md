@@ -14,6 +14,10 @@ prefixes/suffixes. See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-
 | value      |         | Required for `fixed`/`styled`: literal text for `fixed`, MiniMessage style for `styled` | none |
 
 
+`objective=` and `value=` are resolved each time the mechanic runs, so they accept placeholders
+such as `<caster.name>` or `<skill.var.x>`.
+
+
 ## Examples
 ```yaml
 Skills:

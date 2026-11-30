@@ -188,6 +188,7 @@ real thing underneath.
 | [`clearworldeditselection`](Skills-Mechanics-clearworldeditselection) | clears selection points while retaining the selector type. |
 | [`rotateschematic` / `rotatepreview`](Skills-Mechanics-rotateschematic) | rotates a loaded schematic preview while retaining its anchor and expiry. |
 | [`restorefakeblocks`](Skills-Mechanics-restorefakeblocks) | removes previews and restores current real blocks for a viewer. |
+| [`entityappearance`](Skills-Mechanics-entityappearance) | Hides, replaces, or restores an entity's appearance for selected viewers. |
 | [`fakeentity`](Skills-Mechanics-fakeentity) | shows private living mob models with coloured glow and right-click callbacks. |
 | [`removefakeentities`](Skills-Mechanics-removefakeentities) | removes a viewer's fake entities and private colour teams. |
 | [`setserverbrand`](Skills-Mechanics-setserverbrand) | overrides the F3 server-brand string a player's client shows. |

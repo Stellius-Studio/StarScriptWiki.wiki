@@ -22,6 +22,7 @@ section, with detailed guides and complete examples.
 | Mechanic | Description |
 | --- | --- |
 | [`awaitskill`](Skills-Mechanics-awaitskill) | Starts a skill and continues from a completion callback. |
+| [`injectskill`](Skills-Mechanics-injectskill) | Runs a skill fragment with the caller's variables and waits for it to finish. |
 | [`iterateskill`](Skills-Mechanics-iterateskill) | Runs a skill for each list entry or map value. |
 | [`skilltask`](Skills-Mechanics-skilltask) | Schedules, queries or cancels a named delayed skill. |
 | [`scriptflag`](Skills-Mechanics-scriptflag) | Reads and updates flags, including lists and indexed values. |

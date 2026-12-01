@@ -12,6 +12,7 @@ Fires when a player finishes eating or drinking an item (`PlayerItemConsumeEvent
 | Variable      | Description                    |
 |-----------------|--------------------------------------|
 | `event-item`     | The consumed item's material name     |
+| `event-amount` | Stack size supplied by the consume event. |
 
 
 ## Examples

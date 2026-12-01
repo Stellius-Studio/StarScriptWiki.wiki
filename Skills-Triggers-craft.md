@@ -12,6 +12,7 @@ Fires when a player crafts an item (`CraftItemEvent`).
 | Variable      | Description                    |
 |-----------------|--------------------------------------|
 | `event-item`      | The crafted item's material name        |
+| `event-amount` | Number of items in the event's result stack. A shift-click can repeat the recipe. |
 
 
 ## Examples

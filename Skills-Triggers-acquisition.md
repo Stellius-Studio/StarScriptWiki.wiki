@@ -20,9 +20,8 @@ Every branch except `furnaceExtract` (see below) sets `event-item-object`, letti
 (`setitemname`, `setnbt`, ...) edit the acquired item directly via
 [`@triggereditem`](Skills-Targeters-triggereditem), no `slot=` needed.
 
-`furnaceExtract` has no `ItemStack` accessor available at all on the underlying Bukkit event
-(only a material type and amount), so that one branch sets `event-item`/`event-item-amount` only,
-with no `event-item-object` and nothing for `@triggereditem` to act on.
+`furnaceExtract` exposes the output material and count through `event-item`, `event-amount`,
+and `event-item-amount`. The item object is unavailable on this path.
 
 ## Paper and Spigot
 
@@ -49,9 +48,9 @@ sounds, database writes), set `Acquisition.Throttle.Enabled: true` in `config.ym
 burst into one delayed execution instead of running once per item. Off by default; see the
 comments above that block in `config.yml` for the full explanation and the `CooldownTicks` option.
 
-When throttling is on, the fired context is different: `event-item-count` (how many items were
-collected) and `event-item-names` (comma-joined material names) instead of one item's worth of
-variables, and `event-item-object` is the *last* item in the batch, not every item.
+With throttling on, `event-amount` sums the counts captured across the batch, including furnace
+extraction. `event-item-count` counts the stacks with an item object. `event-item-names` lists
+their material names and `event-item-object` contains the last of those stacks.
 
 
 ## Config
@@ -63,9 +62,10 @@ condition gating on the resulting item's variables instead.
 | Variable            | Description                                                              |
 |----------------------|----------------------------------------------------------------------------------|
 | `event-item`          | The acquired item's material name. Set on every branch, including `furnaceExtract`. |
-| `event-item-object`   | The actual `ItemStack`, letting item mechanics with `@triggereditem` edit it. Absent on the `furnaceExtract` branch (no `ItemStack` accessor exists on that Bukkit event). |
+| `event-item-object`   | The actual `ItemStack`, letting item mechanics with `@triggereditem` edit it. Absent on the `furnaceExtract` branch. |
+| `event-amount`        | Item count captured by the source event. With throttling on, the total across the batch. |
 | `event-item-amount`   | Item amount; only set on the `furnaceExtract` branch.                          |
-| `event-item-count`    | Only set when `Acquisition.Throttle.Enabled` is true: how many items were batched. |
+| `event-item-count`    | Number of stacks with an item object in the throttled batch. |
 | `event-item-names`    | Only set when throttling is on: comma-joined material names of everything batched. |
 
 

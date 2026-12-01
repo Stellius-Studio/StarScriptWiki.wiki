@@ -14,6 +14,22 @@ Many triggers work on both Paper and Spigot. Some require a Paper-only event, an
 triggers differ in timing, cancellation or filters. See [Paper and Spigot: triggers](Paper-and-Spigot#trigger-differences),
 especially before using observed changes or merchant clicks to cancel actions or award rewards.
 
+## Item amounts
+
+`<skill.var.event-amount>` gives the item count captured when an item trigger fires.
+For a partial pickup it gives the number that can be picked up. An empty inventory slot or
+interaction hand reports `0`.
+
+| Trigger | Count |
+| --- | --- |
+| [`itemPickup`](Skills-Triggers-itemPickup), [`itemDrop`](Skills-Triggers-itemDrop) | Pickup amount or dropped stack size. |
+| [`inventoryClick`](Skills-Triggers-inventoryClick), [`inventoryDrag`](Skills-Triggers-inventoryDrag) | Clicked stack size or the cursor stack size before dragging. |
+| [`interact`](Skills-Triggers-interact), [`interactEntity`](Skills-Triggers-interactEntity), [`itemHeld`](Skills-Triggers-itemHeld) | Stack size in the hand used for the interaction or the newly selected hotbar slot. |
+| [`craft`](Skills-Triggers-craft), [`smelt`](Skills-Triggers-smelt), [`anvilPrepare`](Skills-Triggers-anvilPrepare), [`trade`](Skills-Triggers-trade) | Size of the result stack supplied to the event. |
+| [`acquisition`](Skills-Triggers-acquisition), [`furnaceExtract`](Skills-Triggers-furnaceExtract) | Acquisition or extraction count. When acquisition throttling is on, the count is summed across the batch. |
+
+`itemMend` uses `event-amount` for the amount repaired. Use [`triggeritem`](Skills-Conditions-triggeritem)
+to filter item events by material, item ID, tag, or wildcard pattern.
 
 ## WorldEdit and FAWE selections
 

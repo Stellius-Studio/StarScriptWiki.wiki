@@ -17,6 +17,7 @@ Use `@targeted` to keep that event target. `@target` instead checks what the pla
 |-------------------|---------------------------------|
 | `event-entity`     | The right-clicked entity's type name |
 | `event-hand`       | `HAND` or `OFF_HAND` |
+| `event-amount`     | Stack size in the hand used for the interaction, or `0` for an empty hand. |
 
 
 ## Examples

@@ -1,28 +1,33 @@
 ## Description
-True if the resolved item's vanilla material is one of `types=`. Uses the same `slot=` resolution
-as `getnbt`/`setnbt`, so it reliably checks whatever item a trigger actually exposed (e.g.
-`~onInventoryClick`'s clicked item), unlike MythicMobs' own `triggerItemType`/`itemType`
-conditions which read a different data source.
+Checks the resolved item's vanilla material, Mythic item ID, or both. Supply `types=` for
+materials and `mythictype=` for exact MythicMobs or Crucible item IDs. Comma-separated entries
+within each parameter are alternatives. When you use both parameters, the same item must
+satisfy both.
 
-For `~onInteract`, omitting `slot=` checks the material captured from the event's own hand.
-It still matches after an earlier mechanic consumes the last held item. An empty offhand
-does not fall back to the main hand. Use `slot=hand` or `slot=offhand` to inspect the current
-contents of that equipment slot instead.
+When you omit `slot=` on `~onInteract`, the condition uses the item captured from the event's
+own hand, including an empty offhand. Use `slot=hand` or `slot=offhand` to inspect the current
+contents of an equipment slot.
 
 
 ## Attributes
 | Attribute | Aliases   | Description                                                              | Default |
 |-----------|-----------|---------------------------------------------------------------------------|---------|
-| types     | type, t, material, mat, m, i | Comma-separated list of material names                                      | none (required) |
-| slot      |           | Which item to check: `hand`, `offhand`, `head`, `chest`, `legs`, `feet`, a numeric inventory index, `trigger` (the item a trigger fired with), or `var:NAME` (an item stashed in a skill variable) | the triggering item if any, else `hand` |
+| types     | type, t, material, mat, m, i | Comma-separated vanilla material names. | none |
+| mythictype | | Comma-separated MythicMobs or Crucible item IDs. Use `*` for any Mythic item. | none |
+| slot      |           | Equipment slot (`hand`, `offhand`, `head`, `chest`, `legs`, `feet`), numeric inventory index, `trigger` for the event item, or `var:NAME` for a skill variable containing an item. | the triggering item if any, else `hand` |
 
 
 ## Examples
 ```yaml
 Skills:
 - message{m="<aqua>That's a stone axe."} @self ~onInventoryClick ?triggeritemmaterial{types=STONE_AXE}
+- message{m="You have a Mythic iron sword in your offhand."} @self ~onInteract ?triggeritemmaterial{types=IRON_SWORD;mythictype=*;slot=offhand}
 ```
 
 
 ## Aliases
 None.
+
+## See Also
+
+- [triggeritem](Skills-Conditions-triggeritem) uses Mythic's matcher on the triggering stack, including tags and wildcards.

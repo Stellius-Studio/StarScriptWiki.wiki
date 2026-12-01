@@ -24,6 +24,7 @@ target and origin at that block, reachable via `@origin`.
 | `event-inventory-block`      | Material of the clicked inventory's block when the event was captured; absent for inventories without a block location |
 | `event-item`                 | The clicked slot's item material name (`AIR` if empty)                          |
 | `event-item-object`          | The clicked slot's item, as a real item object (absent if the slot is empty)     |
+| `event-amount`               | Stack size in the clicked slot when the event fires, or `0` for an empty slot. |
 | `event-cursor-item-object`   | The item currently on the player's cursor, as a real item object (absent if the cursor is empty) |
 
 

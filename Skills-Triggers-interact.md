@@ -48,6 +48,7 @@ default target.
 | `event-action` | The Bukkit action name, or `RIGHT_CLICK_ENTITY` for entity right-clicks |
 | `event-hand` | `HAND` or `OFF_HAND`, or an empty string when no hand applies |
 | `event-item` | Material used for the interaction, or `AIR` for an empty hand |
+| `event-amount` | Stack size in the event's hand for a vanilla interaction, or `0` for an empty hand |
 | `event-block` | The clicked block's material name, for block interactions |
 | `event-entity` | The clicked entity's type name, for vanilla entity interactions |
 

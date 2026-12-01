@@ -18,6 +18,7 @@ For effects requiring an item already spawned into the world, use `~onItemDrop{d
 |-----------------|--------------------------------------|
 | `event-item`     | The dropped item's material name      |
 | `event-item-object` | The dropped item stack, available to triggering-item mechanics |
+| `event-amount` | Number of items in the dropped stack when the event fires. |
 
 
 ## Examples

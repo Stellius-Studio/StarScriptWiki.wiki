@@ -174,7 +174,8 @@ entity-state checks:
 | [`isdamageresistant`](Skills-Conditions-isdamageresistant) | true if the item has damage resistance. |
 | [`itemmodel`](Skills-Conditions-itemmodel) | true if the caster's held item's client-side model key equals a given value. |
 | [`custommodeldataequals`](Skills-Conditions-custommodeldataequals) | true if the caster's main-hand item's legacy custom model data equals a given value. |
-| [`triggeritemmaterial`](Skills-Conditions-triggeritemmaterial) | true if the resolved item's vanilla material is one of a given list. |
+| [`triggeritem`](Skills-Conditions-triggeritem) | Matches the stack that triggered the skill using Mythic's item matcher. |
+| [`triggeritemmaterial`](Skills-Conditions-triggeritemmaterial) | Checks vanilla material, Mythic item ID, or both, with optional slot selection. |
 
 
 ## Material one-liners

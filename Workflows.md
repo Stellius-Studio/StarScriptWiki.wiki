@@ -83,6 +83,7 @@ stop at the objective's required amount.
 | --- | --- |
 | `Version` | Definition format version; only `1` is supported. Defaults to `1`. |
 | `Scope` | `player`, `party`, `guild` or `server`; default `player`. |
+| `Server` | Omit for shared progress, use `local` for independent progress or give a specific server ID. See [server settings](#choosing-where-a-quest-runs). |
 | `Repeatable` | Defaults to `false`. Starting an existing run returns that run. To start a finished repeatable run again, use `restart=true`. |
 | `Start` | Initial stage ID; defaults to the first declared stage. |
 | `Stages` | Named stage mapping, up to 128 stages. |
@@ -141,8 +142,8 @@ separate campaigns or instances.
 Party and guild workflows need a stable `owner` key from your integration, such as
 `guild-42`. StarScript does not look up membership through a party or guild
 provider. Your scripts must supply the shared key and decide which players may
-send progress to it. These shared workflows run on the same local runtime; they
-do not create a cross-server service.
+send progress to it. On shared MySQL, the same workflow ID, scope and owner key
+refer to the same run on every server.
 
 ```yaml
 - workflowstart{workflow=ZombieHunt} @self
@@ -185,9 +186,10 @@ runtime will not automatically cast an uncertain entry again.
 | `COMPLETE`, `FAILED`, `CANCELLED` | The run has ended. |
 
 If the database response is lost after saving the entry as started, the run can
-remain `ENTRY_IN_FLIGHT` even when the skill was never queued. Restart the server
-to move this uncertain entry into `PAUSED_RECOVERY`, then check what happened in
-game before choosing a recovery action.
+remain `ENTRY_IN_FLIGHT` even when the skill was never queued. If it stays there,
+restart the server that claimed the entry. On shared MySQL, restarting a different
+server leaves live claims alone. Check what happened in game before choosing a
+recovery action for a run in `PAUSED_RECOVERY`.
 
 Review the paused run's history and check the player's inventory, storage or other
 affected game state. **Acknowledge** treats the entry as handled and continues
@@ -264,6 +266,7 @@ Both editions support these `config.yml` settings:
 ```yaml
 Workflows:
   Enabled: true
+  ServerId: ''
   QueueCapacity: 2048
   MaxActiveRuns: 10000
   BatchSize: 32
@@ -289,19 +292,87 @@ If the database connection drops, workflows pause and reconnect on their own; en
 were being dispatched at that moment are reconciled the same way as after a restart. Include this
 database in your server backups.
 
-Only one server can run workflows against a database at a time. Disable
-`Workflows.Enabled` on other servers sharing that database. Shared party and guild
-keys do not change this restriction.
+### Sharing MySQL between servers
 
-MySQL enforces this with a dedicated `GET_LOCK` connection and reserves one extra
-pooled connection beyond `Storage.MySQL.PoolSize`. SQLite uses a `.workflows.lock`
-file beside the database and keeps its normal single database connection. A
-second runtime will refuse to start workflows while the first holds the lock.
+Stop all servers running workflows before upgrading from a version that takes
+an exclusive database lock. Update them together. Leave `Workflows.Enabled` on
+and point each server at the same MySQL database on the same database server.
+StarScript creates `workflow_entry_claims` and adds a nullable `server_id`
+column to `workflow_instances` automatically. The database user needs permission
+to create tables and alter the existing table. Existing runs, history and
+receipts stay shared. No `NetworkSkills` setup is required.
+
+Use matching `Workflows.Retention` settings across servers. Cleanup on one
+server applies to the entire database. Keep `ReceiptDays: 0` if scripts reuse
+a fixed request ID to prevent a reward from being issued twice.
+
+Install the same workflow definitions and entry skills wherever players can
+continue a quest. Progress follows the player's UUID. A server claims a player
+entry only when it has the definition loaded and the player is online there.
+For a server workflow without an actor, any server with the definition can
+claim the entry. Use different owner keys for independent runs.
+
+Completion triggers run locally when the player is online on the server that
+saves the transition. Use an `EnterSkill` stage for a reward that should wait
+for the player to return after a disconnect or a deadline.
+
+Each server reserves one extra connection beyond `Storage.MySQL.PoolSize` for
+its own session lock. Servers check for abandoned entries at startup and every
+30 seconds, pausing uncertain casts for review. A server that tries to advance
+or cancel a run during another server's cast must wait for the result and
+refresh the run.
+
+SQLite keeps a single database connection and an exclusive `.workflows.lock`
+file beside the database. Only one server can run workflows on that file.
 
 If storage is unavailable, StarScript refuses new workflow operations. If saved
 state is corrupt, it reports an error and leaves the stored run in place. Keep
 definitions and entry skills available while runs still use them, and investigate
 storage errors before attempting recovery.
+
+### Choosing where a quest runs
+
+For local or restricted quests, give each backend a unique, stable
+`Workflows.ServerId` in `config.yml`, for example `survival` and `arcade`.
+Restart after changing it. A blank setting uses `NetworkSkills.ServerId` even
+when network skills are disabled. Without an ID, only shared workflows load.
+IDs are case-insensitive and accept 1–64 letters, digits, dots, underscores
+or hyphens. Reserve `shared` and `local` for the two progress options.
+
+Set `Server` beside `Scope` under `Workflow`. In Studio, use **Progress** in the
+workflow graph. `Scope` still decides who owns the quest.
+
+| Workflow setting | What a player sees on survival and arcade |
+| --- | --- |
+| Omitted or `Server: shared` | One quest. A kill on either server counts toward the same objective. |
+| `Server: local` | Two independent quests. Each server tracks its own kills, rewards and request IDs. |
+| `Server: survival` | Only survival can start or progress the quest, inspect its runs and dispatch rewards. Arcade ignores the definition even with the same file installed. |
+
+```yaml
+ForestHunt:
+  Workflow:
+    Scope: player
+    Server: survival
+    Stages:
+      hunt:
+        Objectives:
+          wolves:
+            Signal: wolf_killed
+            Count: 3
+        Next: '$complete'
+  Skills:
+  - workflowsignal{workflow=ForestHunt;signal=wolf_killed} @self ~onEntityKill{entity=WOLF}
+```
+
+Start this example with `workflowstart{workflow=ForestHunt} @self` on survival.
+The restriction applies to the workflow. Ordinary skill lines and triggers
+in the file still load as usual. Private deadlines use real time and are
+processed on their own server when it returns.
+
+**Changing a live quest** can make a fresh run available. Shared progress and
+progress tied to a server ID are stored separately. Changing from shared to
+local or renaming a server leaves previous runs in their original location.
+Finish or cancel active runs first and review one-time rewards before switching.
 
 ## Restoring progress through the Java API
 

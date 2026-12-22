@@ -35,5 +35,6 @@ RefreshTabCompleteOnPermChange:
 
 
 ## See Also
+- [commandlist](Skills-Mechanics-commandlist) shows how to rebuild one player's command suggestions when permissions change.
 - [promote](Skills-Triggers-promote) / [demote](Skills-Triggers-demote): narrower LuckPerms triggers, specifically for track-based rank changes.
 - [islpgroup](Skills-Conditions-islpgroup) / [haslpmeta](Skills-Conditions-haslpmeta): check the player's current LuckPerms state.

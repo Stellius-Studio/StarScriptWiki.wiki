@@ -277,6 +277,9 @@ files; unsaved changes from another plugin are not an offline snapshot.
 - [campfirecook](Skills-Mechanics-campfirecook): Spigot saves paused slot progress and restores
   it across chunk unload/restart. Use the mechanic's reported time for a paused slot rather
   than another plugin's raw cooking-total read.
+- [commandlist](Skills-Mechanics-commandlist) filters visible command roots on both platforms.
+  Paper can also send literal paths and proxy-only labels in the player's command tree.
+  Spigot can change subcommand suggestions only when the client requests live completions.
 - [hidecommand](Skills-Mechanics-hidecommand) / [setargcomplete](Skills-Mechanics-setargcomplete):
   root command visibility uses Bukkit's command-list event. Live completions use Paper's async
   event or Spigot's synchronous event. These rules change suggestions, not command permissions.

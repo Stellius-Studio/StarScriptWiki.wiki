@@ -8,7 +8,7 @@ fresh on every check.
 ## Attributes
 | Attribute  | Aliases | Description                                    | Default |
 |------------|---------|---------------------------------------------------|---------|
-| value      |         | The string to search within                          | (empty) |
+| value      | val     | The string to search within                          | (empty) |
 | text       |         | The substring to look for                             | (empty) |
 | ignorecase |         | If `true`, comparison is case-insensitive             | true    |
 

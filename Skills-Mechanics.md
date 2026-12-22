@@ -295,13 +295,13 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 
 
 ## Tab-complete control
-Standing rules controlling what a player sees in tab-complete, enforced against any plugin's
-commands (not just StarScript's own): hiding whole commands or specific subcommands regardless
-of permission, and overriding suggestion values at a specific argument position. See
-[`hidecommand`](Skills-Mechanics-hidecommand) for the shared `path=` wildcard syntax.
+Use [`commandlist`](Skills-Mechanics-commandlist) to choose the commands a player sees.
+You can also hide individual paths and supply argument suggestions for commands from other
+plugins. See [`hidecommand`](Skills-Mechanics-hidecommand) for the `path=` wildcard syntax.
 
 | Mechanic | Description |
 |----------|-------------|
+| [`commandlist`](Skills-Mechanics-commandlist) | sets a player's command suggestions from a list variable or comma-separated paths. |
 | [`hidecommand`](Skills-Mechanics-hidecommand) | hides a command or subcommand path from tab-complete. |
 | [`showcommand`](Skills-Mechanics-showcommand) | reverses a `hidecommand` rule. |
 | [`setargcomplete`](Skills-Mechanics-setargcomplete) | overrides tab-complete suggestions at an argument position. |

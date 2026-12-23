@@ -7,9 +7,36 @@ Available on Paper and Spigot. Spigot controls listing through packets and prese
 text through native components. This is separate from server-list ping visibility and its
 platform limits. See [Paper and Spigot](Paper-and-Spigot#text-and-server-list-display).
 
-Requires PacketEvents and Java clients on **1.21.4 or newer**. Exported icon packs target
+Requires PacketEvents. Layouts which replace the player list need Java clients on **1.21.4 or newer**.
+**No resource pack is needed**; only custom icons use one. Exported icon packs target
 **Java 1.21.11, resource-pack format 75**. Adapt pack metadata for other client versions before
 distributing it. Tablist entries are not clickable inventory slots.
+
+## Quick start
+A header and footer are enough. The normal player list stays as it is:
+
+```yaml
+simple_tablist:
+  Header: '<gold>My Neat Server'
+  Footer: '<papi.server_tps_1> - Welcome <caster.name>! - <papi.player_ping>ms'
+  Update: 40
+```
+
+Add `Slots` without a `Schema` to choose what each row says. The list grows and shrinks with the
+number of players, like the vanilla one:
+
+```yaml
+ping_tablist:
+  Header: '<gold>My Neat Server'
+  Slots:
+    P:
+      Players: '@onlineplayers'
+      Display: '<target.name><right><gray><papi.player_ping>ms'
+```
+
+Save either one in any `.yml` file inside a `tablist/` folder and open it with `opentablist{name=simple_tablist}`.
+Add a `Schema` when you want a fixed grid. To change a header or footer for a while without
+switching layouts, use [overridetablist](Skills-Mechanics-overridetablist).
 
 ## Opening and closing
 ```yaml
@@ -75,6 +102,7 @@ and `Scripts/tabslot/` directories also work. For files owned by StarScript, use
 `scripts/` folder. Files starting with `-` are skipped. These definitions are not scripts and
 do not consume script capacity. Reload StarScript after editing definitions or adding assets.
 
+File names are up to you, and each folder can hold any number of files. In this example,
 `tablist/layouts.yml` contains named layouts directly, with no enclosing `Tablist:` field:
 
 ```yaml
@@ -163,11 +191,17 @@ slots are rejected. These rules only select display definitions and do not cast 
 |-------|---------|---------|
 | `Header`, `Footer` | MiniMessage text, with live Mythic and external placeholders. | Empty. |
 | `Update` | Ticks between player selection, sorting, and placeholder updates. | `20` |
-| `Width` | Desired text width per entry in approximate default-font pixels. | `160` |
-| `RequirePack` | Suppress pack glyphs until Bukkit reports that the viewer has a server pack. Set false when handling pack readiness yourself. This does not send or require a pack download. | `true` |
-| `Schema` | Visual rows of whitespace-separated tokens or YAML token lists. Supports 1-4 columns and 1-20 rows. `.` reserves an empty entry. | Required. |
-| `Slots` | Map or list of mappings from schema tokens to inline definitions or reusable slot names. | Required. |
+| `Width` | Least text width per entry in default-font pixels. Longer text widens every column. | `160` with a `Schema`, otherwise as wide as the longest entry. |
+| `RequirePack` | `true` shows icons only to clients which loaded this layout's exported pack; others see the same rows without them. `false` always sends the icons, which show as boxes on clients without the pack. | `true` |
+| `Schema` | Visual rows of whitespace-separated tokens or YAML token lists. Supports 1-4 columns and 1-20 rows. `.` reserves an empty entry. | None: the list sizes itself. |
+| `Slots` | Map or list of mappings from schema tokens to inline definitions or reusable slot names. | None: the normal player list stays. Required with a `Schema`. |
 | `Icons` | Optional named glyph/PNG mappings. Pack PNGs are also discovered automatically. | Empty. |
+
+## Without a schema
+Slots appear in the order they are written. A static slot takes one entry and a `Players` slot takes one
+entry per matched player, up to 80 entries in total. `Overflow` applies when they do not all fit. The client
+wraps the list into columns of up to 20 rows, as it does for the vanilla list. There are no filler rows,
+so no placeholder heads or ping symbols for empty positions.
 
 ## Schema columns
 Each token in a row is one column. Use either whitespace-separated rows:
@@ -223,13 +257,13 @@ A nine-column schema cannot be displayed literally; arrange its content within f
 ## Slot fields
 | Field | Meaning | Default |
 |-------|---------|---------|
-| `Text`, `Display` | Entry text. MiniMessage and placeholders are evaluated each refresh. | `<displayname>` for player sections, otherwise empty. |
+| `Text`, `Display` | Entry text. MiniMessage and placeholders are evaluated each refresh. `<right>` pushes the rest of the text to the right edge. | `<displayname>` for player sections, otherwise empty. |
 | `Conditions` | Ordered `CONDITION slot SLOT_NAME` replacements, evaluated against the viewer. | None. |
 | `Players` | Quoted Mythic entity targeter, filtered to visible online players. Custom registered targeters work here too. | Static entry. |
 | `Sort` | One sort string or a list of tie-breakers. | `ALPHA` |
 | `ExcludeSections` | Earlier `Slots` entries whose matched players should be excluded, including their overflowed players. | None. |
 | `Overflow` | Replaces the last position when the section has too many players. `<count>` includes everyone omitted by the indicator. Empty text disables the indicator. | `... and <count> more.` |
-| `Align` | `LEFT`, `CENTER`, or `RIGHT`. Text is padded within `Width`; icons remain at the left. | `LEFT` |
+| `Align` | `LEFT`, `CENTER`, or `RIGHT`. Text is aligned within the column; icons remain at the left. Ignored for text containing `<right>`. | `LEFT` |
 | `Icon` | `player`, an icon-map key, a discovered PNG name, a server-root-relative PNG path, a named MiniMessage color, a hex color, or a placeholder returning a loaded icon. `none` adds no custom glyph. | `player` for player sections, otherwise `none`. |
 
 Repeated static tokens repeat their content. Repeated player-section tokens share one targeter
@@ -354,16 +388,32 @@ They do not tint a player's actual skin. Player icons inherit the selected playe
 On first open, or when `exporttablistpack` runs, StarScript writes a ZIP to
 `plugins/StarScript/generated/tablist/<layout-id>.zip` and logs the exact path. It contains
 the declared/discovered PNGs, generated font mappings, spacing glyphs, and `pack.mcmeta`.
+Layouts without icons write a ZIP only when `exporttablistpack` runs; there it hides the heads of static rows.
 Host that ZIP and use [sendresourcepack](Skills-Mechanics-sendresourcepack), or merge its
 `assets/` tree into your existing pack and distribute that pack. Re-export after editing PNGs.
+
+MythicCrucible can merge it while generating its own pack. Add the logged path to Crucible's
+generation settings, one entry per layout, then generate the pack again:
+
+```yaml
+Generation:
+  Import:
+    FromLocation:
+    - plugins/StarScript/generated/tablist/<layout-id>.zip
+```
+
+Each client decides whether to show the icons, by whether it loaded this layout's current pack. Players who
+declined the pack, or have a different server pack, see plain text instead of boxes. Changing which icons a
+layout has makes earlier exports outdated, so its icons stay hidden until the new pack is distributed.
+Packs exported by StarScript 1.2.3.3 or older need exporting again.
 Changing a placeholder from one predeclared icon to another needs no pack rebuild.
 After adding a discovered PNG, reload before exporting. After changing an icon definition,
 reopen the layout and distribute the updated pack to viewers.
 
 Pack glyphs draw in the tablist text layer over the native head area, with an opaque backing.
 `none`, empty slots, or clients without the glyph pack can still show the client's default
-synthetic-player head. Text padding uses approximate default-font widths; custom fonts, bold
-text, client scaling, and screen-width clamping can affect alignment. The client still controls
+synthetic-player head. Padding uses ordinary spaces and default-font widths, including bold text, so it
+needs no pack. Custom fonts, non-ASCII characters, and screen-width clamping can affect alignment. The client still controls
 native columns, ping indicators, and the tablist scoreboard objective. This is not an arbitrary
 seven-column canvas.
 
@@ -391,6 +441,7 @@ Download [server-tablist.yml](examples/server-tablist.yml), copy it to
 `/servertabpack` exports the pack before opening. The example is not bundled with the plugin.
 
 ## See Also
+- [Override Tablist](Skills-Mechanics-overridetablist)
 - [Menus](Skills-Menus)
 - [Placeholders](Skills-Placeholders)
 - [Send Resource Pack](Skills-Mechanics-sendresourcepack)

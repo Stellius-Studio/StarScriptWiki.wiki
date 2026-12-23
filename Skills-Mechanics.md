@@ -289,6 +289,7 @@ for [`blockBreak`](Skills-Triggers-blockBreak), which fires before any drops exi
 | Mechanic | Description |
 |----------|-------------|
 | [`settablistheader`](Skills-Mechanics-settablistheader) | sets a player's tablist header. |
+| [`overridetablist`](Skills-Mechanics-overridetablist) | temporarily replaces a player's tablist header or footer, over any open layout. |
 | [`settablistfooter`](Skills-Mechanics-settablistfooter) | sets a player's tablist footer. |
 | [`settablistname`](Skills-Mechanics-settablistname) | sets a player's displayed name in the tablist. |
 | [`cleartablist`](Skills-Mechanics-cleartablist) | resets a player's tablist header, footer, and name. |

@@ -85,6 +85,15 @@ Custom WorldEdit sources use the direct paste path described in its reference.
 
 `invisible` and `glowing` default to `false`. `color` defaults to `WHITE` and accepts Minecraft named team colours: `BLACK`, `DARK_BLUE`, `DARK_GREEN`, `DARK_AQUA`, `DARK_RED`, `DARK_PURPLE`, `GOLD`, `GRAY`, `DARK_GRAY`, `BLUE`, `GREEN`, `AQUA`, `RED`, `LIGHT_PURPLE`, `YELLOW`, `WHITE`. Invisible glowing shulkers provide cube outlines. Glowing fake entities share one private team per viewer and colour; the team is removed when its last visible member leaves. Team colour packets are sent only to the viewer and do not change the server scoreboard or real mobs' teams.
 
+### Display a single Model Engine bone
+
+Use [fakeentity with bone](Skills-Mechanics-fakeentity#display-one-bone-at-a-location) at a fixed location, or [fakechangepart](Skills-Mechanics-fakechangepart) to follow an empty bone on the targeted mob. Only the selected part's generated items are sent. Each item display uses the viewer's entity budget. The viewer needs the matching resource pack.
+
+```yaml
+- fakeentity{id=preview;model=planets;bone=mars;viewer=trigger} @origin
+- fakechangepart{m=orrery;p=slot;nm=planets;np=mars;audience=@trigger} @self
+```
+
 ### Scale a fake entity
 
 ```yaml
@@ -156,7 +165,7 @@ additional framing and do not consume block-change or entity lifecycle budgets.
 Restored block-entity NBT is submitted after its block-state batch to preserve
 ordering; these sends can cause extra flushes.
 
-Model Engine manages its model and bone packets separately. They are outside
+For whole models, Model Engine manages its model and bone packets separately. They are outside
 StarScript's entity packet cap; StarScript submits the hidden native anchor
 before model creation, which can add flushes. Restored block entity NBT is sent
 separately through Bukkit and shares the block packet-count budget.

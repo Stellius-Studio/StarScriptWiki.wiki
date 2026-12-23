@@ -1,6 +1,6 @@
 ## Description
 
-Shows a static living mob model to one player at the targeted location. It does not create a real server entity. Aliases: `spawnfakeentity`, `summonfakeentity`.
+Shows a living mob, a full Model Engine model or a single bone to one player at the targeted location. It creates no server entity. The aliases are `spawnfakeentity` and `summonfakeentity`.
 
 Use invisible glowing shulkers for coloured cube outlines. Right-clicks can call a skill with the clicking player as caster and trigger, and the fake entity's location as `@Origin`. The callback must check its own game or application rules.
 
@@ -16,6 +16,7 @@ Requires PacketEvents. See [Per-player fake blocks and entities](Skills-FakeVisu
 | type | t | Spawnable living Bukkit entity type, such as `SHULKER` or `SHEEP`. | `SHULKER` |
 | scale | modelscale | Vanilla client scale from `0.0625` through `16`; with `model`, Model Engine scale greater than zero through 64. Supports placeholders. | `1` |
 | model | modelid, meg | Optional loaded Model Engine 4 blueprint ID; requires Model Engine and its resource pack. | empty |
+| bone | boneid, part | Show only this renderer bone from `model` at the target location. | unset |
 | invisible | | Hide the model; it can still have a glowing outline. | `false` |
 | glowing | glow | Enable the glowing outline. | `false` |
 | color | colour, glowcolor | Minecraft named team colour, such as `GREEN` or `RED`. | `WHITE` |
@@ -37,15 +38,27 @@ in order. Removal and chunk replay share the viewer's entity delivery budget
 (`FakeVisuals.MaxEntityPacketsPerTick`, default 256, minimum 4). Related spawn
 packets stay in one tick's batch. With `BundlePackets: true`, server and viewer
 client protocols 1.19.4+ use bounded bundles alongside ordinary fake-block
-updates; older protocols keep ordered writes. Acceptance queues the visual and
-starts its lifetime; a short duration can expire before delivery. Model Engine
-model/bone packets remain under Model Engine's own batching and are outside
-this native entity cap. See the [grouped delivery settings](Skills-FakeVisuals#grouped-packet-delivery).
+updates. Older protocols keep ordered writes. The lifetime starts when a visual
+enters the queue, so a short duration can expire before delivery. Model Engine
+batches whole models separately. Single-bone displays count toward StarScript's
+entity cap. See the [grouped delivery settings](Skills-FakeVisuals#grouped-packet-delivery).
 
 If a Model Engine model shows fallback items, check the client resource-pack
 log. A `version declaration mismatch` in `pack.mcmeta` requires matching
 overlay version ranges. This occurred with Model Engine 4.1.0 on 1.21.11;
 correcting a separate test pack allowed ordinary models to render and scale.
+
+## Display one bone at a location
+
+```yaml
+ShowPlanet:
+  Skills:
+    - fakeentity{id=planet;model=planets;bone=mars;viewer=trigger;scale=1.5;duration=100} @origin
+```
+
+The target location becomes the bone pivot. StarScript sends only the generated item displays for that bone. Its original size and rotation are preserved, with `scale` applied on top. The source model's children and other bones are excluded. A missing bone or a bone without geometry fails without replacing an existing visual.
+
+This mode ignores `type` and has no click hitbox. Omit `animation`, `oninteract` and `invisible=true`. Recast with the same viewer, group and ID to replace the part or use [removefakeentities](Skills-Mechanics-removefakeentities) to clear it. To follow a moving model, use [fakechangepart](Skills-Mechanics-fakechangepart).
 
 ## Animations
 
